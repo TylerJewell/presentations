@@ -10,7 +10,7 @@ registerSlide({
   title: 'Akka Specify builds production systems with AI',
   transition: 'cross',
   beats: [
-    { t: 3.0, say: "Akka Specify takes an idea, or an existing system, and builds a production system with AI. Each one moves through nine stations: discover, specify, clarify, plan, tasks, implement, review, conform, and ship, where the migration is planned. Many ideas move through at once, each at its own station. Before any code is written, Akka Specify discovers how the system works, probes it, and asks clarifying questions until the specification has no open ambiguity. Akka Specify anchors every system on plain-spoken probes, specifications and exit conditions, so anyone in the company can start an idea or contribute to one, and the system's owners answer its open questions. Dojo and John Hancock built theirs with college graduates and product managers. AI coding assistants write the specification, the design and the code, and your people see and control every decision AI makes. Each system is built to your risk, identity, security, architecture and privacy policies, on the Akka SDK." },
+    { t: 3.0, say: "Akka Specify takes an idea, or an existing system, and builds a production system with AI. Each one moves through nine stations: discover, specify, clarify, plan, tasks, implement, review, conform, and ship, where the migration is planned. Many ideas move through at once, each at its own station. Before any code is written, Akka Specify discovers how the system works, probes it, and asks clarifying questions until the specification has no open ambiguity. Akka Specify anchors every system on plain-spoken probes, specifications and exit conditions, so anyone in the company can start an idea or contribute to one, and your team answers questions to remove areas of ambiguity. Dojo and John Hancock built theirs with college graduates and product managers. AI coding assistants write the specification, the design and the code, and your people see and control every decision AI makes. Each system is built to your risk, identity, security, architecture and privacy policies, on the Akka SDK." },
   ],
 
   STATIONS: ['Discover', 'Specify', 'Clarify', 'Plan', 'Tasks', 'Implement', 'Review', 'Conform', 'Ship'],
@@ -58,7 +58,7 @@ registerSlide({
     this.out = M.mount(root, `<div class="out"><i></i><b>A production<br>system</b></div>`).root;
     this.rows = [['AI', 'AI coding assistants write the specification, the design and the code.'],
       ['Specifications', 'Discovery, probes and clarification resolve ambiguity before any code is written.'],
-      ['Your people', "Anyone can start an idea. The system's owners answer its open questions."],
+      ['Your people', 'Anyone can start an idea. Your team answers questions to remove areas of ambiguity.'],
       ['Your policies', 'Built to your risk, identity, security, architecture and privacy policies.']]
       .map(([lb, tx], i) => M.mount(root, `<div class="rw" style="top:${704 + i * 64}px"><div class="rl"></div><div class="lb">${lb}</div><p class="tx">${tx}</p></div>`).root);
     this.end = M.mount(root, `<div class="end"></div>`).root;

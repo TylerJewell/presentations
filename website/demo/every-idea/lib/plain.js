@@ -122,6 +122,22 @@
             ctx.beginPath(); ctx.arc(sx, sy - 2 * rb, rb, 0, 6.2832);                    // the glass
             ctx.fillStyle = lit ? colour : '#000'; ctx.fill();
             if (!lit) { ctx.strokeStyle = colour; ctx.lineWidth = Math.max(1, 0.16 * rb); ctx.stroke(); }
+            // st.factories is a wave radius: behind it each bulb has its factory on the ground to its left, a low
+            // building with a sawtooth roof and a chimney, outlined in the bulb's colour. The left keeps it clear of
+            // the names, which stand to the right.
+            const fk = st.factories > 0 && wave(st.factories, p)[0] ? clamp01((st.factories - p.d) / 240) : 0;
+            if (fk > 0) {
+              const x1 = sx - 1.5 * rb, x0 = x1 - 3.6 * rb, h = rb, tw = (x1 - x0) / 3;
+              const alpha = ctx.globalAlpha;
+              ctx.globalAlpha = alpha * 0.8 * fk; ctx.strokeStyle = colour; ctx.lineWidth = Math.max(1, 0.12 * rb);
+              ctx.beginPath(); ctx.moveTo(x1, sy); ctx.lineTo(x0, sy); ctx.lineTo(x0, sy - h);
+              for (let k = 0; k < 3; k++) { ctx.lineTo(x0 + (k + 1) * tw, sy - h - 0.6 * rb); ctx.lineTo(x0 + (k + 1) * tw, sy - h); }
+              ctx.lineTo(x1, sy);
+              ctx.moveTo(x0 + 0.3 * rb, sy - h - 0.1 * rb); ctx.lineTo(x0 + 0.3 * rb, sy - h - 1.3 * rb);
+              ctx.lineTo(x0 + 0.75 * rb, sy - h - 1.3 * rb); ctx.lineTo(x0 + 0.75 * rb, sy - h - 0.2 * rb);
+              ctx.stroke();
+              ctx.globalAlpha = alpha;
+            }
             if (named) out.named[p.named] = [sx, sy - 2 * rb, rb];
             continue;
           }

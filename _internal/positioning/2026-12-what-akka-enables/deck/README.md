@@ -1,6 +1,6 @@
 # Your roadmap, accelerated: the executive deck
 
-The 15 slides of `../storyboard.md`, built on the keynote engine in
+The 17 slides of `../storyboard.md`, built on the keynote engine in
 `website/demo/talk/lib` and `website/demo/mock/lib`, which `index.html` loads by relative path. Internal: it names
 customers.
 

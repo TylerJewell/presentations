@@ -67,7 +67,7 @@ registerSlide({
 
     this.vr = M.mount(root, '<div class="vr"></div>').root;
     this.fg = M.mount(root, `<div class="fg">${Logos.pseudo('Global airline', 34)}
-      <div class="nb"><span class="was">210K</span><i>→</i><span class="now">9K</span></div><div class="un">lines of code</div></div>`).root;
+      <div class="nb"><span class="was">210K</span><i>→</i><span class="now">9K</span></div><div class="un">lines of code in 72 hours</div></div>`).root;
   },
 
   at(t) {
