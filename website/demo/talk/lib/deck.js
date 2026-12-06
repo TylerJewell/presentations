@@ -11,7 +11,17 @@
      presenter=1  the presenter view (lib/presenter.js), synced with the show over BroadcastChannel
      still=1      a thumbnail frame for the presenter view; it shows the hold it is sent by postMessage
      capture=1    the stage at 1:1 from the top-left corner, on a virtual clock, for the render script
-     print=1      every beat's hold frame, one 1920x1080 page each, for a PDF backup */
+     print=1      every beat's hold frame, one 1920x1080 page each, for a PDF backup
+     clicks=1     one click per beat, in a deck that plays whole slides (below)
+     speed=N      play animations N times faster than the beat times; a deck sets its default in window.TALK_SPEED
+
+   A deck that sets window.TALK_PLAY = 'slide' plays each slide's beats through on entry, holding PAUSE seconds at
+   each hold, and a click moves to the next slide; its notes panel shows the whole slide's talk track, the current
+   beat's paragraph lit. clicks=1 turns the per-beat clicks back on for that deck.
+
+   The beat times follow the talk track, so at speed 1 an animation lasts as long as its words. TALK_SPEED plays
+   them faster in the show, and the pauses with them; film inserts read M.stageInfo.speed and play at that rate.
+   Capture and print run at speed 1. */
 (function () {
   const M = window.Mock;
   const W = 1920, H = 1080;
@@ -20,6 +30,9 @@
   const VIRTUAL = Q.get('capture') === '1' || MODE === 'print';
   const FADE_OUT = 0.32, FADE_IN = 0.5, CROSS = 0.8, DIP = 0.35;
   const WPM = 140;
+  const PAUSE = 1.4;
+  let wholeSlides = false;
+  let SPEED = 1;
   const CHANNEL = 'akka-talk';
 
   const defs = [];
@@ -109,7 +122,11 @@
     else if (anim) {
       const p = anim.dur > 0 ? M.clamp((now - anim.t0) / anim.dur) : 1;
       t = M.lerp(anim.from, anim.to, p);
-      if (p >= 1) { anim = null; changed(); }
+      if (p >= 1) {
+        anim = null;
+        if (wholeSlides && beat < last(cur)) { startAnim(holdOf(cur, beat), holdOf(cur, beat + 1), PAUSE / SPEED); beat++; }
+        changed();
+      }
     } else t = holdOf(cur, beat);
 
     const vis = [];
@@ -142,13 +159,16 @@
 
   /* ---------- navigation ---------- */
   function startAnim(from, to, delay = 0) {
-    anim = to > from ? { from, to, t0: clock() + delay, dur: to - from } : null;
+    anim = to > from ? { from, to, t0: clock() + delay, dur: (to - from) / SPEED } : null;
   }
   function next() {
     pinned = null;
-    if (anim || trans) { /* a click during an animation completes it */
-      anim = null; trans = null; changed(); return;
+    if (anim || trans) { /* a click during an animation completes it; in whole-slide play, the whole slide */
+      anim = null; trans = null;
+      if (wholeSlides) beat = last(cur);
+      changed(); return;
     }
+    if (wholeSlides) { if (cur < slides.length - 1) enterSlide(cur + 1); return; }
     if (beat < last(cur)) { startAnim(holdOf(cur, beat), holdOf(cur, beat + 1)); beat++; changed(); }
     else if (cur < slides.length - 1) enterSlide(cur + 1);
   }
@@ -168,6 +188,7 @@
     changed();
   }
   function prev() {
+    if (wholeSlides) { snap(Math.max(cur - 1, 0), cur > 0 ? last(cur - 1) : 0); return; }
     if (beat > 0) snap(cur, beat - 1);
     else if (cur > 0) snap(cur - 1, last(cur - 1));
     else snap(0, 0);
@@ -196,7 +217,8 @@
 
   /* ---------- the slide strip: a clickable outline along the bottom, for the presenter only ----------
      Hidden while presenting; it appears while the mouse is at the bottom edge, or stays up after G until G or
-     Escape. It sits outside the stage, so it never appears in captures, prints or the presenter's thumbnails. */
+     Escape. It sits outside the stage, so it never appears in captures, prints or the presenter's thumbnails.
+     A deck that sets window.TALK_STRIP = false has no strip; its contents are then only in the notes panel. */
   let nav = null, navPinned = false, navHide = 0;
   function buildNav() {
     const acts = window.TALK_ACTS || {};
@@ -263,6 +285,16 @@
     counter.innerHTML = s.beats.map((_, k) => `<i class="${k < beat ? 'done' : k === beat ? 'cur' : ''}"></i>`).join('');
     counter.style.opacity = blankOn ? 0 : '';
     notes.querySelector('.where').textContent = `${cur + 1}. ${s.title}${n > 1 ? `, click ${beat + 1} of ${n}` : ''}`;
+    if (wholeSlides || window.TALK_PLAY === 'slide') {
+      const say = notes.querySelector('.say');
+      say.innerHTML = s.beats.map((b, k) => `<p class="${k === beat ? 'cur' : ''}">${sayOf(b).replace(/</g, '&lt;')}</p>`).join('');
+      const nextSlide = slides[cur + 1];
+      notes.querySelector('.where').textContent = `${cur + 1} of ${slides.length}. ${s.title}${!wholeSlides && n > 1 ? `, click ${beat + 1} of ${n}` : ''}`;
+      notes.querySelector('.nx').innerHTML = nextSlide ? `<b>Next slide</b>${nextSlide.title.replace(/</g, '&lt;')}` : '<b>Last slide</b>';
+      const toc = notes.querySelector('.toc');
+      toc.querySelectorAll('button').forEach((b) => b.classList.toggle('cur', +b.dataset.i === cur));
+      return;
+    }
     notes.querySelector('.say').textContent = sayOf(s.beats[beat]);
     const after = beat < n - 1 ? sayOf(s.beats[beat + 1]) : null, nextSlide = slides[cur + 1];
     notes.querySelector('.nx').innerHTML = after != null
@@ -382,7 +414,11 @@
     };
     if (MODE === 'print') { printAll(); return; }
     if (MODE === 'show') {
-      buildNav();
+      wholeSlides = window.TALK_PLAY === 'slide' && Q.get('clicks') !== '1';
+      SPEED = Number(Q.get('speed')) || window.TALK_SPEED || 1;
+      M.stageInfo.speed = SPEED;
+      document.body.classList.toggle('whole', wholeSlides);
+      if (window.TALK_STRIP !== false) buildNav();
       buildNotes();
       keys();
       onMsg((m) => {

@@ -101,6 +101,9 @@ body:not(.show) #notes, body:not(.show) #clicks, html.capture #clicks { display:
 #notes .toc button.cur { background: rgba(255, 206, 74, .12); color: var(--yellow); font-weight: 600; }
 #notes .toc button.cur span { color: var(--yellow); }
 #notes .toc button:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+#notes .say p { margin: 0 0 16px; color: #8a8a8a; transition: color .3s; }
+#notes .say p.cur { color: #f1f1f1; }
+body.whole #clicks { display: none; }
 #notes .nx b { display: block; margin-bottom: 6px; font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #6f6f6f; }
 #clicks { position: absolute; z-index: 30; display: flex; gap: 8px; opacity: .55; pointer-events: none; transition: opacity .2s; }
 #clicks i { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; box-shadow: inset 0 0 0 1.5px #7a7a7a; }
