@@ -1,0 +1,16 @@
+/* The sample deck's own type, over ../../../../website/demo/talk/talk.css. Figures are set in Instrument Sans with
+   tabular figures; labels are uppercase, tracked, in soft grey. */
+.dk-fig { margin: 0; font: 700 240px/.8 var(--sans); letter-spacing: -.055em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-fig .u { font-size: 64px; letter-spacing: -.02em; margin-left: 18px; color: var(--ink-2); }
+.dk-fig2 { margin: 0; font: 700 112px/.86 var(--sans); letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-fig2 .u { font-size: 44px; letter-spacing: -.015em; margin-left: 12px; color: var(--ink-2); }
+.dk-lab { font: 600 22px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--soft-grey); }
+.dk-say { margin: 0; font: 500 30px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+.dk-src { left: var(--gut); top: 1036px; font: 500 18px/1.2 var(--sans); color: var(--ink-3); white-space: nowrap; }
+.dk-mark { position: absolute; right: var(--gut); top: 58px; line-height: 0; }
+.dk-mark svg { display: block; }
+.dk-rule { height: 0; border-top: 1.5px solid var(--line); }
+
+/* Each slide is opaque, so the engine's cross-fade is a true dissolve: the old slide's words fade out over the world,
+   which is drawn in the same place on both, and the new slide's words rise once the dissolve ends. */
+.scene { background: #000; }

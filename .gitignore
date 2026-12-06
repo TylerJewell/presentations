@@ -12,7 +12,16 @@ __pycache__/
 battlecard-service-tiers-internal.html
 
 # Internal / confidential — never published. Anything under here stays out of the public repo.
-/_internal/
+/_internal/*
+# Except the "Your roadmap, accelerated" deck and its storyboard, tracked so the deck can be edited on any machine.
+!/_internal/positioning/
+/_internal/positioning/*
+!/_internal/positioning/2026-12-what-akka-enables/
+/_internal/positioning/2026-12-what-akka-enables/*
+!/_internal/positioning/2026-12-what-akka-enables/deck/
+!/_internal/positioning/2026-12-what-akka-enables/storyboard.md
+/_internal/positioning/2026-12-what-akka-enables/deck/out/
+/_internal/positioning/2026-12-what-akka-enables/deck/review/
 
 # Per-machine corpus location (see _build/corpus_counts.py)
 _build/corpus-path.local
