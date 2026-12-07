@@ -22,7 +22,7 @@ registerSlide({
   SYSTEMS: [['Claims assistant', ''], ['Lending agent', ''], ['Customer service agent', ''], ['Fraud model', 'From a vendor'], ['Policy administration', 'Built with Akka']],
   Y0: 440, P: 58, CX: 150, CW: 330, CH: 46, VX: 770, VW: 240, VH: 96, SX: 1250, MX: 1640, MS: 18, MG: 8, DB: 744, DH: 156,
   /* the band's three cells: [name, line] */
-  CAPTURE: [['Conversations', 'Every prompt and every answer, kept in full.'], ['Traces', 'Every step, model call and tool call of every run.'], ['Evidence', 'Every control that fired, with its verdict.']],
+  CAPTURE: [['Conversations', 'Every prompt and every answer.'], ['Traces', 'Every step, model call and tool call of every run.'], ['Evidence', 'Every control that fired, with its verdict.']],
 
   render(root) {
     const M = Mock, { Y0, P, CX, CW, CH, VX, VW, VH, SX, MX, MS, MG, DB, DH } = this;

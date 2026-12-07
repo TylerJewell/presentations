@@ -37,7 +37,7 @@ window.TALK_ORDER = [
   /* the opening */ 'title', 'collapse',
   /* what slows every rollout */ 'challenges',
   /* what Akka is */ 'platform',
-  /* Akka Specify: the factory, integration before access, why AI writes less on a known runtime, and conformance testing */ 'factory', 'integrate', 'less', 'correctness',
+  /* Akka Specify: the factory, inside it phase by phase, integration before access, why AI writes less on a known runtime, and conformance testing */ 'factory', 'phases', 'integrate', 'less', 'correctness',
   /* running the systems: the runtime, risk controls, what every idea and system costs, and lowering it */ 'runtime', 'verify', 'spend', 'optimize',
   /* the close: every challenge answered, so a re-platform takes hours and under $10,000 and rebuilding costs
      less than patching; what is left to limit you, every idea, then the offer */ 'answered', 'exposure', 'limits', 'ideation', 'close',

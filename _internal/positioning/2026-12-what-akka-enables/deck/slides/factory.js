@@ -23,7 +23,7 @@ registerSlide({
       .sl-fa .mk { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
       .sl-fa .mk path { fill: none; stroke: rgba(241,241,241,.55); stroke-width: 2; }
       .sl-fa .mk path.y { stroke: var(--yellow); }
-      .sl-fa .in { left: 150px; font: 700 34px/1 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+      .sl-fa .in { left: 150px; display: flex; align-items: center; gap: 14px; font: 700 34px/1.05 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
       .sl-fa .bx { left: ${BX}px; top: ${Y - BH / 2}px; width: ${BW}px; height: ${BH}px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 8px; }
       .sl-fa .bx h3 { position: absolute; left: 28px; top: 22px; margin: 0; font: 700 34px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
       .sl-fa .rail { left: ${BX + 60}px; top: ${Y + 14}px; width: ${BW - 120}px; height: 1.5px; background: rgba(241,241,241,.4); }
@@ -46,8 +46,10 @@ registerSlide({
     const svg = M.html('<svg class="mk" viewBox="0 0 1920 1080" aria-hidden="true"></svg>');
     root.appendChild(svg);
     const ys = [Y - 60, Y + 60];
-    this.ins = [['An idea', ys[0]], ['An existing system', ys[1]]].map(([s, y]) => M.mount(root, `<div class="in" style="top:${y - 17}px">${s}</div>`).root);
-    this.lin = ys.map((y, i) => M.svg('path', { d: `M${i ? 470 : 300} ${y} H${i ? 480 : 470} C505 ${y},${BX - 25} ${Y},${BX} ${Y}` }, svg));
+    /* each input is its icon and its name, centred on its connector */
+    this.ins = [[Icons.idea(56), 'An idea', ys[0]], [Icons.system(56), 'An existing<br>system', ys[1]]].map(([ic, s, y]) =>
+      M.mount(root, `<div class="in" style="top:${y - 28}px;height:56px">${ic}<span>${s}</span></div>`).root);
+    this.lin = ys.map((y, i) => M.svg('path', { d: `M${i ? 432 : 352} ${y} H470 C505 ${y},${BX - 25} ${Y},${BX} ${Y}` }, svg));
     this.bx = M.mount(root, `<div class="bx"><h3>Akka Specify</h3></div>`).root;
     this.rail = M.mount(root, `<div class="rail"></div>`).root;
     /* station x positions, evenly spaced along the rail */

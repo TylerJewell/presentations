@@ -14,13 +14,13 @@ registerSlide({
   /* [group, challenge, sentence]; the group's name shows on the first row of its group */
   ROWS: [
     ['People', 'Scarce experts', 'Only a few people know how each core system works.'],
-    ['People', 'Limited capacity', 'IT staffs a few projects a year, so most ideas wait.'],
+    ['People', 'Limited capacity', 'IT staffs a few projects a year, so most ideas are backlogged.'],
     ['Process', 'Policy reviews', 'Risk, identity, security, architecture and privacy reviews slow rollout.'],
     ['Process', 'Integration', 'Access to existing systems and data is granted slowly.'],
-    ['Process', 'Production readiness', 'Parity, a migration plan and HA/DR come before go-live.'],
+    ['Process', 'Production readiness', 'Parity, conformance, migration planning, and HA/DR testing lengthen rollouts.'],
     ['Culture', 'Oversight of AI', 'Every AI decision must be observed, understood and controlled.'],
     ['Technology', 'Where it runs', 'Residency and sovereignty rules limit where a system can run.'],
-    ['Technology', 'Token cost', 'Token spend must be visible, and it must come down.'],
+    ['Technology', 'Token cost', 'Token spend must be visible and managed against budgets.'],
   ],
   TOP: 352, PITCH: 78,
 

@@ -17,8 +17,8 @@ registerSlide({
 
   /* [unit, word size, y of the row's centre, [[logo file, or 'airline' or 'bank' for an unnamed customer, time, use case], ...]] */
   ROWS: [
-    ['Years', 104, 382, [['verizon', '2 yrs', 'Commerce platform'], ['swiggy', '1.5 yrs', 'AI-driven driver routing']]],
-    ['Months', 84, 516, [['coupang', '9 mos', '.NET application'], ['dojo', '3 mos', 'Merchant onboarding']]],
+    ['Years', 104, 382, [['verizon', '2 yrs', 'Commerce platform'], ['swiggy', '1.5 yrs', '3M TPS AI-routing']]],
+    ['Months', 84, 516, [['coupang', '9 mos', '1M TPS .NET replatform'], ['dojo', '3 mos', 'Merchant onboarding']]],
     ['Weeks', 64, 640, [['ccsmedical', '8 wks', 'Model training'], ['bank', '12 wks', '$500B payments system rewrite']]],
     ['Days', 50, 762, [['manulife', '4 days', 'Underwriting calculator'], ['johnhancock', '3 days', 'Licensing and comp mainframe rewrite']]],
     ['Hours', 40, 886, [['airline', '36 hrs', 'RAG chat app with 100K+ rules'], ['johnhancock', '12 hrs', 'Illustration system rebuild']]],

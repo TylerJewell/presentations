@@ -1,4 +1,4 @@
-/* Akka Specify starts a modernization before it has full access to the system. On the left, the Akka Specify box: its
+/* Akka Specify can start a modernization without full access to the legacy system. On the left, the Akka Specify box: its
    nine stations along a rail, and under them the stand-ins it works from, a dashed chip for each of the original
    system, its code base, its dependencies and its integrations. On the right, behind a dashed boundary marked "Your
    environment" and "No access yet", the real four, dimmed. The work moves along the rail at one steady speed from the
@@ -8,7 +8,7 @@
 registerSlide({
   id: 'integrate',
   act: 'specify',
-  title: 'Akka Specify starts a modernization before it has full access to the system',
+  title: 'Akka Specify can start a modernization without full access to the legacy system',
   transition: 'cross',
   beats: [
     { t: 3.6, say: "A modernization usually waits for access: to the system itself, its code base, its dependencies and its integrations. Akka Specify starts without it. It mocks every system the new one depends on, so the work begins on the first day." },
@@ -21,7 +21,7 @@ registerSlide({
     ['Dependencies', 'Mock', 'Its dependencies'], ['Integrations', 'Mock', 'Its integrations']],
   BX: 150, BY: 372, BW: 920, BH: 330, CX: 742, CW: 300, CH: 36, RY0: 548, RP: 42, EX: 1140, EW: 630,
   ROWS: [
-    ['Mocks', 'Every system the new one depends on is mocked, so work starts at once.'],
+    ['Mocks', 'Any data or integration dependencies generate mocked interfaces used during development.'],
     ['Conformance', 'Conformance tests run against the real systems once access is granted.'],
     ['Resilience', 'Akka adds its resilience around every connection to an existing system.'],
     ['Access', 'Each connection works within the rights of the user and the environment.'],
@@ -65,7 +65,7 @@ registerSlide({
       .sl-ig .end { left: 150px; width: 1620px; height: 1px; background: rgba(241,241,241,.22); }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Akka Specify starts a modernization', '<span class="tk-y">before it has full access to the system.</span>']);
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Akka Specify can start a modernization', '<span class="tk-y">without full access to the legacy system.</span>']);
 
     /* Akka Specify: the stations, and the stand-ins it works from */
     this.ry = BY + 96;

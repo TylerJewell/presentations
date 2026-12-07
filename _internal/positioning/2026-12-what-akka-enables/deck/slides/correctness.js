@@ -3,7 +3,7 @@
    two systems and meets at a comparison point, where it turns green, in a stream that never stops. Beside it the four
    kinds of conformance test mark green one after another: parity with the original, integration tests, evaluation
    runs and adversarial red-teaming. Under it the results table, Manulife's underwriting calculator and the
-   eighth-largest global bank's payments prototype, with matched, explained and unexplained counts that count up once,
+   eighth-largest global bank's payments prototype, with the answers that were the same and those that differed with the cause found that count up once,
    quickly. */
 registerSlide({
   id: 'correctness',
@@ -17,10 +17,10 @@ registerSlide({
   /* the paths a test case takes: from the source, through a system, to the comparison point */
   SRC: [214, 524], CMP: [1250, 524], BX0: 430, BX1: 1060, TOPY: 458, BOTY: 590, BH: 74,
   ROWS: [
-    ['Manulife', 'Underwriting calculator, 2,000 test cases', [2000, 0, 0], (v) => Math.round(v).toLocaleString('en-US')],
-    ['The eighth-largest global bank', 'Payments prototype, built in one working day', [99.4, 0.6, 0], (v, k) => (k === 2 ? String(Math.round(v)) : v.toFixed(1) + '%')],
+    ['Manulife', 'Underwriting calculator, 2,000 test cases', [2000, 0], (v) => Math.round(v).toLocaleString('en-US')],
+    ['The eighth-largest global bank', 'Payments prototype, built in one working day', [99.4, 0.6], (v) => v.toFixed(1) + '%'],
   ],
-  COLS: [1250, 1510, 1770],
+  COLS: [1450, 1770],
   CHECKS: ['Parity with the original', 'Integration tests', 'Evaluation runs', 'Adversarial red-teaming'],
   N: 16,
 
@@ -40,7 +40,7 @@ registerSlide({
         border-radius: 4px; background: #000; display: flex; align-items: center; padding: 0 26px; font: 700 30px/1 var(--sans); letter-spacing: -.015em; color: var(--ink); }
       .sl-correctness .lb { font: 600 17px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--soft-grey); white-space: nowrap; }
       .sl-correctness .lb.g { color: var(--green); }
-      .sl-correctness .th { top: 724px; text-align: right; }
+      .sl-correctness .th { bottom: ${1080 - 741}px; line-height: 1.35; text-align: right; }
       .sl-correctness .ck { left: 1330px; display: flex; align-items: center; gap: 16px; font: 600 25px/1 var(--sans); color: var(--ink); white-space: nowrap; }
       .sl-correctness .ck i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--green); box-sizing: border-box; }
       .sl-correctness .ck.on i { background: var(--green); }
@@ -76,12 +76,12 @@ registerSlide({
     this.cks = this.CHECKS.map((s, i) => M.mount(root, `<div class="ck" style="top:${cy - 96 + i * 56 - 12}px"><i></i>${s}</div>`).root);
 
     /* the results table */
-    this.ths = ['Matched', 'Explained', 'Unexplained'].map((s, k) =>
-      M.mount(root, `<div class="lb th" style="left:${this.COLS[k] - 240}px;width:240px">${s}</div>`).root);
+    this.ths = ['Same answer', 'Different, cause found'].map((s, k) =>
+      M.mount(root, `<div class="lb th" style="left:${this.COLS[k] - 300}px;width:300px">${s}</div>`).root);
     this.rows = this.ROWS.map(([who, sys], i) => {
       const r = M.mount(root, `<div class="rw" style="top:${756 + i * 112}px"><div class="rl"></div>
         <div class="nm">${Logos.of(who) ? Logos.img(who, 40) : `<b>${who}</b>`}<span>${sys}</span></div>
-        ${this.COLS.map((x, k) => `<div class="v${k === 2 ? ' g' : ''}" style="left:${x - 150 - 240}px">0</div>`).join('')}</div>`);
+        ${this.COLS.map((x, k) => `<div class="v" style="left:${x - 150 - 240}px">0</div>`).join('')}</div>`);
       return { el: r.root, vs: [...r.root.querySelectorAll('.v')] };
     });
   },

@@ -58,7 +58,7 @@ registerSlide({
 
     /* the first idea's cost by station */
     const ly = CB - CMAX - 70;
-    this.chl = M.mount(root, `<div class="lab" style="left:${TX}px;top:${ly}px">Notices modernization, cost by station</div>`).root;
+    this.chl = M.mount(root, `<div class="lab" style="left:${TX}px;top:${ly}px">Cost by station</div>`).root;
     this.smp = M.mount(root, `<div class="smp" style="left:${TX + TW - 300}px;width:300px;text-align:right;top:${ly}px">Sample figures</div>`).root;
     const max = Math.max(...this.STATIONS.map((s) => s[1])), step = TW / this.STATIONS.length;
     this.cols = this.STATIONS.map(([n, v], i) => {

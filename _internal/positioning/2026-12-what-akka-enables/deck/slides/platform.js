@@ -3,7 +3,7 @@
    Akka Specify takes an idea and an existing system in from the left and each becomes a system on the runtime; the
    Akka SDK and the runtime fill the runtime with systems, Akka Verify marks every system as governed, and Akka
    Optimize sends requests out to the models on the right. Last, the band under the platform grows to name the
-   environments it runs in: a VPC on five cloud providers, your own data centre, a sovereign cloud and air-gapped.
+   environments it runs in: a VPC on four cloud providers, your own Kubernetes, a sovereign cloud and air-gapped.
    Nothing leaves the stage; the final frame is the whole platform inside your environment. The stack and the
    four solutions build in one continuous run on the first beat, each solution easing into yellow as it is spoken;
    the environments come on the second. */
@@ -25,8 +25,19 @@ registerSlide({
     ['Akka Verify', 'Applies any control to any AI system.'],
     ['Akka Optimize', 'Oversees and lowers token spend.'],
   ],
-  SHARED: ['One definition of every AI system', 'One record of evidence', 'One governance model'],
-  ENVS: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Alibaba Cloud', 'T-Systems', 'Your data centre', 'Sovereign cloud', 'Air‑gapped'],
+  SHARED: ['One definition of AI', 'One record of evidence', 'One governance model'],
+  ENVS: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Alibaba Cloud', 'Your Kubernetes', 'Sovereign cloud', 'Air‑gapped'],
+  /* hairline marks for the environments that have no logo, each a system (the yellow square of the runtime band) in
+     its boundary: the hub of a helm wheel for Kubernetes; inside a dashed territory border with its network for a
+     sovereign cloud; inside a sealed double wall that an outside line stops short of for air-gapped */
+  ICONS: {
+    'Your Kubernetes': `<circle cx="24" cy="24" r="14"/>${[...Array(7)].map((_, k) => {
+      const a = -Math.PI / 2 + k * 2 * Math.PI / 7, c = Math.cos(a), s = Math.sin(a);
+      return `<line x1="${24 + 5 * c}" y1="${24 + 5 * s}" x2="${24 + 19 * c}" y2="${24 + 19 * s}"/><circle cx="${24 + 20.5 * c}" cy="${24 + 20.5 * s}" r="1.6"/>`;
+    }).join('')}<rect class="sq" x="20.5" y="20.5" width="7" height="7" rx="1"/>`,
+    'Sovereign cloud': '<path d="M10 7 L22 4 L31 9 L41 8 L44 20 L39 30 L42 41 L28 44 L19 40 L7 43 L4 30 L8 19 Z" stroke-dasharray="3 3"/><line x1="24" y1="24" x2="14" y2="17"/><line x1="24" y1="24" x2="33" y2="33"/><line x1="24" y1="24" x2="34" y2="15"/><circle cx="14" cy="17" r="2.2"/><circle cx="33" cy="33" r="2.2"/><circle cx="34" cy="15" r="2.2"/><rect class="sq" x="20" y="20" width="8" height="8" rx="1"/>',
+    'Air‑gapped': '<line x1="1" y1="24" x2="9" y2="24"/><line x1="9" y1="18" x2="9" y2="30"/><rect x="16" y="8" width="31" height="32" rx="3"/><rect x="20.5" y="12.5" width="22" height="23" rx="1.5"/><rect class="sq" x="27.5" y="20" width="8" height="8" rx="1"/>',
+  },
   TILES: 10,
 
   render(root) {
@@ -53,6 +64,8 @@ registerSlide({
       .sl-pf .cloud { font: 600 19px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft-grey); white-space: nowrap; }
       .sl-pf .envs { display: flex; align-items: center; justify-content: space-between; }
       .sl-pf .env { display: flex; align-items: center; gap: 12px; font: 600 22px/1.2 var(--sans); color: var(--ink); text-align: center; white-space: nowrap; }
+      .sl-pf .env svg { width: 48px; height: 48px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+      .sl-pf .env svg .sq { fill: var(--yellow); stroke: none; }
       .sl-pf .side { font: 600 19px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft-grey); }
       .sl-pf .mdl b { display: block; font: 700 26px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
       .sl-pf .mdl span { display: block; margin-top: 8px; font: 500 20px/1.3 var(--sans); color: var(--ink-2); }
@@ -77,7 +90,7 @@ registerSlide({
        so its name is set beside it */
     const EY = L.cl[0] + 66, EH = 80;
     const row = M.mount(root, `<div class="envs" style="left:${BX + 40}px;top:${EY}px;width:${BW - 80}px;height:${EH}px">${this.ENVS.map((n) =>
-      `<div class="env">${!Logos.of(n) ? n.replace(/ (?=\S+$)/, '<br>') : n === 'Microsoft Azure' ? Logos.img(n, 48) + '<span style="text-align:left">Microsoft<br>Azure</span>' : Logos.img(n, 36)}</div>`).join('')}</div>`).root;
+      `<div class="env">${this.ICONS[n] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${this.ICONS[n]}</svg><span style="text-align:left">${n.replace(/ (?=\S+$)/, '<br>')}</span>` : !Logos.of(n) ? n.replace(/ (?=\S+$)/, '<br>') : n === 'Microsoft Azure' ? Logos.img(n, 48) + '<span style="text-align:left">Microsoft<br>Azure</span>' : Logos.img(n, 36)}</div>`).join('')}</div>`).root;
     this.envs = [...row.children];
 
     this.rtBox = box(X, L.rt[0], W, L.rt[1]);
@@ -106,10 +119,10 @@ registerSlide({
 
     /* Specify's inputs on the left, and the models Optimize routes to on the right */
     const sy = L.sol[0];
-    this.inIdea = M.mount(root, `<div class="side" style="left:150px;top:${sy + 30}px">Ideas</div>`).root;
-    this.inSys = M.mount(root, `<div class="side" style="left:150px;top:${sy + 100}px">Existing<br>systems</div>`).root;
-    this.cIdea = M.svg('path', { class: 'cn', d: `M245 ${sy + 40}H${X}` }, ov);
-    this.cSys = M.svg('path', { class: 'cn', d: `M290 ${sy + 112}H${X}` }, ov);
+    this.inIdea = M.mount(root, `<div class="side" style="left:150px;top:${sy + 18}px;display:flex;align-items:center;gap:12px;color:var(--ink)">${Icons.idea(44)}<span style="color:var(--soft-grey)">Ideas</span></div>`).root;
+    this.inSys = M.mount(root, `<div class="side" style="left:150px;top:${sy + 90}px;display:flex;align-items:center;gap:12px;color:var(--ink)">${Icons.system(44)}<span style="color:var(--soft-grey)">Existing<br>systems</span></div>`).root;
+    this.cIdea = M.svg('path', { class: 'cn', d: `M300 ${sy + 40}H${X}` }, ov);
+    this.cSys = M.svg('path', { class: 'cn', d: `M346 ${sy + 112}H${X}` }, ov);
     const ox = this.sols[3].x + SW, mx = 1560;
     this.mBox = box(mx, sy, 1770 - mx, L.sol[1]);
     this.mdl = M.mount(root, `<div class="mdl" style="left:${mx + 22}px;top:${sy + 22}px;width:${1770 - mx - 44}px"><b>Models</b><span>Frontier models and your own small models.</span></div>`).root;

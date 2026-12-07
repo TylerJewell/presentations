@@ -1,6 +1,6 @@
 # Your roadmap, accelerated: storyboard for the executive platform overview
 
-Draft of 2026-12-06, seventh revision: the story told in 17 slides with no appendix (the fourth revision, 36 slides, is
+Draft of 2026-12-06, seventh revision: the story told in 18 slides with no appendix (the fourth revision, 36 slides, is
 kept as `storyboard-v4.md`). Internal: it names customers, so it lives in the gitignored `_internal/`, and the deck built
 from it stays out of the public repo. The talk track under each slide is a draft in Tyler's voice for him to reword.
 
@@ -34,24 +34,24 @@ Each slide draws its own subject directly. No picture is carried from slide to s
 | The opening: the title, and time to production | 1 and 2 | 3 |
 | What slows every rollout | 3 | 3 |
 | What Akka is: the platform | 4 | 2 |
-| Akka Specify: the factory, integration before access, why AI writes less, and conformance testing | 5 to 8 | 6 |
-| Running the systems: the runtime, Akka Verify, what every idea and system costs, and lowering it | 9 to 12 | 7 |
-| The close: every challenge answered, rebuilding instead of patching now that a re-platform takes hours and under $10,000, what is left to limit you, every idea gets its own factory, then the offer and the research on akka.io | 13 to 17 | 5 |
+| Akka Specify: the factory, inside it phase by phase, integration before access, why AI writes less, and conformance testing | 5 to 9 | 7 |
+| Running the systems: the runtime, Akka Verify, what every idea and system costs, and lowering it | 10 to 13 | 7 |
+| The close: every challenge answered, rebuilding instead of patching now that a re-platform takes hours and under $10,000, what is left to limit you, every idea gets its own factory, then the offer and the research on akka.io | 14 to 18 | 5 |
 
 | What slows every rollout (slide 3) | Answered on |
 |---|---|
-| Scarce experts | 5 (probes, specifications and exit conditions), 2 (graduates and product managers) |
-| Limited capacity | 5, 16 |
-| Policy reviews | 5, 7 |
-| Integration | 6 |
-| Production readiness: parity, a migration plan, HA/DR | 8, 5 (Ship plans the migration), 9 |
-| Oversight of AI | 5 (while it builds), 10 (in production) |
+| Scarce experts | 5 (probes, specifications and exit conditions), 6 (19 probes study the existing system), 2 (graduates and product managers) |
+| Limited capacity | 5, 17 |
+| Policy reviews | 5, 8 |
+| Integration | 7 |
+| Production readiness: parity, a migration plan, HA/DR | 9, 5 (Ship plans the migration), 6 (exit conditions gate the release; the optional migration plan's six parts and their strategies), 10 |
+| Oversight of AI | 5 (while it builds), 11 (in production) |
 | Where it runs | 4 |
-| Token cost | 11 (what it costs), 12 (lowering it), 14 (a re-platform for under $10,000 on average, so rebuilding costs less than patching) |
+| Token cost | 6 (each task within a token allowance), 12 (what it costs), 13 (lowering it), 15 (a re-platform for under $10,000 on average, so rebuilding costs less than patching) |
 
-Slide 13 brings the eight rows back, each with the part of Akka that answers it.
+Slide 14 brings the eight rows back, each with the part of Akka that answers it.
 
-The talk runs about 26 minutes.
+The talk runs about 27 minutes.
 
 ## Format
 
@@ -118,8 +118,8 @@ company, or what a customer measured, in words an executive would use about thei
 - Shows: a year line down the left, one tick per year, the gaps widening from 2018 to 2026; 2026 is drawn in yellow
   with a small tick per month, the month gaps widening too. Beside it the unit words shrink: Years (2018 to 2021),
   Months (2024 to 2025), then Weeks, Days and Hours inside 2026. Each unit holds two systems, a right-aligned time
-  before the logo and the use case under it: Verizon 2 yrs, commerce platform; Swiggy 1.5 yrs, AI-driven driver
-  routing; Coupang 9 mos, .NET application; Dojo 3 mos, merchant onboarding; CCS Medical 8 wks, model training;
+  before the logo and the use case under it: Verizon 2 yrs, commerce platform; Swiggy 1.5 yrs, 3M TPS
+  AI-routing; Coupang 9 mos, 1M TPS .NET replatform; Dojo 3 mos, merchant onboarding; CCS Medical 8 wks, model training;
   Top-5 North American bank (pseudo-logo: a round bank mark and the words) 12 wks, $500B payments system rewrite; Manulife 4 days, underwriting calculator; John Hancock
   3 days, licensing and comp mainframe rewrite; Global airline 36 hrs, RAG chat app with 100K+ rules; John Hancock 12 hrs,
   illustration system rebuild. The line runs on to an open ring at 2027 with one quiet line: "Continuous modernization and
@@ -143,12 +143,12 @@ company, or what a customer measured, in words an executive would use about thei
 - Shows: a thin table of eight rows, grouped by people, process, culture and technology, the group named once on its
   first row. Each row names a challenge in yellow and states it in one sentence on one line. It sets in with the
   headline and does not build. People: Scarce experts ("Only a few people know how each core system works."), Limited
-  capacity ("IT staffs a few projects a year, so most ideas wait."). Process: Policy reviews ("Risk, identity,
+  capacity ("IT staffs a few projects a year, so most ideas are backlogged."). Process: Policy reviews ("Risk, identity,
   security, architecture and privacy reviews slow rollout."), Integration ("Access to existing systems and data is
-  granted slowly."), Production readiness ("Parity, a migration plan and HA/DR come before go-live.").
+  granted slowly."), Production readiness ("Parity, conformance, migration planning, and HA/DR testing lengthen rollouts.").
   Culture: Oversight of AI ("Every AI decision must be observed, understood and controlled."). Technology: Where it
-  runs ("Residency and sovereignty rules limit where a system can run."), Token cost ("Token spend must be visible,
-  and it must come down."). The headline is a draft for Tyler.
+  runs ("Residency and sovereignty rules limit where a system can run."), Token cost ("Token spend must be visible
+  and managed against budgets."). The headline is a draft for Tyler.
 - Talk, one beat:
   1. "Every executive team I meet wants AI running in its core business, and AI can now write the code in hours.
      What slows a system on its way to production is people, process, culture and technology. Only a few people know
@@ -168,8 +168,12 @@ company, or what a customer measured, in words an executive would use about thei
   workflows, entities, views, consumers, timed actions, endpoints); Akka Verify, "Applies any control to any AI
   system."; Akka Optimize, "Oversees and lowers token spend." Akka Specify takes ideas and existing systems in; the
   runtime fills with systems; Akka Verify marks each one governed; Akka Optimize sends requests to the models. Then
-  the "Your environment" band grows under the platform and names eight environments: AWS, Microsoft Azure, Google
-  Cloud, Alibaba Cloud, T-Systems, your data centre, a sovereign cloud and air-gapped. Answers where it runs.
+  the "Your environment" band grows under the platform and names seven environments: AWS, Microsoft Azure, Google
+  Cloud, Alibaba Cloud, your Kubernetes, a sovereign cloud and air-gapped. Answers where it runs. The last
+  three have hairline icons, each a system (the runtime band's yellow square) in its boundary: the hub of a helm wheel
+  for your Kubernetes; inside a dashed territory border with its network nodes for a sovereign cloud, data and network
+  isolated to one territory; inside a sealed double wall that an outside line stops short of for air-gapped, an
+  embedded or restricted security zone. (Tyler, 2026-12-07.)
 - Talk:
   1. "Akka is a platform for scaling AI, efficiently. It takes each system from an idea to production, and runs it
      there. For legacy systems, Akka Specify turns an idea or an existing system into a production-ready system.
@@ -185,7 +189,8 @@ company, or what a customer measured, in words an executive would use about thei
 ### Akka Specify
 
 **5. Akka Specify builds production systems with AI.**
-- Shows: "An idea" and "An existing system" on the left join into a wide Akka Specify box. Inside it a rail crosses
+- Shows: "An idea" and "An existing system" on the left, each with its icon (deck/lib/icons.js: the unlit bulb of the
+  ideation plain, and a server rack of three bays for an existing system; slide 4 uses the same pair), join into a wide Akka Specify box. Inside it a rail crosses
   the nine stations of the console's Ideas page: Discover, Specify, Clarify, Plan, Tasks, Implement, Review, Conform
   and Ship; the Ship station plans the migration. Yellow points, the ideas, travel the rail, several at once, and keep
   moving once the slide has settled. Nothing else moves. A yellow line leads to a yellow block, "A production system".
@@ -206,7 +211,61 @@ company, or what a customer measured, in words an executive would use about thei
      makes. Each system is built to your risk, identity, security, architecture and privacy policies, on the Akka
      SDK."
 
-**6. Akka Specify starts a modernization before it has full access to the system.**
+**6. Akka Specify discovers, plans, tests and ships every system.** (Headline, captions, labels and talk drafted,
+2026-12-07.)
+- Shows: the slide opens on slide 5's frame without its table: the inputs, the Akka Specify box with its rail and the
+  ideas travelling it on the same live clock, and the production system. Once the dissolve is over, the inputs and the
+  output fade and the box opens out to the gutters and up and down the stage. As it opens, the nine stations regroup
+  over four panels, each panel under the stations it shows, and the ideas keep travelling the rail. Each panel builds
+  on its beat and holds; while a panel builds, its stations light yellow. Hairlines divide the panels, and a caption
+  closes each one.
+  - Discover: two thin columns. Research: competitors, alternatives, substitutes, inspiration, status quo. Probes:
+    interface, behaviour, comparison, confidence, appearance (the types of built-in probe). Each item lights in turn,
+    the one running in yellow. Caption: "Research looks for inspiration. Probes study existing systems." (Tyler,
+    2026-12-07: no probe count; research of rivals and inspiration is part of discovery, for any idea.)
+  - Specify, Clarify: a screen mock in hairlines, two more behind it. Its wireframe builds, the style guide appears
+    under it (a palette and a type specimen, "Your style guide"), and the style wipes onto the mock in full colour; then
+    it is approved. Caption: "Mocks follow your style and experience guidelines." (Tyler, 2026-12-07: mocks as their
+    own column.)
+  - Plan, Tasks, Implement: four lanes of tasks in groups, the parallel groups filling together, over a token meter
+    filling toward its allowance; past the 85% mark the work still running continues as a thinner bar, on a smaller
+    model. Labels "Token allowance" and "85%: a smaller model". Caption: "Tasks run in parallel, each on the cheapest suitable model." (Tyler,
+    2026-12-07.)
+  - Review, Conform, Ship: eight exit conditions turn green and the status turns from "Not ready" to "Ready to ship".
+    Under them, the migration plan (headed "Migration plan") as a thin table: its six parts numbered in order in one
+    column (replacement strategy, traffic movement, data movement, proof of equivalence, rollback, decommission) and
+    three strategies each can run in a second, all in one colour (strangler fig, phased, big bang; shadow, canary,
+    blue-green; change capture, dual write, outbox; differential, golden master, formal; route flip, fenced drain,
+    restore; read-only, archive, retire). The rows light in order, each number turning yellow. A line under the exit conditions: "Exit conditions ensure conformance to risk, security,
+    architecture, privacy, and functional requirements." Caption: "An optional migration plan details how traffic
+    and data move from an old system to a new one." (Both Tyler, 2026-12-07.) (Tyler, 2026-12-07: the plan is optional and runs a variety of
+    strategies.)
+- Sources: research and landscape, with competitors, alternatives, substitutes, the status quo and inspiration
+  (ai-marketplace commands/discover); the types of built-in probe (akka/cli internal/discovery/probe.go); each task's
+  model chosen by what a mistake costs, the fastest for small checkable tasks (commands/plan.md, tasks.md); mocks registered and approved before a user
+  interface ships (ai-marketplace commands/discover.md `<topic> mock`, commands/specify.md); phases with an acceptance
+  test, a rollback, the cutover, and the step to a smaller model at 85% of the allowance (commands/plan.md); parallel
+  tasks (commands/tasks.md, implement.md); exit conditions and READY_TO_SHIP / NOT_READY (akka/cli sdd.go); the six
+  parts of the migration plan and their strategies (_internal/positioning/2026-12-migration-strategies/research).
+- Talk, four beats:
+  1. "Inside Akka Specify, every station does work a coding assistant does not. Discovery starts with research: the
+     competitors, the alternatives and substitutes, the products that inspire the idea, and what happens if nothing is
+     built. For an existing system, built-in probes run against a copy of it, and each probe asks one question. The
+     clock probe finds behaviour that changes with time alone, such as expiry and scheduling. The adverse probe
+     withdraws a dependency and records how the system fails. The answers probe asks the old and the new system the
+     same question and compares what they return. Every finding records the evidence that settled it."
+  2. "For every screen, Akka Specify creates mocks in your style and experience guidelines, and your team approves
+     them before any code is written."
+  3. "The plan breaks the work into phases, and each phase has an acceptance test and a rollback. For a modernization,
+     the plan names the cutover and how traffic returns to the old system. Tasks run in parallel wherever they can,
+     and each runs on the cheapest, fastest model suited to it, within a token allowance. When work reaches 85 percent of its allowance, it moves to a smaller model."
+  4. "Nothing ships until every exit condition passes. Where a new system replaces an old one, an optional migration
+     plan takes each capability through six parts, and each part runs the strategy that suits it: a strangler fig or a
+     parallel run to replace the system, shadow traffic or a canary to move its traffic, change data capture or dual
+     writes to move its data, then proof that the two systems are equivalent, a rollback path, and the
+     decommissioning of the old system."
+
+**7. Akka Specify can start a modernization without full access to the legacy system.** (Headline: Tyler, 2026-12-07.)
 - Shows: on the left, the Akka Specify box with its nine stations along a rail, and under them, "Working from", a
   dashed chip for each of the original system, its code base, its dependencies and its integrations, tagged "Mock"
   (the code base "Pending"). On the right, behind a dashed boundary, "Your environment" and "No access yet", the real
@@ -222,7 +281,7 @@ company, or what a customer measured, in words an executive would use about thei
      Akka adds its resilience around every connection, and each connection works within the rights that system
      grants to the user and the environment."
 
-**7. AI writes less, and reviewers review less.**
+**8. AI writes less, and reviewers review less.**
 - Shows: beat 7 of the IdeAItion commercial, with the nine runtime requirements from the four-minute film. No subtitle.
   On the left, under "AI writes", the box "Business logic,
   composed from Akka components" holds a small architecture: Endpoint, Agent, Workflow, Entity and Consumer in a row,
@@ -240,14 +299,15 @@ company, or what a customer measured, in words an executive would use about thei
   3. "That is what compresses the time to production. A global airline's code went from 210,000 lines to 9,000, and the
      system was built in 36 hours."
 
-**8. Every system passes conformance testing before it reaches production.**
+**9. Every system passes conformance testing before it reaches production.**
 - Subtitle: We use the original system to ensure conformity and to guarantee correctness.
 - Shows: test cases feed the original system and the replacement in one continuous stream, and each pair of answers
   meets at a green comparison point. Beside it the conformance tests mark green one after another: Parity with the
-  original, Integration tests, Evaluation runs and Adversarial red-teaming. A table fills with Matched, Explained and
-  Unexplained: Manulife (underwriting calculator) 2,000 / 0 / 0, then the eighth-largest global bank (payments
-  prototype, built in one working day) 99.4% / 0.6% / 0. Answers production readiness, with the migration plan on
-  slide 5 and active-active on slide 9.
+  original, Integration tests, Evaluation runs and Adversarial red-teaming. A table fills with two columns, Same answer and
+  Different, cause found: Manulife (underwriting calculator) 2,000 / 0, then the eighth-largest global bank (payments
+  prototype, built in one working day) 99.4% / 0.6% (Tyler, 2026-12-07: the earlier Explained / Unexplained columns
+  confused people). Answers production readiness, with the migration plan on
+  slide 5, the migration plan's six stages on slide 6, and active-active on slide 10.
 - Talk, one beat:
   1. "Before a system reaches production, it passes its conformance tests. We use the original system to ensure
      conformity and to guarantee correctness. The same test cases run through the original system and the
@@ -260,7 +320,7 @@ company, or what a customer measured, in words an executive would use about thei
 
 ### Running the systems
 
-**9. Every system Akka builds is durable, resilient and kept current.**
+**10. Every system Akka builds is durable, resilient and kept current.**
 - Shows: Region A on one cloud, holding a grid of systems on one infrastructure, and beside it Region B on another
   cloud, drawn dashed as the option it is, joined by a replication link labelled "Active-active option" with points
   crossing both ways. On the second beat an update sweeps the systems column by column and keeps sweeping, ringing
@@ -278,13 +338,13 @@ company, or what a customer measured, in words an executive would use about thei
      versions roll out with no downtime, and a security patch reaches every system at once. A rebuilt system stays
      current for as long as it runs."
 
-**10. Apply any control to any AI system.**
+**11. Apply any control to any AI system.**
 - Subtitle: AI reaches production only when every decision it makes can be observed, understood and controlled.
 - Shows: one picture that sets in with the headline. Your controls on the left (Guardrails, Human in the loop,
   Sanitizers, Testing gates, Evaluations) run into Akka Verify, which runs out to your AI systems on the right (Claims
   assistant, Lending agent, Customer service agent, Fraud model from a vendor, Policy administration built with Akka),
   each with five green marks. Under it a yellow band in three cells, each with its own picture: Conversations ("Every
-  prompt and every answer, kept in full."), an exchange of messages with the next one being typed; Traces ("Every
+  prompt and every answer."), an exchange of messages with the next one being typed; Traces ("Every
   step, model call and tool call of every run."), a waterfall of spans with a playhead crossing it; Evidence ("Every
   control that fired, with its verdict."), a record whose controls are checked green. Lines run down into the band
   from the controls, Akka Verify and the systems, with points flowing on every line.
@@ -297,11 +357,11 @@ company, or what a customer measured, in words an executive would use about thei
      is the evidence your auditors and regulators ask for. When your risk team adds a control, it reaches every AI
      system at once, without a software release, so a new system does not wait for its controls to be built."
 
-**11. Akka Optimize shows what every idea and every system costs.**
+**12. Akka Optimize shows what every idea and every system costs.**
 - Shows: one picture that sets in with the headline, with no subtitle. A full-width thin table of ideas and systems
   with where each is, its tokens and its cost to date: Notices modernization (Implement, 324M, $311.91), Claims intake
   (Specify, 46M, $42.80), Fraud review (Clarify, 12M, $11.30), Loan decisions (in production, 2.1B, $1,940), Customer
-  service agent (in production, 3.4B, $2,710). Under it, "Notices modernization, cost by station": nine columns,
+  service agent (in production, 3.4B, $2,710). Under it, "Cost by station" (Tyler, 2026-12-07): nine columns,
   Discover to Ship, that grow once and add up to $311.91. "Sample figures" at the right. The Notices figures follow
   the console contract sample; the rest are illustrative. Budgets are in the talk only.
 - Talk, one beat:
@@ -311,7 +371,7 @@ company, or what a customer measured, in words an executive would use about thei
      explains why: volume, model mix, prompt size, cache use, response size, and price. Every budget has an owner
      and a forecast, and the owner sets its thresholds in advance: notify, reroute, or block."
 
-**12. Akka Optimize then lowers the token spend.**
+**13. Akka Optimize then lowers the token spend.**
 - Subtitle: It removes avoidable cost and moves routine work to small models.
 - Shows: model requests come in on the left, pass through Akka Optimize, and split between a large model ("Hard
   requests. From a model vendor.") and a small model ("Routine requests. Trained on your data."). On the second beat
@@ -328,12 +388,12 @@ company, or what a customer measured, in words an executive would use about thei
   3. "CCS Medical runs its models and its model training on Akka Optimize. We moved both over from AdaptiveML in two
      months."
 
-**13. Akka removes what slows every rollout.**
+**14. Akka removes what slows every rollout.**
 - Shows: the eight rows of slide 3 return in the same order and grouping, each challenge named in white. Beside each,
   the part of Akka that answers it in yellow, and how, in one line; the answers rise in row by row, once. Scarce
   experts, Akka Specify, "Discovery captures how each system works."; Limited capacity, Akka Specify, "Every idea gets
   its own software factory."; Policy reviews, Akka Specify, "Every system is built to your policies."; Integration,
-  Akka Specify, "Work starts on mocks before access is granted."; Production readiness, Akka platform, "Parity, a
+  Akka Specify, "Akka duplicates integration dependencies so that testing starts early." (Tyler, 2026-12-07); Production readiness, Akka platform, "Parity, a
   migration plan and HA/DR come built in."; Oversight of AI, Akka Verify, "Apply any control to any AI system.";
   Where it runs, Akka infrastructure, "Run on any hyperscaler or Kubernetes, sovereign or air-gapped." (Tyler,
   2026-12-06: production readiness comes from the platform and its infrastructure, not Akka Specify); Token cost, Akka Optimize, "Token spend
@@ -346,7 +406,7 @@ company, or what a customer measured, in words an executive would use about thei
      parity testing, a migration plan and HA/DR. Akka Verify applies any control to any AI system. The Akka
      infrastructure runs on any hyperscaler or on Kubernetes, with sovereign and air-gapped options. And Akka Optimize makes token spend visible and brings it down."
 
-**14. Rebuilding costs less than patching.**
+**15. Rebuilding costs less than patching.**
 - Shows: one still slide, no build, in two columns divided by a hairline. Keeping a legacy system: 7x, "as many
   vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release." Rebuilding it:
   "<$10K" in yellow, "in tokens, on average, to re-platform an enterprise system in hours.", then "AI then works
@@ -367,12 +427,12 @@ company, or what a customer measured, in words an executive would use about thei
      specification. AI works from that specification to patch the system and keep it current, so technical debt does
      not build up, and the system costs less to maintain than the one it replaced."
 
-**15. Your limits become the ideas you capture and your token budget.**
+**16. Your limits become the ideas you capture and your token budget.**
 - Subtitle: Every idea gets its own factory, and each factory gets faster and cheaper every year.
-- Shows: the plain of slide 16 (website/demo/every-idea/lib/plain.js), seen by the same camera, sets the stage. It
+- Shows: the plain of slide 17 (website/demo/every-idea/lib/plain.js), seen by the same camera, sets the stage. It
   spreads out from the first idea to the horizon and five ideas take a name: Loan origination, Fraud monitoring,
   Claims processing, Payments ledger and Customer loyalty. Every idea is still unlit. The slide ends on the frame
-  slide 16 opens on, so the dissolve between them changes only the words (Tyler, 2026-12-06: the two slides tie
+  slide 17 opens on, so the dissolve between them changes only the words (Tyler, 2026-12-06: the two slides tie
   together). Tyler's idea, 2026-12-06; the wording is drafted.
 - Talk, one beat:
   1. "So consider where this goes. If every idea gets its own software factory, and each factory keeps getting faster
@@ -380,10 +440,10 @@ company, or what a customer measured, in words an executive would use about thei
      capture and your token budget. Every new system and every legacy rebuild starts as an idea. Your token budget
      decides how many of those ideas become systems at once."
 
-**16. Anyone, anywhere can start an idea. Every idea gets its own software factory.**
+**17. Anyone, anywhere can start an idea. Every idea gets its own software factory.**
 - Shows: the closing picture of the IdeAItion commercial, drawn by the film's own plain
   (website/demo/every-idea/lib/plain.js). Each light bulb is one idea, and the horizon is the Akka runtime. The slide
-  opens on the frame slide 15 ends on: the plain spread to the horizon, five ideas named and nothing lit. A white
+  opens on the frame slide 16 ends on: the plain spread to the horizon, five ideas named and nothing lit. A white
   circle spreads over the ground and every idea lights white, its code
   written by AI. Each idea then gets its factory: a small building with a sawtooth roof and a chimney, outlined in the
   bulb's colour on the ground to its left, spreading out from the first idea (Tyler, 2026-12-06: the factory has to
@@ -402,7 +462,7 @@ company, or what a customer measured, in words an executive would use about thei
      gets its factory the moment someone captures it. Every system is rebuilt from its specification whenever it
      needs to be, so nothing becomes legacy again. Akka is the platform for enterprise ideAItion." (Drafted.)
 
-**17. We can help you modernize any legacy system in under a week.**
+**18. We can help you modernize any legacy system in under a week.**
 - Shows: the offer as the headline. Under it, "Our research, on akka.io" and the eight tiles from the akka.io home
   page rise in two columns of four, each a picture with its kind and title beside it, every title on one line: Akka ROI, 14 human-in-the-loop patterns for AI agents, 15 techniques to lower the cost of AI,
   We ported 65 OSS projects with AI, What it takes to run agents in production, Go slow to go fast, Fast, cheap agent
@@ -434,7 +494,7 @@ company, or what a customer measured, in words an executive would use about thei
   Intelligence Group (2024-10-15); minus 7 days, the mean time to exploit in Mandiant M-Trends 2026.
 - Anthropic had disclosed 5,087 vulnerabilities across 680 open-source projects by 2026-11-02, and 629 were patched
   (its coordinated-disclosure dashboard). Details in research-vulnerabilities-and-rebuild-economics.md.
-- No public source compares patching cost with rebuild cost, so slide 13 leaves the patching bill as the customer's own
+- No public source compares patching cost with rebuild cost, so slide 15 leaves the patching bill as the customer's own
   figure and keeps "can" in its headline.
 - Air Canada, shown as "Global airline": a chat application built on retrieval-augmented generation was rewritten with Akka in 72 hours; it
   went from 210,000 lines of code to 9,000, and its evals rose from 60% to 99% (Tyler, 2026-12-06).
