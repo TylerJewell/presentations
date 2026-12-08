@@ -1,24 +1,26 @@
 /* The close. The offer is the headline, and under it the eight research tiles from the akka.io home page, in two
-   columns of four, each a picture with its kind and title beside it, every title on one line. The headline arrives on the first beat and the tiles rise in after it. */
+   columns of four, each a picture with its kind and title beside it, every title on one line. The slide has one beat: the tiles rise in close behind
+   one another as the headline settles, so the build takes about a second. */
 registerSlide({
   id: 'close',
   act: 'close',
   title: 'We can help you modernize any legacy system in under a week',
   transition: 'cross',
+  /* the picture is set 12 px lower, for even space under the headline and inside the frame */
+  SHIFT: 12,
   beats: [
-    { t: 3.0, say: "We can help you modernize any legacy system in under a week." },
-    { t: 6.0, say: "The research behind what I have shown you is published on akka.io. Thank you." },
+    { t: 2.6, say: "We can help you modernize any legacy system in under a week. The research behind what I have shown you is published on akka.io. Thank you." },
   ],
 
   RESEARCH: [
-    ['roi', 'Film', 'Akka ROI'],
+    ['roi', 'Video', 'Akka ROI'],
     ['human-in-the-loop', 'Blog', '14 human-in-the-loop patterns for AI agents'],
     ['cost-of-ai', 'Blog', '15 techniques to lower the cost of AI'],
     ['ported-65', 'Blog', 'We ported 65 OSS projects with AI'],
     ['guides', 'Guides', 'What it takes to run agents in production'],
     ['go-slow', 'Video', 'Go slow to go fast'],
     ['agent-decisions', 'Blog', 'Fast, cheap agent decisions'],
-    ['modernize', 'Film', 'Modernizing with Akka Specify'],
+    ['modernize', 'Video', 'Modernizing with Akka Specify'],
   ],
 
   render(root) {
@@ -44,9 +46,10 @@ registerSlide({
   },
 
   at(t) {
-    const M = Mock, B = this.beats;
+    const M = Mock;
     Talk.linesAt(this.head, t, 0.7, 0.14, 1.1);
-    M.fade(this.rl, t, B[0].t + 0.3, 0.6);
-    this.tiles.forEach((el, i) => M.rise(el, t, B[0].t + 0.5 + i * 0.15, { dy: 10 }));
+    M.fade(this.rl, t, 1.1, 0.4);
+    /* the research sets in with the headline, the tiles close behind one another, in one beat */
+    this.tiles.forEach((el, i) => M.rise(el, t, 1.3 + i * 0.06, { dy: 10, dur: 0.6, fade: 0.5 }));
   },
 });

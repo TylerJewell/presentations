@@ -4,6 +4,7 @@ window.TALK_ACTS = {
   opening: { name: 'The opening' },
   legacy: { name: 'Legacy systems' },
   akka: { name: 'What Akka is' },
+  modern: { name: 'What modernization is' },
   specify: { name: 'Akka Specify' },
   platform: { name: 'The agentic platform' },
   risk: { name: 'Risk and cost' },
@@ -18,17 +19,23 @@ window.TALK_SPEED = 2;
 /* No slide strip along the bottom; the contents are in the notes panel, which Ctrl+Enter opens on the right. */
 window.TALK_STRIP = false;
 
-/* The Akka mark sits in the top right corner of every slide; the title slide carries its own. */
+/* The Akka mark sits in the top right corner of every slide; the title slide carries its own. A slide that sets
+   SHIFT has everything below its headline and subtitle moved down (or up, when negative) by that many pixels as one
+   group, so its picture can be spaced from the headline without redrawing it. */
 (function () {
   const register = window.registerSlide;
   window.registerSlide = function (def) {
-    if (def.id !== 'title') {
-      const render = def.render;
-      def.render = function (root) {
-        render.call(this, root);
-        root.appendChild(Mock.html(`<div class="dk-mark">${Mock.markSVG(22)}</div>`));
-      };
-    }
+    const render = def.render;
+    def.render = function (root) {
+      render.call(this, root);
+      if (def.SHIFT) {
+        const pic = Mock.html('<div class="mk-world"></div>');
+        [...root.children].filter((el) => !el.matches('.tk-top, .mk-dotgrid, .st')).forEach((el) => pic.appendChild(el));
+        root.appendChild(pic);
+        pic.style.transform = `translateY(${def.SHIFT}px)`;
+      }
+      if (def.id !== 'title') root.appendChild(Mock.html(`<div class="dk-mark">${Mock.markSVG(22)}</div>`));
+    };
     return register(def);
   };
 })();
@@ -37,10 +44,11 @@ window.TALK_ORDER = [
   /* the opening */ 'title', 'collapse',
   /* what slows every rollout */ 'challenges',
   /* what Akka is */ 'platform',
+  /* what modernization is: a system rebuilt from its specification, and what the new system gains */ 'modern',
   /* Akka Specify: the factory, inside it phase by phase, integration before access, why AI writes less on a known runtime, and conformance testing */ 'factory', 'phases', 'integrate', 'less', 'correctness',
   /* running the systems: the runtime, risk controls, what every idea and system costs, and lowering it */ 'runtime', 'verify', 'spend', 'optimize',
   /* the close: every challenge answered, so a re-platform takes hours and under $10,000 and rebuilding costs
-     less than patching; what is left to limit you, every idea, then the offer */ 'answered', 'exposure', 'limits', 'ideation', 'close',
+     less than patching; what is left to limit you, every idea, then the offer */ 'answered', 'exposure', 'shared', 'limits', 'ideation', 'close',
 ];
 
 (function () {

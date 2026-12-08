@@ -1,4 +1,4 @@
-/* Apply any control to any AI system. One picture that sets in whole with the headline and settles: on the left, the
+/* Apply AI controls to any system. One picture that sets in whole with the headline and settles: on the left, the
    kinds of control a risk team applies (guardrails, human in the loop, sanitizers, testing gates and evaluations); in
    the middle, Akka Verify; on the right, the AI systems the company runs, one from a vendor and one built with Akka,
    each with one mark per kind of control. Lines run from every control into Akka Verify and from Akka Verify out to
@@ -11,10 +11,12 @@
 registerSlide({
   id: 'verify',
   act: 'risk',
-  title: 'Apply any control to any AI system',
+  title: 'Apply AI controls to any system',
   transition: 'cross',
+  /* the picture is set 24 px lower, for even space under the headline and inside the frame */
+  SHIFT: 24,
   beats: [
-    { t: 5.0, say: "An AI system reaches production only when your risk team can observe, understand and control every decision it makes. Your risk team chooses its controls: guardrails, human-in-the-loop reviews, sanitizers, testing gates and evaluations. Akka Verify injects every control into every AI system you run, the ones built with Akka and the ones you bought or built elsewhere, and checks each system again whenever it changes. Every conversation is kept in full, every run is traced step by step, and every control that fires records its verdict. That record is the evidence your auditors and regulators ask for. When your risk team adds a control, it reaches every AI system at once, without a software release, so a new system does not wait for its controls to be built." },
+    { t: 5.0, say: "An AI system reaches production only when your risk team can observe, understand and control every decision it makes. Your risk team chooses its controls: guardrails, human-in-the-loop reviews, sanitizers, testing gates and evaluations. Akka Verify injects every control into every system you run, agentic or not, the ones built with Akka and the ones you bought or built elsewhere, and checks each system again whenever it changes. Every conversation is kept in full, every run is traced step by step, and every control that fires records its verdict. That record is the evidence your auditors and regulators ask for. When your risk team adds a control, it reaches every system at once, without a software release, so a new system does not wait for its controls to be built." },
   ],
 
   CONTROLS: ['Guardrails', 'Human in the loop', 'Sanitizers', 'Testing gates', 'Evaluations'],
@@ -60,8 +62,8 @@ registerSlide({
       .sl-vf .db .ck { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Apply any control', '<span class="tk-y">to any AI system.</span>']);
-    this.st = M.mount(root, '<p class="st">AI reaches production only when every decision it makes can be observed, understood and controlled.</p>').root;
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Apply AI controls', '<span class="tk-y">to any system.</span>']);
+    this.st = M.mount(root, '<p class="st">Your system reaches production only when every decision can be observed, understood and controlled.</p>').root;
 
     const ov = root.appendChild(M.html('<svg class="ov" viewBox="0 0 1920 1080" aria-hidden="true"></svg>'));
     const ys = this.CONTROLS.map((_, i) => Y0 + i * P);
@@ -82,7 +84,7 @@ registerSlide({
 
     this.labs = [
       M.mount(root, `<div class="lab" style="left:${CX}px;top:${Y0 - 62}px">Your controls</div>`).root,
-      M.mount(root, `<div class="lab" style="left:${SX}px;top:${Y0 - 62}px">Your AI systems</div>`).root,
+      M.mount(root, `<div class="lab" style="left:${SX}px;top:${Y0 - 62}px">Your systems</div>`).root,
     ];
     this.cts = this.CONTROLS.map((c, i) => M.mount(root, `<div class="ct" style="top:${ys[i] - CH / 2}px">${c}</div>`).root);
     this.vb = M.mount(root, `<div class="vb">Akka Verify</div>`).root;

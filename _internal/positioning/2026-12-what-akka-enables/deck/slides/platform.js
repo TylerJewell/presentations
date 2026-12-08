@@ -13,7 +13,7 @@ registerSlide({
   title: 'We provide a platform for scaling AI, efficiently',
   transition: 'cross',
   beats: [
-    { t: 7.8, say: "Akka is a platform for scaling AI, efficiently. It takes each system from an idea to production, and runs it there. For legacy systems, Akka Specify turns an idea or an existing system into a production-ready system. Every system passes its conformance tests and is built to your risk, identity, security, architecture and privacy policies. Every system it builds is composed from the Akka SDK and runs on the Akka runtime, which keeps it resilient and durable at more than five million transactions a second. For risk, Akka Verify applies any control to any AI system. For cost, Akka Optimize shows the token spend of every factory and every system, and lowers it." },
+    { t: 7.8, say: "Akka is a platform for scaling AI, efficiently. It takes each system from an idea to production, and runs it there. For legacy systems, Akka Specify turns an idea or an existing system into a production-ready system. Every system passes its conformance tests and is built to your risk, identity, security, architecture and privacy policies. Every system it builds is composed from the Akka SDK and runs on the Akka runtime, which keeps it resilient and durable at more than five million transactions a second. For risk, Akka Verify applies AI controls to any system. For cost, Akka Optimize shows the token spend of every factory and every system, and lowers it." },
     { t: 10.2, say: "All of it runs inside your own environment: in your VPC on AWS, Azure, Google Cloud, Alibaba Cloud or T-Systems, or in your own data centre. Where data has to stay in one country, Akka runs as a sovereign cloud. For the most sensitive systems, it runs fully air-gapped, with no connection outside your network." },
   ],
 
@@ -22,7 +22,7 @@ registerSlide({
   SOL: [
     ['Akka Specify', 'Builds production systems with AI.'],
     ['Akka SDK', '<span class="cp"><i>Agents</i><i>Workflows</i><i>Entities</i><i>Views</i><i>Consumers</i><i>Timed actions</i><i>Endpoints</i></span>'],
-    ['Akka Verify', 'Applies any control to any AI system.'],
+    ['Akka Verify', 'Applies AI controls to any system.'],
     ['Akka Optimize', 'Oversees and lowers token spend.'],
   ],
   SHARED: ['One definition of AI', 'One record of evidence', 'One governance model'],

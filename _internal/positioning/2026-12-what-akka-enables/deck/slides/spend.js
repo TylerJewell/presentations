@@ -20,7 +20,7 @@ registerSlide({
   ],
   /* the first idea's cost by station; the parts add up to its $311.91 */
   STATIONS: [['Discover', 12.40], ['Specify', 18.75], ['Clarify', 6.10], ['Plan', 21.90], ['Tasks', 8.66], ['Implement', 181.30], ['Review', 30.20], ['Conform', 24.60], ['Ship', 8.00]],
-  TX: 150, TW: 1620, TT: 392, RP: 56, CB: 930, CMAX: 120,
+  TX: 150, TW: 1620, TT: 392, RP: 56, CB: 904, CMAX: 120,
 
   render(root) {
     const M = Mock, { TX, TW, TT, RP, CB, CMAX } = this;

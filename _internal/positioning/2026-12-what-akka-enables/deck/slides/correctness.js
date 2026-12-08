@@ -10,6 +10,8 @@ registerSlide({
   act: 'specify',
   title: 'Every system passes conformance testing before it reaches production',
   transition: 'cross',
+  /* the picture is set 12 px higher, for even space under the headline and inside the frame */
+  SHIFT: -12,
   beats: [
     { t: 5.0, say: "Before a system reaches production, it passes its conformance tests. We use the original system to ensure conformity and to guarantee correctness. The same test cases run through the original system and the replacement, and every pair of answers is compared. Integration tests run against your existing systems, evaluation runs score the AI the system uses, and adversarial red-teaming attacks it. Manulife rebuilt its underwriting calculator this way, and all 2,000 test cases gave the same answer on both systems. The eighth-largest global bank had a prototype of the cheque-deposit part of its $500 billion payments system in one working day. 99.4% of the answers were identical, and every difference was explained. A system is released only when nothing is unexplained." },
   ],

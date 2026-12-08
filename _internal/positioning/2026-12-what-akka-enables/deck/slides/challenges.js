@@ -7,6 +7,8 @@ registerSlide({
   act: 'legacy',
   title: 'People, process, culture and technology slow every rollout',
   transition: 'cross',
+  /* the picture is set 16 px higher, for even space under the headline and inside the frame */
+  SHIFT: -16,
   beats: [
     { t: 3.0, say: "Every executive team I meet wants AI running in its core business, and AI can now write the code in hours. What slows a system on its way to production is people, process, culture and technology. Only a few people know how each core system works, and every change waits for them. IT can staff only a few projects a year, so most ideas wait in a backlog. Risk, identity, security, architecture and privacy policies add reviews that slow, delay or stop a rollout. Every new system has to work with your existing systems and data, and access to them is granted slowly. A core system goes live only after it matches the original, its migration is planned, and it can survive the loss of a server or a region. You have to observe, understand and control every decision AI makes, while it builds software and while AI agents run in production. Residency and sovereignty rules limit where a system can run. And the token spend of every system has to be visible, and it has to come down." },
   ],

@@ -19,7 +19,7 @@ registerSlide({
     { t: 5.0, say: "Put all of this together, and anyone in your company, anywhere, can start an idea, and AI writes its code." },
     { t: 8.6, say: "Every idea gets its own software factory, and every system those factories build runs on the Akka runtime." },
     { t: 12.0, say: "Every idea becomes a system in production." },
-    { t: 15.0, say: "And it does not stop. At the start I said that in 2027 modernization and ideation become continuous. Every idea gets its factory the moment someone captures it. Every system is rebuilt from its specification whenever it needs to be, so nothing becomes legacy again. Akka is the platform for enterprise ideAItion." },
+    { t: 15.0, say: "And it does not stop. At the start I said that in 2027 modernization and ideation become continuous. Every idea gets its factory the moment someone has it. Every system is rebuilt from its specification whenever it needs to be, so nothing becomes legacy again. Akka is the platform for enterprise ideAItion." },
   ],
 
   /* the commercial's wide camera, a little flatter, so the horizon sits under the headline and its subtitle */

@@ -4,13 +4,13 @@
 const TITLE_PROOFS = [
   ['John Hancock', 'A mainframe system in pre-production in 96 hours'],
   ['Coupang', 'Over a million transactions a second'],
-  ['Manulife', '2,000 of 2,000 underwriting test cases matched'],
+  ['Manulife', 'An underwriting calculator rebuilt in four days'],
   ['Capital One', 'A two-day batch became a 200-millisecond decision'],
   ['Dojo', 'Merchant onboarding in production in a few weeks'],
   ['Verizon', 'From 1,600 to 12,000 orders a minute'],
   ['The eighth-largest global bank', 'A payments prototype in one working day'],
   ['CCS Medical', 'Models and model training moved in two months'],
-  ['Global airline', 'A RAG chat application rewritten in 72 hours'],
+  ['Global airline', 'A RAG chat application rewritten in 36 hours'],
   ['Swiggy', 'P99 latency halved'],
   ['Manulife', 'Agents 30 to 50% faster after moving from Python'],
 ];

@@ -6,8 +6,10 @@ registerSlide({
   act: 'close',
   title: 'Akka removes what slows every rollout',
   transition: 'cross',
+  /* the picture is set 8 px higher, to end inside the frame */
+  SHIFT: -8,
   beats: [
-    { t: 4.0, say: "Earlier I described what slows a system on its way to production: people, process, culture and technology. Akka answers each of them. Akka Specify discovers how each system works, so work no longer waits for a few experts, and every idea gets its own software factory, so ideas no longer wait in a backlog. Every system is built to your policies, and work starts on mocks before access is granted. The Akka platform gives each system parity testing, a migration plan and HA/DR. Akka Verify applies any control to any AI system. The Akka infrastructure runs on any hyperscaler or on Kubernetes, with sovereign and air-gapped options. And Akka Optimize makes token spend visible and brings it down." },
+    { t: 4.0, say: "Earlier I described what slows a system on its way to production: people, process, culture and technology. Akka answers each of them. Akka Specify discovers how each system works, so work no longer waits for a few experts, and every idea gets its own software factory, so ideas no longer wait in a backlog. Every system is built to your policies, and work starts on stubs before access is granted. The Akka platform gives each system parity testing, a migration plan and HA/DR. Akka Verify applies AI controls to any system. The Akka infrastructure runs on any hyperscaler or on Kubernetes, with sovereign and air-gapped options. And Akka Optimize makes token spend visible and brings it down." },
   ],
 
   /* [group, challenge, the part of Akka that answers it, how, and 2 where the statement takes two lines]; the group's
@@ -16,9 +18,9 @@ registerSlide({
     ['People', 'Scarce experts', 'Akka Specify', 'Discovery captures how each system works.'],
     ['People', 'Limited capacity', 'Akka Specify', 'Every idea gets its own software factory.'],
     ['Process', 'Policy reviews', 'Akka Specify', 'Every system is built to your policies.'],
-    ['Process', 'Integration', 'Akka Specify', 'Akka duplicates integration dependencies so that testing starts early.', 2],
+    ['Process', 'Integration', 'Akka Specify', 'Akka stubs each integration so that testing starts early.'],
     ['Process', 'Production readiness', 'Akka platform', 'Parity, a migration plan and HA/DR come built in.'],
-    ['Culture', 'Oversight of AI', 'Akka Verify', 'Apply any control to any AI system.'],
+    ['Culture', 'Oversight of AI', 'Akka Verify', 'Apply AI controls to any system.'],
     ['Technology', 'Where it runs', 'Akka infrastructure', 'Run on any hyperscaler or Kubernetes, sovereign or air-gapped.'],
     ['Technology', 'Token cost', 'Akka Optimize', 'Token spend is visible, and it comes down.'],
   ],

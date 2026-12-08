@@ -30,11 +30,14 @@ registerSlide({
   STATIONS: ['Discover', 'Specify', 'Clarify', 'Plan', 'Tasks', 'Implement', 'Review', 'Conform', 'Ship'],
   /* the factory slide's box, and the box it opens into */
   Y: 500, BX: 540, BW: 980, BH: 210, OX: 1570,
-  TOP1: 340, BX1: 150, BW1: 1620, BH1: 670,
-  /* the four panels [left, right], the panel each station sits over, and the top of the pictures and of the captions */
+  TOP1: 340, BX1: 150, BW1: 1620, BH1: 598,
+  /* the rail sits RY0 under the top of the factory slide's box and RY1 under the top of the open one */
+  RY0: 119, RY1: 92,
+  /* the four panels [left, right], the panel each station sits over, the top of the pictures, and the line the
+     captions stand on: they differ in length, so they share a bottom edge just inside the box */
   PANELS: [[190, 510], [550, 850], [890, 1190], [1230, 1730]],
   GROUP: [0, 1, 1, 2, 2, 2, 3, 3, 3],
-  PT: 548, CT: 924,
+  PT: 498, CB: 922,
   CAPTIONS: ['Research looks for inspiration. Probes study existing systems.', 'Mocks follow your style and experience guidelines.',
     'Tasks run in parallel, each on the cheapest suitable model.', 'An optional migration plan details how traffic and data move from an old system to a new one.'],
   EXIT: 'Exit conditions ensure conformance to risk, security, architecture, privacy, and functional requirements.',
@@ -53,7 +56,7 @@ registerSlide({
     ['Decommission', ['Read-only', 'Archive', 'Retire']]],
 
   render(root) {
-    const M = Mock, { Y, BX, BW, BH, OX, PT, CT } = this;
+    const M = Mock, { Y, BX, BW, BH, OX, PT, CB } = this;
     root.classList.add('sl-ph');
     M.style('sl-ph', `
       .sl-ph .mk { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -76,7 +79,7 @@ registerSlide({
       .sl-ph .out { left: ${OX}px; top: ${Y - 40}px; display: flex; flex-direction: column; gap: 14px; }
       .sl-ph .out i { width: 64px; height: 64px; border-radius: 6px; background: var(--yellow); }
       .sl-ph .out b { font: 700 30px/1.1 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
-      .sl-ph .cap { top: ${CT}px; margin: 0; font: 500 22px/1.3 var(--sans); color: var(--ink); text-wrap: balance; }
+      .sl-ph .cap { top: auto; bottom: ${1080 - CB}px; margin: 0; font: 500 22px/1.3 var(--sans); color: var(--ink); text-wrap: balance; }
       .sl-ph .lb { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft-grey); white-space: nowrap; }
       .sl-ph .stat { font: 600 20px/1 var(--sans); white-space: nowrap; }
       .sl-ph .xt { margin: 0; font: 500 19px/1.35 var(--sans); color: var(--ink-2); }
@@ -87,7 +90,7 @@ registerSlide({
       .sl-ph .sw i { width: 20px; height: 20px; border-radius: 50%; }
       .sl-ph .sw b { margin-left: 6px; font: 700 28px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
       .sl-ph .pl { display: grid; grid-template-columns: 234px 1fr; }
-      .sl-ph .pl > div { height: 36px; display: flex; align-items: center; border-top: 1px solid rgba(241,241,241,.16); white-space: nowrap; }
+      .sl-ph .pl > div { height: 34px; display: flex; align-items: center; border-top: 1px solid rgba(241,241,241,.16); white-space: nowrap; }
       .sl-ph .pl .hd { height: 30px; border-top: none; }
       .sl-ph .pl .nm { font: 500 19px/1 var(--sans); color: var(--ink-2); }
       .sl-ph .pl .nm i { width: 24px; font: 600 15px/1 var(--sans); font-style: normal; color: var(--soft-grey); }
@@ -120,18 +123,18 @@ registerSlide({
     });
     this.dvs = [0, 1, 2].map((i) => {
       const x = (this.PANELS[i][1] + this.PANELS[i + 1][0]) / 2;
-      return S('line', { class: 'dv', x1: x, y1: PT - 12, x2: x, y2: CT + 66 });
+      return S('line', { class: 'dv', x1: x, y1: PT - 12, x2: x, y2: CB });
     });
     this.caps = this.PANELS.map(([a, b], i) => M.mount(root, `<p class="cap" style="left:${a}px;width:${b - a}px">${this.CAPTIONS[i]}</p>`).root);
 
     /* Discover: what the research covers beside the types of probe, as two thin columns */
     const [p0, p1] = this.PANELS[0];
     const col = ([n, list]) => `<div><div class="lb">${n}</div>${list.map((p) => `<div class="p">${p}</div>`).join('')}</div>`;
-    this.pr = M.mount(root, `<div class="pr" style="left:${p0}px;top:${PT + 62}px;width:${p1 - p0}px">${this.STUDY.map(col).join('')}</div>`).root;
+    this.pr = M.mount(root, `<div class="pr" style="left:${p0}px;top:${PT + 46}px;width:${p1 - p0}px">${this.STUDY.map(col).join('')}</div>`).root;
     this.pills = [...this.pr.querySelectorAll('.p')];
 
     /* Specify, Clarify: a screen mock in hairlines with two behind it, the style guide under it, and the approval */
-    const [m0, m1] = this.PANELS[1], wx = m0, wy = PT + 30, ww = m1 - m0 - 30, wh = 176;
+    const [m0, m1] = this.PANELS[1], wx = m0, wy = PT + 46, ww = m1 - m0 - 30, wh = 176;
     this.mk = {
       back: [2, 1].map((k) => S('rect', { class: 'wb', x: wx + 15 * k, y: wy - 15 * k, width: ww, height: wh, rx: 6 })),
       win: [S('rect', { class: 'wf', x: wx, y: wy, width: ww, height: wh, rx: 6 }), S('line', { class: 'wf', x1: wx, y1: wy + 22, x2: wx + ww, y2: wy + 22 }),
@@ -150,7 +153,7 @@ registerSlide({
     this.mk.swl = M.mount(root, `<div class="lb" style="left:${wx}px;top:${wy + wh + 66}px">Your style guide</div>`).root;
 
     /* Plan, Tasks, Implement: lanes of tasks in groups, and the token meter under them */
-    const [q0, q1] = this.PANELS[2], LH = 26, LG = 13, GG = 14, LT = PT + 6;
+    const [q0, q1] = this.PANELS[2], LH = 26, LG = 13, GG = 14, LT = PT + 16;
     const total = this.GROUPS.reduce((s, [, w]) => s + w, 0), scale = (q1 - q0) / (total + GG * (this.GROUPS.length - 1));
     this.p2 = { blocks: [], spans: [] };
     let gx = q0, acc = 0;
@@ -180,11 +183,11 @@ registerSlide({
 
     /* Review, Conform, Ship: exit conditions and the status, then the optional migration plan as a thin table */
     const [r0, r1] = this.PANELS[3];
-    this.p3 = { conds: [...Array(8)].map((_, i) => S('circle', { cx: r0 + 10 + i * 28, cy: PT + 14, r: 10, fill: 'none', stroke: 'rgba(241,241,241,.5)', 'stroke-width': 1.5 })) };
-    this.p3.not = M.mount(root, `<div class="stat" style="left:${r0 + 8 * 28 + 10}px;top:${PT + 4}px;color:var(--ink-2)">Not ready</div>`).root;
-    this.p3.ready = M.mount(root, `<div class="stat" style="left:${r0 + 8 * 28 + 10}px;top:${PT + 4}px;color:var(--green)">Ready to ship</div>`).root;
-    this.p3.xt = M.mount(root, `<p class="xt" style="left:${r0}px;top:${PT + 40}px;width:${r1 - r0}px">${this.EXIT}</p>`).root;
-    this.p3.pl = M.mount(root, `<div class="pl" style="left:${r0}px;top:${PT + 108}px;width:${r1 - r0}px">
+    this.p3 = { conds: [...Array(8)].map((_, i) => S('circle', { cx: r0 + 10 + i * 28, cy: PT + 10, r: 10, fill: 'none', stroke: 'rgba(241,241,241,.5)', 'stroke-width': 1.5 })) };
+    this.p3.not = M.mount(root, `<div class="stat" style="left:${r0 + 8 * 28 + 10}px;top:${PT}px;color:var(--ink-2)">Not ready</div>`).root;
+    this.p3.ready = M.mount(root, `<div class="stat" style="left:${r0 + 8 * 28 + 10}px;top:${PT}px;color:var(--green)">Ready to ship</div>`).root;
+    this.p3.xt = M.mount(root, `<p class="xt" style="left:${r0}px;top:${PT + 34}px;width:${r1 - r0}px">${this.EXIT}</p>`).root;
+    this.p3.pl = M.mount(root, `<div class="pl" style="left:${r0}px;top:${PT + 96}px;width:${r1 - r0}px">
       <div class="hd lb">Migration plan</div><div class="hd lb">Strategies</div>
       ${this.PLAN.map(([n, ss]) => `<div class="nm"><i>${this.PLAN.findIndex((r) => r[0] === n) + 1}</i>${n}</div><div class="sg">${ss.map((x) => `<span>${x}</span>`).join('')}</div>`).join('')}</div>`).root;
     this.p3.rows = this.PLAN.map((_, i) => {
@@ -203,7 +206,7 @@ registerSlide({
        gutters, up and down the stage, and its stations regroup over the panels, while the inputs and output fade */
     const k = io(span(1.7, 3.1)), lerp = (a, b) => a + (b - a) * k;
     const bx = lerp(this.BX, this.BX1), bw = lerp(this.BW, this.BW1), top = lerp(this.Y - this.BH / 2, this.TOP1);
-    const bh = lerp(this.BH, this.BH1), ry = top + 119;
+    const bh = lerp(this.BH, this.BH1), ry = top + lerp(this.RY0, this.RY1);
     Object.assign(this.bx.style, { left: `${bx}px`, top: `${top}px`, width: `${bw}px`, height: `${bh}px` });
     const fadeOut = (1 - span(1.5, 2.2)).toFixed(3);
     [...this.ins, this.out, ...this.lin, this.lout].forEach((el) => { el.style.opacity = fadeOut; });
