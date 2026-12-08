@@ -26,10 +26,10 @@ registerSlide({
   /* the legacy block and the specification share a top and a height; the modern system's planes span X0 to X1 */
   /* the picture is drawn in stage coordinates and set 12 px lower as a whole, for room under the subtitle */
   BX: 150, BY: 476, BW: 300, BH: 424, SX: 530, SW: 220,
-  X0: 830, X1: 1770, SK: 50, W: 130, PITCH: 143,
+  X0: 830, X1: 1770, SK: 50, W: 130, PITCH: 141, SX0: 88,
 
   render(root) {
-    const M = Mock, { BX, BY, BW, BH, SX, SW, X0, X1, SK, W, PITCH } = this;
+    const M = Mock, { BX, BY, BW, BH, SX, SW, X0, X1, SK, W, PITCH, SX0 } = this;
     root.classList.add('sl-md');
     M.style('sl-md', `
       .sl-md .pt { left: 0; top: 12px; width: 1920px; height: 1080px; overflow: visible; }
@@ -117,12 +117,12 @@ registerSlide({
     text(this.pr, X0 + 62, 842, 'Akka runtime', 't-h t-y').style.fontSize = '24px';
     this.props = ['Scales per service', 'Patched per service', 'Failures contained'].map((w, i) => text(g, X0 + 36 + i * 290, 876, w, 't-t'));
     this.pe = plane(734, 46);
-    /* the event stream runs from the first service's line to the last one's, low on its plane, and its label sits above
-       it between the first two lines, so no line crosses the word */
-    text(this.pe, X0 + 48 + W / 2 + 22, 752, 'Events', 't-l');
-    this.bx0 = X0 + 48 + W / 2; this.bx1 = X0 + 48 + 5 * PITCH + W / 2;
-    this.bus = M.svg('path', { class: 'bus', d: `M${this.bx0} 768H${this.bx1}` }, g);
-    this.dts = [0, 1, 2].map(() => M.svg('circle', { class: 'dt', r: 5, cy: 768 }, g));
+    /* the event stream runs from the first service's line to the last one's, and its label leads into it from the
+       plane's left end, on the same line, so no service line comes near the word */
+    text(this.pe, X0 + 40, 767, 'Events', 't-l');
+    this.bx0 = X0 + SX0 + W / 2; this.bx1 = X0 + SX0 + 5 * PITCH + W / 2;
+    this.bus = M.svg('path', { class: 'bus', d: `M${this.bx0} 760H${this.bx1}` }, g);
+    this.dts = [0, 1, 2].map(() => M.svg('circle', { class: 'dt', r: 5, cy: 760 }, g));
     this.ps = plane(644, 62);
     this.pa = plane(484, 46);
     text(this.pa, X0 + 72, 514, 'APIs', 't-l');
@@ -130,8 +130,8 @@ registerSlide({
     /* one service for each section of the specification: its name on a board under the API plane, its data store on
        the plane below, and a line down through both to the event stream */
     this.svs = [...this.CAPS.map((n) => [n, 0]), [this.NEW, 1]].map(([n, y], j) => {
-      const x = X0 + 48 + j * PITCH, cx = x + W / 2, sv = {};
-      sv.lines = M.svg('path', { class: 'ln' + (y ? ' y' : ''), d: `M${cx} 530V562M${cx} 614V656M${cx} 690V768` }, g);
+      const x = X0 + SX0 + j * PITCH, cx = x + W / 2, sv = {};
+      sv.lines = M.svg('path', { class: 'ln' + (y ? ' y' : ''), d: `M${cx} 530V562M${cx} 614V656M${cx} 690V760` }, g);
       sv.req = M.svg('circle', { class: 'dt', r: 4.5, cx }, g);
       sv.g = M.svg('g', { class: 'sv' + (y ? ' y' : '') }, g);
       M.svg('rect', { x, y: 562, width: W, height: 52, rx: 8 }, sv.g);

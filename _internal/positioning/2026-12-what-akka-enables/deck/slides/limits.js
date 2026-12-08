@@ -9,7 +9,7 @@ registerSlide({
   title: 'Token budget and ideas are your only limits to innovation',
   transition: 'cross',
   beats: [
-    { t: 5.0, say: "So consider where this goes. If every idea gets its own software factory, and each factory keeps getting faster and cheaper at this rate, then what limits your innovation and the technical debt you retire is the ideas your people bring and your token budget. Every new system and every legacy rebuild starts as an idea. Your token budget decides how many of those ideas become systems at once." },
+    { t: 5.0, say: "So consider where this goes. If every idea gets its own software factory, and the time to production keeps shrinking at this rate, then what limits your innovation and the technical debt you retire is the ideas your people bring and your token budget. Every new system and every legacy rebuild starts as an idea. Your token budget decides how many of those ideas become systems at once." },
   ],
 
   /* the ideation slide's camera, so the plain sits in the same place on both slides */
@@ -24,7 +24,7 @@ registerSlide({
     `);
     this.plain = Plain.create(root, -this.CAM.dist * Math.cos(this.CAM.elev));
     this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Token budget and ideas are', '<span class="tk-y">your only limits to innovation.</span>']);
-    this.st = M.mount(root, '<p class="st">Every idea gets its own factory, and each factory gets faster and cheaper every year.</p>').root;
+    this.st = M.mount(root, '<p class="st">Every idea gets its own factory, and the time to production shrinks every year.</p>').root;
   },
 
   at(t) {

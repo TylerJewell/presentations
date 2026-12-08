@@ -370,7 +370,7 @@ Specify can start a modernization without full access to the legacy system", sin
 ### Running the systems
 
 **11. Every system Akka builds is durable, resilient and kept current.**
-- Shows: Region A on one cloud (solid yellow outline) and Region B on another cloud (dashed, the option), each holding
+- Shows: Region A on one cloud (solid yellow outline) and Region B on another cloud (solid like Region A, Tyler, 2026-12-08), each holding
   the same 208 places, about 180 filled with still grey shapes (circles, squares, triangles, hexagons, diamonds) in
   the same positions. A calm double helix joins them, labelled "Active-active". Every 2 seconds, alternating
   origin, one entity changes in one region: it turns yellow and grows, turns white, is deleted, or is added, under a
@@ -502,19 +502,21 @@ itself.)
      hundred percent higher concurrency and ninety-nine and a half percent better latency."
 
 **18. Token budget and ideas are your only limits to innovation.** (Tyler's words, 2026-12-08; people do not "capture" ideas.)
-- Subtitle: Every idea gets its own factory, and each factory gets faster and cheaper every year.
+- Subtitle: Every idea gets its own factory, and the time to production shrinks every year.
 - Shows: the plain of slide 19 (website/demo/every-idea/lib/plain.js), seen by the same camera, sets the stage. It
   spreads out from the first idea to the horizon and five ideas take a name: Loan origination, Fraud monitoring,
   Claims processing, Payments ledger and Customer loyalty. Every idea is still unlit. The slide ends on the frame
   slide 19 opens on, so the dissolve between them changes only the words (Tyler, 2026-12-06: the two slides tie
   together). Tyler's idea, 2026-12-06; the wording is drafted.
 - Talk, one beat:
-  1. "So consider where this goes. If every idea gets its own software factory, and each factory keeps getting faster
-     and cheaper at this rate, then what limits your innovation and the technical debt you retire is the ideas your
+  1. "So consider where this goes. If every idea gets its own software factory, and the time to production
+     keeps shrinking at this rate, then what limits your innovation and the technical debt you retire is the ideas your
      people bring and your token budget. Every new system and every legacy rebuild starts as an idea. Your token budget
      decides how many of those ideas become systems at once."
 
-**19. Anyone, anywhere can start an idea. Every idea gets its own software factory.**
+**19. Continuous ideAItion for the enterprise.** (The vision statement, Tyler, 2026-12-08: a phrase, not a sentence, for
+complex enterprises rather than "anyone, anywhere";
+subtitle: "No idea waits, and no system grows old.")
 - Shows: the closing picture of the IdeAItion commercial, drawn by the film's own plain
   (website/demo/every-idea/lib/plain.js). Each light bulb is one idea, and the horizon is the Akka runtime. The slide
   opens on the frame slide 18 ends on: the plain spread to the horizon, five ideas named and nothing lit. A white
@@ -525,8 +527,7 @@ itself.)
   every column of ideas to it. A yellow circle spreads and every idea turns yellow, in production.
   On the fourth beat it becomes continuous: a white ripple leaves the first idea every five seconds and crosses the
   plain, each idea flashing as it passes, rebuilt from its specification and kept current. The ripples never stop,
-  so the picture stays alive behind the close. The subtitle sets in with them, the 2027 line of slide 2 word for word:
-  "Continuous modernization and ideAItion, a factory for every idea." (Tyler, 2026-12-06: tie the close back to the
+  so the picture stays alive behind the close. The subtitle sets in with them. (Tyler, 2026-12-06: tie the close back to the
   opening.) The camera holds still.
 - Talk:
   1. "Put all of this together, and anyone in your company, anywhere, can start an idea, and AI writes its code."
@@ -534,12 +535,12 @@ itself.)
   3. "Every idea becomes a system in production."
   4. "And it does not stop. At the start I said that in 2027 modernization and ideation become continuous. Every idea
      gets its factory the moment someone has it. Every system is rebuilt from its specification whenever it
-     needs to be, so nothing becomes legacy again. Akka is the platform for enterprise ideAItion." (Drafted.)
+     needs to be, so nothing becomes legacy again. Akka is the platform for continuous ideAItion in the enterprise." (Drafted.)
 
 **20. We can help you modernize any legacy system in under a week.**
-- Shows: the offer as the headline. Under it, "Our research, on akka.io" and the eight tiles from the akka.io home
+- Shows: the offer as the headline. Under it, with no label (Tyler, 2026-12-08), the eight tiles from the akka.io home
   page rise in two columns of four, each a picture with its kind and title beside it, every title on one line: Akka ROI, 14 human-in-the-loop patterns for AI agents, 15 techniques to lower the cost of AI,
-  We ported 65 OSS projects with AI, What it takes to run agents in production, Go slow to go fast, Fast, cheap agent
+  We ported 65 OSS projects with AI, The economics of modernization with AI (in place of the agents-in-production guide, Tyler, 2026-12-08), Go slow to go fast, Fast, cheap agent
   decisions, and Modernizing with Akka Specify. Pictures in deck/research/, from the live home page. The two-year
   calendar and the 2028 question were cut on 2026-12-06 as too busy and too open-ended.
 - Talk:

@@ -1,5 +1,5 @@
 /* Every system Akka builds is durable, resilient and kept current. One picture that settles: Region A on one cloud
-   and, beside it, Region B on another cloud, drawn dashed as the option it is. Each region holds the same field of
+   and, beside it, Region B on another cloud, drawn the same. Each region holds the same field of
    about 180 grey entities (circles, squares, triangles, hexagons, diamonds) in the same places, so each is a mirror
    of the other. The field itself is still. A thin double helix joins the two regions and is at rest between changes.
 
@@ -63,7 +63,6 @@ registerSlide({
     M.style('sl-rt', `
       .sl-rt .rg { width: ${RW}px; height: ${RH}px; top: ${RY}px; box-sizing: border-box; border: 2px solid var(--yellow); border-radius: 8px; }
       .sl-rt .rg b { position: absolute; left: 22px; top: 20px; font: 600 20px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
-      .sl-rt .rg.op { border-style: dashed; }
       .sl-rt .cv { position: absolute; left: 0; top: ${RY - 30}px; width: 1920px; height: ${RH + 60}px; pointer-events: none; }
       .sl-rt .aa { top: ${cy + AMP + 24}px; line-height: 1.4 !important; left: ${gapL}px; width: ${gapW}px; text-align: center; font: 600 20px/1 var(--sans); letter-spacing: .12em;
         text-transform: uppercase; color: var(--soft-grey); white-space: nowrap; }
@@ -77,7 +76,6 @@ registerSlide({
     this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Every system Akka builds is durable,', '<span class="tk-y">resilient and kept current.</span>']);
 
     this.rgs = this.RG.map(([x, n]) => M.mount(root, `<div class="rg" style="left:${x}px"><b>${n}</b></div>`).root);
-    this.rgs[1].classList.add('op');
     this.aa = M.mount(root, `<div class="aa">Active-active</div>`).root;
 
     /* the canvas spans both regions and the helix; it is drawn in stage coordinates at twice the stage's pixels */

@@ -13,13 +13,13 @@
 registerSlide({
   id: 'ideation',
   act: 'close',
-  title: 'Anyone, anywhere can start an idea, and every idea gets its own software factory',
+  title: 'Continuous ideAItion for the enterprise',
   transition: 'cross',
   beats: [
     { t: 5.0, say: "Put all of this together, and anyone in your company, anywhere, can start an idea, and AI writes its code." },
     { t: 8.6, say: "Every idea gets its own software factory, and every system those factories build runs on the Akka runtime." },
     { t: 12.0, say: "Every idea becomes a system in production." },
-    { t: 15.0, say: "And it does not stop. At the start I said that in 2027 modernization and ideation become continuous. Every idea gets its factory the moment someone has it. Every system is rebuilt from its specification whenever it needs to be, so nothing becomes legacy again. Akka is the platform for enterprise ideAItion." },
+    { t: 15.0, say: "And it does not stop. At the start I said that in 2027 modernization and ideation become continuous. Every idea gets its factory the moment someone has it. Every system is rebuilt from its specification whenever it needs to be, so nothing becomes legacy again. Akka is the platform for continuous ideAItion in the enterprise." },
   ],
 
   /* the commercial's wide camera, a little flatter, so the horizon sits under the headline and its subtitle */
@@ -38,8 +38,8 @@ registerSlide({
       .sl-ia .rt span { color: var(--ink-3); }
     `);
     this.plain = Plain.create(root, -this.CAM.dist * Math.cos(this.CAM.elev));
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Anyone, anywhere can start an idea.', '<span class="tk-y">Every idea gets its own software factory.</span>']);
-    this.st = M.mount(root, '<p class="st">Continuous modernization and ide<span class="ai">AI</span>tion, a factory for every idea.</p>').root;
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Continuous ide<span class="tk-y">AI</span>tion', '<span class="tk-y">for the enterprise.</span>']);
+    this.st = M.mount(root, '<p class="st">No idea waits, and no system grows old.</p>').root;
     this.rt = M.mount(root, '<div class="rt"><b>Akka runtime</b><span>Since 2009</span></div>').root;
   },
 
