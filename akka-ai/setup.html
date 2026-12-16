@@ -151,6 +151,21 @@ Canonical source: <code>skills/setup/SKILL.md</code> in <a href="https://github.
 <div class="body col">
 <h2 id="user-input">User Input</h2>
 <p>You <strong>MUST</strong> consider the user input before proceeding (if not empty).</p>
+<h2 id="before-anything-else">Before anything else</h2>
+<p>Run <code>akka specify mode --allows setup</code>, but only if the <code>akka</code> CLI is on PATH.
+This command is what installs it, so its absence is the ordinary case rather than
+a refusal. Where the CLI is present and exits non-zero, print its message
+verbatim and stop. Do not continue, and do not work around it. The one exception
+is a CLI that rejects <code>--allows</code> as an unknown flag: it predates the mode check
+(older than 3.0.74), so say so and continue without the check.</p>
+<p>Re-running setup would change the ground the conditions were verified against, so
+under enforcement it is refused to the engine as well. <code>--as-engine</code> does not
+lift this one.</p>
+<p>With an akka CLI that keeps an idea record, Enforced mode runs a station command
+when the idea's previous station is done and approved, and the CLI decides;
+<code>/akka:specify</code> does not drive the sequence. With an older CLI, Enforced mode
+gives the sequence to the engine, so the steps it sequences are refused when a
+person invokes them. The message names the remedy.</p>
 <h2 id="purpose">Purpose</h2>
 <p><code>/akka:setup</code> detects the user's environment, installs all missing dependencies,
 scaffolds an Akka project, and leaves the user ready to develop — with <strong>zero

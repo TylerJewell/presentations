@@ -137,11 +137,25 @@ The user ends up in the same working state, minus the slash commands.
 - **Do:** run the command pair that matches your harness. Both are
   documented in `akka/ai-marketplace/README.md`.
 
-  - **Claude Code:**
+  - **Claude Code:** you cannot type slash commands for the user, so
+    run the command-line form in the shell. Install at user scope: the
+    Akka local console runs the plugin from the user's settings and
+    refuses a plugin installed for one project.
+    ```bash
+    claude plugin marketplace add akka/ai-marketplace@stable --scope user
+    claude plugin install akka@ai-marketplace --scope user
+    ```
+    Then ask the user to type `/reload-plugins`, or to restart Claude
+    Code, so the `/akka:*` commands load. If the shell commands fail,
+    ask the user to type these two lines and wait for them:
     ```
     /plugin marketplace add akka/ai-marketplace@stable
     /plugin install akka@ai-marketplace
     ```
+    Do not fall back to `akka specify init --agent claude-code` in
+    Claude Code. It copies the commands into the project as
+    `/akka.discover`, `/akka.specify` and so on, and the Akka local
+    console cannot run them.
   - **Antigravity (`agy`):**
     ```bash
     agy plugin install https://github.com/akka/ai-marketplace
@@ -266,7 +280,6 @@ Same as Step A2 above.
   | Warp | `warp` |
   | Zed | `zed` |
   | Antigravity (as a fallback if the plugin install refuses) | `agy` |
-  | Claude Code (as a fallback if the plugin install refuses) | `claude-code` |
 
 - **Wait for:** the CLI's own consent prompts about the files it will
   write.
