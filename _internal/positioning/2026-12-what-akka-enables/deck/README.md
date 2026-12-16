@@ -1,6 +1,6 @@
 # Your roadmap, accelerated: the executive deck
 
-The 18 slides of `../storyboard.md`, built on the keynote engine in
+The 21 slides of `../storyboard.md`, built on the keynote engine in
 `website/demo/talk/lib` and `website/demo/mock/lib`, which `index.html` loads by relative path. Internal: it names
 customers.
 
@@ -27,6 +27,7 @@ customers.
 
 - Each slide draws its own subject directly: one picture that builds and settles. No picture runs from slide to slide.
 - `lib/world.js` is used only by slide 2 while its redesign is pending.
+- `lib/ix.js` draws the road of slides 3 and 16 and sets their shared wording.
 
 ## Check the frames
 

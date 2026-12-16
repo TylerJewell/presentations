@@ -5,7 +5,7 @@
    Training: on the second beat the repetitive tasks in the plan light together in yellow; a fourth, smaller model
    appears, "Your model, trained on your data", its training line fills, and that work moves over to it.
    Under the picture a thin row names what Akka Optimize handles, each word lighting as it happens: selection,
-   routing, training, inference, management. On the third beat the CCS Medical card rises on the right. */
+   routing, training, inference, management. On the third beat the CCS Medical card rises on the right with its latency gain. */
 registerSlide({
   id: 'optimize',
   act: 'risk',
@@ -14,7 +14,7 @@ registerSlide({
   beats: [
     { t: 5.0, say: "A plan for a single system can hold hundreds of tasks. Akka Optimize looks at each one and routes it to the model that suits it, weighing cost, performance and accuracy, so every task runs on the cheapest model that does it well." },
     { t: 10.4, say: "For work that repeats, it goes further. Akka Optimize trains a smaller model on your own data and moves that work to it, a step at a time, within limits you set. Selection, routing, training, inference and management are all handled by Akka Optimize." },
-    { t: 13.4, say: "CCS Medical runs its models and its model training on Akka Optimize. We moved both over from AdaptiveML in two months." },
+    { t: 13.4, say: "CCS Medical runs its models and its model training on Akka Optimize. We moved both over from AdaptiveML in two months, and the models now answer with 90% lower latency on half the GPUs." },
   ],
 
   /* the task plan's block of marks, the Akka Optimize box, and the models: [name, centre y, size of its mark] */
@@ -92,7 +92,7 @@ registerSlide({
     this.lh = text(150, 886, 'Akka Optimize handles', 't-l');
     this.hs = this.HANDLES.map((s, k) => text(512 + [0, 140, 256, 380, 512][k], 887, s, 't-h'));
 
-    this.card = M.mount(root, `<div class="card tk-card"><div class="wm">${Logos.img('CCS Medical', 54)}</div><p class="dk-fig"><span data-k="n">0</span><span class="u">months</span></p><p class="dk-say">Akka migrated the CCS Medical models and small-model training to Akka Optimize from AdaptiveML in two months.</p></div>`);
+    this.card = M.mount(root, `<div class="card tk-card"><div class="wm">${Logos.img('CCS Medical', 54)}</div><p class="dk-fig"><span data-k="n">0</span>%</p><p class="dk-say">lower latency, on half the GPUs, for the CCS Medical models after they moved to Akka Optimize from AdaptiveML.</p></div>`);
   },
 
   at(t) {
@@ -151,6 +151,6 @@ registerSlide({
 
     /* beat 3: the proof */
     M.rise(this.card.root, t, T3 + 0.3, { dy: 22 });
-    M.countUp(this.card.n, t, T3 + 0.6, 1.2, 0, 2);
+    M.countUp(this.card.n, t, T3 + 0.6, 1.2, 0, 90);
   },
 });

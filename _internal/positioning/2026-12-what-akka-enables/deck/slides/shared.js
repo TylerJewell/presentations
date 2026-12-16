@@ -13,7 +13,7 @@ registerSlide({
   beats: [
     { t: 4.8, say: "Rebuilding is only the first saving. When each system runs on its own, it brings its own servers and memory, so the cost per system stays the same however many you run." },
     { t: 9.2, say: "On Akka, every system shares one runtime. Capacity you pay for once serves every system, so the cost per system falls with each one you add." },
-    { t: 12.6, say: "And the systems themselves run better. Manulife rebuilt its Python systems on Akka, and they reached three hundred percent higher concurrency and ninety-nine and a half percent better latency." },
+    { t: 12.6, say: "And the systems themselves run better. Manulife rebuilt its Python systems on Akka, and they reached three hundred percent higher concurrency and ninety-three percent lower latency. Manulife's sales agent in Singapore went from three point one percent technical errors to two hundredths of a percent." },
   ],
 
   /* the axes meet at (OX, OY); the y axis rises to YT and the x axis runs to XR. N systems, the first at X0 and STEP
@@ -34,10 +34,10 @@ registerSlide({
       .sl-sh .pt .lb { fill: none; stroke: var(--yellow); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
       .sl-sh .pt .da { fill: #000; stroke: var(--ink-3); stroke-width: 3; }
       .sl-sh .pt .db { fill: var(--yellow); }
-      .sl-sh .pf { left: 1300px; top: 452px; width: 470px; display: flex; flex-direction: column; align-items: flex-start; }
+      .sl-sh .pf { left: 1300px; top: 420px; width: 470px; display: flex; flex-direction: column; align-items: flex-start; }
       .sl-sh .pf .who { display: flex; align-items: center; gap: 14px; font: 700 34px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
       .sl-sh .pf .who i { font-style: normal; font-weight: 500; color: var(--ink-3); }
-      .sl-sh .pf .dk-fig2 { margin-top: 34px; font-size: 104px; }
+      .sl-sh .pf .dk-fig2 { margin-top: 28px; font-size: 104px; }
       .sl-sh .pf .dk-fig2 + .dk-lab { margin-top: 12px; color: var(--ink-2); }
     `);
     M.dotGrid(root);
@@ -63,7 +63,8 @@ registerSlide({
 
     this.pf = M.mount(root, `<div class="pf"><div class="who">Manulife Python<i>→</i>Akka</div>
       <p class="dk-fig2"><span data-k="a">0</span>%</p><div class="dk-lab">higher concurrency</div>
-      <p class="dk-fig2"><span data-k="b">0</span>%</p><div class="dk-lab">better latency</div></div>`);
+      <p class="dk-fig2"><span data-k="b">0</span>%</p><div class="dk-lab">lower latency</div>
+      <p class="dk-fig2"><span data-k="c">0</span>%</p><div class="dk-lab">Sales agent errors, from 3.1%</div></div>`);
   },
 
   at(t) {
@@ -87,6 +88,7 @@ registerSlide({
     /* beat 3: the proof, its figures counting up once */
     M.rise(this.pf.root, t, T3 + 0.4, { dy: 12 });
     M.countUp(this.pf.a, t, T3 + 0.7, 1.4, 0, 300);
-    M.countUp(this.pf.b, t, T3 + 0.9, 1.4, 0, 99.5, (v) => v.toFixed(1));
+    M.countUp(this.pf.b, t, T3 + 0.9, 1.4, 0, 93);
+    M.countUp(this.pf.c, t, T3 + 1.1, 1.4, 3.1, 0.02, (v) => v.toFixed(2));
   },
 });

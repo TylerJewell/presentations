@@ -2,7 +2,7 @@
    strip. Each slide file registers one slide; the file name is the slide id. */
 window.TALK_ACTS = {
   opening: { name: 'The opening' },
-  legacy: { name: 'Legacy systems' },
+  impact: { name: 'IT solutions delivery' },
   akka: { name: 'What Akka is' },
   modern: { name: 'What modernization is' },
   specify: { name: 'Akka Specify' },
@@ -42,13 +42,14 @@ window.TALK_STRIP = false;
 
 window.TALK_ORDER = [
   /* the opening */ 'title', 'collapse',
-  /* what slows every rollout */ 'challenges',
-  /* what Akka is */ 'platform',
+  /* IT solutions delivery: seven stages held by four constraints, then freed */ 'p2',
+  /* what an AI platform is, then what Akka is */ 'define', 'platform',
   /* what modernization is: a system rebuilt from its specification, and what the new system gains */ 'modern',
   /* Akka Specify: the factory, inside it phase by phase, integration before access, why AI writes less on a known runtime, and conformance testing */ 'factory', 'phases', 'integrate', 'less', 'correctness',
   /* running the systems: the runtime, risk controls, what every idea and system costs, and lowering it */ 'runtime', 'verify', 'spend', 'optimize',
-  /* the close: every challenge answered, so a re-platform takes hours and under $10,000 and rebuilding costs
-     less than patching; what is left to limit you, every idea, then the offer */ 'answered', 'exposure', 'shared', 'limits', 'ideation', 'close',
+  /* the close: the road of slide 3 again, every stage automated by Akka Specify, so a re-platform takes hours
+     and under $10,000 and rebuilding costs less than patching; what is left to limit you, every idea, then the
+     offer */ 'answered2', 'exposure', 'shared', 'limits', 'ideation', 'close',
 ];
 
 (function () {
