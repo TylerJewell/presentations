@@ -212,33 +212,36 @@ akka.ai is on the same portal. `akka-ai/build.py` writes `index.html` and `setup
 |---|---|
 | `akka.ai/` | Landing page `209614164763` ("Akka AI Homepage") on template `Akka-AI-Test/AI First Test.html`. The template is `akka-ai/index.html` with a page header. The page's `htmlTitle` field still reads "Akka AI - Reliable AI for Every Industry"; the template sets its own `<title>`. |
 | `akka.ai/llms.txt` | 301 (mapping `209671223417`) to `/website/akka-ai/llms.txt`, file id `221789069090` |
-| `akka.ai/setup` | 301 (mapping `221792602225`) to `/website/akka-ai/setup.html`, file id `221790255387`. The file manager serves `.html` as `text/plain`, so a browser shows the source. |
+| `akka.ai/setup` | Landing page `224279712269` ("Akka AI Setup") on template `Akka-AI-Test/setup.html`. The template is `akka-ai/setup.html` with a page header. The file manager holds a copy at `/website/akka-ai/setup.html` (file id `221790255387`) that no URL mapping serves. |
 | `akka.ai/llms-full.txt` | 301 (mapping `216381404999`) to `https://doc.akka.io/llms-full.txt` |
-| `akka.ai/cli` | 301 (mapping `221790704563`) to the doc.akka.io CLI installation page |
+| `akka.ai/cli` | 301 (mapping `221790704563`) to `https://doc.akka.io/getting-started/install-cli.html` |
 | `akka.ai/start.txt`, `akka.ai/llms.md` | 305 (mappings `210103281758`, `210154037564`) to `start.txt` and `llms.md` at the file manager root, last changed 2026-03-29 |
 
 Publish steps:
 
 1. Run `py -3 akka-ai/build.py`.
-2. Template: prepend this header to `index.html`.
+2. Template: prepend this header to `index.html`, written exactly this way.
    ```
-   <!--
-       templateType: page
-       isAvailableForNewContent: true
+   <!-- templateType: page
+   isAvailableForNewContent: true
    -->
    ```
+   With the two keys indented on their own lines under `<!--`, the draft PUT returns 200 and
+   the published PUT returns 400 `TEMPLATE_VALIDATION_FAILED`, naming a missing
+   `standard_header_includes` tag.
    The live template writes the page's one `curl` as `&#x63;url`; keep that substitution.
    PUT the result to `Akka-AI-Test/AI First Test.html`, draft and published.
-3. Re-render the landing page: PATCH its `htmlTitle` at its current value, then
+3. Re-render the landing page: PATCH `/cms/v3/pages/landing-pages/209614164763/draft` with
+   its `htmlTitle` at its current value, then
    `POST /cms/v3/pages/landing-pages/209614164763/draft/push-live`. A template change alone
    does not reliably re-render a page (§1, console tour).
 4. Replace `llms.txt` (`221789069090`) by id as in the llms steps above.
-5. `/setup` as HTML: write `setup.html` with the same header to a new template
-   `Akka-AI-Test/setup.html`, create a landing page on domain `akka.ai` with slug `setup` on
-   that template, then delete mapping `221792602225`. The mapping is not
-   only-after-not-found, so it answers before the page while it exists. Check that
-   `curl -sI https://akka.ai/setup` returns `text/html`. Until then, replace `setup.html`
-   (`221790255387`) by id so the source stays current.
+5. `/setup`: write `setup.html` with the same header and each `curl` as `&#x63;url`. PUT the
+   result to `Akka-AI-Test/setup.html`, draft and published. Re-render landing page
+   `224279712269` with the PATCH and push-live calls of step 3.
+6. Check after about a minute, with a browser user agent and one request at a time:
+   `https://akka.ai/llms.txt` matches the uploaded bytes, and `https://akka.ai/` and
+   `https://akka.ai/setup` carry the new text.
 
 ## 7. Content rules (see `audit.py` §8)
 
