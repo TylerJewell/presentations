@@ -12,6 +12,22 @@ an alias for AIs that look there by convention). It is addressed to an AI
 coding assistant. Everything in this file is instructions the AI reads
 and then follows on the user's behalf.
 
+## How llms.txt is written
+
+The page opens with facts about the installation: what its parts are, how each
+is checked, and the Claude Code commands. An assistant often reads akka.ai
+through a helper agent or a fetch tool that answers one narrow question, and
+that reader sets aside text addressed to "you, the AI" as untrusted
+instructions. A fact near the top survives the summary; an order does not.
+
+The parts table and Step 2 state that a present Akka CLI is one part of the
+installation. An assistant that finds the CLI current otherwise reports the
+install as done and never installs the plugin.
+
+Command blocks sit at the top level of the file, under their own heading.
+Python-Markdown does not render a fenced block inside a list item, and
+`index.html` then shows the commands run together on one line.
+
 ## Release channel
 
 The marketplace install commands pin to `stable` (see
@@ -34,5 +50,5 @@ dual-manifest posture is durable until Anthropic joins.
 
 **Agent Client Protocol (ACP)** is a separate open protocol used by
 Cline, JetBrains Junie, and Zed. Junie and Zed reach Akka today via
-Path A′; Cline falls through to Path B until Akka publishes an ACP
-adapter.
+the CLI setup method; Cline falls through to the CLI fallback until
+Akka publishes an ACP adapter.

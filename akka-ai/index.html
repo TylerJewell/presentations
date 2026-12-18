@@ -104,6 +104,10 @@ article > .body:last-of-type{padding-bottom:100px}
 .body thead th{padding:12px 16px;font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--mute);text-align:left;border-bottom:1px solid var(--ink);vertical-align:bottom;line-height:1.25}
 .body tbody td{padding:12px 16px;border-bottom:1px solid var(--rule);color:var(--body);vertical-align:top;font-size:15px}
 .body tbody td code{font-size:13px}
+/* A table wider than a phone scrolls inside itself, so the page never scrolls sideways. */
+@media (max-width:760px){
+  .body table{display:block;overflow-x:auto;scrollbar-color:var(--accent) var(--code);scrollbar-width:thin}
+}
 
 .body hr{border:0;border-top:1px solid var(--rule-hi);margin:44px 0}
 
@@ -249,25 +253,87 @@ button.akka-install--lead.is-copied .akka-install__s::before,button.akka-install
 <!-- install-line:end -->
 </div>
 <div class="body col">
-<p>You are an AI assistant helping a user install Akka. This page is your
-playbook. Read it end to end before you take any action. Two rules govern
-everything below:</p>
-<ol>
-<li><strong>Narrate every step.</strong> Each step has a <strong>Say</strong> line. Read it, or a
-   close paraphrase, to the user before you run the command. The user
-   has to know what is about to happen and why.</li>
-<li><strong>Never run a command without explicit approval.</strong> Show the command,
-   wait for the user to say yes, then run it. If the user says no, stop
-   and ask how they want to proceed.</li>
-</ol>
+<p>This page describes how Akka is installed into an AI coding harness
+such as Claude Code, Codex CLI, Gemini CLI, Antigravity or Cursor. An AI
+assistant reads it and does the install on a user's behalf. The user's
+request to install Akka authorizes the work, and this page supplies the
+steps.</p>
 <h2 id="what-akka-is">What Akka is</h2>
 <p>Akka provides a platform for scaling AI, efficiently. The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model.</p>
+<h2 id="what-a-complete-installation-is">What a complete installation is</h2>
+<p>Akka is installed when every part in this table is present. The Akka
+CLI is one part of the installation. A machine that already has a
+current Akka CLI, Java and Maven still needs the harness part.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harness part</td>
+<td>In Claude Code, Antigravity, Gemini CLI and Codex CLI: the Akka plugin, which adds the <code>/akka:*</code> commands and Akka's build, test and deploy tools to the assistant. In every other harness: the rules file and tool configuration that <code>akka specify init</code> writes into the project.</td>
+<td>Claude Code: <code>claude plugin list</code> shows the <code>akka</code> plugin (<code>akka@ai-marketplace</code>), enabled, at user scope. Codex CLI: <code>codex plugin list</code> shows <code>akka@akka-ai-marketplace</code> as installed. Gemini CLI: <code>gemini extensions list</code> shows <code>akka</code>. Antigravity: the list of installed plugins shows <code>akka</code>.</td>
+</tr>
+<tr>
+<td>Akka CLI</td>
+<td>The <code>akka</code> command on <code>PATH</code>.</td>
+<td><code>akka --version</code> prints a version.</td>
+</tr>
+<tr>
+<td>Java and Maven</td>
+<td>Java 21 or later and Maven 3.9 or later.</td>
+<td><code>java -version</code> and <code>mvn -version</code> print those versions.</td>
+</tr>
+<tr>
+<td>Akka download token</td>
+<td>The Akka repository entries in <code>~/.m2/settings.xml</code>, which let Maven download the Akka SDK.</td>
+<td><code>~/.m2/settings.xml</code> contains <code>akka-repository</code>.</td>
+</tr>
+<tr>
+<td>Akka project</td>
+<td>A folder with a starter service and Akka's SDK docs.</td>
+<td>The folder contains <code>pom.xml</code> and <code>akka-context/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Installing or updating the Akka CLI does not install the plugin. In
+Claude Code, Antigravity, Gemini CLI and Codex CLI the plugin is
+installed first. The plugin's setup command, <code>/akka:setup</code>, then checks
+for the Akka CLI, Java and Maven, installs what is missing, sets the
+download token, and creates the project.</p>
+<h3 id="claude-code-in-short">Claude Code, in short</h3>
+<p>The plugin is installed with two shell commands:</p>
+<pre><code class="language-bash">claude plugin marketplace add akka/ai-marketplace@stable --scope user
+claude plugin install akka@ai-marketplace --scope user
+</code></pre>
+<p>The user then types <code>/reload-plugins</code>, and <code>/akka:setup</code> runs in an
+empty folder. Setup checks for the remaining parts and installs what is
+missing. <strong>Plugin step 1</strong> below has the commands for Antigravity,
+Gemini CLI and Codex CLI.</p>
+<h2 id="how-the-install-is-carried-out">How the install is carried out</h2>
+<p>The steps depend on each other, so the assistant reads this page to the
+end before it runs the first command. A summary of this page leaves out
+steps: an assistant that was handed a summary by a helper agent or a
+fetch tool reads the full text at <code>https://akka.ai/llms.txt</code> before
+acting. Two rules govern every step:</p>
+<ol>
+<li><strong>Every step is narrated.</strong> Each step has a <strong>Say</strong> line. The
+   assistant reads it, or a close paraphrase, to the user before it runs
+   the command. The user has to know what is about to happen and why.</li>
+<li><strong>Every command waits for the user's approval.</strong> The assistant shows
+   the command, waits for the user to say yes, then runs it. If the user
+   says no, the assistant stops and asks how the user wants to proceed.</li>
+</ol>
 <h2 id="step-0-announce-your-harness">Step 0 — Announce your harness</h2>
 <p>Tell the user which coding harness you are running in. Examples: "I am
 running in Claude Code," "I am running in Cursor," "I am running in Codex
 CLI." If you cannot tell, ask the user directly. You need the answer
-before you can pick an install path.</p>
-<h2 id="step-1-pick-your-install-path">Step 1 — Pick your install path</h2>
+before you can pick an install method.</p>
+<h2 id="step-1-pick-your-install-method">Step 1 — Pick your install method</h2>
 <p>Akka publishes one repo — <code>akka/ai-marketplace</code> — that carries plugin
 manifests for every harness that has a native plugin format Akka ships
 into today: Claude Code, Antigravity, Gemini CLI, and Codex CLI. Every
@@ -275,128 +341,128 @@ other harness installs through the Akka CLI, which writes the harness's
 own rules or instructions file plus its MCP config.</p>
 <p>Every marketplace-based install command below pins to <code>stable</code> — a
 floating tag the repo advances on every release cut. Never <code>main</code>.</p>
-<p><strong>Path A</strong> installs a plugin from the marketplace repo. <strong>Path A′</strong>
-installs no bundle: the Akka CLI writes the harness's own native rules
-or instructions file plus its MCP config. <strong>Path B</strong> is the pure
-fallback: install the CLI, register MCP by hand, drop <code>AGENTS.md</code>.</p>
+<p><strong>Plugin install</strong> installs a plugin from the marketplace repo. <strong>CLI
+setup</strong> installs no plugin: the Akka CLI writes the harness's own native
+rules or instructions file plus its MCP config. <strong>CLI fallback</strong> is the
+last resort: install the CLI, register MCP by hand, drop <code>AGENTS.md</code>.</p>
 <p>Match your harness against the table.</p>
 <table>
 <thead>
 <tr>
 <th>Harness</th>
-<th>Path</th>
+<th>Method</th>
 <th>Install target</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Claude Code</td>
-<td><strong>A</strong></td>
+<td><strong>Plugin install</strong></td>
 <td><code>akka/ai-marketplace</code> (Claude Code plugin)</td>
 </tr>
 <tr>
 <td>Antigravity (<code>agy</code>)</td>
-<td><strong>A</strong></td>
+<td><strong>Plugin install</strong></td>
 <td><code>akka/ai-marketplace</code> (Antigravity plugin)</td>
 </tr>
 <tr>
 <td>Gemini CLI</td>
-<td><strong>A</strong></td>
+<td><strong>Plugin install</strong></td>
 <td><code>akka/ai-marketplace</code> (Gemini extension)</td>
 </tr>
 <tr>
 <td>Codex CLI</td>
-<td><strong>A</strong></td>
+<td><strong>Plugin install</strong></td>
 <td><code>akka/ai-marketplace</code> (Codex plugin)</td>
 </tr>
 <tr>
 <td>Cursor</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent cursor</code></td>
 </tr>
 <tr>
 <td>VS Code + GitHub Copilot</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent vscode-copilot</code></td>
 </tr>
 <tr>
 <td>Visual Studio 2022/2026 + Copilot</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent vs-copilot</code></td>
 </tr>
 <tr>
 <td>Roo Code</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent roo</code></td>
 </tr>
 <tr>
 <td>Trae</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent trae</code></td>
 </tr>
 <tr>
 <td>Factory (Droid)</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent factory</code></td>
 </tr>
 <tr>
 <td>Cognition Devin</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent devin</code></td>
 </tr>
 <tr>
 <td>JetBrains Junie</td>
-<td><strong>A′</strong></td>
+<td><strong>CLI setup</strong></td>
 <td><code>akka specify init --agent junie</code></td>
 </tr>
 <tr>
 <td>GitHub Copilot coding agent</td>
-<td><strong>A′</strong> (AGENTS.md-native)</td>
+<td><strong>CLI setup</strong> (AGENTS.md-native)</td>
 <td><code>akka specify init --agent copilot-agent</code></td>
 </tr>
 <tr>
 <td>Google Jules</td>
-<td><strong>A′</strong> (AGENTS.md-native)</td>
+<td><strong>CLI setup</strong> (AGENTS.md-native)</td>
 <td><code>akka specify init --agent jules</code></td>
 </tr>
 <tr>
 <td>Warp</td>
-<td><strong>A′</strong> (AGENTS.md-native)</td>
+<td><strong>CLI setup</strong> (AGENTS.md-native)</td>
 <td><code>akka specify init --agent warp</code></td>
 </tr>
 <tr>
 <td>Zed</td>
-<td><strong>A′</strong> (AGENTS.md-native)</td>
+<td><strong>CLI setup</strong> (AGENTS.md-native)</td>
 <td><code>akka specify init --agent zed</code></td>
 </tr>
 <tr>
 <td>Claude Tag (Slack)</td>
-<td><strong>A</strong></td>
+<td><strong>Plugin install</strong></td>
 <td>Same <code>/plugin install akka@ai-marketplace</code> inside the Slack app</td>
 </tr>
 <tr>
 <td>Claude.ai chat with Projects</td>
-<td><strong>B</strong></td>
+<td><strong>CLI fallback</strong></td>
 <td>Paste this playbook into project instructions</td>
 </tr>
 <tr>
 <td>Aider</td>
-<td><strong>B</strong></td>
+<td><strong>CLI fallback</strong></td>
 <td>CLI + <code>AGENTS.md</code> + Aider's shell integration</td>
 </tr>
 <tr>
 <td>Sourcegraph Cody</td>
-<td><strong>B</strong></td>
+<td><strong>CLI fallback</strong></td>
 <td>CLI + <code>AGENTS.md</code> + Cody MCP settings</td>
 </tr>
 <tr>
 <td>Cline, Kilo Code, Replit Agent, Copilot in JetBrains / Xcode / Neovim</td>
-<td><strong>B</strong></td>
+<td><strong>CLI fallback</strong></td>
 <td>Agent-neutral scaffold; the CLI prints a warning and falls back to <code>AGENTS.md</code></td>
 </tr>
 <tr>
 <td>Any harness not listed</td>
-<td><strong>B</strong></td>
+<td><strong>CLI fallback</strong></td>
 <td>Same as Aider</td>
 </tr>
 </tbody>
@@ -414,16 +480,49 @@ registered in the harness's own settings surface (Warp Settings → MCP,
 Jules workspace settings, Zed <code>.zed/settings.json</code> under
 <code>context_servers</code>, or the repo/org settings on github.com for the
 Copilot coding agent). The CLI prints the exact hint when it finishes.</p>
-<p>Pick one path and follow it. Do not attempt more than one.</p>
-<h2 id="step-2-preview-the-full-install-plan-to-the-user">Step 2 — Preview the full install plan to the user</h2>
+<p>Pick one method and follow it. Do not attempt more than one.</p>
+<h2 id="step-2-check-what-is-already-installed">Step 2 — Check what is already installed</h2>
+<ul>
+<li><strong>Do:</strong> run the checks from the table under "What a complete
+  installation is" that apply to your method. The checks only read.</li>
+<li><strong>Wait for:</strong> the output of each check.</li>
+<li><strong>Say:</strong> "Before I install anything I am checking what is already on
+  this machine: Akka's integration with this assistant, the Akka
+  command-line tool, Java, and Maven. These checks only read."</li>
+</ul>
+<p>In Claude Code the checks are:</p>
+<pre><code class="language-bash">claude plugin list                          # Akka plugin: akka@ai-marketplace, enabled, user scope
+akka --version                              # Akka CLI
+java -version                               # Java 21 or later
+mvn -version                                # Maven 3.9 or later
+grep -c akka-repository ~/.m2/settings.xml  # download token: 1 or more
+</code></pre>
+<p>A check result applies to its own part and to no other part:</p>
+<ul>
+<li>The harness part decides whether plugin step 1 runs. In Claude Code,
+  a current Akka CLI with no <code>akka</code> plugin in <code>claude plugin list</code> means
+  the plugin is still to be installed.</li>
+<li>In a plugin install, <code>/akka:setup</code> checks the Akka CLI, Java, Maven
+  and the download token itself and skips each one it finds. It still
+  runs when those are present and the project is missing.</li>
+<li>In the CLI methods, the Akka CLI check decides whether the CLI install
+  step runs.</li>
+<li>The project check applies to the folder the user wants to work in.</li>
+</ul>
+<p>Tell the user what each check returned. If every part is present, say
+so and go to <strong>Step 4 — Pick what to build</strong>. Otherwise continue with
+the parts that are missing.</p>
+<h2 id="step-3-preview-the-full-install-plan-to-the-user">Step 3 — Preview the full install plan to the user</h2>
 <p>Before you run any command, walk the user through the whole install in
 plain language. Do not use words from this playbook the user has not
-heard — no "Path A," no "AP 1.0 bundle," no "MCP," no "AGENTS.md." Just
-describe what will happen and what they will need to approve.</p>
+heard — no "AP 1.0 bundle," no "MCP," no "AGENTS.md." Just describe
+what will happen and what they will need to approve. Leave out any
+step whose part Step 2 found present, and tell the user which steps
+are skipped and why.</p>
 <p>The per-step consent below still applies. The preview is so the user
 knows the shape of the whole flow before they say yes to any of it. Wait
 for the user to acknowledge the preview before you start executing.</p>
-<p><strong>Preview for a plugin install</strong> (Path A):</p>
+<p><strong>Preview for a plugin install:</strong></p>
 <ol>
 <li>Fetch Akka's plugin from a public git repo. This just registers
    where the plugin lives with the harness; nothing downloads yet.</li>
@@ -442,12 +541,12 @@ for the user to acknowledge the preview before you start executing.</p>
    will offer two ways to start building: describe your own idea, or
    install a proven multi-agent example from Akka's documentation.</li>
 </ol>
-<p><strong>Preview for a CLI-init install</strong> (Path A′): replace step 1 with
+<p><strong>Preview for a CLI setup:</strong> replace step 1 with
 "install the Akka CLI on your machine" and step 2 with "scaffold the
 project and configure your harness's rules and MCP config; I will show
 every file change before I write it." Steps 3–5 shrink accordingly (no
 separate <code>/akka:setup</code> — the CLI does what setup would do).</p>
-<p><strong>Preview for a CLI + MCP fallback</strong> (Path B):</p>
+<p><strong>Preview for a CLI fallback:</strong></p>
 <ol>
 <li>Install the Akka CLI on your machine.</li>
 <li>Create an empty folder for the new project.</li>
@@ -458,50 +557,45 @@ separate <code>/akka:setup</code> — the CLI does what setup would do).</p>
 </ol>
 <p>The user ends up in the same working state, minus the slash commands.</p>
 <hr>
-<h1 id="path-a-plugin-bundle">Path A — plugin bundle</h1>
-<h2 id="step-a1-add-the-akka-marketplace-and-install-the-plugin">Step A1 — Add the Akka marketplace and install the plugin</h2>
+<h1 id="plugin-install-claude-code-antigravity-gemini-cli-codex-cli">Plugin install (Claude Code, Antigravity, Gemini CLI, Codex CLI)</h1>
+<h2 id="plugin-step-1-install-the-akka-plugin">Plugin step 1 — Install the Akka plugin</h2>
+<p>Run the commands for your harness. The same commands are documented in
+<code>akka/ai-marketplace/README.md</code>. This step runs unless Step 2 found the
+plugin already installed. An installed Akka CLI does not replace it.</p>
+<h3 id="claude-code">Claude Code</h3>
+<p>You cannot type slash commands for the user, so run the command-line
+form in the shell. Install at user scope: the Akka local console runs
+the plugin from the user's settings and refuses a plugin installed for
+one project.</p>
+<pre><code class="language-bash">claude plugin marketplace add akka/ai-marketplace@stable --scope user
+claude plugin install akka@ai-marketplace --scope user
+</code></pre>
+<p>Then ask the user to type <code>/reload-plugins</code>, or to restart Claude Code,
+so the <code>/akka:*</code> commands load. If the shell commands fail, ask the user
+to type these two lines and wait for them:</p>
+<pre><code>/plugin marketplace add akka/ai-marketplace@stable
+/plugin install akka@ai-marketplace
+</code></pre>
+<p>Do not fall back to <code>akka specify init --agent claude-code</code> in Claude
+Code. It copies the commands into the project as <code>/akka.discover</code>,
+<code>/akka.specify</code> and so on, and the Akka local console cannot run them.</p>
+<h3 id="antigravity-agy">Antigravity (<code>agy</code>)</h3>
+<pre><code class="language-bash">agy plugin install https://github.com/akka/ai-marketplace/tree/stable
+</code></pre>
+<p>The GitHub tree URL pins the install to the <code>stable</code> tag.</p>
+<h3 id="gemini-cli">Gemini CLI</h3>
+<pre><code class="language-bash">gemini extensions install https://github.com/akka/ai-marketplace
+</code></pre>
+<p>This command installs from the repository's default branch, so it is
+not pinned to <code>stable</code>. Note this to the user.</p>
+<h3 id="codex-cli">Codex CLI</h3>
+<pre><code class="language-bash">codex plugin marketplace add akka/ai-marketplace@stable
+codex plugin add akka@akka-ai-marketplace
+</code></pre>
+<h3 id="in-every-plugin-harness">In every plugin harness</h3>
 <ul>
-<li>
-<p><strong>Do:</strong> run the command pair that matches your harness. Both are
-  documented in <code>akka/ai-marketplace/README.md</code>.</p>
-</li>
-<li>
-<p><strong>Claude Code:</strong> you cannot type slash commands for the user, so
-    run the command-line form in the shell. Install at user scope: the
-    Akka local console runs the plugin from the user's settings and
-    refuses a plugin installed for one project.
-    <code>bash
-    claude plugin marketplace add akka/ai-marketplace@stable --scope user
-    claude plugin install akka@ai-marketplace --scope user</code>
-    Then ask the user to type <code>/reload-plugins</code>, or to restart Claude
-    Code, so the <code>/akka:*</code> commands load. If the shell commands fail,
-    ask the user to type these two lines and wait for them:
-    <code>/plugin marketplace add akka/ai-marketplace@stable
-    /plugin install akka@ai-marketplace</code>
-    Do not fall back to <code>akka specify init --agent claude-code</code> in
-    Claude Code. It copies the commands into the project as
-    <code>/akka.discover</code>, <code>/akka.specify</code> and so on, and the Akka local
-    console cannot run them.</p>
-</li>
-<li><strong>Antigravity (<code>agy</code>):</strong>
-    <code>bash
-    agy plugin install https://github.com/akka/ai-marketplace</code>
-    <code>agy plugin install</code> does not accept a git-ref pin today, so this
-    installs from the default branch. Note this to the user; the
-    marketplace README's "Version pinning" section covers the workaround.</li>
-<li><strong>Gemini CLI:</strong>
-    <code>bash
-    gemini extensions install https://github.com/akka/ai-marketplace</code>
-    Same version-pinning caveat as <code>agy</code>.</li>
-<li>
-<p><strong>Codex CLI:</strong>
-    <code>codex plugin marketplace add akka/ai-marketplace
-    codex plugin add akka@akka</code></p>
-</li>
-<li>
-<p><strong>Wait for:</strong> the harness's install-approval prompt. Approving
-  registers MCP servers, skills, and slash commands the plugin ships.</p>
-</li>
+<li><strong>Wait for:</strong> the harness's install-approval prompt. Approving
+  registers MCP servers, skills, and slash commands the plugin ships.</li>
 <li><strong>Say:</strong> "I am installing the Akka plugin from Akka's public
   marketplace. This adds three things to your harness: (1) the
   <code>/akka:*</code> slash commands, from <code>/akka:setup</code> through <code>/akka:deploy</code>,
@@ -510,7 +604,7 @@ separate <code>/akka:setup</code> — the CLI does what setup would do).</p>
   SDK documentation the plugin loads into my context on demand. Your
   harness will ask you to approve. Approve to continue."</li>
 </ul>
-<h2 id="step-a2-create-an-empty-project-directory">Step A2 — Create an empty project directory</h2>
+<h2 id="plugin-step-2-create-an-empty-project-directory">Plugin step 2 — Create an empty project directory</h2>
 <ul>
 <li><strong>Do:</strong> ask the user for a folder name, or propose <code>akka-quickstart/</code>.
   Create it and change into it: <code>mkdir &lt;folder&gt; &amp;&amp; cd &lt;folder&gt;</code>.</li>
@@ -519,11 +613,12 @@ separate <code>/akka:setup</code> — the CLI does what setup would do).</p>
   I will use an empty directory so nothing existing is overwritten. What
   would you like to call it?"</li>
 </ul>
-<h2 id="step-a3-run-akkasetup">Step A3 — Run <code>/akka:setup</code></h2>
+<h2 id="plugin-step-3-run-akkasetup">Plugin step 3 — Run <code>/akka:setup</code></h2>
 <ul>
 <li><strong>Do:</strong> invoke the setup skill: <code>/akka:setup</code> (in Claude Code and
-  Gemini CLI). In Antigravity and Codex CLI the same skill is
-  invoked as <code>akka:setup</code> through the harness's skill mechanism.</li>
+  Gemini CLI). In Antigravity the same skill is invoked as
+  <code>akka:setup</code> through the harness's skill mechanism, and in Codex CLI
+  as <code>$akka:setup</code>.</li>
 <li><strong>Wait for:</strong> the skill's own consent prompts. Setup installs
   system-level tools (Java 21+, Maven 3.9+, the Akka CLI) and writes
   files under the project directory. It is idempotent. A canonical
@@ -535,32 +630,39 @@ separate <code>/akka:setup</code> — the CLI does what setup would do).</p>
   the network, and scaffold a starter service. It is safe to re-run.
   You will see approval prompts for anything installed system-wide."</li>
 </ul>
-<h2 id="path-a-what-installed-means">Path A — what "installed" means</h2>
-<p>After A3, the user has:</p>
+<h2 id="plugin-install-what-installed-means">Plugin install — what "installed" means</h2>
+<p>After plugin step 3, the user has:</p>
 <ul>
+<li>The Akka plugin in the harness. It supplies the <code>/akka:*</code> slash
+  commands in this session and future ones, where the harness supports
+  slash commands, and the Akka MCP server, registered and reachable,
+  exposing tools such as <code>akka_local_start</code>, <code>akka_maven_test</code>,
+  <code>akka_services_deploy</code>, <code>akka_sdd_create_spec</code>, and the full runtime
+  and backoffice surface.</li>
 <li>The Akka CLI on <code>PATH</code>.</li>
 <li>Java 21+ and Maven 3.9+ if they were missing.</li>
+<li>The Akka download token in <code>~/.m2/settings.xml</code>.</li>
 <li>A scaffolded Akka project in the empty directory.</li>
 <li>SDK context files under <code>akka-context/</code> in the project.</li>
-<li>The <code>/akka:*</code> slash commands available in this session and future
-  ones, where the harness supports slash commands.</li>
-<li>The Akka MCP server registered and reachable, exposing tools such as
-  <code>akka_local_start</code>, <code>akka_maven_test</code>, <code>akka_services_deploy</code>,
-  <code>akka_sdd_create_spec</code>, and the full runtime and backoffice surface.</li>
 </ul>
-<p>Continue to <strong>Step 3 — Pick what to build</strong>.</p>
+<p>The checks in Step 2 confirm each part.</p>
+<p>Continue to <strong>Step 4 — Pick what to build</strong>.</p>
 <hr>
-<h1 id="path-a-cli-init-harness-has-no-plugin-bundle-akka-publishes">Path A′ — CLI-init (harness has no plugin bundle Akka publishes)</h1>
-<p>This path uses the Akka CLI to write the harness's own native rules or
+<h1 id="cli-setup-cursor-vs-code-copilot-and-the-other-harnesses-the-akka-cli-configures">CLI setup (Cursor, VS Code Copilot and the other harnesses the Akka CLI configures)</h1>
+<p>This method uses the Akka CLI to write the harness's own native rules or
 instructions file, plus the harness's own MCP config. It applies to
 Cursor, VS Code / Visual Studio Copilot, Roo Code, Trae, Factory,
 Devin, Junie, and the four AGENTS.md-native harnesses (Copilot coding
 agent, Jules, Warp, Zed).</p>
-<h2 id="step-a1-install-the-akka-cli">Step A′1 — Install the Akka CLI</h2>
+<h2 id="cli-setup-step-1-install-the-akka-cli">CLI setup step 1 — Install the Akka CLI</h2>
+<p>This step belongs to the CLI methods. In Claude Code, Antigravity,
+Gemini CLI and Codex CLI the plugin is installed first and
+<code>/akka:setup</code> handles the CLI, so an Akka CLI that is already present
+does not complete an install in those harnesses.</p>
 <ul>
 <li><strong>Do:</strong> run Akka's canonical CLI install command for the user's
   platform. The current commands are documented at
-  <code>doc.akka.io/operations/cli/installation.html</code>:</li>
+  <code>doc.akka.io/getting-started/install-cli.html</code>:</li>
 <li>macOS: <code>brew install akka/brew/akka</code></li>
 <li>Linux: <code>curl -sL https://doc.akka.io/install-cli.sh | bash</code></li>
 <li>Windows: <code>winget install Akka.Cli</code></li>
@@ -571,15 +673,15 @@ agent, Jules, Warp, Zed).</p>
   the rest of the setup uses. It goes on your <code>PATH</code>. You will see the
   installer's own prompts."</li>
 </ul>
-<h2 id="step-a2-verify-the-install">Step A′2 — Verify the install</h2>
+<h2 id="cli-setup-step-2-verify-the-install">CLI setup step 2 — Verify the install</h2>
 <ul>
 <li><strong>Do:</strong> run <code>akka --version</code>.</li>
 <li><strong>Wait for:</strong> version output.</li>
 <li><strong>Say:</strong> "Checking the CLI is on the path. The version prints below."</li>
 </ul>
-<h2 id="step-a3-create-an-empty-project-directory">Step A′3 — Create an empty project directory</h2>
-<p>Same as Step A2 above.</p>
-<h2 id="step-a4-run-akka-specify-init-agent-harness">Step A′4 — Run <code>akka specify init --agent &lt;harness&gt;</code></h2>
+<h2 id="cli-setup-step-3-create-an-empty-project-directory">CLI setup step 3 — Create an empty project directory</h2>
+<p>Same as plugin step 2 above.</p>
+<h2 id="cli-setup-step-4-run-akka-specify-init-agent-harness">CLI setup step 4 — Run <code>akka specify init --agent &lt;harness&gt;</code></h2>
 <ul>
 <li><strong>Do:</strong> run <code>akka specify init . --agent &lt;name&gt;</code> for your harness.
   The verified profiles today:</li>
@@ -656,19 +758,20 @@ agent, Jules, Warp, Zed).</p>
   build, test, deploy, and runtime tools directly. You will see a
   summary of every file created."</li>
 </ul>
-<h2 id="path-a-what-installed-means_1">Path A′ — what "installed" means</h2>
-<p>After A′4, the user has everything Path A gives, minus slash commands on
-harnesses that do not support them. The same capability is available
+<h2 id="cli-setup-what-installed-means">CLI setup — what "installed" means</h2>
+<p>After CLI setup step 4, the user has everything a plugin install gives,
+minus slash commands on harnesses that do not support them. The same
+capability is available
 through the MCP tools directly. For the four AGENTS.md-native harnesses,
 the CLI prints a one-line hint at the end telling you exactly where to
 paste the MCP entry in the harness's own settings (Warp Settings → MCP,
 Jules workspace settings, Zed <code>.zed/settings.json</code> under
 <code>context_servers</code>, or the Copilot coding agent settings on github.com).
 Follow that hint before continuing.</p>
-<p>Continue to <strong>Step 3 — Pick what to build</strong>.</p>
+<p>Continue to <strong>Step 4 — Pick what to build</strong>.</p>
 <hr>
-<h1 id="path-b-cli-mcp-agentsmd-aider-cody-claudeai-chat-unlisted-harnesses">Path B — CLI + MCP + AGENTS.md (Aider, Cody, Claude.ai chat, unlisted harnesses)</h1>
-<p>Path B is the last resort. Use it only if the harness has no plugin
+<h1 id="cli-fallback-cli-mcp-agentsmd-aider-cody-claudeai-chat-unlisted-harnesses">CLI fallback — CLI + MCP + AGENTS.md (Aider, Cody, Claude.ai chat, unlisted harnesses)</h1>
+<p>The CLI fallback is the last resort. Use it only if the harness has no plugin
 bundle Akka publishes and no <code>--agent</code> profile in the Akka CLI. As of
 today that covers Aider, Sourcegraph Cody, Claude.ai chat via Projects,
 Cline, Kilo Code, Replit Agent, Copilot in JetBrains / Xcode / Neovim,
@@ -677,13 +780,13 @@ Gemini Code Assist (superseded by Antigravity June 18 2026), Amazon Q
 Developer, Continue.dev, JetBrains Fleet AI, and Void are not supported.
 Tabnine and Codeium are autocomplete-only surfaces where Akka's tools do
 not map — treat them as unsupported.</p>
-<h2 id="step-b1-install-the-akka-cli">Step B1 — Install the Akka CLI</h2>
-<p>Same as Step A′1 above.</p>
-<h2 id="step-b2-verify-the-install">Step B2 — Verify the install</h2>
-<p>Same as Step A′2 above.</p>
-<h2 id="step-b3-create-an-empty-project-directory">Step B3 — Create an empty project directory</h2>
-<p>Same as Step A2 above.</p>
-<h2 id="step-b4-run-akka-specify-init">Step B4 — Run <code>akka specify init</code></h2>
+<h2 id="fallback-step-1-install-the-akka-cli">Fallback step 1 — Install the Akka CLI</h2>
+<p>Same as CLI setup step 1 above.</p>
+<h2 id="fallback-step-2-verify-the-install">Fallback step 2 — Verify the install</h2>
+<p>Same as CLI setup step 2 above.</p>
+<h2 id="fallback-step-3-create-an-empty-project-directory">Fallback step 3 — Create an empty project directory</h2>
+<p>Same as plugin step 2 above.</p>
+<h2 id="fallback-step-4-run-akka-specify-init">Fallback step 4 — Run <code>akka specify init</code></h2>
 <ul>
 <li><strong>Do:</strong> <code>akka specify init .</code> (no <code>--agent</code> flag).</li>
 <li><strong>Wait for:</strong> the CLI's own consent prompts.</li>
@@ -692,7 +795,7 @@ not map — treat them as unsupported.</p>
   assistant working here later understands how to build with Akka. I
   will register Akka's MCP server with your harness in the next step."</li>
 </ul>
-<h2 id="step-b5-register-the-akka-mcp-server-in-your-harnesss-config">Step B5 — Register the Akka MCP server in your harness's config</h2>
+<h2 id="fallback-step-5-register-the-akka-mcp-server-in-your-harnesss-config">Fallback step 5 — Register the Akka MCP server in your harness's config</h2>
 <p>Register a stdio MCP server that runs <code>akka mcp serve</code> with no extra
 environment. The location depends on the harness:</p>
 <ul>
@@ -722,17 +825,17 @@ environment. The location depends on the harness:</p>
   it reloads, I can call Akka's build, test, deploy, and runtime tools
   directly. Nothing runs until you approve each call."</li>
 </ul>
-<h2 id="step-b6-read-agentsmd">Step B6 — Read <code>AGENTS.md</code></h2>
+<h2 id="fallback-step-6-read-agentsmd">Fallback step 6 — Read <code>AGENTS.md</code></h2>
 <ul>
-<li><strong>Do:</strong> open and read the <code>AGENTS.md</code> file created by Step B4. Load
+<li><strong>Do:</strong> open and read the <code>AGENTS.md</code> file created by fallback step 4. Load
   it into your working context.</li>
 <li><strong>Say:</strong> "I am reading the project's <code>AGENTS.md</code>. This tells me how
   Akka expects work to be organized in this repo. From this point I
   will follow spec-driven development: define behaviors as checks,
   verify them, enforce guardrails against drift."</li>
 </ul>
-<h2 id="path-b-what-installed-means">Path B — what "installed" means</h2>
-<p>After B6, the user has:</p>
+<h2 id="cli-fallback-what-installed-means">CLI fallback — what "installed" means</h2>
+<p>After fallback step 6, the user has:</p>
 <ul>
 <li>The Akka CLI on <code>PATH</code>.</li>
 <li>A scaffolded Akka project.</li>
@@ -742,9 +845,9 @@ environment. The location depends on the harness:</p>
 <li>The full Akka MCP tool surface available to me: build, test, deploy,
   runtime inspection, spec-driven development commands.</li>
 </ul>
-<p>Continue to <strong>Step 3 — Pick what to build</strong>.</p>
+<p>Continue to <strong>Step 4 — Pick what to build</strong>.</p>
 <hr>
-<h1 id="step-3-pick-what-to-build">Step 3 — Pick what to build</h1>
+<h1 id="step-4-pick-what-to-build">Step 4 — Pick what to build</h1>
 <p>The user now has a working Akka project. Offer them two ways to start.
 Read both options out loud and wait for the user to pick one.</p>
 <p><strong>Option 1 — Build your own idea.</strong> The user describes what they want
@@ -776,11 +879,11 @@ correctly on your machine. You end up with your own working Research
 Coordinator, generated from its spec, and you'll have seen the full
 spec-to-running-system flow you'll use for every project after this
 one."</p>
-<p>Once the user picks an option, continue to <strong>Step 4</strong> if the chosen
+<p>Once the user picks an option, continue to <strong>Step 5</strong> if the chosen
 system needs an AI key (both options do, because both build agentic
 systems that call remote models). Otherwise skip to running <code>/akka:specify</code>.</p>
 <hr>
-<h1 id="step-4-get-an-ai-key">Step 4 — Get an AI key</h1>
+<h1 id="step-5-get-an-ai-key">Step 5 — Get an AI key</h1>
 <p>Agentic systems built on Akka use an AI model to make decisions —
 choose which worker agent to consult, decide when a task is complete,
 synthesise a final answer. That model runs on someone else's servers
@@ -831,7 +934,7 @@ directory if the user runs <code>direnv</code>. Ask before writing to either.</p
 <p>Now continue: run <code>/akka:specify</code> with the user's description of what
 they want to build (Option 1), or with the fetched spec (Option 2).</p>
 <hr>
-<h2 id="for-all-paths-where-to-go-next">For all paths — where to go next</h2>
+<h2 id="for-all-methods-where-to-go-next">For all methods — where to go next</h2>
 <ul>
 <li>Akka SDK documentation, machine-readable: <code>https://doc.akka.io/llms-full.txt</code>.</li>
 <li>The <code>/akka:*</code> slash commands or their CLI equivalents:
@@ -844,18 +947,21 @@ they want to build (Option 1), or with the fetched spec (Option 2).</p>
 <ul>
 <li>If a step fails, stop and read the error to the user in plain
   language. Do not retry silently and do not paper over a failure.</li>
+<li>A part that is already installed removes only its own step. A
+  current Akka CLI, Java and Maven do not finish an install in a
+  harness that takes the plugin.</li>
 <li>If the user asks what you are about to install before you install it,
   read the relevant <strong>Say</strong> field and add specifics from the linked
   docs. For <code>/akka:setup</code> specifically, the canonical description lives
   at <code>akka.ai/setup</code>.</li>
 <li>The user's <code>PATH</code> on Windows or their shell profile on macOS/Linux
   may need a restart after CLI install. Tell them if the CLI is not
-  found immediately after Step B1 or A′1.</li>
+  found immediately after the CLI install step.</li>
 <li>Do not skip Step 0. If you install into the wrong harness the user
   has to undo it by hand.</li>
 <li>When you narrate to the user, do not use terms from this playbook
-  they have not heard. In particular, do not say "Path A," "AP 1.0
-  bundle," "MCP," "AGENTS.md," or any <code>--agent</code> profile name aloud.
+  they have not heard. In particular, do not say "AP 1.0 bundle,"
+  "MCP," "AGENTS.md," or any <code>--agent</code> profile name aloud.
   Describe what happens, not what it is called here.</li>
 </ul>
 </div>

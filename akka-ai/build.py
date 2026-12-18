@@ -136,6 +136,10 @@ article > .body:last-of-type{padding-bottom:100px}
 .body thead th{padding:12px 16px;font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--mute);text-align:left;border-bottom:1px solid var(--ink);vertical-align:bottom;line-height:1.25}
 .body tbody td{padding:12px 16px;border-bottom:1px solid var(--rule);color:var(--body);vertical-align:top;font-size:15px}
 .body tbody td code{font-size:13px}
+/* A table wider than a phone scrolls inside itself, so the page never scrolls sideways. */
+@media (max-width:760px){
+  .body table{display:block;overflow-x:auto;scrollbar-color:var(--accent) var(--code);scrollbar-width:thin}
+}
 
 .body hr{border:0;border-top:1px solid var(--rule-hi);margin:44px 0}
 
