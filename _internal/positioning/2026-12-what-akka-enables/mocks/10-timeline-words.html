@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 10: a vertical timeline beside unit words that shrink</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A;
+    --line: rgba(241, 241, 241, .28); --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+
+  /* The timeline on the left: calendar years down the page, each beside a yellow bar whose height is the log of the
+     unit in hours. The unit words beside it shrink by a constant ratio. No rules divide the rows. */
+  .row { position: absolute; left: 0; width: 1920px; }
+  .when { position: absolute; left: 130px; width: 200px; top: 50%; transform: translateY(-50%); text-align: right;
+    font: 600 26px/1 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { position: absolute; left: 356px; width: 12px; top: 50%; transform: translateY(-50%); border-radius: 3px; background: var(--yellow); }
+  .unit { position: absolute; left: 404px; top: 0; height: 100%; display: flex; align-items: center; font: 700 64px/1 var(--sans);
+    letter-spacing: -.04em; white-space: nowrap; }
+  .ent { position: absolute; top: 0; height: 100%; display: grid; grid-template-columns: 140px auto; column-gap: 20px; align-content: center; white-space: nowrap; }
+  .ent .t { grid-row: 1; height: 52px; display: flex; align-items: center; font: 700 34px/1 var(--sans); letter-spacing: -.02em; color: var(--yellow); }
+  .ent .lw { grid-row: 1; height: 52px; display: flex; align-items: center; }
+  .ent p { grid-column: 2; margin: 6px 0 0; font: 500 24px/1.15 var(--sans); color: var(--ink-2); }
+  .lg { display: block; flex: none; }
+  .bank { font: 600 22px/1.08 var(--sans); letter-spacing: -.01em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <div id="rows"></div>
+</div>
+<script>
+// hours: the length of one unit in hours, for the bar on the log scale.
+const ROWS = [
+  { unit: 'Years', when: '2018–2021', hours: 8760, e: [
+    { logo: 'verizon', t: '24 mos', line: 'Commerce platform' },
+    { logo: 'swiggy', t: '14 mos', line: 'AI-driven driver routing' } ] },
+  { unit: 'Months', when: '2024–2026', hours: 730, e: [
+    { logo: 'coupang', t: '9 mos', line: '.NET application' },
+    { logo: 'ccsmedical', t: '2 mos', line: 'Model training' } ] },
+  { unit: 'Weeks', when: '2025–2026', hours: 168, e: [
+    { logo: 'dojo', t: '12 wks', line: 'Merchant onboarding' },
+    { logo: 'bank', t: 'Few wks', line: 'Cheque-deposit system' } ] },
+  { unit: 'Days', when: '2026', hours: 24, e: [
+    { logo: 'manulife', t: '< 1 wk', line: 'Underwriting calculator' },
+    { logo: 'johnhancock', t: '96 hrs', line: 'Licensing and compensation' } ] },
+  { unit: 'Hours', when: '2026', hours: 1, e: [
+    { logo: 'aircanada', t: '36 hrs', line: 'RAG chat application' },
+    { logo: 'johnhancock', t: '12 hrs', line: 'Illustration system' } ] },
+];
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .78, swiggy: 1.0, coupang: .86, manulife: .74, johnhancock: 1.2, dojo: .66, ccsmedical: .80, aircanada: .62 };
+const H = 46;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const entry = (d, x) => `<div class="ent" style="left:${x}px">
+  <span class="t">${d.t}</span><span class="lw">${logo(d)}</span><p>${d.line}</p></div>`;
+// Each unit word is 0.72 times the size of the word above it, so the words shrink by a constant ratio.
+const SIZE = [140, 101, 73, 52, 38];
+const RH = [150, 136, 128, 124, 122];
+const bar = h => 10 + 23 * Math.log10(h);
+let y = 312;
+document.getElementById('rows').innerHTML = ROWS.map((r, k) => {
+  const top = y; y += RH[k];
+  return `<div class="row" style="top:${top}px;height:${RH[k]}px">
+    <div class="when">${r.when}</div><div class="bar" style="height:${bar(r.hours)}px"></div>
+    <div class="unit" style="font-size:${SIZE[k]}px">${r.unit}</div>
+    ${r.e.map((d, i) => entry(d, i ? 1290 : 810)).join('')}</div>`;
+}).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

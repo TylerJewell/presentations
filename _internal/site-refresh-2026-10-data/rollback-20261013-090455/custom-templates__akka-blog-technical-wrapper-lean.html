@@ -1,0 +1,44 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: true
+    label: Akka Blog Technical (Lean)
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    {% if content.html_title %}<title>{{ content.html_title }}</title>{% endif %}
+    <meta name="description" content="{{ content.meta_description }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- A preview is a second copy of a post that is already published at
+         /blog/<slug>. It self-canonicalises and robots.txt does not cover the
+         path, so without this it competes with the post it previews. -->
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    {{ standard_header_includes }}
+  </head>
+  <body>
+    {% global_partial path="AKKA-2024/templates/partials/header-april.html" %}
+
+    <div class="blog-technical">
+      {{ content.widgets.rich_text.body.html }}
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+      if (window.Prism && Prism.plugins && Prism.plugins.autoloader) {
+        Prism.plugins.autoloader.languages_path =
+          'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+      }
+      if (window.Prism) { Prism.highlightAll(); }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    {% global_partial path="AKKA-2024/templates/partials/footer.html" %}
+    {{ standard_footer_includes }}
+  </body>
+</html>

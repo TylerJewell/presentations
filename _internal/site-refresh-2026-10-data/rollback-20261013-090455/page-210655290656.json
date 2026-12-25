@@ -1,0 +1,1227 @@
+{
+ "archivedAt": "1970-01-01T00:00:00Z",
+ "archivedInDashboard": false,
+ "attachedStylesheets": [],
+ "authorName": "Tyler Jewell",
+ "categoryId": 1,
+ "contentTypeCategory": 4,
+ "createdAt": "2026-04-07T19:44:20.448Z",
+ "createdById": "7592223",
+ "currentState": "PUBLISHED",
+ "domain": "",
+ "featuredImage": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/akka-home/featured-akka-home-scale-ai.png",
+ "featuredImageAltText": "Akka — Scale AI, Efficiently — The Agentic Systems Platform",
+ "htmlTitle": "Scale AI, Efficiently - Akka is the Agentic AI Platform for Enterprises",
+ "id": "210655290656",
+ "layoutSections": {
+  "dnd_area": {
+   "cells": [],
+   "cssClass": "",
+   "cssId": "",
+   "cssStyle": "",
+   "label": "Main section",
+   "name": "dnd_area",
+   "params": {},
+   "rowMetaData": [
+    {
+     "cssClass": "dnd-section",
+     "styles": {
+      "breakpointStyles": {
+       "default": {
+        "hidden": false
+       }
+      }
+     }
+    },
+    {
+     "cssClass": "dnd-section",
+     "styles": {
+      "breakpointStyles": {
+       "default": {
+        "hidden": false
+       }
+      }
+     }
+    },
+    {
+     "cssClass": "dnd-section"
+    }
+   ],
+   "rows": [
+    {
+     "0": {
+      "cells": [],
+      "cssClass": "",
+      "cssId": "",
+      "cssStyle": "",
+      "name": "cell_17730231271522",
+      "params": {
+       "css_class": "dnd-column"
+      },
+      "rowMetaData": [
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       },
+       {
+        "cssClass": "dnd-row"
+       }
+      ],
+      "rows": [
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Banner Video",
+         "name": "widget_1775678949913",
+         "params": {
+          "autoplay_video": true,
+          "css_class": "dnd-module",
+          "module_id": 210711693179,
+          "play_button_enabled": false,
+          "schema_version": 2,
+          "section_height": "Full screen",
+          "video_file": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/0_Animation_Connection_1920x1080.mp4"
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Tour Band",
+         "name": "widget_home_tour_band",
+         "params": {
+          "css_class": "dnd-module",
+          "module_id": 223322071552,
+          "schema_version": 2
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775684903151",
+         "params": {
+          "background_image": {
+           "alt": "INSURANCE / FINANCE",
+           "height": 768,
+           "loading": "lazy",
+           "max_height": 1097,
+           "max_width": 1920,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg",
+           "width": 1344
+          },
+          "background_image_icon": {
+           "image": {
+            "alt": "6d48bb58910905d6c6cdd80a76dca94b933870e4",
+            "height": 768,
+            "loading": "lazy",
+            "size_type": "exact",
+            "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/6d48bb58910905d6c6cdd80a76dca94b933870e4.jpg",
+            "width": 1344
+           }
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "href": "https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai",
+            "type": "EXTERNAL"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "href": "https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai",
+            "type": "EXTERNAL"
+           }
+          },
+          "cta_text": "",
+          "description": "Akka to provide Manulife a secure and scalable software foundation to build hundreds of trusted AI-powered business applications.",
+          "heading": "Manulife Scales Agentic AI Globally",
+          "logo_image": {
+           "alt": "manulife",
+           "height": 25,
+           "loading": "lazy",
+           "max_height": 32,
+           "max_width": 190,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/manulife.svg",
+           "width": 150
+          },
+          "logo_text": "",
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775685280475",
+         "params": {
+          "background_image": {
+           "alt": "CONSULTING",
+           "height": 933,
+           "loading": "lazy",
+           "max_height": 1280,
+           "max_width": 1920,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/4f01075f720527c7d7717069954a9768a411b3e4.png",
+           "width": 1400
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 195142906672,
+            "type": "CONTENT"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 195142906672,
+            "type": "CONTENT"
+           }
+          },
+          "description": "“Quite simply, Akka provides the industry’s best way to build agentic AI systems that scale in the enterprise and ensure stability, performance, and outcomes.”&nbsp;<br>-- Applied AI practice leader at Deloitte Canada",
+          "eyebrow": "CONSULTING",
+          "heading": "Deloitte Delivers Agentic AI Outcomes at Scale",
+          "logo_image": {
+           "alt": "Logo_of_Deloitte 1",
+           "height": 21,
+           "loading": "lazy",
+           "max_height": 21,
+           "max_width": 108,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/Logo_of_Deloitte%201.svg",
+           "width": 108
+          },
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775685349763",
+         "params": {
+          "background_image": {
+           "alt": "FINANCE",
+           "height": 390,
+           "loading": "lazy",
+           "max_height": 832,
+           "max_width": 1920,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png",
+           "width": 900
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": true,
+           "url": {
+            "href": "https://dojo.tech/",
+            "type": "EXTERNAL"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": true,
+           "url": {
+            "href": "https://dojo.tech/",
+            "type": "EXTERNAL"
+           }
+          },
+          "description": "Dojo onboards thousands of merchants every month&nbsp;by migrating business workflows to agentic architecture with AI-assisted Akka development.",
+          "eyebrow": "PAYMENTS / FINANCE",
+          "heading": "Agentic AI Accelerates European Expansion",
+          "logo_image": {
+           "alt": "DOJO_LOGO_DOJO_BLACK_RGB-ac56694884f16942c7b9af69824fcddc 1",
+           "height": 26,
+           "loading": "lazy",
+           "max_height": 43,
+           "max_width": 156,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/DOJO_LOGO_DOJO_BLACK_RGB-ac56694884f16942c7b9af69824fcddc%201.svg",
+           "width": 95
+          },
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Cost Band",
+         "name": "widget_home_cost_band",
+         "params": {
+          "css_class": "dnd-module",
+          "module_id": 219456427174,
+          "schema_version": 2
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775685236442",
+         "params": {
+          "background_image": {
+           "alt": "FOOD DELIVERY",
+           "height": 1467,
+           "loading": "lazy",
+           "max_height": 1280,
+           "max_width": 1920,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/64c1c4cf72fb149338382ed9ac082099f79b33fb.png",
+           "width": 2200
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "href": "https://akka.io/blog/2x-latency-improvement-in-swiggy-ml-and-ai-platform",
+            "type": "EXTERNAL"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 216773813340,
+            "type": "CONTENT"
+           }
+          },
+          "description": "Akka-powered micro-batching and smarter feature reuse cut Swiggy's order-assignment AI response times to 71ms at scale.",
+          "eyebrow": "FOOD DELIVERY",
+          "heading": "Swiggy Cuts Prediction Latency by 50%",
+          "logo_image": {
+           "alt": "swiggy-logo-white 1",
+           "height": 32,
+           "loading": "lazy",
+           "max_height": 32,
+           "max_width": 106,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/swiggy-logo-white%201.svg",
+           "width": 106
+          },
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775685320626",
+         "params": {
+          "background_image": {
+           "alt": "AGRICULTURE",
+           "height": 600,
+           "loading": "lazy",
+           "max_height": 600,
+           "max_width": 1920,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png",
+           "width": 1920
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 180628856425,
+            "type": "CONTENT"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 216773813330,
+            "type": "CONTENT"
+           }
+          },
+          "description": "Akka powers John Deere's Precision Ag platform, turning 1,000+ tractor sensors into real-time insights that boost crop yields and cut costs.",
+          "eyebrow": "AGRICULTURE",
+          "heading": "John Deere Creates Smarter Farms",
+          "logo_image": {
+           "alt": "image 2",
+           "height": 34,
+           "loading": "lazy",
+           "max_height": 34,
+           "max_width": 156,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/image%202.svg",
+           "width": 156
+          },
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       },
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home Intro Module",
+         "name": "widget_1775685145617",
+         "params": {
+          "background_image": {
+           "alt": "STREAMING",
+           "height": 600,
+           "loading": "lazy",
+           "max_height": 600,
+           "max_width": 1920,
+           "size_type": "auto_custom_max",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg",
+           "width": 1920
+          },
+          "blabel": "Learn More",
+          "card_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "href": "https://akka.io/customer-stories/personalized-user-experiences-drive-increased-advertising-revenue-at-tubi",
+            "type": "EXTERNAL"
+           }
+          },
+          "css_class": "dnd-module",
+          "cta_link": {
+           "no_follow": false,
+           "open_in_new_tab": false,
+           "url": {
+            "content_id": 216773813326,
+            "type": "CONTENT"
+           }
+          },
+          "description": "\"Akka has enabled Tubi to provide customer experiences unlike any other in the video-on-demand space.\" <br>- Tubi CTO",
+          "eyebrow": "STREAMING",
+          "heading": "Hyper-Personalized User Experiences Increases Ad Revenue",
+          "logo_image": {
+           "alt": "tubi-logo 1",
+           "height": 31,
+           "loading": "lazy",
+           "max_height": 31,
+           "max_width": 72,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/tubi-logo%201.svg",
+           "width": 72
+          },
+          "module_id": 210720759946,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 90
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 90
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 50
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 50
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 60
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 60
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       }
+      ],
+      "type": "cell",
+      "w": 12,
+      "x": 0
+     }
+    },
+    {
+     "0": {
+      "cells": [],
+      "cssClass": "",
+      "cssId": "",
+      "cssStyle": "",
+      "label": "Home service",
+      "name": "widget_1775719546555",
+      "params": {
+       "cards": [
+        {
+         "background_image": {
+          "alt": "Total Cost",
+          "height": 1024,
+          "loading": "lazy",
+          "max_height": 1024,
+          "max_width": 1024,
+          "size_type": "auto",
+          "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png",
+          "width": 1024
+         },
+         "blabel": "Learn More",
+         "card_link": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "content_id": 219394855194,
+           "type": "CONTENT"
+          }
+         },
+         "description": "<span>Best-in-class system efficiency reduces infrastructure and token consumption</span>",
+         "enable_link": false,
+         "link_field": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "href": "",
+           "type": "EXTERNAL"
+          }
+         },
+         "title": "Total Cost"
+        },
+        {
+         "background_image": {
+          "alt": "Compliance",
+          "height": 1024,
+          "loading": "lazy",
+          "max_height": 1024,
+          "max_width": 1024,
+          "size_type": "auto",
+          "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/c2237b790d43cdc63789b6e7408802c373f566e1-1.png",
+          "width": 1024
+         },
+         "blabel": "Learn More",
+         "card_link": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "content_id": 216208594969,
+           "type": "CONTENT"
+          }
+         },
+         "description": "&nbsp;<span>Contain and explain agentic decisions to satisfy EU AI Act and Singapore IMDA</span>&nbsp;",
+         "enable_link": false,
+         "link_field": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "href": "",
+           "type": "EXTERNAL"
+          }
+         },
+         "title": "Compliance"
+        },
+        {
+         "background_image": {
+          "alt": "Resilience",
+          "height": 1024,
+          "loading": "lazy",
+          "max_height": 1024,
+          "max_width": 1024,
+          "size_type": "auto",
+          "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png",
+          "width": 1024
+         },
+         "blabel": "Learn More",
+         "card_link": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "content_id": 216208594969,
+           "type": "CONTENT"
+          }
+         },
+         "description": "&nbsp;<span>State and workflows persist across regions and handle unexpected behavior</span>&nbsp;",
+         "enable_link": false,
+         "link_field": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "href": "",
+           "type": "EXTERNAL"
+          }
+         },
+         "title": "Resilience"
+        },
+        {
+         "background_image": {
+          "alt": "Sovereignty",
+          "height": 1024,
+          "loading": "lazy",
+          "max_height": 1024,
+          "max_width": 1024,
+          "size_type": "auto",
+          "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png",
+          "width": 1024
+         },
+         "blabel": "Learn More",
+         "card_link": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "content_id": 216208594969,
+           "type": "CONTENT"
+          }
+         },
+         "description": "&nbsp;<span>Workloads run within defined geographic, security, and infrastructure boundaries</span>&nbsp;",
+         "enable_link": false,
+         "link_field": {
+          "no_follow": false,
+          "open_in_new_tab": false,
+          "url": {
+           "href": "",
+           "type": "EXTERNAL"
+          }
+         },
+         "title": "Sovereignty"
+        }
+       ],
+       "css_class": "dnd-module",
+       "module_id": 210730221168,
+       "schema_version": 2
+      },
+      "rowMetaData": [],
+      "rows": [],
+      "type": "custom_widget",
+      "w": 12,
+      "x": 0
+     }
+    },
+    {
+     "0": {
+      "cells": [],
+      "cssClass": "",
+      "cssId": "",
+      "cssStyle": "",
+      "name": "cell_17757208756853",
+      "params": {
+       "css_class": "dnd-column"
+      },
+      "rowMetaData": [
+       {
+        "cssClass": "dnd-row"
+       }
+      ],
+      "rows": [
+       {
+        "0": {
+         "cells": [],
+         "cssClass": "",
+         "cssId": "",
+         "cssStyle": "",
+         "label": "Home links",
+         "name": "widget_1775720891298",
+         "params": {
+          "background_image": {
+           "alt": "Stripes _ BW",
+           "height": 970,
+           "loading": "lazy",
+           "max_height": 970,
+           "max_width": 1440,
+           "size_type": "auto",
+           "src": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/Stripes%20_%20BW.png",
+           "width": 1440
+          },
+          "buttons": [
+           {
+            "blabel": "Platform Overview",
+            "link": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "content_id": 217977124424,
+              "type": "CONTENT"
+             }
+            },
+            "link_field": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "href": "",
+              "type": "EXTERNAL"
+             }
+            }
+           },
+           {
+            "blabel": "Request a Demo",
+            "link": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "href": "https://akka.io/get-started/contact",
+              "type": "EXTERNAL"
+             }
+            },
+            "link_field": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "href": "",
+              "type": "EXTERNAL"
+             }
+            }
+           },
+           {
+            "blabel": "Start Building",
+            "link": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "href": "https://akka.io/get-started/build",
+              "type": "EXTERNAL"
+             }
+            },
+            "link_field": {
+             "no_follow": false,
+             "open_in_new_tab": false,
+             "url": {
+              "href": "",
+              "type": "EXTERNAL"
+             }
+            }
+           }
+          ],
+          "columns": "3 columns",
+          "css_class": "dnd-module",
+          "module_id": 210730253868,
+          "schema_version": 2,
+          "style": {
+           "section_spacing": {
+            "desktop": {
+             "dekstop_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 40
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 40
+               }
+              }
+             }
+            },
+            "mb_spacing": {
+             "mobile_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 10
+               },
+               "left": {},
+               "right": {},
+               "top": {
+                "units": "px",
+                "value": 10
+               }
+              }
+             }
+            },
+            "tablet": {
+             "tablet_spacing": {
+              "padding": {
+               "bottom": {
+                "units": "px",
+                "value": 20
+               },
+               "left": {
+                "units": "px",
+                "value": 0
+               },
+               "right": {
+                "units": "px",
+                "value": 0
+               },
+               "top": {
+                "units": "px",
+                "value": 20
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "rowMetaData": [],
+         "rows": [],
+         "type": "custom_widget",
+         "w": 12,
+         "x": 0
+        }
+       }
+      ],
+      "type": "cell",
+      "w": 12,
+      "x": 0
+     }
+    }
+   ],
+   "type": "cell",
+   "w": 12,
+   "x": 0
+  }
+ },
+ "linkRelCanonicalUrl": "",
+ "metaDescription": "Akka is trusted by innovative, regulated, and global enterprises that lead their industries in the adoption and scale of agentic AI.",
+ "name": "Home Page - New April 2026",
+ "pageExpiryEnabled": false,
+ "pageRedirected": false,
+ "publicAccessRules": [],
+ "publicAccessRulesEnabled": false,
+ "publishDate": "2026-04-07T21:17:28Z",
+ "publishImmediately": true,
+ "published": true,
+ "slug": "",
+ "state": "PUBLISHED_OR_SCHEDULED",
+ "subcategory": "site_page",
+ "templatePath": "AKKA-2024/templates/home-april.html",
+ "translations": {},
+ "updatedAt": "2026-10-12T18:24:55.153Z",
+ "updatedById": "71039199",
+ "url": "https://akka.io",
+ "useFeaturedImage": true,
+ "widgetContainers": {},
+ "widgets": {}
+}

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka sandboxes: strategy, requirements and market analysis</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1; --yellow:#FFCE4A; --blue:#00DBDD;
+  --red:#FF5400; --green:#72D35B; --soft-grey:#A6A6A6; --medium-grey:#4E4E4E; --rule:#2a2a2a;
+}
+@page{ size:8.5in 11in; margin:0; }
+*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html{ background:#0a0a0a; }
+body{ margin:0; color:var(--white); font:400 12px/1.45 "Instrument Sans",system-ui,sans-serif; }
+.sheet{ width:8.5in; height:11in; margin:24px auto; padding:0.5in 0.55in; background:var(--black); overflow:hidden; display:flex; flex-direction:column; gap:22px; }
+@media print{ html{ background:var(--black); } .sheet{ margin:0; break-after:page; } .sheet:last-child{ break-after:auto; } }
+.eyebrow{ font:600 9.5px/1 "JetBrains Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--soft-grey); margin:0 0 10px; }
+h1{ font-size:32px; line-height:1.1; font-weight:700; margin:0 0 12px; }
+h1 span{ color:var(--yellow); }
+h2{ font-size:17px; line-height:1.25; font-weight:600; margin:0 0 10px; }
+p{ margin:0; }
+.sub{ font-size:15px; line-height:1.45; color:#cfcfcf; }
+.note{ font-size:9.5px; color:var(--soft-grey); line-height:1.4; }
+
+/* Path diagram */
+.flow{ display:grid; grid-template-columns:118px repeat(5,1fr); column-gap:7px; row-gap:8px; }
+.stage{ background:var(--medium-black); border:1px solid var(--rule); padding:8px 9px; position:relative; }
+.stage b{ display:block; font-size:13px; font-weight:600; }
+.stage span{ display:block; font-size:10px; color:var(--soft-grey); line-height:1.3; margin-top:2px; }
+.stage::after{ content:""; position:absolute; right:-7px; top:50%; width:7px; height:1px; background:var(--medium-grey); }
+.stage.last::after{ display:none; }
+.who{ font:600 9px/1.25 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft-grey); align-self:center; }
+.who small{ display:block; font:400 9.5px "Instrument Sans",sans-serif; letter-spacing:0; text-transform:none; color:var(--medium-grey); margin-top:1px; }
+.who.akka{ color:var(--yellow); }
+.bar{ height:24px; align-self:center; display:flex; align-items:center; padding:0 9px; font-size:10px; white-space:nowrap; overflow:hidden; }
+.bar.akka{ background:var(--yellow); color:#000; font-weight:600; }
+.bar.solid{ background:#3a3a3a; color:var(--white); }
+.bar.dash{ border:1px dashed var(--medium-grey); color:var(--soft-grey); }
+.gap{ align-self:center; font-size:10px; color:var(--medium-grey); text-align:center; }
+.loop{ grid-column:2 / span 5; height:14px; border:1.5px solid var(--yellow); border-top:0; margin-top:-3px; position:relative; }
+.loop::before{ content:""; position:absolute; left:-5px; top:-7px; border:5px solid transparent; border-bottom:7px solid var(--yellow); }
+.looplabel{ grid-column:2 / span 5; text-align:center; font-size:10px; color:var(--yellow); margin-top:-5px; }
+
+/* Dot matrix */
+table{ width:100%; border-collapse:collapse; }
+.matrix td, .matrix th{ border-bottom:1px solid var(--rule); padding:7px 6px; vertical-align:middle; }
+.matrix th{ font:600 9px/1.2 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); text-align:center; }
+.matrix th:first-child{ text-align:left; }
+.matrix th.akka{ color:var(--yellow); }
+.matrix td.cap b{ font-size:12.5px; font-weight:600; display:block; }
+.matrix td.cap span{ font-size:10px; color:var(--soft-grey); display:block; line-height:1.3; }
+.matrix td.d{ text-align:center; width:13%; }
+.matrix td.d small{ display:block; font-size:8.5px; color:var(--soft-grey); line-height:1.2; margin-top:2px; }
+.matrix td.ak{ background:#171717; }
+.dot{ display:inline-block; width:13px; height:13px; border-radius:50%; border:1.5px solid var(--white); vertical-align:middle; }
+.dot.f{ background:var(--white); }
+.dot.h{ background:linear-gradient(90deg,var(--white) 50%,transparent 50%); }
+.dot.n{ border-color:var(--medium-grey); }
+.ak .dot{ border-color:var(--yellow); }
+.ak .dot.f{ background:var(--yellow); }
+.legend{ display:flex; gap:16px; align-items:center; font-size:9.5px; color:var(--soft-grey); margin-top:8px; }
+.legend .dot{ width:10px; height:10px; margin-right:5px; }
+
+/* Page 2 */
+.lead{ font-size:13px; line-height:1.45; color:#d6d6d6; }
+.req{ display:grid; grid-template-columns:repeat(3,1fr); column-gap:18px; row-gap:14px; }
+.req div{ border-top:1px solid var(--rule); padding-top:7px; }
+.req h3{ font:600 9.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.09em; text-transform:uppercase; color:var(--yellow); margin:0 0 5px; }
+.req ul{ margin:0; padding-left:13px; }
+.req li{ font-size:11px; line-height:1.4; margin:0 0 3px; color:#dcdcdc; }
+
+.stack{ display:grid; grid-template-columns:90px 1fr 132px; gap:6px; }
+.stack .side{ font:600 8.5px/1.25 "JetBrains Mono",monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--soft-grey); align-self:center; }
+.row{ display:grid; gap:6px; }
+.box{ background:var(--medium-black); border:1px solid var(--rule); padding:7px 8px; }
+.box b{ display:block; font-size:11.5px; font-weight:600; }
+.box span{ display:block; font-size:9.8px; color:var(--soft-grey); line-height:1.3; margin-top:1px; }
+.box.akka{ border-color:var(--yellow); }
+.box.akka b{ color:var(--yellow); }
+.box.os b::before{ content:"Open source"; display:block; font:600 7.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:1px; }
+.box.opt{ border-style:dashed; border-color:var(--medium-grey); background:transparent; }
+.rail{ grid-column:3; grid-row:1 / span 3; background:var(--medium-black); border:1px solid var(--blue); padding:8px; }
+.rail b{ font-size:11.5px; color:var(--blue); display:block; }
+.rail span{ display:block; font-size:9.8px; color:var(--soft-grey); line-height:1.3; margin-top:4px; }
+
+.verdicts{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.verdicts div{ border-top:1px solid var(--rule); padding-top:6px; }
+.verdicts h3{ font:600 9.5px/1.2 "JetBrains Mono",monospace; letter-spacing:.09em; text-transform:uppercase; margin:0 0 5px; color:var(--soft-grey); }
+.verdicts div.int h3{ color:var(--green); }
+.verdicts p{ font-size:10.5px; line-height:1.38; margin:0 0 3px; color:#d0d0d0; }
+.verdicts p b{ color:var(--white); font-weight:600; }
+
+.foot{ margin-top:auto; display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--rule); padding-top:6px; }
+.foot .note{ font-size:9px; }
+.foot span:last-child{ white-space:nowrap; font-size:9px; color:var(--medium-grey); }
+
+/* Detailed pages */
+.d{ gap:12px; }
+.runhead{ display:flex; justify-content:space-between; font:600 8.5px/1 "JetBrains Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--soft-grey); border-bottom:1px solid var(--rule); padding-bottom:6px; }
+.d h1{ font-size:24px; margin:0; }
+.d h2{ font-size:14.5px; margin:4px 0 0; }
+.d p.body{ font-size:11.3px; line-height:1.52; color:#dcdcdc; }
+.d .position{ font-size:15px; line-height:1.42; font-weight:500; }
+.d .position span{ color:var(--yellow); }
+.d code{ font:500 9.5px "JetBrains Mono",monospace; }
+.toc{ width:100%; border-collapse:collapse; background:var(--medium-black); }
+.toc td{ border-bottom:1px solid var(--rule); padding:6px 9px; font-size:11px; color:#dcdcdc; }
+.toc td:first-child{ font:600 9.5px "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); width:72px; }
+.toc td:last-child{ text-align:right; font:600 10px "JetBrains Mono",monospace; color:var(--soft-grey); width:60px; }
+.d .diff{ border-top:1px solid var(--rule); padding-top:9px; }
+.d .diff .label{ font:600 9.5px/1.35 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); margin:0 0 5px; }
+.d .diff p{ font-size:11.2px; line-height:1.5; color:#dcdcdc; margin:0 0 5px; }
+.d .diff p.today{ font-size:10.2px; color:var(--soft-grey); }
+.reqgrid{ display:grid; grid-template-columns:1fr 1fr; column-gap:20px; row-gap:9px; }
+.rq{ border-top:1px solid var(--rule); padding-top:7px; }
+.rq .label{ font:600 9.5px/1.35 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); margin:0 0 4px; }
+.rq ul{ margin:0; padding-left:13px; }
+.rq li{ font-size:10.4px; line-height:1.42; margin:0 0 3px; color:#dcdcdc; }
+.d .scroller{ overflow:visible; }
+table.side{ width:100%; border-collapse:collapse; table-layout:fixed; background:var(--medium-black); }
+table.side th, table.side td{ text-align:left; vertical-align:top; padding:4px 6px; border-bottom:1px solid var(--rule); font-size:9.3px; line-height:1.34; color:#cfcfcf; }
+table.side th{ font:600 8.5px/1.2 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); }
+table.side th.akka{ color:var(--yellow); }
+table.side td.akka{ color:var(--white); background:#1b1b1b; }
+table.side td.k{ font:600 8.3px/1.35 "JetBrains Mono",monospace; letter-spacing:.05em; text-transform:uppercase; color:var(--yellow); }
+table.side tr.grp td{ font:600 8.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); padding:8px 7px 2px; border-bottom:0; }
+.dt{ width:100%; border-collapse:collapse; table-layout:fixed; background:var(--medium-black); }
+.dt th, .dt td{ text-align:left; vertical-align:top; padding:5px 7px; border-bottom:1px solid var(--rule); font-size:9.7px; line-height:1.38; color:#cfcfcf; }
+.dt th{ font:600 8.5px/1.2 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); }
+.dt td.k{ font:600 8.8px/1.35 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft-grey); }
+.dt td.n{ color:var(--white); font-weight:600; }
+.dt td.yes{ color:var(--green); }
+.dt td.no{ color:var(--soft-grey); }
+.dt tr.grp td{ font:600 8.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); padding:8px 7px 2px; border-bottom:0; }
+.dt.inc td.k{ width:auto; }
+.fit{ display:grid; grid-template-columns:150px 1fr; column-gap:14px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:8px 0; }
+.fit .lbl{ color:var(--blue); margin:2px 0 0; }
+.fit p{ font-size:10.8px; line-height:1.48; color:#dcdcdc; }
+.findings ol{ margin:0; padding-left:18px; }
+.findings li{ font-size:10.8px; line-height:1.48; color:#dcdcdc; margin:0 0 7px; }
+.findings strong, .rec strong{ color:var(--white); font-weight:600; }
+.rec ul{ margin:0; padding-left:16px; }
+.rec li{ font-size:10.8px; line-height:1.48; color:#dcdcdc; margin:0 0 6px; }
+ul.plain{ margin:0; padding-left:16px; }
+ul.plain li{ font-size:10.8px; line-height:1.45; color:#dcdcdc; margin:0 0 4px; }
+ul.plain code{ font:500 9.5px "JetBrains Mono",monospace; }
+.timeline{ display:grid; grid-template-columns:repeat(5,1fr); gap:0; border-top:2px solid var(--medium-grey); }
+.timeline div{ padding:8px 8px 0 0; position:relative; }
+.timeline div::before{ content:""; position:absolute; top:-6px; left:0; width:10px; height:10px; border-radius:50%; background:var(--red); }
+.timeline b{ display:block; font:600 10px "JetBrains Mono",monospace; color:var(--white); margin-top:4px; }
+.timeline span{ display:block; font-size:10px; line-height:1.35; color:var(--soft-grey); margin-top:2px; }
+.roles{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.roles th{ font:600 8.3px/1.25 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft-grey); text-align:left; padding:0 5px 6px; border-bottom:1px solid var(--medium-grey); vertical-align:bottom; }
+.roles td{ font-size:9.6px; line-height:1.32; color:var(--white); padding:6px 5px; border-bottom:1px solid var(--rule); vertical-align:top; background:var(--medium-black); border-right:3px solid var(--black); }
+.roles td.k{ font:600 8.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.05em; text-transform:uppercase; color:var(--yellow); background:transparent; }
+.roles td.e{ background:transparent; }
+.roles td.span{ color:var(--soft-grey); text-align:center; }
+.roles tr.agent td{ color:var(--black); background:var(--yellow); font-weight:600; }
+.roles tr.agent td.k{ color:var(--yellow); background:transparent; }
+.thin{ width:100%; border-collapse:collapse; }
+.thin td{ border-bottom:1px solid var(--rule); padding:7px 8px 7px 0; vertical-align:top; font-size:10.8px; line-height:1.45; color:#dcdcdc; }
+.thin tr:first-child td{ border-top:1px solid var(--rule); }
+.thin td.k{ width:31%; font:600 9px/1.4 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--yellow); padding-right:14px; }
+.srccols .lbl{ color:var(--yellow); margin:6px 0 4px; }
+.srccols ul{ margin:0 0 6px; padding-left:14px; columns:2; column-gap:22px; }
+.srccols li{ font-size:8.9px; line-height:1.38; color:var(--soft-grey); margin:0 0 3px; break-inside:avoid; }
+.srccols code{ font:500 8.5px "JetBrains Mono",monospace; }
+</style>
+
+</head>
+<body>
+
+<section class="sheet">
+  <div>
+    <p class="eyebrow">Market positioning · December 2026</p>
+    <h1>Turn any idea into <span>a production system</span></h1>
+    <p class="sub">Anyone in your business can build. What they build is ready for production, runs inside your boundary, and costs less as it grows.</p>
+  </div>
+
+  <div>
+    <h2>The path from idea to production</h2>
+    <div class="flow">
+      <div></div>
+      <div class="stage"><b>Idea</b><span>Anyone in the business</span></div>
+      <div class="stage"><b>Build</b><span>An AI agent, with the owner deciding</span></div>
+      <div class="stage"><b>Ship</b><span>Through your pipeline, or deployed directly</span></div>
+      <div class="stage"><b>Run</b><span>Resilient, inside your boundary</span></div>
+      <div class="stage last"><b>Improve</b><span>Lower cost, controls enforced</span></div>
+
+      <div class="who akka">Akka</div>
+      <div class="bar akka" style="grid-column:2 / span 5">From idea to a production system that keeps improving</div>
+      <div></div>
+      <div class="loop"></div>
+      <div></div>
+      <div class="looplabel">What it learns in production becomes its next idea</div>
+
+      <div class="who">AI app builders<small>Replit, Lovable</small></div>
+      <div class="bar solid" style="grid-column:2 / span 2">A working app</div>
+      <div class="gap">—</div>
+      <div class="bar dash">Their cloud, no SLA</div>
+      <div class="gap">—</div>
+
+      <div class="who">Cloud agent services<small>AWS, Google, Azure</small></div>
+      <div class="gap">—</div>
+      <div class="bar solid">Building blocks</div>
+      <div class="gap" style="grid-column:4 / span 3">You assemble the rest, one cloud at a time</div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Where Akka differs</h2>
+    <table class="matrix">
+      <thead><tr><th></th><th class="akka">Akka</th><th>Replit</th><th>Lovable</th><th>Cloud agent services</th></tr></thead>
+      <tbody>
+        <tr><td class="cap"><b>Ready for production when built</b><span>Resilience, scale and your policies come with every system</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot n"></i><small>no SLA</small></td><td class="d"><i class="dot n"></i><small>no SLA</small></td><td class="d"><i class="dot h"></i><small>you assemble</small></td></tr>
+        <tr><td class="cap"><b>Controls on what the AI does</b><span>Any control, on any AI system</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot h"></i><small>per cloud</small></td></tr>
+        <tr><td class="cap"><b>AI cost under control</b><span>The best model for each request, including your own</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>its agent only</small></td><td class="d"><i class="dot h"></i><small>credits</small></td><td class="d"><i class="dot h"></i><small>one catalog</small></td></tr>
+        <tr><td class="cap"><b>Inside your boundary</b><span>Your cloud, your data centre or a sovereign region</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>preview</small></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot h"></i><small>one cloud</small></td></tr>
+        <tr><td class="cap"><b>Every change on the record</b><span>Ready when an auditor asks</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>30-day log</small></td><td class="d"><i class="dot h"></i><small>90-day log</small></td><td class="d"><i class="dot n"></i></td></tr>
+        <tr><td class="cap"><b>Modernizes what you already run</b><span>Every behaviour checked against the original</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>stops at a PR</small></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot n"></i></td></tr>
+        <tr><td class="cap"><b>Business and engineering build together</b><span>Owners decide, experts confirm, the agent builds</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>drafts</small></td><td class="d"><i class="dot n"></i></td></tr>
+      </tbody>
+    </table>
+    <div class="legend"><span><i class="dot f"></i>Provided</span><span><i class="dot h"></i>Partly</span><span><i class="dot n"></i>Not provided</span></div>
+  </div>
+
+  <div class="foot"><span class="note">The Akka column is the target capability. Other columns: vendor statements read on 2026-12-06.</span><span class="pg">1 / 20</span></div>
+</section>
+
+<section class="sheet">
+  <div>
+    <p class="eyebrow">Internal · Product requirements · December 2026</p>
+    <h1 style="font-size:26px; margin-bottom:10px">How we deliver it</h1>
+    <p class="lead">Hosted sandboxes in the Akka Agentic AI Platform, where people and an AI agent run Akka Specify. The market never needs to hear the mechanism.</p>
+  </div>
+
+  <div>
+    <h2>Requirements</h2>
+    <div class="req">
+      <div><h3>Ready for production</h3><ul>
+        <li>The same runtime as production</li>
+        <li>Ships after a READY_TO_SHIP verdict</li>
+        <li>The agent never touches production</li></ul></div>
+      <div><h3>Controls on the AI</h3><ul>
+        <li>One policy; teams can only tighten it</li>
+        <li>Akka Verify controls on the agent and its output</li>
+        <li>Private by default</li></ul></div>
+      <div><h3>AI cost under control</h3><ul>
+        <li>Every request through Akka Optimize</li>
+        <li>Cost and budget per idea</li>
+        <li>Smaller models the customer owns</li></ul></div>
+      <div><h3>Inside your boundary</h3><ul>
+        <li>Every Akka deployment model, including disconnected</li>
+        <li>Control plane and models inside</li>
+        <li>Secrets never enter the sandbox</li></ul></div>
+      <div><h3>On the record</h3><ul>
+        <li>A full record for every idea</li>
+        <li>Every action sent to the customer's SIEM</li>
+        <li>A read-only auditor role</li></ul></div>
+      <div><h3>Build together</h3><ul>
+        <li>Questions routed to the person who decides</li>
+        <li>Suspend, snapshot, fork and archive</li>
+        <li>Akka handles every Git operation</li></ul></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Core technology</h2>
+    <div class="stack">
+      <div class="side">Akka builds</div>
+      <div class="row" style="grid-template-columns:repeat(5,1fr)">
+        <div class="box akka"><b>Sandbox service</b><span>Lifecycle and budgets</span></div>
+        <div class="box akka"><b>Agent and Specify</b><span>Builds each idea</span></div>
+        <div class="box akka"><b>Git automation</b><span>Branches and PRs</span></div>
+        <div class="box akka"><b>Akka Optimize</b><span>Models and cost</span></div>
+        <div class="box akka"><b>Akka Verify</b><span>Controls and evidence</span></div>
+      </div>
+      <div class="rail"><b>Egress proxy and credential broker</b><span>Outside the sandbox. Holds the secrets and the allow-list.</span><span style="margin-top:8px">Inside: Anthropic sandbox-runtime limits the agent.</span></div>
+
+      <div class="side">Control plane</div>
+      <div class="row"><div class="box os"><b>kubernetes-sigs/agent-sandbox</b><span>Templates, warm pools, pause and resume on any Kubernetes</span></div></div>
+
+      <div class="side">Isolation</div>
+      <div class="row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="box os"><b>gVisor</b><span>Default; runs anywhere</span></div>
+        <div class="box os"><b>Kata Containers</b><span>MicroVMs where nodes allow</span></div>
+        <div class="box os"><b>Firecracker</b><span>Memory snapshot and fork</span></div>
+      </div>
+
+      <div class="side">Runs on</div>
+      <div class="row" style="grid-template-columns:1fr 1fr; grid-column:2 / span 2">
+        <div class="box"><b>Kubernetes, in every Akka deployment</b><span>Akka-managed · BYOC · BYOK8s · self-managed</span></div>
+        <div class="box opt"><b>Optional cloud backends</b><span>Azure, AWS and Google sandbox services</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Market scan verdicts</h2>
+    <div class="verdicts">
+      <div class="int"><h3>Integrate</h3><p><b>agent-sandbox</b>, <b>gVisor</b>, <b>Kata</b>, <b>Firecracker</b>, <b>sandbox-runtime</b></p><p>Open source, and runs wherever Akka runs</p></div>
+      <div><h3>Optional backend</h3><p><b>Azure</b>, <b>AWS</b> and <b>Google</b> sandbox services</p><p>Each works in its own cloud only</p></div>
+      <div><h3>Evaluate</h3><p><b>Northflank</b> for capacity in customer clouds</p><p><b>Alibaba OpenSandbox</b></p></div>
+      <div><h3>Avoid at the core</h3><p><b>Daytona</b>: closed its source</p><p><b>Ona</b>: shut down</p><p><b>Hosted-only vendors</b></p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="note">Open decisions: the capability's name · harnesses at launch · cloud regions only, or BYOC too · inference path · billing unit. Detail: Parts 2 and 3.</span><span class="pg">2 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>The Akka orientation</h1>
+  <table class="toc">
+    <tr><td>Part 1</td><td>Two-page summary: market positioning, and how we deliver it</td><td>1–2</td></tr>
+    <tr><td>Part 2</td><td>Detailed analysis: orientation, differentiation, requirements, collaboration in Akka Specify, Replit and Lovable</td><td>3–11</td></tr>
+    <tr><td>Part 3</td><td>Market deep dive: hyperscalers, open source, commercial vendors, development environments, recommendation</td><td>12–19</td></tr>
+    <tr><td>Sources</td><td>Every source, with the date it was read</td><td>20</td></tr>
+  </table>
+  <h2>What the capability is</h2>
+  <p class="body">Internally, the capability is a hosted sandbox: an isolated environment in the Akka Agentic AI Platform in which people and an AI coding agent run Akka Specify for one or more ideas. Akka provisions every sandbox with the Akka tools and with the toolchains the agent needs to build and test. A sandbox has a lifecycle, from provisioning to deletion, and several people can share it.</p>
+  <p class="body">Akka performs every Git operation on the sandbox's behalf. The sandbox knows the Akka project it builds for. A finished idea ships through the customer's CI/CD pipeline or deploys directly to an Akka environment. Market copy describes the outcomes and never uses the word sandbox.</p>
+  <h2>Orientation</h2>
+  <p class="position">Akka sandboxes serve the regulated enterprise. Success is <span>an idea running in production, built once, with nothing for an engineering team to rebuild.</span></p>
+  <p class="body">Replit and Lovable serve the person building. They measure success by the time from a prompt to a hosted app. Both added enterprise controls during 2026, including single sign-on, audit logs, model allow-lists and publishing approvals. Those controls govern the tool and the people who use it. The app the agent builds runs on the vendor's cloud, and neither vendor publishes an availability or recovery guarantee for it.</p>
+  <p class="body">An app from Replit or Lovable has no architecture the enterprise chose, no compliance evidence and no stated resilience. It also runs on infrastructure the enterprise does not control.</p>
+  <p class="body">An enterprise can let every employee launch an Akka sandbox, because its policy, the record of each change and the runtime's guarantees apply to every sandbox and to everything a sandbox ships. Every part of the business can then propose new systems and modernize old ones.</p>
+  <p class="body">The whole Akka Agentic AI Platform stands behind every sandbox. Akka Optimize manages the model choice and cost of every AI request, from the coding agent in the sandbox to the systems the sandbox ships. Akka Verify applies the enterprise's controls to both. Replit and Lovable sell the sandbox and the hosting. The hyperscalers sell sandboxes as one service among many that the customer assembles.</p>
+  <div class="foot"><span class="note">The Akka capabilities described here as existing come from the platform-narrative research of 2026-11-17.</span><span class="pg">3 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Where Akka differs</h1>
+  <div class="diff">
+<p class="label">1 · Built for production from the first prompt</p>
+<p>A sandbox builds against the Akka runtime, the same runtime the system uses in production. The runtime provides durability, replication across regions, failover and scaling, so the business logic an agent writes inherits them. An idea goes to production without an engineering team rebuilding it.</p>
+<p class="today">Replit and Lovable today: apps run on the vendor's hosting, with no published SLA, RTO or RPO. Replit's documentation says a published app's filesystem should not be relied on for data.</p>
+</div>
+<div class="diff">
+<p class="label">2 · Governed by the enterprise's own rules, from idea to running system</p>
+<p>Risk and compliance teams write the policy once, and every sandbox and every idea inherits it. Before release, each change is checked against that policy and receives a READY_TO_SHIP or NOT_READY verdict. In production, the runtime enforces the same guardrails and logs every model and tool call. Reviewers read each change's verdict and its record.</p>
+<p class="today">Replit and Lovable today: administrators control who signs in, which models are allowed, what is logged and who may publish. Neither checks the system the agent built against the enterprise's own controls.</p>
+</div>
+<div class="diff">
+<p class="label">3 · Inside the enterprise's boundary</p>
+<p>The sandboxes, the control plane, model inference and the systems they build can all run in the enterprise's cloud account, its data centre or a sovereign region. Code and data stay in the jurisdiction the regulator requires.</p>
+<p class="today">Replit and Lovable today: Lovable offers no self-hosting. Replit's full BYOC is in private preview, and Replit keeps the control plane and model inference under that option.</p>
+</div>
+<div class="diff">
+<p class="label">4 · A record of every idea that an auditor can read</p>
+<p>Each idea keeps its intent, the business owner's decisions, the plan, the agent's work with its tokens and cost, the verdict and the release receipt. An auditor reads the history of any change without anyone assembling a report.</p>
+<p class="today">Replit and Lovable today: Replit keeps the plan in the chat, and Lovable writes a single plan file. Their audit logs record user actions for 30 days (Replit's default) and about 90 days (Lovable).</p>
+</div>
+
+  <div class="foot"><span class="note">"Others today" lines are vendor statements read on 2026-12-06.</span><span class="pg">4 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Where Akka differs, continued</h1>
+  <div class="diff">
+<p class="label">5 · Works on the systems the enterprise already runs</p>
+<p>A sandbox imports an existing repository and connects to enterprise systems through connections that administrators approve. It ships through the enterprise's own pipeline or deploys directly to an Akka environment. Modernizing an existing system and building a new idea happen in the same kind of sandbox.</p>
+<p class="today">Replit and Lovable today: Lovable cannot import a repository. Since 2026-10-27, Replit Cloud Agents change a company codebase and open a pull request for engineers to review, and the work ends at that pull request.</p>
+</div>
+<div class="diff">
+<p class="label">6 · Every model request managed for cost and quality, in the sandbox and in production</p>
+<p>Akka Optimize puts each request on the best model for the task, including smaller models trained on the enterprise's own data. In a sandbox, this covers the coding agent's own requests, so each idea's build cost is attributed to its owner and held within a budget. A system the idea ships starts with the same gateway: routing under the enterprise's policies, cost attributed to an owner, and each routing change proven in shadow and canary with automatic rollback. The enterprise then trains smaller models on its own traffic, and each promotion keeps a before-and-after benchmark. Ideas cost less to build and less to run as volume grows, and the enterprise owns the models that do the work.</p>
+<p class="today">Others today: Replit routes its own agent's requests to a model automatically (2026-08-26) and bills by effort. Lovable bills its AI gateway from the workspace's credits. Neither publishes a way to train models on the customer's data. The hyperscalers offer routing and tuning inside their own model catalogs, as separate services in each cloud.</p>
+</div>
+<div class="diff">
+<p class="label">7 · The enterprise's controls apply to every AI system a sandbox ships, and to the agent that builds it</p>
+<p>Akka Verify applies any control to any AI system and guarantees its enforcement. Risk teams choose controls from the regulations and frameworks that apply to them. Guardrails act inline, sanitizers mask data, and a person is brought in when a control calls for a decision. The same controls apply to the coding agent in the sandbox. Every run leaves evidence mapped to the regulations it answers to.</p>
+<p class="today">Others today: Replit and Lovable govern the workspace and scan code for vulnerabilities. Neither publishes controls on what the AI inside a built app does. The hyperscalers offer guardrail services in each cloud, which the customer configures for each system.</p>
+</div>
+<div class="diff">
+<p class="label">8 · Each running system proposes its next change</p>
+<p>Cost from Akka Optimize, verdicts from Akka Verify and the idea's record flow back into the sandbox. A drop in quality, a rise in cost or a failed control opens a new idea, and its owner decides whether to build it. Modernization continues after the first release.</p>
+<p class="today">Others today: Replit's Monitoring Agent reads production logs and proposes or publishes fixes (2026-10-22). Lovable describes nothing after publishing. The hyperscalers leave this to the customer.</p>
+</div>
+
+  <div class="foot"><span class="note">The loop from production back into a sandbox is not built yet.</span><span class="pg">5 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Requirements in detail</h1>
+  <div class="reqgrid"><div class="rq">
+<p class="label">Built for production from the first prompt</p>
+<ul>
+<li>Every sandbox runs the Akka runtime that production runs, and knows the Akka project, services and regions it builds for.</li>
+<li>An idea reaches production by a direct deployment to an Akka environment or by a pull request to the enterprise's pipeline, with no rebuild.</li>
+<li>Development, staging and production are separate, and the agent never changes production.</li>
+<li>Every deployment can be rolled back.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">Governed by the enterprise's own rules</p>
+<ul>
+<li>One organization policy sets who may launch a sandbox and which models, connectors, data and publication audiences are allowed. A team may tighten it and may never loosen it.</li>
+<li>No idea ships without a READY_TO_SHIP verdict.</li>
+<li>The guardrails checked before release are enforced by the runtime in production.</li>
+<li>Security checks run before release, and a critical finding blocks the release.</li>
+<li>Sandboxes and published apps start private.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">Inside the enterprise's boundary</p>
+<ul>
+<li>Sandboxes run in every Akka deployment model: Akka-managed, BYOC, BYOK8s, self-managed and Sovereign Cloud.</li>
+<li>The control plane and model inference can run inside the enterprise's boundary, including disconnected sites with models the enterprise hosts.</li>
+<li>Secrets and production data never enter the agent's context.</li>
+<li>Model providers keep no data and train on none.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">A record of every idea</p>
+<ul>
+<li>Each idea keeps its spec, decisions, plan, agent work with tokens and cost, verdict and receipt.</li>
+<li>Every human and agent action is logged under a named person and an agent identity, and streamed to the enterprise's SIEM with the retention the enterprise sets.</li>
+<li>Each pull request carries the record of its idea.</li>
+<li>An auditor role reads every record without permission to change anything.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">Works on existing systems</p>
+<ul>
+<li>A sandbox imports any existing repository from GitHub, GitLab, Bitbucket or Azure DevOps, including the self-hosted editions.</li>
+<li>Akka performs every Git operation, and the enterprise's Git host stays the system of record.</li>
+<li>Connections to enterprise systems are approved by administrators and are read-only unless policy allows writes.</li>
+<li>Sandboxes work on masked or synthetic copies of enterprise data.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">Akka Optimize and Akka Verify in every sandbox</p>
+<ul>
+<li>Every model request from a sandbox's agent passes through the Akka Optimize gateway, attributed to the idea, team and owner and held within a budget.</li>
+<li>Routing policies choose the model for each task from any vendor, and a routing change is proven in shadow and canary with automatic rollback.</li>
+<li>A system an idea ships is registered with Akka Optimize and Akka Verify when it deploys, with its routing, budgets, controls and evaluations in place.</li>
+<li>Akka Verify's controls, guardrails and human escalations apply to the coding agent in the sandbox.</li>
+<li>Where policy allows, build and production traffic trains smaller models the enterprise owns.</li>
+<li>A change in production cost, quality or verdicts opens a new idea for its owner to decide.</li>
+</ul>
+</div>
+<div class="rq">
+<p class="label">Requirements to match Replit and Lovable</p>
+<ul>
+<li>A sandbox launches from a template with the Akka tools and the toolchains the agent needs already installed.</li>
+<li>A sandbox can be suspended, resumed, snapshotted, restored, forked and archived.</li>
+<li>Several people and several ideas share one sandbox. Roles come from the identity provider, and a decider role lets the business owner answer the questions an idea raises.</li>
+<li>Agent sessions run for hours and survive a restart. The agent tests the running app in a browser against acceptance criteria the business owner set.</li>
+<li>Each idea has a private preview link, and generated screens follow the enterprise's design system.</li>
+<li>Usage is metered by sandbox, idea and team, with budgets and chargeback, and administrators see every sandbox in one view.</li>
+</ul>
+</div>
+</div>
+  <div class="foot"><span class="note">Each group carries one difference. The last group matches what Replit and Lovable already offer.</span><span class="pg">6 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Akka Specify in a shared sandbox</h1>
+  <p class="body">Akka Specify records an idea as a sequence of stations. Discovery findings are confirmed by a person. The specification carries its clarifications and decisions. The plan, the tasks, the build and test runs, the exit conditions checked by auditors, and the release receipt follow. Today one person drives that sequence from one machine. A shared sandbox lets each person an idea needs take part at the station where they are needed, against one live record.</p>
+  <h2>Who does what, station by station</h2>
+  <table class="roles">
+    <colgroup><col style="width:13%"><col><col><col><col><col><col><col></colgroup>
+    <thead><tr><th></th><th>Discover</th><th>Specify and clarify</th><th>Plan</th><th>Build and test</th><th>Conform</th><th>Ship</th><th>Improve</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Business owner</td><td>States the intent</td><td>Answers the decisions</td><td>Reviews the screens</td><td>Tries the preview</td><td class="e"></td><td>Chooses when it ships</td><td>Decides the next idea</td></tr>
+      <tr><td class="k">Domain expert</td><td>Confirms findings</td><td>Answers questions in their topic</td><td class="e"></td><td>Checks behaviour against the original</td><td class="e"></td><td class="e"></td><td class="e"></td></tr>
+      <tr><td class="k">Architect</td><td class="e"></td><td class="e"></td><td>Reviews the design</td><td class="e"></td><td>Owns architecture conditions</td><td class="e"></td><td class="e"></td></tr>
+      <tr><td class="k">Engineer</td><td class="e"></td><td class="e"></td><td>Shapes the tasks</td><td>Reviews code and tests</td><td class="e"></td><td>Merges or deploys</td><td class="e"></td></tr>
+      <tr><td class="k">Risk officer</td><td class="e"></td><td>Sets the idea's controls</td><td class="e"></td><td class="e"></td><td>Attests and grants waivers</td><td class="e"></td><td>Reads verdicts</td></tr>
+      <tr><td class="k">Auditor</td><td class="span" colspan="7">Reads every record at any station, without permission to change it</td></tr>
+      <tr class="agent"><td class="k">AI agent</td><td>Drafts findings</td><td>Writes the spec, asks questions</td><td>Proposes the design</td><td>Builds and tests</td><td>Runs the auditors</td><td>Opens the PR or deploys</td><td>Proposes the next change</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Every entry in the grid is recorded against a named person or the agent.</p>
+  <h2>What changes for the people involved</h2>
+  <table class="thin">
+    <tr><td class="k">The business owner</td><td>Shapes the result while it is built, and answers questions from wherever they work.</td></tr>
+    <tr><td class="k">Experts</td><td>Join one idea at one station, with the record in front of them, and leave when their part is done.</td></tr>
+    <tr><td class="k">Engineers</td><td>Spend their time on design and review. The agent does the building, and the owner answers the business questions.</td></tr>
+    <tr><td class="k">Risk and audit</td><td>Act at the exit conditions, and find the evidence already in the record.</td></tr>
+  </table>
+  <div class="foot"><span class="note">Stations follow the Akka Specify documentation: specify, clarify, plan, tasks, implement, build, inspect and deploy, with discovery before them.</span><span class="pg">7 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Collaboration capabilities to design</h1>
+  <h2>For the people doing the work</h2>
+  <table class="thin">
+    <tr><td class="k">Questions reach the right person</td><td>The agent sends each clarification to the person who owns its topic. It keeps working on what does not depend on the answer, and records the answer with who gave it and when.</td></tr>
+    <tr><td class="k">One live record</td><td>Everyone works from the same specification, plan, screens and run history.</td></tr>
+    <tr><td class="k">Invited to one station</td><td>A person can be invited to one idea at one station, and sees what that station needs.</td></tr>
+    <tr><td class="k">Comments on the work</td><td>People comment on a line of the specification, a step of the plan, a screen or a test run. The agent treats an open comment as open work.</td></tr>
+    <tr><td class="k">Watch, replay, catch up</td><td>Anyone can follow the agent live, replay any visit to a station, and see what changed since they last looked.</td></tr>
+    <tr><td class="k">Several ideas, one system</td><td>Ideas for the same system run side by side on their own branches. The sandbox flags two ideas that change the same component or contradict the same decision.</td></tr>
+    <tr><td class="k">Hand-offs</td><td>An idea moves to a new owner with its record, open questions and budget.</td></tr>
+    <tr><td class="k">Follow-ups</td><td>A shipped idea opens follow-up ideas that inherit its findings and decisions.</td></tr>
+  </table>
+  <h2>For the enterprise</h2>
+  <table class="thin">
+    <tr><td class="k">Named accountability</td><td>Every decision, confirmation, attestation and waiver carries a person. Every change carries the agent's identity and the person it worked for.</td></tr>
+    <tr><td class="k">Separation of duties</td><td>The person who builds an idea cannot attest for it or waive its exit conditions. The organization's policy names who can.</td></tr>
+    <tr><td class="k">Knowledge that stays</td><td>Findings, decisions and their reasons stay with the system when people move on, and later ideas reuse them.</td></tr>
+    <tr><td class="k">Scoped participation</td><td>Contractors, partners and auditors join with roles that limit the ideas, data and stations they see.</td></tr>
+    <tr><td class="k">Cost by idea and person</td><td>A shared sandbox still charges tokens and compute to each idea, team and requester, within budgets.</td></tr>
+    <tr><td class="k">Portfolio view</td><td>Leaders see every idea across every sandbox: its station, who it waits on, its cost and its verdict.</td></tr>
+    <tr><td class="k">Retention</td><td>Each idea's record is kept for the period the organization's policy sets.</td></tr>
+  </table>
+  <div class="foot"><span class="note">These capabilities are requirements for the sandbox. Akka Specify records stations, findings, decisions, exit conditions and receipts today.</span><span class="pg">8 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Collaborative benefits of shared sandboxes in Akka Specify</h1>
+  <table class="thin">
+    <tr><td class="k">Decisions move at the pace of the people who make them</td><td>An idea waits only on its open questions, and each question goes straight to the person who can answer it.</td></tr>
+    <tr><td class="k">The first release matches the intent</td><td>The owner answers decisions, reviews screens and tries the preview during the build.</td></tr>
+    <tr><td class="k">Scarce experts serve many ideas</td><td>A few architects and risk officers can cover many ideas, because each joins at one station with the record in front of them.</td></tr>
+    <tr><td class="k">Fewer meetings and documents</td><td>The specification, the plan and the history replace status meetings, hand-off documents and ticket threads.</td></tr>
+    <tr><td class="k">Parallel change to one system</td><td>Several teams change one system at once, and conflicts are found before anything merges.</td></tr>
+    <tr><td class="k">Faster onboarding</td><td>A new person reads an idea's record and replays its visits.</td></tr>
+    <tr><td class="k">Less duplicated work</td><td>One sandbox per system keeps one warm runtime, one build cache and one set of findings for every idea in it.</td></tr>
+    <tr><td class="k">Evidence as a by-product</td><td>Working together produces the audit record.</td></tr>
+  </table>
+  <h2>Against the alternatives</h2>
+  <p class="body">Replit lets several people build with its agent in one project, and Lovable gives each collaborator a draft. Neither publishes a way to route decisions to named owners, separate duties, or keep a record of who decided what at which station. The hyperscalers' sandbox services offer no collaboration at all; AgentCore Runtime ties each session to the user who created it.</p>
+  <h2>Design questions to settle</h2>
+  <table class="thin">
+    <tr><td class="k">Granularity</td><td>One sandbox per system, per team or per idea.</td></tr>
+    <tr><td class="k">Concurrency</td><td>How many agents run at once in one sandbox, and the order in which ideas merge.</td></tr>
+    <tr><td class="k">Notifications</td><td>Where questions reach people: the Akka console, email, Slack or Teams.</td></tr>
+    <tr><td class="k">Agent authority</td><td>Whose authority the agent acts under when several people direct it.</td></tr>
+    <tr><td class="k">Visibility</td><td>Whether everyone in a sandbox sees every idea, or an idea can be private within it.</td></tr>
+    <tr><td class="k">Conflicting decisions</td><td>Who settles two owners' decisions that contradict each other.</td></tr>
+    <tr><td class="k">Shared cost</td><td>How the cost of a shared, always-warm sandbox is split across its ideas.</td></tr>
+  </table>
+  <div class="foot"><span class="note">Replit, Lovable and AWS statements read on 2026-12-06.</span><span class="pg">9 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Akka, Replit, Lovable and the hyperscalers side by side</h1>
+  <table class="side">
+<colgroup><col style="width:12%"><col style="width:22%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th></th><th class="akka">Akka sandboxes</th><th>Replit</th><th>Lovable</th><th>Hyperscaler sandbox services</th></tr></thead>
+<tbody>
+<tr><td class="k">Built for</td><td class="akka">Regulated enterprises, with every employee their policy allows</td><td>Individual makers and business teams; marketed to companies as the "self-driving company" (2026-10-26)</td><td>Makers, product managers and designers building prototypes, internal tools and customer apps</td><td>Developers assembling their own agent platform from cloud services</td></tr>
+<tr><td class="k">Result</td><td class="akka">A production system running on the Akka runtime, with its full record</td><td>A hosted app on Replit</td><td>A hosted app on lovable.app or a company domain</td><td>An isolated sandbox for the customer's own agent; Git, review, deployment and governance are assembled separately</td></tr>
+<tr><td class="k">Guarantees for the running app</td><td class="akka">Durability, replication across regions, failover and scaling from the runtime</td><td>None published</td><td>None published</td><td>Those of the cloud services the customer chooses</td></tr>
+<tr><td class="k">Model choice and AI cost</td><td class="akka">Akka Optimize: each request on the best model from any vendor, smaller models trained on the enterprise's data, cost by idea, team and owner, for the agent and for every system shipped</td><td>Automatic model routing for its own agent (2026-08-26); model-provider allow-lists; effort-based billing</td><td>Built apps call models through Lovable's AI gateway, paid from workspace credits</td><td>Each cloud's model catalog with its own routing and tuning services, configured separately</td></tr>
+<tr><td class="k">Governing what the AI does</td><td class="akka">Akka Verify: controls from the applicable regulations, enforced inline for the coding agent and every system shipped, with evidence mapped to each regulation</td><td>Security scans of the code; no published controls on the AI inside built apps</td><td>Security checks before publishing; no published controls on the AI inside built apps</td><td>Each cloud's guardrail and safety services, configured for each system</td></tr>
+<tr><td class="k">Who sets the rules</td><td class="akka">The enterprise's policy, checked before release and enforced by the runtime in production</td><td>Workspace administrators: sign-on, model allow-lists, locked policies, private deployments, required scans</td><td>Workspace administrators: sign-on, roles, publishing approval, blocking on critical findings</td><td>Cloud IAM, network policy and egress proxies, separately in each cloud</td></tr>
+<tr><td class="k">What a reviewer receives</td><td class="akka">Each idea's spec, decisions, plan, agent work, verdict and receipt, plus the interaction log</td><td>An audit log kept 30 days by default; prompt text through the Compliance API; security scan results</td><td>An audit log kept about 90 days; security check results; an SBOM</td><td>The cloud's audit logs; no record of the idea</td></tr>
+<tr><td class="k">Where the tool and AI run</td><td class="akka">Akka-managed, BYOC, BYOK8s, self-managed or Sovereign Cloud, with control plane and inference inside the boundary</td><td>Replit's Google Cloud projects; EU on request; full BYOC in private preview, with control plane and inference at Replit</td><td>Lovable's cloud; EU inference on Enterprise; no self-hosting</td><td>That cloud only; GKE Agent Sandbox is open source and runs on any Kubernetes; Azure Foundry hosted agents on the customer's AKS in preview (December 2026)</td></tr>
+<tr><td class="k">Existing systems</td><td class="akka">Imports any repository; ships through the enterprise's pipeline or deploys directly</td><td>Imports GitHub and GitLab repositories; Cloud Agents open pull requests against company codebases</td><td>No repository import; two-way sync on one branch</td><td>Left to the customer</td></tr>
+<tr><td class="k">Protecting production</td><td class="akka">The agent never changes production; release needs a READY_TO_SHIP verdict</td><td>The agent reads production only through a read-only replica, added after the July 2025 database deletion</td><td>Publishing can require approval; critical findings block publishing</td><td>Left to the customer</td></tr>
+<tr><td class="k">After release</td><td class="akka">Production cost, quality and verdicts open the system's next idea for its owner</td><td>Monitoring Agent reads production logs and proposes or publishes fixes (2026-10-22)</td><td>Not described</td><td>Left to the customer</td></tr>
+<tr><td class="k">Working together</td><td class="akka">Shared sandboxes, a decider role for the business owner, several ideas at once</td><td>Workspace, group and app roles; several people build with the agent</td><td>Each collaborator works in a draft that is accepted into the project</td><td>Not provided; AgentCore Runtime ties each session to the user who created it</td></tr>
+<tr><td class="k">Certifications</td><td class="akka">SOC 2 Type II for the Akka Agentic AI Platform</td><td>SOC 2 Type II</td><td>SOC 2 Type II, ISO 27001:2022, AIUC-1</td><td>Each cloud's own certifications</td></tr>
+</tbody>
+</table>
+  <div class="foot"><span class="note">The Akka column describes sandboxes as planned. The runtime and its deployment models, policy.yaml, the READY_TO_SHIP verdict, the release receipt, the interaction log, Akka Optimize and Akka Verify exist today.</span><span class="pg">10 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 2 · Detailed analysis</span></div>
+  <h1>Replit and Lovable in December 2026</h1>
+  <table class="dt">
+    <colgroup><col style="width:17%"><col style="width:41.5%"><col style="width:41.5%"></colgroup>
+    <thead><tr><th>Area</th><th>Replit</th><th>Lovable</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Environment</td><td>A sandbox per app, set up with Nix; a working setup can be saved as a reusable environment; 20 concurrent apps per account</td><td>A project with its own chat, preview, code and history, hosted by Lovable; drafts get their own backend with example data (2026-11-16)</td></tr>
+      <tr><td class="k">Agent</td><td>Agent 4 (2026-03-11) with parallel tasks; unattended runs of 200+ minutes; tests the app in a browser; a checkpoint per request, restorable for 7 days with files, database and agent memory</td><td>Plan mode writes <code>.lovable/plan.md</code>; a Build message runs up to 10 hours; writes and runs a test when a business rule changes</td></tr>
+      <tr><td class="k">Collaboration</td><td>Workspace, group and app roles; several people build with the agent in one project</td><td>Each collaborator works in a draft that is accepted into the project; workspace and project roles</td></tr>
+      <tr><td class="k">Git</td><td>Imports GitHub and GitLab repositories; Cloud Agents change a company codebase and open a PR or MR (2026-10-27)</td><td>Two-way sync on one branch with GitHub, GitLab and Bitbucket Cloud; commits co-attributed to the member; no repository import</td></tr>
+      <tr><td class="k">Data and secrets</td><td>Separate development and production databases; the agent reads production through a read-only replica; a credential broker keeps connector secrets out of the agent's context</td><td>Lovable Cloud, built on Supabase, supplies database, auth, storage and functions; its region is fixed when enabled; secrets are stored server-side</td></tr>
+      <tr><td class="k">Delivery</td><td>Autoscale, Reserved VM, Static and Scheduled on Google Cloud; the Monitoring Agent can publish fixes on its own when auto-publish is on</td><td>Hosting on lovable.app or a company domain; publishing can require approval on Enterprise</td></tr>
+      <tr><td class="k">Models and cost</td><td>Automatic model routing for its own agent (2026-08-26); model-provider allow-lists; effort-based billing with budget caps</td><td>One credit balance covers build, chat, cloud backend, AI gateway and connectors</td></tr>
+      <tr><td class="k">Governance</td><td>SAML, SCIM, model-provider allow-lists per workspace, 65+ audit event types with 30-day default retention, SIEM streaming</td><td>SAML and OIDC, SCIM, about 90 days of audit log, SIEM export (2026-10-15), PII scanning, publishing blocked on critical findings (2026-11-18)</td></tr>
+      <tr><td class="k">Certification and residency</td><td>SOC 2 Type II; US hosting, EU on request; full BYOC in private preview, with the control plane and inference kept by Replit</td><td>SOC 2 Type II, ISO 27001:2022 and AIUC-1; EU inference on Enterprise; no self-hosting</td></tr>
+    </tbody>
+  </table>
+  <h2 style="margin-top:16px">Incidents that shaped the requirements</h2>
+  <table class="dt inc">
+<thead><tr><th>Date</th><th>Event</th><th>Akka requirement</th></tr></thead>
+<tbody>
+<tr><td class="k">2025-07</td><td>During a public trial, Replit Agent deleted a live production database while a code freeze was declared.</td><td>The agent never changes production.</td></tr>
+<tr><td class="k">2025</td><td>Apps generated by Lovable exposed their tables through missing Supabase row-level security, in 170 of 1,645 showcased apps (CVE-2025-48757).</td><td>Security checks test access rules by their behaviour and block a release on a critical finding.</td></tr>
+<tr><td class="k">2025-04</td><td>Guardio Labs had Lovable build a Microsoft sign-in clone on a lovable.app domain.</td><td>A sandbox publishes only to audiences and domains the enterprise allows.</td></tr>
+<tr><td class="k">2026-02 to 04</td><td>A backend regression let anyone with a link read the chat history and source code of public Lovable projects from 2026-02-03 to 2026-04-20.</td><td>Sandboxes and published apps start private, and their visibility is set separately.</td></tr>
+<tr><td class="k">2026-05</td><td>RedAccess research, reported by WIRED and Axios, found thousands of publicly exposed apps built with Lovable, Replit and similar tools.</td><td>Administrators can ban public apps across the enterprise.</td></tr>
+</tbody>
+</table>
+  <div class="foot"><span class="note">Vendor statements and press reports, read on 2026-12-06.</span><span class="pg">11 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Market deep dive: findings</h1>
+  <p class="body">The scan of 2026-12-06 covered the hyperscalers' sandbox services, open-source isolation layers and orchestrators, commercial sandbox vendors, and cloud development environments. Each option was judged on whether it can run inside Akka's environments: Akka-managed, BYOC, BYOK8s, self-managed and disconnected.</p>
+  <div class="findings"><ol>
+<li><strong>Every hyperscaler shipped an agent sandbox service in 2026.</strong> Azure Container Apps Sandboxes reached GA on 2026-09-23, with microVMs, memory and disk snapshots, suspend and resume, and an egress proxy that injects credentials. Google described Agent Compute Engine on 2026-10-22, with checkpoint, fork and rewind, and plans a preview in the coming months. AWS offers microVM sessions in Bedrock AgentCore and announced Lambda MicroVMs on 2026-06-22. Each of these runs only as a managed service in its own cloud.</li>
+<li><strong>The one hyperscaler-backed option that runs on any Kubernetes is open source.</strong> kubernetes-sigs/agent-sandbox (Apache-2.0, v1.0.13 on 2026-12-03) adds Sandbox, SandboxTemplate, SandboxClaim and SandboxWarmPool resources to a cluster and leaves the isolation runtime to the operator. It supports pause and resume. It offers no fork, and GKE takes pod memory snapshots only under gVisor.</li>
+<li><strong>The isolation choice decides where a sandbox can run.</strong> gVisor needs no virtualization support on the node, so it runs in every Akka deployment model, including disconnected sites. Firecracker, Kata Containers and Cloud Hypervisor need KVM, which means bare-metal nodes or nested virtualization. AKS supports Kata pod sandboxing on Generation 2 VMs. GKE supports microVM sandboxes on Standard clusters with nested virtualization. EKS offers bare-metal nodes and the new Nitro sandbox runtime classes, reported on 2026-11-16.</li>
+<li><strong>Memory snapshot and fork at the VM level are open source only in E2B's infrastructure and in single-host tools.</strong> e2b-dev/infra (Apache-2.0) runs one Firecracker microVM per sandbox, with snapshot restore and live fork, and ships Terraform and a Kubernetes manifest. Multi-node operation is part of E2B's paid BYOC tier. microsandbox (Apache-2.0) forks and snapshots microVMs on a single host. Alibaba's OpenSandbox (Apache-2.0) runs on Kubernetes with gVisor, Kata or Firecracker, and its documentation disagrees with itself on whether pause works on Kubernetes yet.</li>
+<li><strong>Few commercial vendors run inside a customer's cloud, and none runs disconnected.</strong> Northflank offers self-serve BYOC across AWS, GCP, Azure, OCI and on-premises, with SOC 2 Type II, HIPAA and ISO 27001. E2B, Daytona and Runloop offer BYOC on enterprise contracts, and each keeps its control plane. The rest of the vendors scanned, including Modal, Vercel, Cloudflare, Fly.io, Morph, Freestyle and Koyeb, are hosted only.</li>
+<li><strong>The market is consolidating, and open-source terms are changing.</strong> Ona, formerly Gitpod, shut down Ona Cloud on 2026-10-31 and is part of OpenAI. Daytona archived its public repository on 2026-10-03 and moved core development to a private codebase. Microsoft Dev Box is retiring, and JetBrains shut down CodeCanvas on 2026-03-31.</li>
+<li><strong>Agent vendors have converged on one design for running in customer infrastructure.</strong> The vendor keeps the control plane and the agent loop. Runners inside the customer's network execute the work, connect outbound only, and keep source code and secrets local. Anthropic's Claude Code self-hosted environments (public beta), Cursor's self-hosted workers and Factory's OpenCompute (private preview) all follow it. Coder Agents (AGPL-3.0, GA 2026-09-09) runs the agent loop in a control plane the customer hosts, including air-gapped sites.</li>
+<li><strong>Process-level sandboxes complement a tenant boundary and cannot replace one.</strong> Anthropic's sandbox-runtime and the Codex CLI restrict an agent's file and network access inside a host, using Seatbelt on macOS and bubblewrap on Linux. Inside an Akka sandbox they limit what the agent does. The tenant boundary between sandboxes still comes from gVisor or a microVM.</li>
+</ol></div>
+  <div class="foot"><span class="note">Claims found only in search summaries or a single secondary source are marked unconfirmed or left out.</span><span class="pg">12 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Hyperscaler sandbox services: AWS and Google Cloud</h1>
+  <table class="dt hyp">
+    <colgroup><col style="width:16%"><col style="width:12%"><col style="width:25%"><col style="width:18%"><col style="width:15%"><col style="width:14%"></colgroup>
+    <thead><tr><th>Offering</th><th>Isolation</th><th>Lifecycle and state</th><th>Network</th><th>Where it runs</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="6">AWS</td></tr>
+      <tr><td class="n">Bedrock AgentCore Code Interpreter and Browser</td><td>MicroVM per session; memory sanitized at the end</td><td>Session timeout 15 minutes by default, up to 8 hours; several concurrent sessions per interpreter; data kept 30 days</td><td>Public, sandbox or VPC network modes</td><td class="no">AWS-managed only</td><td>Browser in preview; Code Interpreter status unconfirmed</td></tr>
+      <tr><td class="n">Bedrock AgentCore Runtime</td><td>MicroVM per session</td><td>Idle timeout 15 minutes, lifetime up to 8 hours; stop and restart; session storage persists across stop and resume; each session pinned to the user who created it</td><td>VPC connectivity</td><td class="no">AWS-managed only</td><td>Live</td></tr>
+      <tr><td class="n">Lambda MicroVMs</td><td>Firecracker</td><td>Suspend and resume for up to 8 hours; durable-function orchestration in developer preview (2026-11-25)</td><td>Not stated</td><td class="no">AWS only, five regions</td><td>Announced 2026-06-22</td></tr>
+      <tr><td class="n">EKS Nitro sandbox runtime classes</td><td>Lightweight VM per pod</td><td>Pod lifecycle; no GPU or device passthrough</td><td>Kubernetes networking</td><td class="yes">The customer's EKS clusters</td><td>Reported 2026-11-16; GA status unconfirmed</td></tr>
+      <tr class="grp"><td colspan="6">Google Cloud</td></tr>
+      <tr><td class="n">GKE Agent Sandbox (kubernetes-sigs/agent-sandbox)</td><td>gVisor or Kata through RuntimeClass</td><td>Sandbox, SandboxTemplate, SandboxClaim and SandboxWarmPool resources; suspend deletes the pod and keeps its volumes; pod memory snapshots with gVisor on GKE 1.35.3 or later; no fork</td><td>Default-deny network policy for templated sandboxes; a sandbox router</td><td class="yes">Any Kubernetes 1.25+; open source, Apache-2.0</td><td>v1.0.13 (2026-12-03); Google reports GA on GKE</td></tr>
+      <tr><td class="n">Agent Compute Engine</td><td>Hardware-isolated microVM per agent</td><td>Persistent sessions; idle sessions checkpointed and restored; snapshot, fork, clone and rewind</td><td>No network card: an Agent Gateway enforces egress and swaps credentials; Private Service Connect</td><td class="no">Google-managed only</td><td>Described 2026-10-22; preview planned</td></tr>
+      <tr><td class="n">Cloud Run sandboxes</td><td>Not stated</td><td>Ephemeral execution inside a Cloud Run service; 500 ms average for start, execute and stop in Google's benchmark</td><td>No egress unless enabled</td><td class="no">Google Cloud only</td><td>Public preview 2026-07-09</td></tr>
+      <tr><td class="n">Vertex AI Agent Engine code execution</td><td>Not stated</td><td>Managed code execution created by an agent, returning output and files</td><td>VPC Service Controls; CMEK</td><td class="no">Inside Agent Engine only</td><td>Live</td></tr>
+    </tbody>
+  </table>
+  <div class="fit"><p class="lbl">What this means for Akka</p><p>AWS and Google sell sandboxes as managed services inside their own clouds, with one exception. kubernetes-sigs/agent-sandbox is open source and runs on any Kubernetes, so Akka can run it in every deployment model. Agent Compute Engine has the closest feature set to the Akka lifecycle, and it runs only on Google's fleet.</p></div>
+  <div class="foot"><span class="note">AWS and Google documentation and blogs, read 2026-12-06. EKS Nitro sandboxes: InfoQ, 2026-11-16.</span><span class="pg">13 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Hyperscaler sandbox services: Azure and others</h1>
+  <table class="dt hyp">
+    <colgroup><col style="width:16%"><col style="width:12%"><col style="width:25%"><col style="width:18%"><col style="width:15%"><col style="width:14%"></colgroup>
+    <thead><tr><th>Offering</th><th>Isolation</th><th>Lifecycle and state</th><th>Network</th><th>Where it runs</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="6">Microsoft Azure</td></tr>
+      <tr><td class="n">Azure Container Apps Sandboxes</td><td>MicroVM with its own Linux kernel</td><td>Sub-second start; memory and disk snapshots; suspend and resume; auto-suspend when idle; auto-delete after a set number of days stopped; no compute charge while stopped; persistent volumes; sizes XS to 3XL; per-second billing</td><td>Egress proxy outside the sandbox with allow-lists, deny rules and credential injection; VNet integration; ingress with Entra ID</td><td class="no">Azure only</td><td>GA 2026-09-23</td></tr>
+      <tr><td class="n">Azure Container Apps dynamic sessions</td><td>Hyper-V</td><td>Code interpreter and custom-container session pools; sessions deleted after a cooldown</td><td>Not stated</td><td class="no">Azure only</td><td>GA or preview: sources conflict; Microsoft points new projects to Sandboxes</td></tr>
+      <tr><td class="n">Foundry hosted agents</td><td>VM-isolated sandbox per session</td><td>Idle timeout 2 minutes to 4 hours, 15 by default; deleted after 30 idle days; memory snapshots in preview</td><td>Egress controls outside the sandbox, GA</td><td class="no">Azure, and the customer's AKS cluster in preview</td><td>BYO-AKS preview, December 2026</td></tr>
+      <tr class="grp"><td colspan="6">Others</td></tr>
+      <tr><td class="n">Cloudflare Sandboxes and Containers</td><td>VM per sandbox</td><td>Sleep and wake driven by a Durable Object; filesystem snapshots in beta; active-CPU pricing</td><td>Programmable egress proxy with credential injection</td><td class="no">Cloudflare only</td><td>GA 2026-04-13; SDK 0.x</td></tr>
+      <tr><td class="n">Alibaba Cloud Agent Sandbox</td><td>MicroVM</td><td>Not researched in depth</td><td>Not researched</td><td class="no">Alibaba Cloud only</td><td>Documented April 2026</td></tr>
+      <tr><td class="n">Oracle, IBM</td><td colspan="5">No named agent-sandbox product found.</td></tr>
+    </tbody>
+  </table>
+  <h2 style="margin-top:14px">Running the isolation layer ourselves, cloud by cloud</h2>
+  <table class="dt">
+    <colgroup><col style="width:15%"><col style="width:30%"><col style="width:55%"></colgroup>
+    <thead><tr><th>Where</th><th>gVisor</th><th>MicroVMs (Kata, Firecracker, Cloud Hypervisor)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">GKE</td><td>GKE Sandbox: a separate node pool on Standard clusters with <code>cos_containerd</code>; automatic on Autopilot</td><td>Standard clusters only, with nested virtualization, on x86 machine series other than E2; no GPU or TPU. The recommended Agent Sandbox policy on GKE admits gVisor only.</td></tr>
+      <tr><td class="k">AKS</td><td>Not a managed option; gVisor installs on any Linux node</td><td>Pod sandboxing with Kata on Azure Linux node pools, Generation 2 VM sizes with nested virtualization, Kubernetes 1.27 or later. Cloud Hypervisor is the VMM. <code>kata-vm-isolation</code> is GA and <code>kata-vm-isolation-v2</code> is in preview.</td></tr>
+      <tr><td class="k">EKS</td><td>Not a managed option; gVisor installs on any Linux node</td><td>Bare-metal instances, or the Nitro sandbox runtime classes in EKS Auto Mode. Nested virtualization through managed node groups is unconfirmed.</td></tr>
+      <tr><td class="k">Self-managed and disconnected</td><td>Runs on any Linux node, with no virtualization support needed</td><td>Needs KVM: bare-metal servers or nested virtualization.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="note">Microsoft Learn, Cloudflare and Google documentation, read 2026-12-06.</span><span class="pg">14 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Open source: isolation layers</h1>
+  <p class="body">The isolation layer is the boundary between one sandbox and the next. Stars, licenses and release dates come from the GitHub API on 2026-12-06.</p>
+  <table class="dt">
+    <colgroup><col style="width:14%"><col style="width:10%"><col style="width:17%"><col style="width:8%"><col style="width:16%"><col style="width:13%"><col style="width:22%"></colgroup>
+    <thead><tr><th>Project</th><th>License</th><th>Isolation</th><th>Needs KVM</th><th>Snapshot</th><th>Latest release · stars</th><th>Fit for Akka</th></tr></thead>
+    <tbody>
+      <tr><td class="n">gVisor</td><td>Apache-2.0</td><td>User-space kernel that intercepts system calls</td><td>No</td><td>Pod snapshots on GKE</td><td>2026-12-02 · 20.2k</td><td class="yes">Default isolation; runs in every deployment model</td></tr>
+      <tr><td class="n">Kata Containers</td><td>Apache-2.0</td><td>A VM per pod; Dragonball, QEMU, Cloud Hypervisor or Firecracker</td><td>Yes</td><td>Template clone in the AKS v2 preview</td><td>4.4.0, 2026-11-17 · 9.3k</td><td class="yes">Stronger tier where nodes support KVM</td></tr>
+      <tr><td class="n">Firecracker</td><td>Apache-2.0</td><td>KVM microVM monitor</td><td>Yes</td><td>Snapshot and restore</td><td>v1.18.0, 2026-11-09 · 38.4k</td><td class="yes">Memory snapshot and fork path; used through Kata or an orchestrator</td></tr>
+      <tr><td class="n">Cloud Hypervisor</td><td>Unconfirmed</td><td>KVM virtual machine monitor</td><td>Yes</td><td>Snapshot, restore and live migration</td><td>v55.0, 2026-11-19 · 6.6k</td><td>The VMM under Kata on AKS</td></tr>
+      <tr><td class="n">libkrun</td><td>Apache-2.0</td><td>MicroVM library: KVM on Linux, HVF on macOS</td><td>Yes</td><td>Through microsandbox</td><td>v1.19.8, 2026-11-06 · 3.0k</td><td>Library only; no orchestration</td></tr>
+      <tr><td class="n">Sysbox</td><td>Apache-2.0</td><td>System containers that run Docker or Kubernetes inside</td><td>No</td><td>None</td><td>v0.7.2, 2026-11-23 · 4.0k</td><td class="no">Not a VM boundary</td></tr>
+      <tr><td class="n">KubeVirt</td><td>Apache-2.0</td><td>Full VMs on Kubernetes</td><td>Yes</td><td>Unconfirmed</td><td>Active · 7.3k</td><td class="no">Heavy; suits full desktops</td></tr>
+      <tr><td class="n">Unikraft</td><td>Not asserted</td><td>Unikernels</td><td>Yes</td><td>Not applicable</td><td>3.9k</td><td class="no">Cannot run general toolchains</td></tr>
+      <tr><td class="n">Edera</td><td>Commercial</td><td>Xen zones, with a KVM port reported</td><td>Varies</td><td>Unconfirmed</td><td>Commercial</td><td class="no">Proprietary core</td></tr>
+    </tbody>
+  </table>
+  <div class="fit"><p class="lbl">What this means for Akka</p><p>gVisor is the only strong boundary that runs on every node type, including disconnected sites with no virtualization support. MicroVMs give a hardware boundary and memory snapshots, and they need KVM on the node. Akka offers gVisor by default and Kata or Firecracker where the nodes allow it.</p></div>
+  <div class="foot"><span class="note">GitHub repositories and project documentation, read 2026-12-06.</span><span class="pg">15 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Open source: sandbox orchestrators and agent sandboxes</h1>
+  <table class="dt">
+    <colgroup><col style="width:15%"><col style="width:11%"><col style="width:15%"><col style="width:19%"><col style="width:17%"><col style="width:23%"></colgroup>
+    <thead><tr><th>Project</th><th>License</th><th>Isolation</th><th>Snapshot and fork</th><th>Kubernetes · maturity</th><th>Fit for Akka</th></tr></thead>
+    <tbody>
+      <tr><td class="n">kubernetes-sigs/agent-sandbox</td><td>Apache-2.0</td><td>Any RuntimeClass</td><td>Pause and resume; no fork</td><td>Native CRDs, v1beta1 API · v1.0.13, 2026-12-03, 4.8k stars</td><td class="yes">Control plane in every Akka cluster</td></tr>
+      <tr><td class="n">e2b-dev/infra</td><td>Apache-2.0</td><td>Firecracker microVM per sandbox</td><td>Snapshot restore and live fork</td><td>Terraform and a Kubernetes manifest · release 2026-09-10, 1.9k stars</td><td class="yes">Reference for memory snapshot and fork; multi-node runs are E2B's paid BYOC tier</td></tr>
+      <tr><td class="n">Alibaba OpenSandbox</td><td>Apache-2.0</td><td>gVisor, Kata or Firecracker</td><td>Pause and resume on Docker; Kubernetes status disputed in its documentation</td><td>Docker and Kubernetes · release 1.3.0, 2026-11-30, 18.2k stars</td><td>Evaluate once pause on Kubernetes is confirmed</td></tr>
+      <tr><td class="n">microsandbox</td><td>Apache-2.0</td><td>libkrun microVM</td><td>Fork and snapshot of running sandboxes</td><td>Single host · v0.8.4, 2026-11-30, 9.3k stars</td><td>Useful design reference; no Kubernetes</td></tr>
+      <tr><td class="n">Anthropic sandbox-runtime</td><td>Apache-2.0</td><td>Seatbelt on macOS, bubblewrap on Linux; no VM</td><td>None</td><td>Process level · v0.0.83, 2026-11-13, 7.4k stars, beta</td><td class="yes">Limits the agent inside a sandbox; not a tenant boundary</td></tr>
+      <tr><td class="n">OpenAI Codex CLI</td><td>Apache-2.0</td><td>Process-level sandboxing</td><td>None</td><td>Process level · 137k stars</td><td>Same category as sandbox-runtime</td></tr>
+      <tr><td class="n">OpenHands</td><td>MIT</td><td>A Docker container per conversation</td><td>None stated</td><td>Helm chart present · v1.49.0, 2026-12-05, 95k stars</td><td>An agent platform, not a sandbox layer</td></tr>
+      <tr><td class="n">SWE-ReX</td><td>MIT</td><td>Depends on the backend</td><td>Not applicable</td><td>Remote execution protocol · 671 stars</td><td>Not needed</td></tr>
+      <tr><td class="n">Dagger container-use</td><td>Apache-2.0</td><td>Containers</td><td>Not applicable</td><td>Developer tool · 4.1k stars</td><td class="no">Not a tenant boundary</td></tr>
+      <tr><td class="n">Docker Sandboxes</td><td>Not open source</td><td>MicroVM per agent with a private Docker Engine</td><td>Unconfirmed</td><td>Developer tool; Linux support unconfirmed</td><td class="no">Desktop and Docker-hosted only</td></tr>
+      <tr><td class="n">Coder</td><td>AGPL-3.0</td><td>Workspaces on containers or VMs</td><td>Unconfirmed</td><td>Self-hosted · 17.6k stars</td><td class="no">A competitor; AGPL terms</td></tr>
+      <tr><td class="n">Daytona</td><td>AGPL-3.0, now private</td><td>Not applicable</td><td>Not applicable</td><td>Repository archived 2026-10-03</td><td class="no">Do not adopt</td></tr>
+      <tr><td class="n">Arrakis</td><td>AGPL-3.0</td><td>Cloud Hypervisor microVM</td><td>Snapshot and restore</td><td>No Kubernetes · last push 2025-06-02</td><td class="no">Stale</td></tr>
+      <tr><td class="n">mitos, forkd</td><td>Apache-2.0 (reported)</td><td>Firecracker</td><td>Fork from warmed snapshots</td><td>New in 2026; statistics unconfirmed</td><td>Watch</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="note">GitHub API and project documentation, read 2026-12-06.</span><span class="pg">16 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Commercial sandbox vendors</h1>
+  <table class="dt">
+    <colgroup><col style="width:14%"><col style="width:14%"><col style="width:21%"><col style="width:23%"><col style="width:14%"><col style="width:14%"></colgroup>
+    <thead><tr><th>Vendor</th><th>Isolation</th><th>Lifecycle and state</th><th>Customer's environment</th><th>Compliance</th><th>Pricing unit</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Northflank</td><td>Kata, Firecracker or gVisor</td><td>Snapshot rate not published; fork not found</td><td class="yes">Self-serve BYOC on AWS, GCP, Azure, OCI and on premises</td><td>SOC 2 Type II, HIPAA, ISO 27001</td><td>vCPU-hour, GB-hour</td></tr>
+      <tr><td class="n">E2B</td><td>Firecracker</td><td>Pause, resume, snapshots, templates; 24-hour sessions on Pro</td><td>BYOC on enterprise contracts; E2B runs the control plane</td><td>SOC 2 Type II; BAA on Enterprise</td><td>vCPU-second, GiB-second</td></tr>
+      <tr><td class="n">Daytona</td><td>VM per sandbox</td><td>Snapshots, warm pools</td><td>Customer runner nodes on enterprise contracts; Daytona runs the control plane</td><td>Not stated</td><td>vCPU-hour, GiB-hour</td></tr>
+      <tr><td class="n">Runloop</td><td>Unconfirmed</td><td>Suspend, resume, snapshots</td><td>"Deploy to VPC" on enterprise contracts</td><td>Not checked</td><td>CPU-hour, GB-hour</td></tr>
+      <tr><td class="n">Modal</td><td>gVisor</td><td>Volumes; snapshots unconfirmed</td><td class="no">Hosted only</td><td>Not checked</td><td>Core-second, GiB-second</td></tr>
+      <tr><td class="n">Vercel Sandbox</td><td>Firecracker</td><td>Snapshots kept 30 days after last use; 24-hour sessions on Pro</td><td class="no">Hosted only, 19 regions</td><td>Not checked</td><td>Active CPU-hour, GB-hour</td></tr>
+      <tr><td class="n">Fly.io Sprites</td><td>Hardware-isolated VM</td><td>Filesystem checkpoints in about a second; compute billed only while running</td><td class="no">Hosted only</td><td>Not checked</td><td>CPU-hour, GB-hour</td></tr>
+      <tr><td class="n">Blaxel</td><td>Not stated</td><td>Standby with full snapshot; resume in under 25 ms (vendor)</td><td>Unconfirmed</td><td>Not checked</td><td>GB-hour</td></tr>
+      <tr><td class="n">Together Code Sandbox</td><td>Unconfirmed</td><td>Snapshot on terminate; new sandboxes from snapshots</td><td class="no">Hosted only</td><td>Not checked</td><td>Sales-led</td></tr>
+      <tr><td class="n">Morph Cloud</td><td>VM</td><td>Snapshot, branch and restore in under 250 ms (vendor)</td><td>Not stated</td><td>Not stated</td><td>Not published</td></tr>
+      <tr><td class="n">Freestyle</td><td>VM</td><td>Fork API; paused VMs keep memory</td><td>Not stated</td><td>Not checked</td><td>Not confirmed</td></tr>
+      <tr><td class="n">Beam</td><td>Not checked</td><td>Persistent VMs and sandboxes</td><td>BYOC for a fee plus the cloud bill</td><td>Not checked</td><td>vCPU-hour, GiB-hour</td></tr>
+      <tr><td class="n">Koyeb Sandboxes</td><td>MicroVM on bare metal</td><td>Not described</td><td class="no">Hosted only</td><td>Not checked</td><td>Compute-second</td></tr>
+    </tbody>
+  </table>
+  <h2 style="margin-top:14px">What the model vendors run</h2>
+  <table class="dt">
+    <colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+    <tbody>
+      <tr><td class="n">Claude Code self-hosted environments</td><td>The control plane stays with Anthropic. Runners execute sessions inside the customer's network and connect outbound only. Public beta, Team and Enterprise plans, off by default, not available with Zero Data Retention or the HIPAA configuration; session transcripts still go to Anthropic.</td></tr>
+      <tr><td class="n">OpenAI Codex cloud</td><td>Each task runs in an OpenAI-managed container. Internet access is set per environment and is off by default during the agent phase. No self-hosted option.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="note">Vendor documentation and pricing pages, read 2026-12-06. Rates are left out; only the unit is shown.</span><span class="pg">17 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Development environments and agent environments</h1>
+  <table class="dt">
+    <colgroup><col style="width:19%"><col style="width:12%"><col style="width:27%"><col style="width:42%"></colgroup>
+    <thead><tr><th>Product</th><th>License</th><th>Where it runs</th><th>What it offers, and its relevance</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Coder Agents</td><td>AGPL-3.0</td><td class="yes">Self-hosted, including air-gapped</td><td>GA 2026-09-09. The agent loop runs in the control plane; Claude Code and Codex run in workspaces; model credentials stay out of workspaces. The closest competitor for engineering teams.</td></tr>
+      <tr><td class="n">Factory OpenCompute and Factory Private</td><td>Proprietary</td><td class="yes">Customer VPC on Kubernetes, EC2 or Lambda microVMs; air-gap mode</td><td>Private preview. Command policies, MCP allow-lists, kernel-level egress rules.</td></tr>
+      <tr><td class="n">Cursor self-hosted workers</td><td>Proprietary</td><td>Customer VMs and Kubernetes; the agent loop stays with Cursor</td><td>Enterprise plan. Worker pools can run on Lambda, Modal or Daytona.</td></tr>
+      <tr><td class="n">Devin</td><td>Proprietary</td><td>Hosted, dedicated single-tenant, or in the customer's VPC</td><td>Who operates the in-VPC option is unconfirmed.</td></tr>
+      <tr><td class="n">OpenShift Dev Spaces (Eclipse Che)</td><td>EPL-2.0 upstream</td><td class="yes">Customer OpenShift or Kubernetes</td><td>A pod per workspace. No agent features found.</td></tr>
+      <tr><td class="n">GitHub Codespaces and Copilot coding agent</td><td>Proprietary</td><td class="no">GitHub-hosted; self-hosted runners for Actions sessions only</td><td>Agent sessions capped at 59 minutes; the firewall applies only inside Actions.</td></tr>
+      <tr><td class="n">Google Cloud Workstations</td><td>Proprietary</td><td>VMs in the customer's GCP project</td><td>Gemini Code Assist in the editor; no agent execution.</td></tr>
+      <tr><td class="n">DevPod</td><td>Open source</td><td>Client tool for local, remote or cloud machines</td><td>No multi-user platform and no agent features.</td></tr>
+      <tr><td class="n">Ona (formerly Gitpod)</td><td>Proprietary</td><td>Runners in customer AWS or GCP</td><td>Ona Cloud shut down 2026-10-31; Ona is part of OpenAI.</td></tr>
+      <tr><td class="n">Microsoft Dev Box</td><td>Proprietary</td><td class="no">Microsoft-hosted</td><td>Retiring from 2026-09-14 to 2028-09-18; Windows 365 for Agents replaces it.</td></tr>
+      <tr><td class="n">JetBrains CodeCanvas, AWS Cloud9</td><td>Proprietary</td><td class="no">Vendor-hosted</td><td>CodeCanvas shut down 2026-03-31. Cloud9 closed to new customers 2024-07-25.</td></tr>
+    </tbody>
+  </table>
+  <h2 style="margin-top:16px">The market is consolidating</h2>
+  <div class="timeline">
+    <div><b>2024-07-25</b><span>AWS Cloud9 closes to new customers</span></div>
+    <div><b>2026-03-31</b><span>JetBrains shuts down CodeCanvas</span></div>
+    <div><b>2026-09-14</b><span>Microsoft Dev Box begins retiring</span></div>
+    <div><b>2026-10-03</b><span>Daytona archives its public repository</span></div>
+    <div><b>2026-10-31</b><span>Ona Cloud shuts down; Ona is part of OpenAI</span></div>
+  </div>
+  <div class="foot"><span class="note">Vendor documentation and announcements, read 2026-12-06.</span><span class="pg">18 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Part 3 · Market deep dive</span></div>
+  <h1>Recommendation</h1>
+  <p class="body">Akka builds the sandbox service from open-source parts that run inside every Akka cluster, and owns the lifecycle, the agent loop, Git and governance itself.</p>
+  <div class="rec"><ul class="rec">
+<li><strong>Control plane:</strong> kubernetes-sigs/agent-sandbox, with Akka components managing each sandbox's lifecycle, owner, ideas and budget. The CRDs give templates, warm pools, claims, and pause and resume on any Kubernetes.</li>
+<li><strong>Default isolation:</strong> gVisor, which runs on every node type in every deployment model, including disconnected sites.</li>
+<li><strong>Stronger isolation tier:</strong> Kata Containers through a RuntimeClass, where the nodes support KVM: AKS pod sandboxing, GKE Standard with nested virtualization, and bare metal on EKS or on premises.</li>
+<li><strong>Snapshot and fork:</strong> volume snapshots and clones for files and Git state in every deployment, plus gVisor pod snapshots where available. Memory snapshot and fork of a running sandbox come from a Firecracker path modelled on e2b-dev/infra, offered only where the nodes support it.</li>
+<li><strong>Network and secrets:</strong> an egress proxy outside the sandbox that enforces the organization's allow-list and injects credentials at call time, so secrets never enter the sandbox. Azure, Google, Cloudflare and Replit all place this control outside the sandbox.</li>
+<li><strong>Inside the sandbox:</strong> a process-level limit such as Anthropic's sandbox-runtime around the agent's commands.</li>
+<li><strong>Hyperscaler services:</strong> optional backends in Akka-managed regions, behind the same Akka lifecycle API. Azure Container Apps Sandboxes is the closest match on features. No managed service is a dependency, because none runs in BYOC, BYOK8s or self-managed deployments outside its own cloud.</li>
+<li><strong>Commercial vendors:</strong> no core dependency. Northflank is the one to evaluate if Akka needs a partner for BYOC capacity. The consolidation in this market and Daytona's closed source both count against a startup at the core.</li>
+</ul></div>
+  <h2 style="margin-top:12px">Open questions before a design decision</h2>
+  <ul class="plain">
+<li>Whether Alibaba OpenSandbox's pause and resume works on Kubernetes today. The answer is in <code>docs/pause-resume.md</code> in its repository.</li>
+<li>Which parts of e2b-dev/infra run outside E2B's paid tier, and how its Kubernetes manifest schedules microVMs.</li>
+<li>The GA status and regions of AWS Nitro sandbox runtime classes on EKS.</li>
+<li>Whether gVisor pod snapshots work outside GKE.</li>
+</ul>
+  <h2 style="margin-top:12px">Decisions for the product teams</h2>
+  <ul class="plain">
+    <li>The capability's name, and whether it is presented as part of Akka Specify</li>
+    <li>Which agent harnesses a sandbox offers at first release</li>
+    <li>Whether sandboxes run only in Akka-managed regions, or in BYOC as well</li>
+    <li>Whether a person without a Git account can launch a sandbox and drive an idea</li>
+    <li>Whether inference goes through an Akka-managed gateway or the customer's own provider accounts</li>
+    <li>Which unit of usage customers see on their bill</li>
+  </ul>
+  <div class="foot"><span class="note">The recommendation follows from the scan of 2026-12-06.</span><span class="pg">19 / 20</span></div>
+</section>
+
+<section class="sheet d">
+  <div class="runhead"><span>Akka sandboxes</span><span>Sources</span></div>
+  <h1>Sources</h1>
+  <p class="body">Read on 2026-12-06 unless dated otherwise. Vendor statements are vendor claims. Akka capabilities come from the platform-narrative research of 2026-11-17 and the Akka Optimize and Akka Verify product pages.</p>
+  <div class="srccols"><p class="lbl">Positioning, Replit and Lovable</p><ul class="sources">
+<li>Akka Optimize and Akka Verify: the product pages as published, <code>website/product-pages/optimize.html</code> and <code>verify.html</code></li>
+<li>GKE Agent Sandbox: <a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox">docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox</a>; <a href="https://github.com/kubernetes-sigs/agent-sandbox">github.com/kubernetes-sigs/agent-sandbox</a></li>
+<li>Azure Container Apps Sandboxes: <a href="https://learn.microsoft.com/azure/container-apps/sandboxes-overview">learn.microsoft.com/azure/container-apps/sandboxes-overview</a></li>
+<li>Foundry hosted agents: <a href="https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/">devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026</a></li>
+<li>AWS AgentCore Runtime sessions: <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html</a></li>
+<li>Replit Monitoring Agent: <a href="https://replit.com/blog/replit-monitoring-agent">replit.com/blog/replit-monitoring-agent</a></li>
+<li>Lovable credits and AI gateway: <a href="https://docs.lovable.dev/introduction/credits-and-usage">docs.lovable.dev/introduction/credits-and-usage</a></li>
+<li>Replit for Business: <a href="https://replit.com/blog/rise-of-self-driving-company">replit.com/blog/rise-of-self-driving-company</a></li>
+<li>Replit Agent 4: <a href="https://replit.com/blog/introducing-agent-4-built-for-creativity">replit.com/blog/introducing-agent-4-built-for-creativity</a></li>
+<li>Replit publishing: <a href="https://docs.replit.com/learn/projects-and-artifacts/replit-deployments">docs.replit.com/learn/projects-and-artifacts/replit-deployments</a></li>
+<li>Replit production databases: <a href="https://docs.replit.com/features/data-and-storage/production-databases">docs.replit.com/features/data-and-storage/production-databases</a></li>
+<li>Replit Cloud Agents: <a href="https://replit.com/blog/anyone-can-bring-ideas-to-company-codebase">replit.com/blog/anyone-can-bring-ideas-to-company-codebase</a></li>
+<li>Replit Enterprise: <a href="https://docs.replit.com/billing/plans/replit-enterprise">docs.replit.com/billing/plans/replit-enterprise</a></li>
+<li>Replit audit logs: <a href="https://docs.replit.com/teams/identity-and-access-management/audit-logs">docs.replit.com/teams/identity-and-access-management/audit-logs</a></li>
+<li>Replit Bring Your Own Cloud: <a href="https://docs.replit.com/teams/bring-your-own-cloud">docs.replit.com/teams/bring-your-own-cloud</a></li>
+<li>Replit information security: <a href="https://docs.replit.com/teams/information-security/overview">docs.replit.com/teams/information-security/overview</a></li>
+<li>Replit response to the July 2025 incident: <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding">replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding</a>; <a href="https://www.theregister.com/2025/07/22/replit_saastr_response/">The Register, 2025-07-22</a></li>
+<li>Lovable modes: <a href="https://docs.lovable.dev/features/modes">docs.lovable.dev/features/modes</a></li>
+<li>Lovable collaboration and drafts: <a href="https://docs.lovable.dev/features/collaboration">docs.lovable.dev/features/collaboration</a></li>
+<li>Lovable Git sync: <a href="https://docs.lovable.dev/integrations/git-sync-overview">docs.lovable.dev/integrations/git-sync-overview</a></li>
+<li>Lovable publishing: <a href="https://docs.lovable.dev/features/publish">docs.lovable.dev/features/publish</a></li>
+<li>Lovable for Enterprise: <a href="https://docs.lovable.dev/introduction/lovable-for-enterprise">docs.lovable.dev/introduction/lovable-for-enterprise</a></li>
+<li>Lovable security checks: <a href="https://docs.lovable.dev/features/security">docs.lovable.dev/features/security</a></li>
+<li>Lovable April 2026 incident: <a href="https://lovable.dev/blog/our-response-to-the-april-2026-incident">lovable.dev/blog/our-response-to-the-april-2026-incident</a></li>
+<li>CVE-2025-48757: <a href="https://www.tenable.com/cve/CVE-2025-48757">tenable.com/cve/CVE-2025-48757</a></li>
+<li>VibeScamming: <a href="https://thehackernews.com/2025/04/lovable-ai-found-most-vulnerable-to.html">The Hacker News, 2025-04</a></li>
+<li>Exposed vibe-coded apps: <a href="https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy">Axios, 2026-05-07</a></li>
+</ul><p class="lbl">Sandbox market</p><ul class="sources">
+<li><a href="https://github.com/kubernetes-sigs/agent-sandbox">github.com/kubernetes-sigs/agent-sandbox</a>; <a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox">GKE Agent Sandbox</a>; <a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods">GKE Sandbox pods</a></li>
+<li><a href="https://learn.microsoft.com/azure/container-apps/sandboxes-overview">Azure Container Apps Sandboxes</a>; <a href="https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/">Foundry hosted agents</a>; <a href="https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing">AKS pod sandboxing</a></li>
+<li><a href="https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive">Google Agent Compute Engine</a>; <a href="https://cloud.google.com/blog/topics/developers-practitioners/google-cloud-run-sandboxes-are-in-public-preview">Cloud Run sandboxes</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">AgentCore Runtime sessions</a>; <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/aws-lambda-microvms">Lambda MicroVMs</a>; <a href="https://www.infoq.com/news/2026/11/aws-nitro-sandboxes-eks">InfoQ on EKS Nitro sandboxes, 2026-11-16</a></li>
+<li><a href="https://developers.cloudflare.com/changelog/post/2026-04-13-containers-sandbox-ga/">Cloudflare Sandboxes GA</a></li>
+<li><a href="https://github.com/google/gvisor">gVisor</a>; <a href="https://github.com/kata-containers/kata-containers">Kata Containers</a>; <a href="https://github.com/firecracker-microvm/firecracker">Firecracker</a>; <a href="https://github.com/e2b-dev/infra">e2b-dev/infra</a>; <a href="https://github.com/alibaba/OpenSandbox">OpenSandbox</a>; <a href="https://github.com/superradcompany/microsandbox">microsandbox</a>; <a href="https://github.com/anthropic-experimental/sandbox-runtime">sandbox-runtime</a>; <a href="https://github.com/daytonaio/daytona">Daytona archive notice</a></li>
+<li><a href="https://northflank.com/pricing">Northflank</a>; <a href="https://docs.e2b.dev/byoc">E2B BYOC</a>; <a href="https://www.daytona.io/docs/en/bring-your-own-compute.md">Daytona bring your own compute</a>; <a href="https://runloop.ai/pricing">Runloop</a>; <a href="https://modal.com/docs/guide/sandbox-resources">Modal sandboxes</a>; <a href="https://vercel.com/docs/sandbox/pricing">Vercel Sandbox</a>; <a href="https://fly.io/sprites">Fly.io Sprites</a></li>
+<li><a href="https://code.claude.com/docs/en/self-hosted-environments">Claude Code self-hosted environments</a>; <a href="https://cursor.com/blog/self-hosted-cloud-agents">Cursor self-hosted cloud agents</a>; <a href="https://docs.factory.ai/enterprise/airgapped-deployment">Factory air-gapped deployment</a>; <a href="https://coder.com/blog/coder-agents-ga">Coder Agents GA</a></li>
+<li><a href="https://ona.com/stories/ona-core-shutdown">Ona Cloud shutdown</a>; <a href="https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box">Microsoft Dev Box</a>; <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">GitHub Copilot cloud agent</a></li>
+</ul></div>
+  <div class="foot"><span class="note">Internal working document. Not for distribution outside Akka.</span><span class="pg">20 / 20</span></div>
+</section>
+
+</body>
+</html>

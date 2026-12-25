@@ -1,0 +1,174 @@
+{
+  "file": "battlecards/battlecard-llamaindex.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI — June 2026**",
+      "new": "**A comparison for teams building agentic AI — October 2026**",
+      "why": "brief item 3: date stamp",
+      "sources": []
+    },
+    {
+      "old": "(plus a managed parsing/indexing service, LlamaCloud)",
+      "new": "(plus LlamaParse, formerly LlamaCloud, a managed parsing, extraction, and indexing service)",
+      "why": "claims #2",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24",
+        "https://www.llamaindex.ai/"
+      ]
+    },
+    {
+      "old": "AgentWorkflow — a library you deploy and operate yourself |",
+      "new": "AgentWorkflow — a library you deploy and operate yourself, or deploy to LlamaParse with `llamactl` |",
+      "why": "claims #6",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "| No published numeric SLA; \"uptime SLAs\" referenced only for the enterprise tier |",
+      "new": "| 99.9% uptime stated for the LlamaParse service, terms negotiated per Enterprise agreement; no SLA on customer agents |",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "(LlamaCloud: $1 per 1,000 credits; ~3 credits/page; 10,000 free credits/month)",
+      "new": "(LlamaParse: $1.25 per 1,000 credits; basic parsing from 1 credit/page; 10,000 free credits/month)",
+      "why": "claims #2, #7 (credit price $1.25 per 1,000)",
+      "sources": [
+        "https://www.llamaindex.ai/pricing"
+      ]
+    },
+    {
+      "old": "SOC 2 Type II reported for LlamaCloud; no public trust center comparable in depth",
+      "new": "SOC 2 Type II audit completed for LlamaParse; HIPAA BAA for Enterprise; EU DPA",
+      "why": "claims #2; unverified negative removed (LlamaIndex runs a trust center)",
+      "sources": [
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/compliance/"
+      ]
+    },
+    {
+      "old": "- **No published SLA** — LlamaIndex availability",
+      "new": "- **99.9%** — LlamaParse stated uptime (no SLA on customer agents)",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "| HTTP / gRPC API layer | None |",
+      "new": "| HTTP / gRPC API layer | Workflows served as HTTP endpoints (WorkflowServer, hosted deploy) |",
+      "why": "claims #6",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/",
+        "https://www.llamaindex.ai/blog/llamaagents-builder-idea-to-deployed-agent-in-minutes"
+      ]
+    },
+    {
+      "old": "LlamaIndex does not publish a numeric availability SLA; \"uptime SLAs\" are referenced only generically for the enterprise tier, with no stated percentage, RTO, or RPO.",
+      "new": "LlamaIndex states 99.9% uptime for the LlamaParse service, with contractual uptime commitments negotiated per Enterprise agreement and no published RTO or RPO; no SLA covers the agents a customer runs.",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "| Availability SLA | None published (numeric) |",
+      "new": "| Availability SLA | 99.9% stated for LlamaParse; none for customer agents |",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "LlamaCloud bills by consumption: $1 per 1,000 credits, roughly 3 credits per page for cost-effective parsing, with 10,000 free credits per month.",
+      "new": "LlamaParse, formerly LlamaCloud, bills by consumption: 1,000 credits cost $1.25, basic parsing starts at 1 credit per page, and the free plan includes 10,000 credits per month.",
+      "why": "claims #2, #7",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24"
+      ]
+    },
+    {
+      "old": "It does not provide AI-governance enforcement — no real-time policy enforcement, no decision explainability, no human pause/override of a running process, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact.",
+      "new": "Agent Workflows can pause for human review at steps developers write into the workflow. LlamaIndex does not provide real-time policy enforcement, an immutable interaction ledger, pre-deployment classification, or a sealed audit artifact, and publishes no mapping to the EU AI Act.",
+      "why": "claims #10; unverified 'decision explainability' removed",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/compliance/"
+      ]
+    },
+    {
+      "old": "Building on LlamaIndex means engineers writing retrieval and workflow code;",
+      "new": "Building on LlamaIndex means engineers writing retrieval and workflow code, or generating extraction workflows from a plain-language description in LlamaAgents Builder (beta);",
+      "why": "equivalents: LlamaAgents Builder",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaagents-builder-idea-to-deployed-agent-in-minutes"
+      ]
+    },
+    {
+      "old": "| Certifications & audits | SOC 2 Type II reported for LlamaCloud |",
+      "new": "| Certifications & audits | SOC 2 Type II audit completed for LlamaParse (formerly LlamaCloud); HIPAA BAA for Enterprise |",
+      "why": "claims #2",
+      "sources": [
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/compliance/",
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24"
+      ]
+    },
+    {
+      "old": "Workflows and agents are libraries you deploy and operate yourself.",
+      "new": "Workflows and agents are libraries you deploy and operate yourself, or deploy to LlamaParse with `llamactl`.",
+      "why": "claims #6",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "You can add observability and evaluation tools, but the EU AI Act expects",
+      "new": "You can add observability and evaluation tools and code human review steps into Workflows, but the EU AI Act expects",
+      "why": "claims #10",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "production means LlamaCloud's consumption credits",
+      "new": "production means LlamaParse consumption credits",
+      "why": "claims #2",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24"
+      ]
+    },
+    {
+      "old": "- **LlamaCloud pricing:** llamaindex.ai/pricing · developers.llamaindex.ai/python/cloud/general/pricing/ — $1 per 1,000 credits; ~3 credits/page (cost-effective); 10,000 free credits/month",
+      "new": "- **LlamaParse pricing:** llamaindex.ai/pricing — 1,000 credits = $1.25; basic parsing from 1 credit/page; Free 10K credits/month, Starter $50 (40K), Pro $500 (400K), Enterprise custom\n- **LlamaCloud renamed LlamaParse:** llamaindex.ai/blog/llamaindex-newsletter-2026-02-24",
+      "why": "claims #2, #7",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24"
+      ]
+    },
+    {
+      "old": "- **LlamaIndex SLA / security:** no published numeric availability SLA; \"uptime SLAs\" referenced for enterprise tier only (llamaindex.ai; SOC 2 Type II reported for LlamaCloud)",
+      "new": "- **LlamaIndex SLA / security:** llamaindex.ai/pricing; developers.llamaindex.ai/llamaparse/general/enterprise-readiness/ — \"99.9% uptime\" stated for the LlamaParse service; contractual commitments negotiated per Enterprise agreement; no published RTO/RPO; SOC 2 Type II audit, HIPAA BAA, EU DPA; managed SaaS (NA, EU), single-tenant, BYOC (AWS, Azure, GCP), self-hosted",
+      "why": "claims #3, #9",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/compliance/"
+      ]
+    },
+    {
+      "old": "*Akka — Scale AI, Efficiently · akka.io · June 2026*",
+      "new": "*Akka — Scale AI, Efficiently · akka.io · October 2026*",
+      "why": "brief item 3: footer date",
+      "sources": []
+    }
+  ]
+}

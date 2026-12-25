@@ -1,0 +1,103 @@
+{
+  "page": "pydantic-ai",
+  "edits": [
+    {
+      "old": "Agent state lives in process memory; durability is delegated to an external engine — Temporal, DBOS, Prefect, or Restate — that checkpoints or replays it in its own datastore, which you provision, scale, and keep available.",
+      "new": "Pydantic AI Harness can save each completed step of a run to a store you choose, so the run can resume or fork. Crash recovery requires one of eight external engines — Temporal, DBOS, Prefect, Restate, AWS Lambda, Absurd, pgtask, or Apache Airflow — that your team runs or buys separately.",
+      "why": "claims #3, #4",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/",
+        "https://github.com/pydantic/pydantic-ai/releases"
+      ]
+    },
+    {
+      "old": "Through Logfire, calls are <b style=\"color:var(--muted);font-weight:600\">traced and scored</b> after execution. Inline blocking, hash-chained evidence, human override, and pre-deployment classification are the customer's to build.",
+      "new": "Pydantic AI Harness guardrails <b style=\"color:var(--muted);font-weight:600\">block or redact</b> a prompt before the model call and a tool call before it runs, and can hold a tool call for human approval. Logfire traces each run and scores a sample of live traffic.",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/pricing"
+      ]
+    },
+    {
+      "old": "<b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.",
+      "new": "<b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement on every action — HITL, HOTL, guardrails, evaluations — with every call recorded in tamper-evident storage.",
+      "why": "brief §3: head-to-head Governance row, Akka cell lead",
+      "sources": []
+    },
+    {
+      "old": "<tr>\n            <td>Runtime track record</td>",
+      "new": "<tr>\n            <td>Spec-driven delivery</td>\n            <td>Agent Specs define an agent's model, instructions, and capabilities in a YAML or JSON file. Pydantic Evals scores an agent against a dataset of test cases, offline or on live traffic through Logfire.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>Pydantic AI Gateway fails over between providers by priority, splits traffic by weight, and caps spend per project, user, and API key. Logfire proposes prompt changes from production traces, and a person accepts each one.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Runtime track record</td>",
+      "why": "new: spec row (Equivalents › Spec-driven); new: model optimization row (Equivalents › Model optimization)",
+      "sources": [
+        "https://pydantic.dev/docs/ai/core-concepts/agent-spec/",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/docs/ai/gateway/",
+        "https://pydantic.dev/logfire/prompt-optimization"
+      ]
+    },
+    {
+      "old": "PydanticAI reached its first major version in September 2025, with the current stable release in June 2026 and V2 in beta;",
+      "new": "PydanticAI reached version 1.0 in September 2025 and version 2.0 in June 2026, with 2.61 released in October 2026;",
+      "why": "claims #7, #8",
+      "sources": [
+        "https://pypi.org/pypi/pydantic-ai/1.0.0/json",
+        "https://pypi.org/project/pydantic-ai/",
+        "https://github.com/pydantic/pydantic-ai/releases"
+      ]
+    },
+    {
+      "old": "accretes dependencies on the hosted Logfire observability service and on whichever",
+      "new": "accretes dependencies on the Logfire observability service, offered hosted, single-tenant, or self-hosted on Enterprise, and on whichever",
+      "why": "claims #10",
+      "sources": [
+        "https://pydantic.dev/pricing"
+      ]
+    },
+    {
+      "old": "<h2 class=\"rv\">Observe, or enforce.</h2>",
+      "new": "<h2 class=\"rv\">Guardrails in agent code, or controls on any AI system.</h2>",
+      "why": "claims #5; brief §3 (heading said the competitor only observes)",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "The difference is who writes the policy and when the policy takes effect. With PydanticAI, governance is observability through Logfire, applied to logs after execution. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "With PydanticAI, engineers write guardrails into each agent's Python code. Those guardrails run inside PydanticAI agents only. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #5; brief §3 intro",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">Logfire — Observe</div>\n          <h3>After the fact</h3>\n          <p class=\"sub\">Trace &amp; evaluate</p>",
+      "new": "<div class=\"vlabel\">PydanticAI — Guardrails in code</div>\n          <h3>Inside each agent</h3>\n          <p class=\"sub\">Block, approve &amp; trace</p>",
+      "why": "claims #5; brief §3 card labels",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "PydanticAI's governance story is Pydantic Logfire, the team's commercial observability product. Logfire traces agent calls and runs evaluations for quality and monitoring, with SOC 2 Type II, HIPAA, and GDPR for the observability service and an EU data region. Logfire works on the record of what already ran.",
+      "new": "Pydantic AI Harness adds guardrails that block or redact a prompt before the model sees it, block a tool call before it runs, and hold a tool call for human approval. Engineers write each guardrail into the agent's Python code. Pydantic Logfire traces every run and scores live traffic with online evaluations, with SOC 2 Type II, HIPAA, and GDPR for the observability service and an EU data region.",
+      "why": "claims #5, #6, #9",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/pricing"
+      ]
+    },
+    {
+      "old": "Because it observes and evaluates logs, the actual inline blocking, the hash-chained immutable evidence, the human override on a running process, and the classification of a system before it ships are things you assemble and bolt on yourself, project by project. Evaluation is a job you run against datasets, with nothing gating production.",
+      "new": "The guardrails cover agents built with PydanticAI. Pydantic maps its controls to no AI regulation such as the EU AI Act. Logfire keeps traces for 30 days on Team and up to 90 days on Growth, with longer retention on Enterprise.",
+      "why": "claims #5, #6; brief §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/security",
+        "https://pydantic.dev/pricing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka positioning and content plan</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white);}
+body{font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;}
+main{max-width:1080px;margin:0 auto;padding:56px 28px 96px;}
+h1{font-size:44px;line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:0 0 20px;}
+h2{font-size:28px;letter-spacing:-0.01em;font-weight:700;margin:64px 0 16px;color:var(--yellow);}
+h3{font-size:21px;font-weight:600;margin:40px 0 12px;}
+p,li{color:var(--white);}
+main>p:first-of-type{color:var(--soft-grey);}
+ol,ul{padding-left:22px;} li{margin:6px 0;}
+strong{color:var(--white);font-weight:600;}
+code{font-family:'JetBrains Mono',monospace;font-size:0.86em;color:var(--soft-grey);}
+a{color:var(--blue);}
+.draft{font-family:'JetBrains Mono',monospace;font-size:0.78em;color:var(--yellow);white-space:nowrap;}
+.scroller{overflow-x:auto;margin:18px 0 26px;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.5;background:var(--medium-black);}
+th{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--soft-grey);font-weight:600;text-align:left;padding:12px 14px;border-bottom:1px solid var(--medium-grey);}
+td{padding:12px 14px;border-top:1px solid #262626;vertical-align:top;}
+td:first-child{color:var(--white);font-weight:500;}
+@media (max-width:640px){body{font-size:16px} h1{font-size:32px} h2{font-size:23px} main{padding:32px 18px 72px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Akka positioning and content plan</h1>
+<p>Prepared for Tyler on 2026-12-10. Internal, and kept in the gitignored <code>_internal/positioning/2026-12-corporate-positioning/</code>.
+Two strategists wrote independent recommendations from the same research: one on Opus (<code>plan-draft-mine.md</code>) and one on
+Fable (<code>strategist-take.md</code>). This plan merges them. Every line marked <span class="draft">(draft)</span> is proposed wording for Tyler to reword.
+Lines in quotation marks without that mark are Tyler's, from the deck, his essay or approved canon.</p>
+<h2>1. The recommendation</h2>
+<ol>
+<li>The home line stays: "We provide a platform for scaling AI, efficiently."</li>
+<li>"Your roadmap, accelerated." becomes the public promise under it, on the overview hero and at the top of every sales
+   deck.</li>
+<li>The deck supplies the measures the home line lacks. Scaling is the time each idea and each existing system takes to
+   reach production. Efficiently is what each one costs in tokens. Those two figures sit under the line wherever it
+   appears.</li>
+<li>Slide 3's eight obligations become the problem frame for the whole site. The overview answers every row, and each
+   solution page opens on the rows it answers. Comparison pages and battlecards score each rival on the same rows.</li>
+<li>The overview is rebuilt as the deck for a reader with no presenter, in the deck's order. Each solution page takes
+   its hero from slide 4 and its sections from that solution's slides.</li>
+<li>Pages open on the claims no competitor makes:
+   - whole systems reach production in days and hours, by name;
+   - the runtime is known before any code is generated, so AI writes less;
+   - a rebuild has a cost in dollars;
+   - one platform builds, proves, ships, runs and governs the same system, and shows what it costs.</li>
+<li>No page or section opens on a crowded claim. The crowded claims are governance, runtime enforcement, cost visibility,
+   model routing, "control plane", "months, not years", continuous modernization and a bare "software factory".</li>
+<li>The category noun stays "AI platform". Gartner's new AI software factory research is where analysts should meet Akka
+   Specify, and Akka never uses a bare "AI factory".</li>
+<li>One offer closes every page and deck: "We can help you modernize any legacy system in under a week."</li>
+<li>Work starts with the sources of truth (the fact sheet and the canonical llms block), then the five product pages,
+    then the rest in ten waves. Every page gets a storyboard and Tyler's words before it is built.</li>
+</ol>
+<h2>2. Why the deck works</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>In the deck</th>
+<th>What carries to the web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The title names the buyer's own plan</td>
+<td>"Your roadmap, accelerated." No vendor in the research uses roadmap, backlog or "every idea" as a claim.</td>
+<td>The overview hero, and the opening of every sales deck</td>
+</tr>
+<tr>
+<td>Results come before any claim about Akka</td>
+<td>Slide 2 draws ten projects on a year line while the unit falls from years to hours.</td>
+<td>The overview opens on the year line, and each claim carries its figure beside it</td>
+</tr>
+<tr>
+<td>The problem is the buyer's obligations</td>
+<td>Slide 3 states eight obligations in the nouns a risk or architecture committee uses. Rivals open on "AI chaos" and "agent sprawl".</td>
+<td>One shared list of obligations that every page answers by name</td>
+</tr>
+<tr>
+<td>Every obligation is answered and counted back</td>
+<td>Slides 5 to 13 answer named rows, and slide 14 returns the eight rows with the answering part of Akka.</td>
+<td>The overview closes on the answered table, each row linked to its section</td>
+</tr>
+<tr>
+<td>The home line arrives as the answer</td>
+<td>Slide 4 says what Akka is after the results and the obligations.</td>
+<td>The line sits under the promise, with the stack and the environments below it</td>
+</tr>
+<tr>
+<td>Depth comes in two steps</td>
+<td>Slide 5 shows the factory whole; slide 6 opens the same picture into its phases.</td>
+<td>The overview shows step one for each solution; the solution page shows step two</td>
+</tr>
+<tr>
+<td>One picture, one sentence</td>
+<td>Each slide settles on one frame under a complete-sentence headline of 8 words or fewer.</td>
+<td>Each section has one picture, one headline sentence and one subtitle</td>
+</tr>
+<tr>
+<td>Money in plain figures</td>
+<td>A rebuild in hours for under $10,000 in tokens. No rival publishes a dollar cost to rebuild.</td>
+<td>The figure appears beside the claim with its basis</td>
+</tr>
+<tr>
+<td>One concrete close</td>
+<td>"We can help you modernize any legacy system in under a week."</td>
+<td>The same offer on every page</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. What the market research found</h2>
+<p>The research read about 60 vendors' own pages on 2026-12-10, plus the 2026 analyst research and buyer surveys. The
+research files are <code>research/01</code> to <code>research/05</code>.</p>
+<p><strong>Claims no competitor page makes.</strong></p>
+<ul>
+<li>One product takes a system from an idea or an existing system to production and keeps running and governing it. The
+  path covers equivalence with the original and a migration plan. Every rival stops earlier:</li>
+<li>at a pull request: Claude Code, Cursor, Codex, Kiro, Factory, Tessl, Spec Kit;</li>
+<li>at verified generated code: AWS Transform, IBM, Mechanical Orchard;</li>
+<li>at a hosted app: Replit, v0;</li>
+<li>at retirement of the legacy system: Google Dual Run;</li>
+<li>at go-live, with services staff after it: Cognizant.</li>
+<li>A whole system rebuilt in days or hours, with a named customer. The fastest rival case is AWS Transform's seven
+  months. AWS, Cognition, Cognizant and Kyndryl all say "months, not years".</li>
+<li>A rebuild cost in dollars. Rivals give percentages. No rival uses lines of code as a measure, against the airline's
+  210,000 lines becoming 9,000.</li>
+<li>A runtime with a stated throughput. No agent platform states one, and none uses the word "durable".</li>
+<li>Guaranteed enforcement and tamper-resistant evidence. No governance page read claims either. Five rival pages could not
+  be read (AWS AgentCore Policy, Microsoft Purview, ServiceNow, Google Model Armor, Guardrails AI), so this is a candidate.</li>
+<li>Build-time and production token spend in one record with the governance verdict, and a ledger of estimated against
+  realized savings.</li>
+</ul>
+<p><strong>Claims that are crowded.</strong></p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Who makes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Governance of any AI system</td>
+<td>IBM ("Govern any AI, anywhere"), ServiceNow, Holistic AI, OneTrust, Arthur</td>
+</tr>
+<tr>
+<td>Enforcement at runtime</td>
+<td>Fiddler, Noma, OneTrust, Holistic AI, Arthur, Cisco, Kong, Lakera, Zenity</td>
+</tr>
+<tr>
+<td>Cost visibility and attribution</td>
+<td>CloudZero, Vantage, Finout, Datadog, Kong, LiteLLM, Databricks</td>
+</tr>
+<tr>
+<td>Routing, caching, small models on your data</td>
+<td>Not Diamond, Databricks, Fireworks, Together, CoreWeave, Predibase</td>
+</tr>
+<tr>
+<td>Governance and cost in one product</td>
+<td>Fiddler, Arthur, Kong, Databricks, Datadog, Prisma AIRS</td>
+</tr>
+<tr>
+<td>"Software factory" as a noun</td>
+<td>Factory and Tessl (headlines), Microsoft Foundry ("The AI app and agent factory"), Gartner (category, 2026-12-01)</td>
+</tr>
+<tr>
+<td>Continuous modernization</td>
+<td>AWS Transform ("Get modern. Stay modern."), Kyndryl</td>
+</tr>
+<tr>
+<td>"Control plane"</td>
+<td>IBM, Microsoft Agent 365, Snowflake, ServiceNow, Fiddler, Palo Alto Networks, CloudZero</td>
+</tr>
+<tr>
+<td>"Every AI dollar"</td>
+<td>CloudZero's hero and a Finout heading; also the Optimize commercial's working title</td>
+</tr>
+<tr>
+<td>"Optimize" and "Verify" as names</td>
+<td>Salesforce and Microsoft ship an "Agent Optimizer"; IBM uses "Verify"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Analysts.</strong> No 2026 Gartner, Forrester or IDC placement retrieved names Akka. Three categories fit parts of the
+story:</p>
+<ul>
+<li>IDC's agentic AI platforms MarketScape (October 2026) and Forrester's AI Platforms Wave (Q3 2026) fit the runtime and
+  Verify.</li>
+<li>Gartner's AI software factory research (Innovation Insight 2026-09-17; Market Overview 2026-12-01) fits Akka Specify.
+  Its definition is scoped to software engineering.</li>
+<li>Gartner's AI-Augmented Code Modernization Tools Magic Quadrant (2026-08-03) evaluates conversion tools, and it would
+  set Akka beside BMC and Rocket.</li>
+</ul>
+<p><strong>Buyers.</strong> The 2026 surveys count production as a measured state, and they name governance and token cost as the gaps:</p>
+<ul>
+<li>13% of CIOs report significant value from AI (Gartner, 2026-10-19).</li>
+<li>25% of organizations have moved 40% or more of their pilots into production (Deloitte 2026).</li>
+<li>57% of infrastructure leaders call their AI governance weak (Gartner, 2026-11-16).</li>
+<li>About 20% say token and operating costs constrained their use of AI (McKinsey 2026).</li>
+</ul>
+<p>The Gartner figures come from search snippets, and each one is read in full before it is used in public.</p>
+<h2>4. Core positioning</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Line</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What Akka is</td>
+<td>"We provide a platform for scaling AI, efficiently."</td>
+<td>Fixed. Third person for llms files and battlecards.</td>
+</tr>
+<tr>
+<td>What the company gets</td>
+<td>"Your roadmap, accelerated."</td>
+<td>Deck title, proposed as the public promise</td>
+</tr>
+<tr>
+<td>The story in one sentence</td>
+<td>"Akka takes every idea and every existing system on your roadmap to production, and runs it there." <span class="draft">(draft)</span></td>
+<td>Built from the slide 4 talk. The alternative is the essay sentence with existing systems added (see section 9).</td>
+</tr>
+<tr>
+<td>The problem</td>
+<td>"People, process, culture and technology slow every rollout."</td>
+<td>Slide 3</td>
+</tr>
+<tr>
+<td>Why it is possible</td>
+<td>"Because the target runtime is known before any code is generated, AI writes less and reviewers need to review less."</td>
+<td>Tyler's essay</td>
+</tr>
+<tr>
+<td>The answer</td>
+<td>"Akka removes what slows every rollout."</td>
+<td>Slide 14</td>
+</tr>
+<tr>
+<td>The economics</td>
+<td>"Rebuilding can now cost less than patching." (draft wording of slide 15) "Your limits become the ideas you capture and your token budget."</td>
+<td>Slides 15 and 16</td>
+</tr>
+<tr>
+<td>The direction</td>
+<td>"Anyone, anywhere can start an idea. Every idea gets its own software factory."</td>
+<td>Slide 17</td>
+</tr>
+<tr>
+<td>The offer</td>
+<td>"We can help you modernize any legacy system in under a week."</td>
+<td>Slide 18</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The problem frame.</strong> Each row is an obligation the enterprise must meet, and each has one answer and one page.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Obligation</th>
+<th>Answer (slide 14)</th>
+<th>Page with the depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People</td>
+<td>Scarce experts</td>
+<td>Discovery captures how each system works</td>
+<td>Specify</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Limited capacity</td>
+<td>Every idea gets its own software factory</td>
+<td>Specify</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Policy reviews</td>
+<td>Every system is built to your policies</td>
+<td>Specify, SDK</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Integration</td>
+<td>Akka duplicates integration dependencies so that testing starts early</td>
+<td>Specify</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Production readiness</td>
+<td>Parity, a migration plan and HA/DR</td>
+<td>Specify, SDK</td>
+</tr>
+<tr>
+<td>Culture</td>
+<td>Oversight of AI</td>
+<td>Apply any control to any AI system</td>
+<td>Verify, Specify</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Where it runs</td>
+<td>Any hyperscaler or Kubernetes, sovereign or air-gapped</td>
+<td>SDK</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Token cost</td>
+<td>Token spend is visible, and it comes down</td>
+<td>Optimize</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Category.</strong> "AI platform" stays the category noun, because it is the only candidate that covers building, running,
+governing and costing a system. "Software factory" describes what Akka Specify runs and always carries its qualifier
+("for every idea", "for each project"). Modernization is the first purchase and the public offer, never the category.
+"Agentic" stays in the product name and appears in no headline.</p>
+<p><strong>The alternatives a buyer weighs.</strong> Akka is positioned against three alternatives: keeping and patching each system, a
+rewrite by a services firm, and an assembly of tools the buyer joins. A comparison with one tool compares one part of Akka
+with that tool, and installed base decides it.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Where its own page stops</th>
+<th>Obligations left with the buyer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep, patch, staff a few projects a year</td>
+<td>Nowhere</td>
+<td>Every row</td>
+</tr>
+<tr>
+<td>A services-firm rewrite (Accenture, Infosys, Kyndryl, Cognizant)</td>
+<td>Operation by services staff</td>
+<td>Scarce experts and capacity move to the firm's people</td>
+</tr>
+<tr>
+<td>A modernization tool (AWS Transform, IBM, Mechanical Orchard, Google Dual Run)</td>
+<td>Verified code, or retirement of the old system</td>
+<td>Operation, oversight in production, where it runs, token cost</td>
+</tr>
+<tr>
+<td>Coding assistants and factory tools</td>
+<td>A pull request</td>
+<td>Integration, production readiness, oversight in production, where it runs</td>
+</tr>
+<tr>
+<td>A hyperscaler or SaaS agent platform</td>
+<td>Agents built and governed on that platform</td>
+<td>Experts, capacity, integration, parity, the migration plan</td>
+</tr>
+<tr>
+<td>A governance product, or a gateway and FinOps tool</td>
+<td>Controls or cost on the path it occupies</td>
+<td>Building and running the system, and the cost of each idea while it is built</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Audiences.</strong></p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Executive</th>
+<th>Obligations they own</th>
+<th>What they hear first</th>
+<th>The measure they check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEO and board</td>
+<td>The whole roadmap</td>
+<td>"Your roadmap, accelerated." Results from named peers</td>
+<td>Ideas and systems reaching production this year</td>
+</tr>
+<tr>
+<td>CIO</td>
+<td>Experts, capacity, integration, readiness, where it runs</td>
+<td>"Akka removes what slows every rollout."</td>
+<td>Time from idea to production; conformance results</td>
+</tr>
+<tr>
+<td>CFO</td>
+<td>Token cost</td>
+<td>What every idea and system costs; rebuilding against patching</td>
+<td>Cost of each idea by station; savings estimated against realized</td>
+</tr>
+<tr>
+<td>CRO and CISO</td>
+<td>Policy reviews, oversight, where it runs</td>
+<td>"Apply any control to any AI system." with its subtitle</td>
+<td>A verdict for every control on every run</td>
+</tr>
+<tr>
+<td>Chief AI officer</td>
+<td>Oversight, token cost, capacity</td>
+<td>One platform builds and runs each AI system, applies its controls and shows its cost</td>
+<td>AI systems in production; spend per use case</td>
+</tr>
+<tr>
+<td>Engineering leaders</td>
+<td>Readiness, policy reviews</td>
+<td>"AI writes less, and reviewers review less."</td>
+<td>Lines written and reviewed; exit conditions passed</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. The four depth stories</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>The story its page tells</th>
+<th>Obligations</th>
+<th>Contrast that holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akka Specify</td>
+<td>An idea or an existing system moves through nine stations to a production system. Discovery and probes resolve ambiguity before code. Mocks let work start before access is granted. Tasks run in parallel within a token allowance. AI writes less because the runtime is known. Every system passes conformance testing against your policies, and against the original system when there is one. Ship plans the migration. Anyone can start an idea, and AI then keeps each system current from its specification.</td>
+<td>Experts, capacity, policy reviews, integration, readiness, oversight while building, token allowance</td>
+<td>Rivals end at a pull request or at verified code, in months. Specify ends at a system in production, in days, with a dollar cost.</td>
+</tr>
+<tr>
+<td>Akka SDK and runtime</td>
+<td>Every system is composed from the same components. The runtime provides identity, durability, replication, failover, scaling, sharding, circuit breakers, caching and backpressure. It keeps every system durable and resilient at over 5M transactions a second, inside your environment. Multi-region active-active across clouds is the option that gives six nines. The laptop runtime is the production runtime.</td>
+<td>Readiness (HA/DR), where it runs, policy reviews (committees review the runtime once)</td>
+<td>No rival states a throughput or uses "durable". "Akka constrains the parts, not the design." (Tyler)</td>
+</tr>
+<tr>
+<td>Akka Verify</td>
+<td>Risk teams choose controls of five kinds. AI creates, validates and tests each control. Each control is enforced by tests and red-teaming in staging, and inside every running AI system, including AI bought or built elsewhere. Every conversation is kept and every run traced, and every control's verdict is recorded as tamper-resistant evidence mapped to the regulations. A new control reaches every system at once.</td>
+<td>Oversight in production, policy reviews</td>
+<td>Guaranteed enforcement and tamper-resistant evidence (candidates). Governance of AI while it builds and while it runs, from one platform.</td>
+</tr>
+<tr>
+<td>Akka Optimize</td>
+<td>It shows what every idea costs, by station, from its first prompt to production, and what every system costs in production. Every budget has an owner, a forecast and thresholds. It then removes avoidable cost and moves routine requests to small models trained on your data. Each move is an experiment at 5, 25, 50 and 100 percent of traffic, and a ledger sets estimated against realized savings.</td>
+<td>Token cost</td>
+<td>The cost of each idea while it is built, and the ledger. Visibility, routing and small models alone are crowded.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Product pages</h2>
+<p><strong>Rules shared by the five pages.</strong></p>
+<ul>
+<li>Each solution page's hero is its job from slide 4. A thin table under the hero names the obligations the page answers,
+  each row linked to its section.</li>
+<li>Each section has one picture that builds once and settles, a sentence headline and one subtitle.</li>
+<li>The overview uses the deck's drawn pictures. The solution pages keep console screens, one at a time under tabs.</li>
+<li>A figure appears beside its claim. There is no "proof" or "evidence" section, no code and no price.</li>
+<li>"An integrated platform." precedes the close. Every page closes on the offer and the install line.</li>
+</ul>
+<h3>Overview: the deck as a page</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline</th>
+<th>Shows</th>
+<th>Slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Your roadmap, accelerated." Subtitle: the home line</td>
+<td>One customer result at a time (decision 3)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"AI (with Akka) is accelerating time to production."</td>
+<td>The year line, public names only</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"People, process, culture and technology slow every rollout."</td>
+<td>The eight obligations</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"An integrated platform."</td>
+<td>The stack with each solution's job, and the environments band</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Akka Specify builds production systems with AI."</td>
+<td>Idea and existing system, nine stations, a production system</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"AI writes less, and reviewers review less."</td>
+<td>What AI writes beside what the runtime provides</td>
+<td>8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Every system Akka builds is durable, resilient and kept current."</td>
+<td>The runtime, with the active-active option, or the live reliability tester</td>
+<td>10</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Apply any control to any AI system." Approved subtitle</td>
+<td>Your controls, Akka Verify, your AI systems</td>
+<td>11</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Akka Optimize shows what every idea and every system costs."</td>
+<td>Ideas and systems with cost by station</td>
+<td>12, 13</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"Akka removes what slows every rollout."</td>
+<td>The eight rows answered, linked to their sections</td>
+<td>14</td>
+</tr>
+<tr>
+<td>11</td>
+<td>"Rebuilding can now cost less than patching." <span class="draft">(draft)</span></td>
+<td>The two columns of slide 15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>12</td>
+<td>"Every idea gets its own software factory."</td>
+<td>The plain of the IdeAItion film</td>
+<td>16, 17</td>
+</tr>
+<tr>
+<td>13</td>
+<td>"We can help you modernize any legacy system in under a week."</td>
+<td>The research tiles and the install line</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moves to other pages: the component cards and "An entire AI system in one binary." go to the SDK page, the gateway view
+goes to Optimize, and the fully loaded bill goes to /efficiency. Three sections are removed:</p>
+<ul>
+<li>"Efficiency decides which enterprises scale AI.", which carries an unsourced 10x figure;</li>
+<li>"Deploy into any cloud.", whose first option is hosted;</li>
+<li>the active-active default.</li>
+</ul>
+<h3>Akka Specify</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline</th>
+<th>Shows</th>
+<th>Slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"A software factory for every idea." Subtitle: the definition</td>
+<td>The obligations it answers</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Akka Specify builds production systems with AI."</td>
+<td>Nine stations; rows for AI, specifications, your people, your policies</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Akka Specify discovers, plans, tests and ships every system."</td>
+<td>The four panels, exit conditions, the migration plan</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Akka Specify can start a modernization without full access to the legacy system."</td>
+<td>Mocks that become connections as access arrives</td>
+<td>7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"AI writes less, and reviewers review less."</td>
+<td>Slide 8's picture</td>
+<td>8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Every system passes conformance testing before it reaches production." Subtitle: "We use the original system to ensure conformity and to guarantee correctness."</td>
+<td>Cases through both systems; Integration, Evals, Adversarial screens</td>
+<td>9</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Works with the toolchain you already have."</td>
+<td>Assistants, repositories, CI/CD, scanners, exit conditions</td>
+<td>(live)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Rebuilding can now cost less than patching." <span class="draft">(draft)</span></td>
+<td>Slide 15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Watch one idea go from a sentence to production."</td>
+<td>The walkthrough film</td>
+<td>(live)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Close: the offer</td>
+<td>The install line</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removed: "answer key" and "case for case"; the five-stage diagram; "a release candidate" as the end state; "active in
+two regions"; "including off Akka" and "keep your own deployment system", which set Specify apart from the runtime.</p>
+<h3>Akka SDK and runtime</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline</th>
+<th>Shows</th>
+<th>Slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Akka SDK" with the definition</td>
+<td>Behaviour, state, endpoints; the obligations answered</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"AI writes less, and reviewers review less."</td>
+<td>Business logic beside the nine runtime requirements</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Build any enterprise system from composable parts."</td>
+<td>The component graph and per-component panels (live)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"An entire AI system in one binary."</td>
+<td>Start, scale, recover (live)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Every system Akka builds is durable, resilient and kept current."</td>
+<td>Resilience, the active-active option, rolling updates, patching</td>
+<td>10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Your review committees check the runtime once." <span class="draft">(draft)</span></td>
+<td>The nine requirements reviewed once, new systems arriving</td>
+<td>essay</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Every system runs inside your own environment." <span class="draft">(draft)</span></td>
+<td>AWS, Azure, Google Cloud, Alibaba Cloud, your Kubernetes, sovereign, air-gapped</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"We've been building distributed systems since 2009."</td>
+<td>Actors, durable sharded state, backpressure (live)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Close: the offer</td>
+<td>The install line</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decision: "If it compiles, it's production-ready." Opus would retire it, because it reads as skipping the conformance
+gate on slide 9 and "production-ready" is worn. Fable would keep it, because its subtitle is about the runtime. No sentence on the
+page states or implies that the SDK lowers a cost.</p>
+<h3>Akka Verify</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline</th>
+<th>Shows</th>
+<th>Slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Apply any control to any AI system." Approved subtitle</td>
+<td>Controls, Activity, Human, Evidence</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"AI reaches production only when every decision it makes can be observed, understood and controlled."</td>
+<td>Your controls, Akka Verify, your AI systems, on Akka or elsewhere</td>
+<td>11</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"The cost of getting governance wrong."</td>
+<td>The three tiles, unchanged</td>
+<td>(live)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Define policies based upon your risk profile."</td>
+<td>The Controls board with the five kinds</td>
+<td>11</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"A new control reaches every AI system at once." <span class="draft">(draft)</span></td>
+<td>One control added, every system marked</td>
+<td>11</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Akka Verify records every decision an AI system makes." <span class="draft">(draft)</span></td>
+<td>Conversations, Traces, Evidence</td>
+<td>11</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Something has to stop it when it goes wrong."</td>
+<td>Human: waiting, halts, officers (live)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"A record an auditor or regulator will accept."</td>
+<td>Evidence by regulation, evidence packs (live)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Oversight covers AI while it builds software and while it runs in production." <span class="draft">(draft)</span></td>
+<td>Specify while AI builds; Verify while AI runs</td>
+<td>3, 5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Close</td>
+<td>The install line</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removed: "Evaluation runs where the agent runs.", including its sentence that third-party agents are evaluated from logs,
+which narrows what the hero guarantees (decision 12). Also removed: the "Evaluations observe" against "Guardrails act
+inline" split, and the close "AI, under control.", which shares the crowded control noun.</p>
+<h3>Akka Optimize</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline</th>
+<th>Shows</th>
+<th>Slide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Akka Optimize oversees and lowers token spend." (draft, from slide 4)</td>
+<td>Cost, Inference, Training; the obligation answered</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Akka Optimize shows what every idea and every system costs."</td>
+<td>Ideas and systems, cost by station, above the Cost screens</td>
+<td>12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Every budget has an owner and a forecast." <span class="draft">(draft)</span> Subtitle: "The owner sets its thresholds in advance: notify, reroute, or block."</td>
+<td>Budgets</td>
+<td>12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Akka Optimize then lowers the token spend."</td>
+<td>Large and small model split; avoidable-cost kinds</td>
+<td>13</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Route to the best model, from any vendor."</td>
+<td>The live gateway view, rulesets, model registry</td>
+<td>13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Prove every model change on live traffic."</td>
+<td>Stages at 5, 25, 50 and 100 percent; the savings ledger</td>
+<td>13</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Build intelligence from your own data."</td>
+<td>Training screens; CCS Medical (decision 3)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Close: the offer</td>
+<td>The install line</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removed:</p>
+<ul>
+<li>"Own Your Intelligence." (Fireworks and Databricks use the same idea).</li>
+<li>The open-weight chart, which reports Adaptive ML's results. CCS Medical moved to Akka Optimize from AdaptiveML.</li>
+<li>"Quality stays protected" and the quality gate, until R&amp;D confirms an experiment has a quality limit.</li>
+<li>The 90-day Optimization Assessment, a second offer.</li>
+</ul>
+<h2>7. Everything else, in waves</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>What</th>
+<th>Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Sources of truth: <code>_internal/akka-facts.md</code>, the canonical llms block, <code>akka-specify-modernization-positioning.md</code></td>
+<td>3 files</td>
+<td>The fact sheet is out of date on eight points: it says 18 years, six nines for every deployment, active-active by default, 4 to 6 weeks to a first slice, and 1.4M transactions a second. It also bars Dojo, carries July corpus counts and lists no Alibaba, T-Systems or air-gapped. Everything else copies from these.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The five product pages, the shared platform block, header and footer navigation</td>
+<td>5 pages, chrome</td>
+<td>The mega menu lists only the platform and Specify under offerings; the footer links a missing Insurance page.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Home bands under the hero (the hero line stays)</td>
+<td>4 bands</td>
+<td>The time-to-production line and the economics band; film tiles.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/efficiency, /roi, /modernize, capabilities</td>
+<td>4 pages</td>
+<td>/efficiency carries a $1.67M against $8.09M comparison that breaks the pricing rule; capabilities is mechanism-first.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Comparisons and battlecards</td>
+<td>14 pages, 15 cards</td>
+<td>Score each rival on the eight obligations; qualify six nines (on every card); remove flat-fee lines; rewrite the service-tiers card, which sells Specify at "one fixed price".</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sales decks</td>
+<td>5 decks</td>
+<td>The sales overview and Specify decks are rebuilt from "Your roadmap, accelerated". The Specify deck says "AI, delivered.", "Managed by ours." and "One fixed price." The Gartner deck says "since 2007" and "174 regulatory frameworks".</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Guides</td>
+<td>44 pages</td>
+<td>Two rewritten (prove a rebuild, what discovery finds: "answer key"); counts and contrasts revised in about 15.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Case studies and industries</td>
+<td>17 and 6</td>
+<td>The case-study rules file permits invented ROI figures and comes first. Thirteen closings say "delivered and operated through Akka Specify".</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Films</td>
+<td>3 live</td>
+<td>The IdeAItion film says "testbed and answer key" and "as little as a day"; the ROI film says "answer key", names Dojo, and states a flat fee. Lines are re-voiced at the next cut, with Tyler's go-ahead.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>llms files, akka.ai, partners, enablement</td>
+<td>about 60 files</td>
+<td>Regenerated from wave 0. Partner cards say "10 million transactions per second" and "3x on a third of the compute".</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Blog</td>
+<td>133 posts</td>
+<td>22 posts with "Akka's", 8 with prices, 4 with unqualified six nines, and the Manulife governance post (the Verify rollout is not to be mentioned).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Corrections that are rule breaches today and need no positioning decision: "answer key" on at least six surfaces;
+"since 2007" and "18 years"; four regulation counts (241, 190, 174, 189) pending a recount; prices on /efficiency,
+14 comparison pages and 8 posts; "Akka's" across the site; "one offering" in the enablement files.</p>
+<h2>8. How the work is done</h2>
+<ul>
+<li><strong>One storyboard per page, approved before code.</strong> Each page gets the deck treatment: headline, subtitle, what the
+  picture shows, the source of every line. The storyboards for the five product pages come first, as one review.</li>
+<li><strong>Models.</strong> Fable drafts the page storyboards and the copy, from Tyler's words first. Opus builds the pages and
+  pictures, and audits each page against the rules and the fact sheet. An independent reviewer agent checks each
+  page cold before Tyler sees it. Every line Tyler did not write stays marked as a draft.</li>
+<li><strong>Look at every frame.</strong> Every section is rendered at desktop and phone widths and inspected before review.</li>
+<li><strong>Publish by wave, on Tyler's word.</strong> Each wave is built locally, reviewed on the :8711 local site, then published with
+  the existing port scripts. A rollback copy of every live page is kept before it changes.</li>
+</ul>
+<h2>9. Decisions for Tyler</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Your roadmap, accelerated." as the public promise</td>
+<td>Yes, on the overview hero and every sales deck, with no percentage and no year</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The story sentence</td>
+<td>Both strategists propose one. Fable: "Akka takes every idea and every existing system on your roadmap to production, and runs it there." <span class="draft">(draft)</span>. Opus: your essay sentence with existing systems added, "Akka can turn any idea or any existing system into a system that is ready for production, and keeps it trustworthy once it runs." Fable's names the runtime and ends at production; "trustworthy" names no property. Recommendation: Fable's, in your words.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Customer results on product pages</td>
+<td>You said in October you are not a fan. Fable recommends one-line proof cards (name, one figure, one sentence) on the overview, Specify, SDK and Optimize, and none on Verify. Opus recommends the year line on the overview only. Recommendation: the year line on the overview, and a proof card on a solution page only where the customer's own source names that capability.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Order of work</td>
+<td>Wave 0, then the overview, Specify, Optimize, SDK, Verify</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Definitions</td>
+<td>Three approved definitions no longer match the deck. Proposals, for your wording: Specify drops "every enterprise review already passed" (it is an approval claim) for "built to your risk, identity, security, architecture and privacy policies"; SDK becomes "the component model for building any enterprise system, including agentic systems"; Optimize adds "shows what every idea and every system costs in tokens and lowers that spend".</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Optimize hero</td>
+<td>Retire "Own Your Intelligence." for slide 4's "Oversees and lowers token spend."</td>
+</tr>
+<tr>
+<td>7</td>
+<td>One offer</td>
+<td>Slide 18's sentence closes every page; the 90-day assessment goes. Whether a second sentence says the customer's team runs Akka Specify that week, so the offer is not read as a service.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Public cost figures</td>
+<td>"Under $10,000 in tokens, on average" goes public with its derivation and what it leaves out. The $18,000 stays in meetings. The patching headline keeps "can".</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"If it compiles, it's production-ready."</td>
+<td>Opus would retire it, and Fable would keep it (section 6)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Akka Specify and the runtime</td>
+<td>"Including off Akka" and "keep your own deployment system" come out; the page says the specification, tests and code stay in the customer's repository</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Akka Verify coverage</td>
+<td>Product states what "guaranteed to be enforced" covers for AI built elsewhere, before the page is rewritten</td>
+</tr>
+<tr>
+<td>12</td>
+<td>The hosted option</td>
+<td>The deck says everything runs inside the customer's environment; the overview lists the Akka Cloud first. Whether the hosted platform stays on the pages, and in what place.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>"Every AI dollar"</td>
+<td>The Optimize commercial's working title matches CloudZero's hero; choose another before it is published</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Analyst relations</td>
+<td>Ask whether Akka is in, or should brief, IDC's agentic AI platforms research and Gartner's AI software factory research</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10. Facts to confirm before anything goes public</h2>
+<ul>
+<li>The source of "over 5M transactions a second". The fact sheet has 1.4M and the partner pages 10M.</li>
+<li>The start and end of every time on slide 2. The airline is 36 hours on slide 2 and 72 on slide 8. Dojo is 3 months,
+  12 weeks and "a few weeks". John Hancock's 96 hours ends at pre-production.</li>
+<li>Public clearance for Coupang, Verizon, Swiggy, Dojo, CCS Medical, Capital One and the airline. Swiggy no longer
+  actively uses Akka, and Google Cloud's Dojo story credits Gemini. "Eighth-largest global bank" and "Top-5 North American
+  bank" must never appear together, because together they identify the bank.</li>
+<li>The derivation of "under $10,000 on average", and what it leaves out (people's time, data migration, cutover).</li>
+<li>Whether an Optimize experiment has a quality limit. The research records cost and failed-share limits only.</li>
+<li>What "guaranteed to be enforced" covers for a system not built with Akka, and whether the evidence is tamper-evident.</li>
+<li>The five rival governance pages that could not be read, before the Verify candidate claims are used.</li>
+<li>The regulation and exit-condition counts, recounted from the repositories at publish.</li>
+<li>Every rival quotation against the live page. Several pages were read as model summaries.</li>
+<li>"Recover in under a minute and no data is lost". doc.akka.io describes asynchronous replication and manual failover.</li>
+</ul>
+<h2>Sources in this folder</h2>
+<ul>
+<li><code>research/01-enterprise-platforms.md</code>: AWS, Microsoft, Google, Databricks, Snowflake, Palantir, ServiceNow, Salesforce,
+  IBM.</li>
+<li><code>research/02-modernization-and-factories.md</code>: modernization tools, services firms, coding agents and software factories.</li>
+<li><code>research/03-governance-and-cost.md</code>: 13 governance and 11 cost and gateway vendors.</li>
+<li><code>research/04-analysts-and-buyers.md</code>: analyst categories, 2026 surveys, buyer language, naming risks.</li>
+<li><code>research/05-content-inventory.md</code>: every akka.io surface against the deck, with line references.</li>
+<li><code>strategist-take.md</code> (Fable) and <code>plan-draft-mine.md</code> (Opus): the two independent recommendations.</li>
+</ul>
+</main>
+</body>
+</html>

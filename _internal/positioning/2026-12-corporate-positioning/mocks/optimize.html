@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka Optimize — Oversees and lowers token spend</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="optimize">
+<main>
+
+<!-- 1 · Title: slide 4's card replaces 'Own Your Intelligence.' (decision 6) -->
+<section class="slide center full">
+  <div class="inner">
+    <div class="eyebrow c rv" data-src="live" data-ref="optimize · title">Akka Optimize</div>
+    <h1 class="rv d1" style="font-size:clamp(46px,6.4vw,92px);max-width:16ch;margin:0 auto" data-src="deck" data-ref="slide 4 · Akka Optimize card">Oversees and lowers <span class="accent">token spend.</span></h1>
+    <p class="sub rv d2" style="max-width:50ch;margin:30px auto 0;text-align:center" data-src="dec" data-ref="decision 5 · definition reworded to slides 12 and 13">Akka Optimize shows what every idea and every system costs in tokens, and lowers that spend by moving routine requests to smaller models trained on your data.</p>
+    <table class="thin answers hero-rows rv d3" data-src="deck" data-ref="slide 3 row names, slide 14 answers"><tr class="row-link"><td class="k">Token cost</td><td class="def">Token spend is visible, and it comes down.</td><td class="go"><a href="#spend" aria-label="Token cost">→</a></td></tr></table>
+  </div>
+</section>
+
+<!-- 2 · What every idea and system costs: slide 12, above the console's Cost screens -->
+<section class="slide" id="spend">
+  <div class="inner">
+    <h2 class="h2 wide rv d1" data-src="deck" data-ref="slide 12">Akka Optimize shows what every idea <span class="accent">and every system costs.</span></h2>
+    <figure class="deckpic rv" data-src="new" data-ref="slide 12 · sample figures · picture from the deck"><img src="img/deck/spend.webp" alt="Ideas and systems with their tokens and cost to date, and cost by station" loading="lazy"></figure>
+    <div style="margin-top:56px"><div class="chips rv d3" data-src="console" data-ref="Cost views"><span>Costs</span><span>Efficiency</span><span>Budgets</span><span>Prices</span><span>Changes</span></div></div>
+    <figure class="glow rv d2" style="margin-top:24px"><div class="shot"><img src="img/tour-spend-1280.webp" srcset="img/tour-spend-1280.webp 1280w, img/tour-spend-2560.webp 2560w" sizes="(max-width:980px) 100vw, 60vw" alt="Spend"></div><figcaption data-src="tour" data-ref="tour.js title · console view is now Costs"><b>Optimize</b> › Cost › Spend</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3 · Lowering the spend: slide 13 -->
+<section class="slide" id="lower">
+  <div class="inner">
+    <h2 class="h2 wide rv d1" data-src="deck" data-ref="slide 13">Akka Optimize then lowers <span class="accent">the token spend.</span></h2>
+    <p class="sub rv d2" data-src="deck" data-ref="slide 13 subtitle">It removes avoidable cost and moves routine work to small models.</p>
+    <figure class="deckpic rv" data-src="new" data-ref="slide 13 · CCS Medical shown as a major healthcare provider · picture from the deck"><img src="img/deck/optimize.webp" alt="Hard requests go to a large model and routine requests to a small model trained on your data" loading="lazy"></figure>
+  </div>
+</section>
+<!-- 6 · Inference -->
+<section class="slide" id="inference">
+  <div class="inner">
+    <h2 class="h2 wide rv d1" data-src="live" data-ref="optimize · #arc">Route to the best model, from <span class="accent">any vendor.</span></h2>
+    <p class="sub rv d2" data-src="live" data-ref="optimize · #arc">One gateway routes every request to the best model for the task, chosen from any vendor under your own policies, with frontier models available when the work calls for them.</p>
+    <div class="chips rv d3" data-src="console" data-ref="Inference views"><span>Models</span><span>Serving</span><span>Gateway</span><span>Routing</span><span>Use cases</span><span>Experiments</span><span>Playground</span></div>
+    <figure class="glow hero-shot rv">
+      <div class="shot"><img src="img/gateway-live-1440.webp" srcset="img/gateway-live-1440.webp 1440w, img/gateway-live-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Gateway, live traffic from callers through the router to models"></div>
+      <figcaption data-src="new" data-ref="capture 2026-10-26 · callout protocol labels masked (no ExtProc naming)"><b>Optimize</b> › Inference › Gateway · live</figcaption>
+    </figure>
+    <div class="band-tabs two rv d2" role="tablist" data-tabs="opt-shots" data-autoplay data-src="new" data-ref="2026-11-15 · one large screenshot at a time"><button role="tab" aria-selected="true"><span class="n">Rulesets</span></button><button role="tab" aria-selected="false"><span class="n">Model registry</span></button></div>
+    <div class="band-stage" id="opt-shots">
+      <figure class="on"><div class="shot glow"><img src="img/tour-rulesets-1280.webp" srcset="img/tour-rulesets-1280.webp 1280w, img/tour-rulesets-2560.webp 2560w" sizes="(max-width:1240px) 100vw, 1240px" alt="Rulesets"></div><figcaption data-src="tour" data-ref="tour.js title">Rulesets</figcaption></figure>
+      <figure><div class="shot glow"><img src="img/tour-models-1280.webp" srcset="img/tour-models-1280.webp 1280w, img/tour-models-2560.webp 2560w" sizes="(max-width:1240px) 100vw, 1240px" alt="Model registry"></div><figcaption data-src="tour" data-ref="tour.js title">Model registry</figcaption></figure>
+    </div>
+  </div>
+</section><!-- 6b · Experiments -->
+<section class="slide" id="experiments">
+  <div class="inner">
+    <h2 class="h2 wide rv d1" data-src="live" data-ref="optimize · experiments headline, approved 2026-10-27">Prove every model change on <span class="accent">live traffic.</span></h2>
+    <div class="band-tabs exp-tabs rv d2" role="tablist" data-tabs="exp-stage" data-autoplay>
+      <button role="tab" aria-selected="true"><span class="n" data-src="console" data-ref="stage">Propose</span><span class="p" data-src="console" data-ref="Propose panel field labels">Scope · Change · Limits</span></button>
+      <button role="tab" aria-selected="false"><span class="n" data-src="console" data-ref="stage">Shadow</span><span class="p" data-src="live" data-ref="capabilities · Shadow staging">Candidate runs alongside incumbent.</span></button>
+      <button role="tab" aria-selected="false"><span class="n" data-src="console" data-ref="stage">Canary</span><span class="p" data-src="live" data-ref="capabilities · Canary promotion">Gradual rollout by traffic share.</span></button>
+      <button role="tab" aria-selected="false"><span class="n" data-src="console" data-ref="console state">Rolled back</span><span class="p" data-src="live" data-ref="capabilities · Gateway rollback">Canary, shadow, rollback controls.</span></button>
+    </div>
+    <div class="band-stage" id="exp-stage">
+      <figure class="on"><div class="shot glow"><img src="img/exp-propose-1440.webp" srcset="img/exp-propose-1440.webp 1440w, img/exp-propose-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Experiment, propose"></div><figcaption data-src="new" data-ref="capture · Simulated badge; reshoot">Smaller model for ticket triage · <b>Propose</b></figcaption></figure>
+      <figure><div class="shot glow"><img src="img/exp-shadow-1440.webp" srcset="img/exp-shadow-1440.webp 1440w, img/exp-shadow-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Experiment, shadow"></div><figcaption data-src="new" data-ref="capture">Smaller model for ticket triage · <b>Shadow</b></figcaption></figure>
+      <figure><div class="shot glow"><img src="img/exp-canary-1440.webp" srcset="img/exp-canary-1440.webp 1440w, img/exp-canary-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Experiment, canary"></div><figcaption data-src="new" data-ref="capture">Smaller model for ticket triage · <b>Canary</b></figcaption></figure>
+      <figure><div class="shot glow"><img src="img/exp-mistral-1440.webp" srcset="img/exp-mistral-1440.webp 1440w, img/exp-mistral-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Experiment, rolled back"></div><figcaption data-src="new" data-ref="capture">Regional route change · <b>Rolled back</b></figcaption></figure>
+    </div>
+  </div>
+</section><!-- 7 · Training -->
+<section class="slide" id="training">
+  <div class="inner">
+    <div class="split">
+      <div class="copy">
+        <h2 class="h2 rv d1" data-src="live" data-ref="optimize · #ts4">Build intelligence from <span class="accent">your own data</span>.</h2>
+        <p class="sub rv d2" data-src="live" data-ref="optimize · #ts4, first sentence">Akka tunes an open-weight base (4–12B) with reinforcement learning against your interaction data, using your evaluations as the grader.</p>
+        <div class="chips rv d3" data-src="console" data-ref="Training views"><span>Runs</span><span>Datasets</span><span>Base models</span><span>GPUs</span></div>
+      </div>
+      <figure class="glow rv d2"><div class="shot"><img src="img/tour-training-1280.webp" srcset="img/tour-training-1280.webp 1280w, img/tour-training-2560.webp 2560w" sizes="(max-width:980px) 100vw, 60vw" alt="Training"></div><figcaption data-src="tour" data-ref="tour.js title · reshoot as Training › Runs (D9)"><b>Optimize</b> › Training</figcaption></figure>
+    </div>
+  </div>
+</section>
+<!-- The rest of the platform -->
+<section class="slide short" id="platform">
+  <div class="inner split even">
+    <div class="copy">
+      <h2 class="h2 rv d1" data-src="live" data-ref="shared section headline">An <span class="accent">integrated platform.</span></h2>
+      <p class="sub rv d2" data-src="deck" data-ref="slide 4 · the layer the four solutions share">One definition of AI. One record of evidence. One governance model.</p>
+    </div>
+    <table class="thin rv d2" data-src="deck" data-ref="slide 4 · solution cards and the runtime band"><tr class="row-link"><td class="k">Akka SDK</td><td class="def">Agents, workflows, entities, views, consumers, timed actions and endpoints.</td><td class="go"><a href="sdk.html" aria-label="Akka SDK">→</a></td></tr><tr class="row-link"><td class="k">Akka Specify</td><td class="def">Builds production systems with AI.</td><td class="go"><a href="specify.html" aria-label="Akka Specify">→</a></td></tr><tr class="row-link"><td class="k">Akka Verify</td><td class="def">Applies any control to any AI system.</td><td class="go"><a href="verify.html" aria-label="Akka Verify">→</a></td></tr><tr><td class="k">Akka runtime</td><td class="def">Durable at 5M+ transactions a second.</td><td class="go"></td></tr></table>
+  </div>
+</section>
+
+<!-- Close: slide 18 -->
+<section class="slide center" id="close">
+  <div class="inner">
+    <h2 class="h2 rv d1" style="max-width:22ch;margin-left:auto;margin-right:auto" data-src="deck" data-ref="slide 18 · one offer on every page (decision 7)">We can help you modernize <span class="accent">any legacy system in under a week.</span></h2>
+    <div class="ctas rv d2">
+      <button class="ia chip" type="button" data-copy="install Akka from akka.ai" data-src="live" data-ref="install line"><span class="lead-in">In your AI harness:</span> <span>install Akka from akka.ai</span><span class="cp">Copy</span></button>
+      <a class="textlink" href="https://akka.io/contact-us" data-src="live" data-ref="overview · #contact">Talk to Akka →</a>
+    </div>
+    
+  </div>
+</section>
+
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

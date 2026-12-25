@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DRAFT: page title. Live: "Akka Agentic AI Platform — Scale AI, Efficiently". -->
+<title>Platform overview | Akka Agentic AI Platform</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/akka-chrome.css">
+<link rel="stylesheet" href="assets/overview-v3.css">
+<link rel="stylesheet" href="assets/overview-deck.css">
+<link rel="stylesheet" href="assets/overview-stage.css">
+<link rel="stylesheet" href="assets/overview-phone.css">
+<link rel="stylesheet" href="assets/overview-box.css">
+</head>
+<body data-page="overview">
+<!--
+  Draft of akka.io/platform/overview, positioning v3, 2026-12-12. Not published.
+  The page follows the order of the 20-slide deck "Your roadmap, accelerated" and the five decisions recorded in
+  decisions.md (1A, 2C, 3A, 4A, 5A).
+
+  Source of every line:
+    data-src="deck"   words on a slide, word for word; data-ref names the slide
+    data-src="live"   words on akka.io today
+    data-src="canon"  wording Tyler approved before the deck
+    data-src="draft"  proposed wording, also marked with a DRAFT comment; Tyler writes or rewords it
+  The Review button at the foot of the page shows these marks on the page.
+
+  Each section from #time to #limits ends in a copy box (.cbd-box): a title, a paragraph and a button. DRAFT: every
+  line of every box. At 1180px and wider the section's figure plays at full width and then moves aside, and the box
+  shows in the column it leaves; in a narrower window the box sits under the figure. assets/overview-box.css and
+  assets/overview-box.js hold the box.
+
+  At 900px and wider each figure is the deck's own slide, drawn by the deck's code: assets/overview-deck.js holds the
+  slides (build_deck.py writes it from the deck) and assets/overview-stage.js plays them. A section with a .track
+  stays under the header while it is scrolled, and the scroll position plays its slide; the other slides play
+  when they scroll into view. Below 900px assets/overview-phone.js builds each slide's phone drawing in its
+  .ph-fig element: the same picture and motion on a tall narrow stage, scrubbed or played as the slide is at 900px.
+  The phone drawing of slide 7 is taller than a phone screen, so each of its panels plays when it comes on screen.
+  The elements marked .nar are the figures as plain HTML. They show when scripts are off, each as its finished
+  picture, and below 900px a .nar figure without .ph-off shows beside the phone drawings.
+
+  Left off this page: slide 5 (on /modernize and Akka Specify), slides 8 and 10 (Akka Specify), slide 14's card,
+  slide 17's card and slide 19, whose subtitle breaks a standing wording rule.
+-->
+<!-- The header and menu of akka.io, as served on 2026-12-13. assets/akka-chrome.css and assets/akka-chrome.js
+     style and run it. -->
+<header class="header">
+<div class="header-2026">
+<div class="header-2026__bar">
+<div class="header-2026__brand">
+<a class="header-2026__logo-link" href="https://akka.io/">
+<span style="display:none;">Logo</span>
+<img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+</a>
+</div>
+<div class="header-2026__actions">
+<a class="header-2026__contact" href="https://akka.io/contact-us">Contact</a>
+<a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3"/>
+<path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</a>
+<button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+<span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+</div>
+</div>
+<div class="header-2026__overlay" aria-hidden="true">
+<div class="header-2026__overlay-inner">
+<div class="header-2026__megamenu-panel">
+<div class="mega-grid">
+<div class="mega-col mega-col--platform">
+<div class="mega-col-top">
+<div class="mega-heading">PLATFORM</div>
+<div class="mega-links mega-links--large">
+<ul role="menu">
+<li role="none"><a role="menuitem" href="https://akka.io/platform/overview">Overview</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/specify">Specify</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/verify">Verify</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/optimize">Optimize</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/sdk">SDK</a></li>
+</ul>
+</div>
+</div>
+<div class="mega-compare-section">
+<div class="mega-heading">COMPARE</div>
+<div class="mega-compare">
+<a href="https://akka.io/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a>
+<a href="https://akka.io/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a>
+<a href="https://akka.io/compare/akka-vs-crewai">CrewAI</a>
+<a href="https://akka.io/compare/akka-vs-databricks">Databricks Mosaic AI</a>
+<a href="https://akka.io/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise Agent Platform</a>
+<a href="https://akka.io/compare/akka-vs-langchain">LangChain</a>
+<a href="https://akka.io/compare/akka-vs-llamaindex">LlamaIndex</a>
+<a href="https://akka.io/compare/akka-vs-n8n">n8n</a>
+<a href="https://akka.io/compare/akka-vs-nvidia">NVIDIA</a>
+<a href="https://akka.io/compare/akka-vs-orkes">Orkes Conductor</a>
+<a href="https://akka.io/compare/akka-vs-pydantic-ai">PydanticAI</a>
+<a href="https://akka.io/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a>
+<a href="https://akka.io/compare/akka-vs-temporal">Temporal</a>
+<a href="https://akka.io/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a>
+</div>
+</div>
+</div>
+<div class="mega-col mega-col--news">
+<div class="mega-heading">CUSTOMERS</div>
+<div class="customers-split">
+<div class="customers-featured">
+<div class="mega-feature-card">
+<div class="mega-feature-card__media">
+<img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+</div>
+<div class="mega-feature-card__content">
+<div class="mega-feature-card__text">
+<p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+<p style="font-size:16px;">Akka provides a global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+</div>
+</div>
+<a class="mega-feature-card__inner" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">
+<div class="mega-feature-card__cta">
+Read the story
+<svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</a>
+</div>
+</div>
+<div class="customers-more">
+<a class="cust-thumb" href="https://akka.io/customer-stories/john-deere"><img src="https://akka.io/hubfs/website/mega-menu/johndeere.png" alt="John Deere" width="1920" height="600"><span>John Deere</span></a>
+<a class="cust-thumb" href="https://akka.io/customer-stories/swiggy"><img src="https://akka.io/hubfs/website/mega-menu/swiggy.png" alt="Swiggy" width="2200" height="1467"><span>Swiggy</span></a>
+<a class="cust-thumb" href="https://akka.io/customer-stories/tubi"><img src="https://akka.io/hubfs/website/mega-menu/tubi.jpg" alt="Tubi" width="1920" height="600"><span>Tubi</span></a>
+<div class="mega-compare cust-compare">
+<a href="https://akka.io/customer-stories/verizon">Verizon</a>
+<a href="https://akka.io/customer-stories/capital-one">Capital One</a>
+<a href="https://akka.io/customer-stories/walmart">Walmart</a>
+<a href="https://akka.io/customer-stories/doctolib">Doctolib</a>
+<a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a>
+<a href="https://akka.io/customer-stories/cern">CERN</a>
+<a href="https://akka.io/customer-stories/renault">Renault</a>
+<a href="https://akka.io/customer-stories/eero">Amazon eero</a>
+<a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a>
+</div>
+<a class="cust-seeall" href="https://akka.io/customers">More customer stories <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+<div class="mega-col mega-col--devco">
+<div class="devco-block mega-col--dev">
+<div class="mega-heading">DEVELOPERS</div>
+<div class="mega-links">
+<ul role="menu">
+<li role="none" class="mega-install">
+<a role="menuitem" href="https://akka.io/install">Install Akka</a>
+<div class="mega-install__line"><div class="mega-install__title">In your AI harness:</div><button type="button" role="menuitem" class="akka-install akka-install--mini"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+</li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+<li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+<li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+<li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+<li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+</ul>
+</div>
+</div>
+<div class="devco-block mega-col--company">
+<div class="mega-heading">COMPANY</div>
+<div class="mega-links">
+<ul role="menu">
+<li role="none"><a role="menuitem" href="https://akka.io/about-us">About</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/customers">Customer Stories</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/blog">Blog</a></li>
+<li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+<li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+<li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/partners">Partners</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main>
+
+<!-- 1 · Slide 1, with the home line under it (decision 1) -->
+<section class="slide center full">
+  <div class="inner">
+    <div class="eyebrow c rv" data-src="live" data-ref="product name">Akka Agentic AI Platform</div>
+    <h1 class="display v3-hero rv d1" data-src="deck" data-ref="slide 1">Your roadmap, <span class="accent">accelerated.</span></h1>
+    <p class="tag rv d2" data-src="deck" data-ref="slide 4 headline · the home line">We provide a platform for scaling AI, efficiently.</p>
+  </div>
+  <div class="scrollhint" data-src="live" data-ref="overview · title">Scroll</div>
+</section>
+
+<!-- 2 · Slide 2. Names and end points follow the article draft (decision 3). -->
+<section class="slide play cbd" id="time">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 2">AI (with Akka) is accelerating <span class="accent">time to production.</span></h2>
+    <!-- DRAFT: every row below. Times and uses are slide 2's; customer descriptions and end points are the article
+         draft's. One project on slide 2 is left out, because its customer is not cleared to be named. Confirm each time and its end point before the page is public.
+         DRAFT: the slide at 900px and wider shows the same projects with the slide's own times and uses. Its
+         descriptions of the unnamed customers are in build_deck.py (ROWS) and are drafts too. -->
+    <div class="stage-wrap"><div class="stage" data-slide="collapse" data-crop="150 305 1620 690" data-from="2.2" data-to="15"></div></div>
+    <div class="ph-fig" data-fig="time"></div>
+    <div class="fig tl rv d1 nar ph-off" data-src="draft" data-ref="slide 2 times · article draft names and end points">
+      <div class="tl-row">
+        <div class="tl-unit">Years</div>
+        <div class="tl-items">
+          <div class="tl-it" data-y="2018"><span class="t">2 years</span><div><b>A Fortune 500 telecommunications company</b><span class="d">Commerce platform, in production in 2018</span></div></div>
+          <div class="tl-it" data-y="2021"><span class="t">1.5 years</span><div><b>A food delivery company</b><span class="d">AI routing system, in production in 2021</span></div></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-unit">Months</div>
+        <div class="tl-items">
+          <div class="tl-it" data-y="2024"><span class="t">9 months</span><div><b>Coupang</b><span class="d">A 20-year-old .NET application rebuilt, in production in 2024</span></div></div>
+          <div class="tl-it" data-y="2025"><span class="t">3 months</span><div><b>Dojo</b><span class="d">Merchant onboarding, in production in 2025</span></div></div>
+        </div>
+      </div>
+      <div class="tl-row y26">
+        <div class="tl-unit">Weeks</div>
+        <div class="tl-items">
+          <div class="tl-it" data-y="2026"><span class="t">12 weeks</span><div><b>A top-5 North American bank</b><span class="d">Payments system rewrite, built and tested in 2026</span></div></div>
+        </div>
+      </div>
+      <div class="tl-row y26">
+        <div class="tl-unit">Days</div>
+        <div class="tl-items">
+          <div class="tl-it"><span class="t">4 days</span><div><b>A Fortune Global 500 insurer</b><span class="d">Underwriting calculator, built and tested in 2026</span></div></div>
+          <div class="tl-it"><span class="t">3 days</span><div><b>A Fortune Global 500 insurer</b><span class="d">Licensing and compensation mainframe system, built and tested in 2026</span></div></div>
+        </div>
+      </div>
+      <div class="tl-row y26">
+        <div class="tl-unit">Hours</div>
+        <div class="tl-items">
+          <div class="tl-it"><span class="t">36 hours</span><div><b>A major airline</b><span class="d">Chat application with more than 100,000 rules, built and tested in 2026</span></div></div>
+          <div class="tl-it"><span class="t">12 hours</span><div><b>A Fortune Global 500 insurer</b><span class="d">Illustration system, built and tested in 2026</span></div></div>
+        </div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Your roadmap reaches production sooner.</h3>
+      <p class="cbd-p" data-src="draft">AI applied to IT solutions delivery is rapidly shortening the time it takes a system to reach production. Akka customers reach production faster every year.</p>
+      <a class="cbd-b" href="https://akka.io/contact-us" data-src="draft">Talk to Akka</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Slide 3. The headline is settled. -->
+<section class="slide play cbd" id="delivery">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 3 · settled 2026-12-12">AI with Akka transforms <span class="accent">IT solutions delivery.</span></h2>
+    <div class="stage-wrap"><div class="stage bleed" data-slide="p2" data-crop="150 380 1620 505" data-from="4.0" data-to="21.5"></div></div>
+    <div class="ph-fig" data-fig="delivery"></div>
+    <div class="fig sd rv d2 nar ph-off" role="img" aria-label="Plan, budget, allocate, build, test, review and release run in series, and production follows release. Funding cycles hold budget. Scarce experts hold allocate and build. Gated reviews hold review and release. A hand-off follows every stage." data-src="deck" data-ref="slide 3 · stage names, constraint names and which stages each constraint holds">
+      <span class="sd-n" style="--r:1">Plan</span><div class="sd-t" style="--r:1;--g:0"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:2">Budget</span><div class="sd-t" style="--r:2;--g:1"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:3">Allocate</span><div class="sd-t" style="--r:3;--g:2"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:4">Build</span><div class="sd-t" style="--r:4;--g:3"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:5">Test</span><div class="sd-t" style="--r:5;--g:4"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:6">Review</span><div class="sd-t" style="--r:6;--g:5"><em></em><i class="ho"></i></div>
+      <span class="sd-n" style="--r:7">Release</span><div class="sd-t" style="--r:7;--g:6"><em></em><i></i></div>
+      <span class="sd-c" style="--r:2;--c1:3;--c2:-1">Funding cycles</span>
+      <span class="sd-c" style="--r:3;--n:2;--c1:5;--c2:-1">Scarce experts</span>
+      <span class="sd-c l" style="--r:6;--n:2;--c1:1;--c2:6">Gated reviews</span>
+      <div class="sd-p"></div>
+      <div class="sd-k lab"><span class="ho">Hand-offs</span><span class="pr">Production</span></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">More of your roadmap reaches production.</h3>
+      <p class="cbd-p" data-src="draft">Funding cycles, scarce experts, hand-offs and gated reviews hold every stage of IT solutions delivery in series. Akka automates every stage, from plan to release, so each system reaches production in less time and at lower cost.</p>
+      <a class="cbd-b" href="https://akka.io/blog/the-transformation-of-it-solutions-delivery-with-ai" data-src="draft">Read the article</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Slide 4's picture under the live headline -->
+<section class="slide play cbd" id="platform">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 rv" data-src="live" data-ref="shared section headline">An <span class="accent">integrated platform.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="platform" data-crop="150 372 1620 580" data-from="2.6" data-to="11"></div></div>
+    <div class="ph-fig" data-fig="platform"></div>
+    <div class="fig pfm rv d2 nar ph-off" data-src="deck" data-ref="slide 4 · every label">
+      <div class="pfm-in lab"><span>Ideas</span><span>Existing systems</span></div>
+      <div class="pfm-core">
+        <div class="pfm-sols">
+          <a class="pfm-sol" href="https://akka.io/platform/specify"><b>Akka Specify</b><span>Builds production systems with AI.</span></a>
+          <a class="pfm-sol" href="https://akka.io/platform/sdk"><b>Akka SDK</b><span>Agents · Workflows · Entities · Views · Consumers · Timed actions · Endpoints</span></a>
+          <a class="pfm-sol" href="https://akka.io/platform/verify"><b>Akka Verify</b><span>Applies AI controls to any system.</span></a>
+          <a class="pfm-sol" href="https://akka.io/platform/optimize"><b>Akka Optimize</b><span>Oversees and lowers token spend.</span></a>
+        </div>
+        <div class="pfm-sh"><span>One definition of AI</span><span>One record of evidence</span><span>One governance model</span></div>
+        <!-- The fact sheet says 1.4M and the partner pages say 10M. Confirm the figure before the page is public. -->
+        <div class="pfm-rt"><b>Akka runtime</b><span>Durable at 5M+ transactions a second.</span></div>
+      </div>
+      <div class="pfm-mdl"><b>Models</b><span>Frontier models and your own small models.</span></div>
+      <div class="pfm-env">
+        <div class="lab">Your environment</div>
+        <div class="envs"><span>AWS</span><span>Microsoft Azure</span><span>Google Cloud</span><span>Alibaba Cloud</span><span>Your Kubernetes</span><span>Sovereign cloud</span><span>Air-gapped</span></div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">One platform makes every AI system efficient.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify, the Akka SDK, Akka Verify and Akka Optimize share one runtime and one record of every system. Each new system uses what is already in place, so it costs less to build and run.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour" data-src="draft">Tour the platform</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Slide 6 -->
+<section class="slide play cbd" id="specify">
+  <div class="inner">
+    <div class="track" style="--scrub:0vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 6">Akka Specify builds <span class="accent">production systems with AI.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="factory" data-crop="150 380 1620 625" data-to="8"></div></div>
+    <div class="ph-fig" data-fig="specify"></div>
+    <div class="fig fac rv d1 nar ph-off" role="img" aria-label="An idea or an existing system goes through nine Akka Specify stations, from Discover to Ship, and comes out as a production system." data-src="deck" data-ref="slide 6 · every label">
+      <div class="fac-in"><span>An idea</span><span>An existing system</span></div>
+      <div class="fac-box">
+        <b>Akka Specify</b>
+        <ol class="fac-st"><li>Discover</li><li>Specify</li><li>Clarify</li><li>Plan</li><li>Tasks</li><li>Implement</li><li>Review</li><li>Conform</li><li>Ship</li></ol>
+      </div>
+      <div class="fac-out"><i></i>A production system</div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Turn an idea or an existing system into a production system.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify takes each request through nine stations, from discovery to ship, and produces tested software that meets your rules. Engineers run it from the coding tools they already use.</p>
+      <a class="cbd-b" href="https://akka.io/platform/specify" data-src="draft">Explore Akka Specify</a>
+    </div>
+    <table class="thin rv d2 nar" data-src="deck" data-ref="slide 6 rows">
+      <tr><td class="k">AI</td><td>AI coding assistants write the specification, the design and the code.</td></tr>
+      <tr><td class="k">Specifications</td><td>Discovery, probes and clarification resolve ambiguity before any code is written.</td></tr>
+      <tr><td class="k">Your people</td><td>Anyone can start an idea. Your team answers questions to remove areas of ambiguity.</td></tr>
+      <tr><td class="k">Your policies</td><td>Built to your risk, identity, security, architecture and privacy policies.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 6 · Slide 7. The Akka Specify box of slide 6 opens into four panels, each under the stations it shows. -->
+<section class="slide play cbd" id="phases">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 7">Akka Specify discovers, plans, tests <span class="accent">and ships every system.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="phases" data-crop="146 336 1628 606" data-from="4.4" data-to="19"></div></div>
+    <div class="ph-fig" data-fig="phases"></div>
+    <div class="fig phz rv d1 nar ph-off" data-src="deck" data-ref="slide 7 · every label">
+      <b>Akka Specify</b>
+      <div class="phz-p">
+        <ol class="phz-st"><li>Discover</li></ol>
+        <div class="phz-two">
+          <div><div class="lab">Research</div><ul><li>Competitors</li><li>Alternatives</li><li>Substitutes</li><li>Inspiration</li><li>Status quo</li></ul></div>
+          <div><div class="lab">Probes</div><ul><li>Interface</li><li>Behaviour</li><li>Comparison</li><li>Confidence</li><li>Appearance</li></ul></div>
+        </div>
+        <p>Research looks for inspiration. Probes study existing systems.</p>
+      </div>
+      <div class="phz-p">
+        <ol class="phz-st"><li>Specify</li><li>Clarify</li></ol>
+        <div class="phz-sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>Aa</b></div>
+        <div class="lab">Your style guide</div>
+        <p>Mocks follow your style and experience guidelines.</p>
+      </div>
+      <div class="phz-p">
+        <ol class="phz-st"><li>Plan</li><li>Tasks</li><li>Implement</li></ol>
+        <div class="phz-m"><div class="lab">85%: a smaller model</div><i></i><div class="lab">Token allowance</div></div>
+        <p>Tasks run in parallel, each on the cheapest suitable model.</p>
+      </div>
+      <div class="phz-p">
+        <ol class="phz-st"><li>Review</li><li>Conform</li><li>Ship</li></ol>
+        <div class="phz-ok"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>Ready to ship</b></div>
+        <p class="phz-x">Exit conditions ensure conformance to risk, security, architecture, privacy, and functional requirements.</p>
+        <table class="phz-pl">
+          <tr><th class="lab">Migration plan</th><th class="lab">Strategies</th></tr>
+          <tr><td><i>1</i>Replacement strategy</td><td><span>Strangler fig</span><span>Phased</span><span>Big bang</span></td></tr>
+          <tr><td><i>2</i>Traffic movement</td><td><span>Shadow</span><span>Canary</span><span>Blue-green</span></td></tr>
+          <tr><td><i>3</i>Data movement</td><td><span>Change capture</span><span>Dual write</span><span>Outbox</span></td></tr>
+          <tr><td><i>4</i>Proof of equivalence</td><td><span>Differential</span><span>Golden master</span><span>Formal</span></td></tr>
+          <tr><td><i>5</i>Rollback</td><td><span>Route flip</span><span>Fenced drain</span><span>Restore</span></td></tr>
+          <tr><td><i>6</i>Decommission</td><td><span>Read-only</span><span>Archive</span><span>Retire</span></td></tr>
+        </table>
+        <p>An optional migration plan details how traffic and data move from an old system to a new one.</p>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every system follows the same tested path.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify works out what a system must do, plans the build, tests every case against the original and ships one step at a time. Your teams follow each phase in the Akka console.</p>
+      <a class="cbd-b" href="https://akka.io/platform/specify" data-src="draft">Explore Akka Specify</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Slide 9. The airline's line count stays off the page: it has no public source. -->
+<section class="slide play cbd" id="less">
+  <div class="inner split">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <div class="copy">
+      <h2 class="h2 deck rv" data-src="deck" data-ref="slide 9">AI writes less, <span class="accent">and reviewers review less.</span></h2>
+    </div>
+    <div class="stage-wrap"><div class="stage" data-slide="less" data-crop="150 330 1620 585" data-from="2.5" data-to="15.5"></div></div>
+    <div class="ph-fig" data-fig="less"></div>
+    <div class="wp rv d2 nar ph-off" data-src="deck" data-ref="slide 9 · every label">
+      <div class="wp-ai">
+        <div class="lab">What AI writes</div>
+        <div class="chips"><span>Endpoint</span><span>Workflow</span><span>Agent</span><span>Memory</span><span>View</span><span>Entity</span><span>Consumer</span></div>
+      </div>
+      <div class="wp-rt">
+        <div class="lab">What Akka provides</div>
+        <ul><li>Identity</li><li>Durability</li><li>Replication</li><li>Failover</li><li>Scaling</li><li>Sharding</li><li>Circuit breakers</li><li>Caching</li><li>Backpressure</li></ul>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Less code to write and less code to review.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify builds only from the components of the Akka SDK, and the Akka runtime supplies durability, replication, failover and scaling. AI writes only the business logic, so reviewers have less code to check.</p>
+      <a class="cbd-b" href="https://akka.io/platform/sdk" data-src="draft">Explore the Akka SDK</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Slide 11 -->
+<section class="slide play cbd" id="runtime">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 11">Every system Akka builds is durable, <span class="accent">resilient and kept current.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="runtime" data-crop="150 322 1620 635" data-from="2.6" data-to="10.5"></div></div>
+    <div class="ph-fig" data-fig="runtime"></div>
+    <div class="fig rg rv d1 nar ph-off" role="img" aria-label="Region A on one cloud and Region B on another cloud, joined active-active." data-src="deck" data-ref="slide 11 · region labels">
+      <div class="rg-r"><div class="lab">Region A, one cloud</div><div class="rg-f"><i></i><i></i><i></i></div></div>
+      <div class="rg-l lab"><span>Active-active</span><i></i><i></i></div>
+      <div class="rg-r"><div class="lab">Region B, another cloud</div><div class="rg-f"><i></i><i></i><i></i></div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Your systems stay up through failures and upgrades.</h3>
+      <p class="cbd-p" data-src="draft">Every system Akka builds runs active-active across regions and clouds. A change made in one region appears in the other, and the runtime is kept current without a rewrite.</p>
+      <a class="cbd-b" href="https://akka.io/platform/capabilities" data-src="draft">Platform capabilities</a>
+    </div>
+    <table class="thin rv d2 nar" data-src="deck" data-ref="slide 11 rows">
+      <tr><td class="k">Resilience</td><td>The runtime keeps every system durable through failures, at over 5M transactions a second.</td></tr>
+      <tr><td class="k">Active-active</td><td>Run a system across regions and clouds, for six nines of availability.</td></tr>
+      <tr><td class="k">Rolling updates</td><td>New versions roll out across the systems with no downtime.</td></tr>
+      <tr><td class="k">Multi-tenant</td><td>Many systems run on the same shared infrastructure, lowering the cost to operate any single service.</td></tr>
+      <tr><td class="k">Instant patching</td><td>A security patch reaches every system at once.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 9 · Slide 12 (decision 1: the deck's headline replaces the live one) -->
+<section class="slide play cbd" id="verify">
+  <div class="inner">
+    <div class="track" style="--scrub:0vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 12 · live: Apply any control to any AI system.">Apply AI controls <span class="accent">to any system.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="verify" data-crop="150 392 1620 555" data-to="8"></div></div>
+    <div class="ph-fig" data-fig="verify"></div>
+    <div class="fig vf rv d2 nar ph-off" data-src="deck" data-ref="slide 12 · every label">
+      <div>
+        <div class="lab">Your controls</div>
+        <ul class="vf-ctl"><li>Guardrails</li><li>Human in the loop</li><li>Sanitizers</li><li>Testing gates</li><li>Evaluations</li></ul>
+      </div>
+      <div class="vf-mid"><b>Akka Verify</b></div>
+      <div>
+        <div class="lab">Your systems</div>
+        <ul class="vf-sys">
+          <li>Claims assistant<i></i></li>
+          <li>Lending agent<i></i></li>
+          <li>Customer service agent<i></i></li>
+          <li>Fraud model <span>From a vendor</span><i></i></li>
+          <li>Policy administration <span>Built with Akka</span><i></i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols3 rv nar ph-off" data-src="deck" data-ref="slide 12 · what Akka Verify keeps">
+      <div><div class="k">Conversations</div><div class="t">Every prompt and every answer.</div></div>
+      <div><div class="k">Traces</div><div class="t">Every step, model call and tool call of every run.</div></div>
+      <div><div class="k">Evidence</div><div class="t">Every control that fired, with its verdict.</div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every AI decision can be observed, understood and controlled.</h3>
+      <p class="cbd-p" data-src="draft">Akka Verify applies your controls inside any running AI system and records every conversation, trace and piece of evidence. A system reaches production only when it meets your controls.</p>
+      <a class="cbd-b" href="https://akka.io/platform/verify" data-src="draft">Explore Akka Verify</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Slide 13 -->
+<section class="slide play cbd" id="optimize">
+  <div class="inner">
+    <div class="track" style="--scrub:0vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 13">Akka Optimize shows what every idea <span class="accent">and every system costs.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="spend" data-crop="150 345 1620 610" data-to="5"></div></div>
+    <div class="ph-fig" data-fig="optimize"></div>
+    <div class="fig rv d1 nar ph-off" data-src="deck" data-ref="slide 13 · labels and sample figures">
+      <div class="sp">
+        <div class="sp-r h lab"><span>Ideas and systems</span><span class="wh"></span><span class="n">Tokens</span><span class="n">Cost to date</span></div>
+        <div class="sp-r"><b>Notices modernization</b><span class="wh">Implement</span><span class="n" data-count>324M</span><span class="n c" data-count>$311.91</span></div>
+        <div class="sp-r"><b>Claims intake</b><span class="wh">Specify</span><span class="n" data-count>46M</span><span class="n c" data-count>$42.80</span></div>
+        <div class="sp-r"><b>Fraud review</b><span class="wh">Clarify</span><span class="n" data-count>12M</span><span class="n c" data-count>$11.30</span></div>
+        <div class="sp-r"><b>Loan decisions</b><span class="wh live">In production</span><span class="n" data-count>2.1B</span><span class="n c" data-count>$1,940</span></div>
+        <div class="sp-r"><b>Customer service agent</b><span class="wh live">In production</span><span class="n" data-count>3.4B</span><span class="n c" data-count>$2,710</span></div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Know what every idea costs, and pay less for it.</h3>
+      <p class="cbd-p" data-src="draft">Akka Optimize records the token spend of every idea and system. It lowers that spend by routing each task to the right model and training small models on your data for repetitive work.</p>
+      <a class="cbd-b" href="https://akka.io/platform/optimize" data-src="draft">Explore Akka Optimize</a>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Slide 15. The headline is settled. The line under each constraint is the slide's. The page names no
+     solution beside a constraint (decision 2). -->
+<section class="slide play cbd" id="automates">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 15 · settled 2026-12-12">Akka automates every stage <span class="accent">of IT solutions delivery.</span></h2>
+    <div class="stage-wrap"><div class="stage bleed" data-slide="answered2" data-crop="150 380 1620 500" data-from="1.6" data-to="12.8"></div></div>
+    <div class="ph-fig" data-fig="automates"></div>
+    <div class="two nar ph-off">
+      <div class="fig rv d1">
+        <div class="sd rel" role="img" aria-label="Plan, budget, allocate, build, test and review are short and stand side by side at the start. Release keeps its length, and production follows it. A dashed outline shows where each stage stood in series." data-src="deck" data-ref="slide 15 · the stages released">
+          <span class="sd-n" style="--r:1">Plan</span><div class="sd-t" style="--r:1;--g:0"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:2">Budget</span><div class="sd-t" style="--r:2;--g:1"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:3">Allocate</span><div class="sd-t" style="--r:3;--g:2"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:4">Build</span><div class="sd-t" style="--r:4;--g:3"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:5">Test</span><div class="sd-t" style="--r:5;--g:4"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:6">Review</span><div class="sd-t" style="--r:6;--g:5"><em></em><i style="--s:0;--w:.25"></i></div>
+          <span class="sd-n" style="--r:7">Release</span><div class="sd-t" style="--r:7;--g:6"><em></em><i style="--s:0;--w:1"></i></div>
+          <div class="sd-p"></div>
+          <div class="sd-k lab"><span class="pr">Production</span></div>
+        </div>
+        <div class="sd-akka" data-src="deck" data-ref="slide 15 · the bracket under the stages">Akka Specify</div>
+      </div>
+      <table class="thin ans rv d2">
+        <tr><td class="k">Funding cycles</td><td class="def"><b data-src="deck" data-ref="slide 15">A token budget per idea</b></td></tr>
+        <tr><td class="k">Scarce experts</td><td class="def"><b data-src="deck" data-ref="slide 15">AI captures how systems work</b></td></tr>
+        <tr><td class="k">Hand-offs</td><td class="def"><b data-src="deck" data-ref="slide 15">One pass through every stage</b></td></tr>
+        <tr><td class="k">Gated reviews</td><td class="def"><b data-src="deck" data-ref="slide 15">Built to your policies</b></td></tr>
+      </table>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every stage of IT solutions delivery runs in hours.</h3>
+      <p class="cbd-p" data-src="draft">Funding cycles, scarce experts, hand-offs and gated reviews no longer hold the work in series. Akka Specify takes a system from plan to pre-production in hours.</p>
+      <a class="cbd-b" href="https://akka.io/blog/the-transformation-of-it-solutions-delivery-with-ai" data-src="draft">Read the article</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Slide 16 (decision 3: both figures public) -->
+<section class="slide cbd" id="rebuild">
+  <div class="inner">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 16">Rebuilding costs <span class="accent">less than patching.</span></h2>
+    <div class="fig kr rv d1">
+      <div>
+        <div class="lab" data-src="deck" data-ref="slide 16">Keeping a legacy system</div>
+        <div class="v" data-count data-from="1" data-src="deck" data-ref="slide 16">7x</div>
+        <p data-src="deck" data-ref="slide 16">as many vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release.</p>
+      </div>
+      <div>
+        <div class="lab" data-src="deck" data-ref="slide 16">Rebuilding it</div>
+        <div class="v y" data-src="deck" data-ref="slide 16">&lt;$10K</div>
+        <p data-src="deck" data-ref="slide 16">in tokens, on average, to re-platform an enterprise system.</p>
+        <p data-src="deck" data-ref="slide 16">AI then works from each system's specification to patch it and keep it current, so technical debt does not build up.</p>
+      </div>
+    </div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">A rebuilt system costs less than the patches it replaces.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify rebuilds a system for less than the cost of maintaining the original. The rebuilt system runs on the Akka runtime, where patching, integration and reuse come with the platform.</p>
+      <a class="cbd-b" href="https://akka.io/blog/the-economics-of-modernization-with-ai" data-src="draft">Read the economics</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · Slide 17, without the customer card -->
+<section class="slide play cbd" id="shared">
+  <div class="inner">
+    <div class="track" style="--scrub:30vh"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 17">Akka gets cheaper <span class="accent">with every system.</span></h2>
+    <div class="stage-wrap" style="max-width:820px"><div class="stage" data-slide="shared" data-crop="150 392 1040 490" data-from="2.0" data-to="8.6"></div></div>
+    <div class="ph-fig" data-fig="shared"></div>
+    <div class="fig cs rv d2 nar ph-off" data-src="deck" data-ref="slide 17 · chart labels">
+      <div class="cs-key"><span>Each system on its own</span><span class="y">On Akka</span></div>
+      <div class="lab">Cost per system</div>
+      <svg class="cs-d" viewBox="0 0 720 250" role="img" aria-label="The cost per system stays level when each system runs on its own, and falls as more systems run on Akka.">
+        <path class="ax" d="M1 8V249H719"/>
+        <path class="own" d="M40 52H680"/>
+        <path class="akka" d="M40 52C96 152 160 176 240 188S520 208 680 212"/>
+        <g class="d-own"><circle cx="40" cy="52" r="4"/><circle cx="131" cy="52" r="4"/><circle cx="223" cy="52" r="4"/><circle cx="314" cy="52" r="4"/><circle cx="406" cy="52" r="4"/><circle cx="497" cy="52" r="4"/><circle cx="589" cy="52" r="4"/><circle cx="680" cy="52" r="4"/></g>
+        <g class="d-akka"><circle cx="40" cy="52" r="4.5"/><circle cx="131" cy="153" r="4.5"/><circle cx="223" cy="185" r="4.5"/><circle cx="314" cy="195" r="4.5"/><circle cx="406" cy="201" r="4.5"/><circle cx="497" cy="205" r="4.5"/><circle cx="589" cy="209" r="4.5"/><circle cx="680" cy="212" r="4.5"/></g>
+      </svg>
+      <svg class="cs-m" viewBox="0 0 340 240" role="img" aria-label="The cost per system stays level when each system runs on its own, and falls as more systems run on Akka.">
+        <path class="gap" d="M24 40C50 137.5 80 161 118 172.6S249 192 324 196V40Z"/>
+        <path class="ax" d="M1 4V239H339"/>
+        <path class="own" pathLength="1" d="M24 40H324"/>
+        <path class="akka" pathLength="1" d="M24 40C50 137.5 80 161 118 172.6S249 192 324 196"/>
+        <g class="d-own"><circle cx="24" cy="40" r="3.5"/><circle cx="66.9" cy="40" r="3.5"/><circle cx="109.8" cy="40" r="3.5"/><circle cx="152.4" cy="40" r="3.5"/><circle cx="195.6" cy="40" r="3.5"/><circle cx="238.2" cy="40" r="3.5"/><circle cx="281.3" cy="40" r="3.5"/><circle cx="324" cy="40" r="3.5"/></g>
+        <g class="d-akka"><circle cx="24" cy="40" r="4.5"/><circle cx="66.9" cy="138.5" r="4.5"/><circle cx="109.8" cy="169.7" r="4.5"/><circle cx="152.4" cy="179.4" r="4.5"/><circle cx="195.6" cy="185.3" r="4.5"/><circle cx="238.2" cy="189.2" r="4.5"/><circle cx="281.3" cy="193.1" r="4.5"/><circle cx="324" cy="196" r="4.5"/></g>
+      </svg>
+      <div class="cs-x lab"><span></span><span>Systems on the runtime</span></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Each new system lowers the cost of the rest.</h3>
+      <p class="cbd-p" data-src="draft">Every system on Akka operates on shared memory and compute. Each system you add uses capacity that is already running, so the cost per system falls as you build more.</p>
+      <a class="cbd-b" href="https://akka.io/efficiency" data-src="draft">See efficiency</a>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Slide 18 -->
+<section class="slide center cbd" id="limits">
+  <div class="inner">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 18">Token budget and ideas are <span class="accent">your only limits to innovation.</span></h2>
+    <div class="stage bleed full" data-slide="limits" data-crop="0 400 1920 680" data-to="3.2" data-every="2" data-still></div>
+    <div class="ph-fig" data-fig="limits"></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every idea gets its own factory.</h3>
+      <p class="cbd-p" data-src="draft">The time to production shrinks every year. Your token budget and your ideas set the pace of innovation.</p>
+      <a class="cbd-b" href="https://akka.io/contact-us" data-src="draft">Talk to Akka</a>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · Slide 20. The install line and "Talk to Akka" are on the live page. The link to /modernize follows decision 4. -->
+<section class="slide center" id="contact">
+  <div class="inner">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 20">We can help you modernize <span class="accent">any legacy system in under a week.</span></h2>
+    <div class="ctas rv d1">
+      <button class="ia chip" type="button" data-copy="install Akka from akka.ai" data-src="live" data-ref="install line"><span class="lead-in">In your AI harness:</span> <span>install Akka from akka.ai</span><span class="cp">Copy</span></button>
+      <a class="textlink" href="https://akka.io/modernize" data-src="dec" data-ref="decision 4 · the label is the film's title">Modernizing with Akka Specify →</a>
+      <a class="textlink" href="https://akka.io/contact-us" data-src="live" data-ref="overview · #contact">Talk to Akka →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- The footer of akka.io, as served on 2026-12-13. -->
+<footer>
+<div class="footer-2026-mega">
+<div class="baseSec footerSec">
+<span class="overlayColor"></span>
+<div class="desktopCircle">
+<span class="circleLeft"><svg width="853" height="874" viewBox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+</svg></span>
+<span class="circleRight"><svg width="718" height="874" viewBox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+</svg></span>
+</div>
+<div class="mobileCircle">
+<span class="mobcircleLeft"><svg width="257" height="370" viewBox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+</svg></span>
+<span class="mobcircleRight"><svg width="272" height="361" viewBox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+</svg></span>
+</div>
+<div class="container">
+<div class="footerContentWrapper">
+<div class="footerInstall">
+<button type="button" class="akka-install akka-install--chip"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+<div class="footerInstall__links">
+<a href="https://console.akka.io/login">Platform Login</a>
+<a href="https://akka.io/contact-us">Contact</a>
+</div>
+</div>
+<nav class="footerNav" aria-label="Footer">
+<div class="footerCol">
+<h6>Platform</h6>
+<ul>
+<li><a href="https://akka.io/platform/overview">Overview</a></li>
+<li><a href="https://akka.io/platform/specify">Specify</a></li>
+<li><a href="https://akka.io/platform/verify">Verify</a></li>
+<li><a href="https://akka.io/platform/optimize">Optimize</a></li>
+<li><a href="https://akka.io/platform/sdk">SDK</a></li>
+</ul>
+<h6>Industries</h6>
+<ul>
+<li><a href="https://akka.io/industries/financial-services">Financial Services</a></li>
+<li><a href="https://akka.io/industries/telecommunications">Telecommunications</a></li>
+<li><a href="https://akka.io/industries/retail">Retail &amp; E-commerce</a></li>
+<li><a href="https://akka.io/industries/manufacturing">Manufacturing</a></li>
+<li><a href="https://akka.io/industries/media">Media &amp; Streaming</a></li>
+<li><a href="https://akka.io/industries/public-sector">Public Sector</a></li>
+</ul>
+</div>
+<div class="footerCol footerCol--customers">
+<h6>Customers</h6>
+<ul>
+<li><a href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">Manulife</a></li>
+<li><a href="https://akka.io/customer-stories/john-deere">John Deere</a></li>
+<li><a href="https://akka.io/customer-stories/swiggy">Swiggy</a></li>
+<li><a href="https://akka.io/customer-stories/tubi">Tubi</a></li>
+<li><a href="https://akka.io/customer-stories/verizon">Verizon</a></li>
+<li><a href="https://akka.io/customer-stories/capital-one">Capital One</a></li>
+<li><a href="https://akka.io/customer-stories/walmart">Walmart</a></li>
+<li><a href="https://akka.io/customer-stories/doctolib">Doctolib</a></li>
+<li><a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a></li>
+<li><a href="https://akka.io/customer-stories/cern">CERN</a></li>
+<li><a href="https://akka.io/customer-stories/renault">Renault</a></li>
+<li><a href="https://akka.io/customer-stories/eero">Amazon eero</a></li>
+<li><a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a></li>
+</ul>
+<a class="seeall" href="https://akka.io/customers">All customer stories <span aria-hidden="true">→</span></a>
+</div>
+<div class="footerCol footerCol--compare">
+<h6>Compare</h6>
+<ul>
+<li><a href="https://akka.io/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a></li>
+<li><a href="https://akka.io/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a></li>
+<li><a href="https://akka.io/compare/akka-vs-crewai">CrewAI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-databricks">Databricks Mosaic AI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise</a></li>
+<li><a href="https://akka.io/compare/akka-vs-langchain">LangChain</a></li>
+<li><a href="https://akka.io/compare/akka-vs-llamaindex">LlamaIndex</a></li>
+<li><a href="https://akka.io/compare/akka-vs-n8n">n8n</a></li>
+<li><a href="https://akka.io/compare/akka-vs-nvidia">NVIDIA</a></li>
+<li><a href="https://akka.io/compare/akka-vs-orkes">Orkes Conductor</a></li>
+<li><a href="https://akka.io/compare/akka-vs-pydantic-ai">PydanticAI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a></li>
+<li><a href="https://akka.io/compare/akka-vs-temporal">Temporal</a></li>
+<li><a href="https://akka.io/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Akka SDK</h6>
+<ul>
+<li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+<li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+<li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+<li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+<li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+<li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+<li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+<li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+<li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+<li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Akka Libraries</h6>
+<ul>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Resources</h6>
+<ul>
+<li><a href="https://akka.io/about-us">About</a></li>
+<li><a href="https://akka.io/contact-us">Contact</a></li>
+<li><a href="https://akka.io/blog">Blog</a></li>
+<li><a href="https://support.akka.io/">Support</a></li>
+<li><a href="https://console.akka.io/login">Platform Login</a></li>
+<li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+<li><a href="https://akka.io/platform/capabilities">Platform Capabilities</a></li>
+<li><a href="https://akka.io/efficiency">Efficiency</a></li>
+<li><a href="https://akka.io/roi">Cost Film</a></li>
+<li><a href="https://akka.io/calculator">Calculator</a></li>
+<li><a href="https://akka.io/guides">Guides</a></li>
+<li><a href="https://akka.io/newsletter">Newsletter</a></li>
+<li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+<li><a href="https://trust.akka.io/">Trust Center</a></li>
+<li class="sub"><a href="https://trust.akka.io/soc3">SOC 3 Report</a></li>
+<li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+<li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+<li><a href="https://akka.io/partners">Partners</a></li>
+<li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+<li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+</ul>
+</div>
+</nav>
+<div class="footerBottomBar">
+<div class="socialsIconsMain">
+<div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="RSS" href="https://akka.io/blog/rss.xml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z"/></svg></a></div>
+</div>
+<div class="copyRightLinkWrapper">
+<div class="copyRightLinkMain"><p>©2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/terms-of-use">Terms</a></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/privacy">Privacy Policy</a></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/patents">Patents</a></div>
+<div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Do Not Sell My Personal Information</a></p></div>
+</div>
+</div>
+</div>
+<div class="footerBottomLogo">
+<img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+</div>
+</div>
+<div class="footerBottomLine"></div>
+</div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/akka-chrome.js"></script>
+<script src="assets/overview-v3.js"></script>
+<script src="assets/overview-deck.js"></script>
+<script src="assets/overview-stage.js"></script>
+<script src="assets/overview-phone.js"></script>
+<script src="assets/overview-box.js"></script>
+</body>
+</html>

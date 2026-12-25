@@ -1,0 +1,209 @@
+{
+  "file": "battlecards/battlecard-crewai.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI** — June 2026",
+      "new": "**A comparison for teams building agentic AI** — October 2026",
+      "why": "brief item 3: date stamp",
+      "sources": []
+    },
+    {
+      "old": "It does not provide a durable execution runtime, active-active HA/DR, a numeric availability SLA, or embedded governance — those you build, integrate, and operate yourself.",
+      "new": "It does not provide automatic crash recovery, active-active HA/DR, or a numeric availability SLA — those you build, integrate, and operate yourself — and its Agent Control Plane governs only automations running on AMP.",
+      "why": "claims #4, #6",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "Agent authoring and orchestration; durable runtime, HA/DR, streaming, and governance are sourced, integrated, and operated by the customer",
+      "new": "Agent authoring and orchestration; crash recovery, HA/DR, and streaming are sourced, integrated, and operated by the customer; AMP adds org-wide runtime policies",
+      "why": "claims #2, #4, #6",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "| `@persist()` saves flow state; crash recovery is not built in — failures are detected and replayed manually; the inner agent loop is not persisted |",
+      "new": "| Checkpoints crew, flow, and agent state per task or per LLM call; resuming after a crash is an explicit `restore_from` call; checkpoint writes are best-effort |",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing"
+      ]
+    },
+    {
+      "old": "| Guardrails, tracing, and audit logging; no inline EU AI Act enforcement, classification, or sealed audit artifact |",
+      "new": "| Task guardrails, tracing, and audit logging; Agent Control Plane enforces org-wide policies on AMP; no EU AI Act mapping, pre-deployment classification, or sealed audit artifact |",
+      "why": "claims #6, #9",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane",
+        "https://docs-platform.crewai.com/platform/en/features/agent-control-plane/overview"
+      ]
+    },
+    {
+      "old": "| Execution-metered (Enterprise: up to 30,000 executions/mo, then $0.50 each) + separate infra for the rest |",
+      "new": "| Execution-metered (free tier: 50 executions/mo; Enterprise: custom) + separate infra for the rest |",
+      "why": "claims #12",
+      "sources": [
+        "https://www.crewai.com/pricing"
+      ]
+    },
+    {
+      "old": "with CrewAI, the durable runtime, high availability, streaming, and governance around the agents are sourced, integrated, and operated by the customer.",
+      "new": "with CrewAI, crash recovery, high availability, and streaming around the agents are sourced, integrated, and operated by the customer.",
+      "why": "claims #4, #6",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "— a visual editor, an AI copilot, deployment to managed cloud or a private VPC, RBAC, SSO, tracing, and task guardrails.",
+      "new": "— a visual editor, an AI copilot, deployment to managed cloud or a private VPC, RBAC, SSO, tracing, task guardrails, and the Agent Control Plane, which enforces org-wide runtime policies (generally available since October 2026).",
+      "why": "claims #2",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "| Durable execution runtime | Manual (`@persist()` + manual replay) |",
+      "new": "| Durable execution runtime | Checkpoints with manual resume (`restore_from`) |",
+      "why": "claims #4",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing"
+      ]
+    },
+    {
+      "old": "| Governance / inline policy enforcement | Guardrails + tracing |",
+      "new": "| Governance / inline policy enforcement | Guardrails, tracing, and org-wide policies on AMP |",
+      "why": "claims #6",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "Durability is partial and manual: the `@persist()` decorator saves flow state at chosen points, but crash recovery is not built in — the team detects the failure and triggers the replay themselves, and the autonomous agent reasoning loop is not persisted, so a crash inside it cannot be resumed.",
+      "new": "Durability is partial and manual: CrewAI checkpoints crew, flow, and agent state after each task by default, or after each LLM call if configured, but crash recovery is not built in — the team detects the failure and resumes from a checkpoint with an explicit `restore_from` call, and automatic checkpoint writes are best-effort.",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing"
+      ]
+    },
+    {
+      "old": "| Crash recovery | Manual detect + manual replay; inner loop not persisted |",
+      "new": "| Crash recovery | Manual detect + manual resume from a checkpoint (per task or per LLM call) |",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing"
+      ]
+    },
+    {
+      "old": "CrewAI is a Python framework billed by execution — the Enterprise tier includes up to 30,000 executions per month, with additional executions at $0.50 each — and that meter covers agent runs only. The durable runtime, HA/DR, streaming, observability, and governance are separate infrastructure the customer provisions and pays for.",
+      "new": "CrewAI is a Python framework billed by execution — the free tier includes 50 workflow executions per month, and Enterprise pricing is custom — and that meter covers agent runs only. HA/DR and streaming are separate infrastructure the customer provisions and pays for.",
+      "why": "claims #12; AMP includes tracing and the Agent Control Plane (claims #2)",
+      "sources": [
+        "https://www.crewai.com/pricing",
+        "https://docs-platform.crewai.com/platform/en/introduction",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "It does not provide inline EU AI Act enforcement: no real-time policy enforcement woven into the runtime, no decision explainability, no human pause/override of a running process, no hash-chained immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact. Comprehensive EU AI Act conformance on CrewAI requires integrating a separate governance platform.",
+      "new": "Its Agent Control Plane, generally available since October 2026, applies 13 built-in policies across AMP deployments, including PII masking, model and tool restrictions, and execution windows, and can pause and resume runs. The `@human_feedback` decorator pauses a flow for human review. The Agent Control Plane governs only automations running on AMP. CrewAI publishes no mapping of its controls to the EU AI Act and provides no hash-chained interaction ledger, pre-deployment classification, or sealed audit artifact.",
+      "why": "claims #6, #7, #9; unverified 'decision explainability' and 'separate governance platform' claims removed",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane",
+        "https://docs.crewai.com/en/concepts/flows",
+        "https://crewai.com/blog/a-missing-layer-in-agentic-systems"
+      ]
+    },
+    {
+      "old": "Governance CrewAI leaves to a bolt-on, Akka enforces inline.",
+      "new": "CrewAI policies cover automations running on AMP; Akka Verify applies any control to any AI system.",
+      "why": "claims #6; BRIEF.md item 3 contrast",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "Building on CrewAI means engineers writing Python crews and flows; there is no built-in path for a risk officer or compliance owner to author and version a governance contract independently of the application, and no governance lifecycle in the framework.",
+      "new": "Building on CrewAI means engineers writing Python crews and flows, or generating them from a plain-language description in Crew Studio. AMP administrators set org-wide policies outside the application code. CrewAI documents no versioned governance contract and no governance lifecycle tested independently of the build.",
+      "why": "claims #8; equivalents: Crew Studio",
+      "sources": [
+        "https://crewai.com/blog/crew-studio-automated-agent-builder",
+        "https://docs-platform.crewai.com/platform/en/features/agent-control-plane/overview"
+      ]
+    },
+    {
+      "old": "Agent framework + control plane; you integrate and operate the durable runtime, HA/DR, and governance",
+      "new": "Agent framework + control plane with org-wide policies; you integrate and operate crash recovery, HA/DR, and governance outside AMP",
+      "why": "claims #4, #6",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "With CrewAI the customer owns the durable runtime, the availability target, the DR plan, and the governance stack.",
+      "new": "With CrewAI the customer owns crash recovery, the availability target, the DR plan, and governance of anything running outside AMP.",
+      "why": "claims #4, #6",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "durable execution is manual, there is no published availability SLA or active-active HA/DR, and EU AI Act governance is not enforced in the runtime.",
+      "new": "crash recovery is manual, there is no published availability SLA or active-active HA/DR, and CrewAI maps none of its policies to the EU AI Act.",
+      "why": "claims #4, #6, #9",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane"
+      ]
+    },
+    {
+      "old": "`@persist()` saves flow state to a configured backend, but crash recovery is not automatic — your team detects the failure and triggers the replay, and the agent's inner reasoning loop is not persisted, so a crash there cannot be resumed.",
+      "new": "`@persist()` and CrewAI checkpoints save crew, flow, and agent state after each task, or after each LLM call if configured, but crash recovery is not automatic — your team detects the failure and resumes from a checkpoint with an explicit `restore_from` call, and automatic checkpoint writes are best-effort.",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing"
+      ]
+    },
+    {
+      "old": "You can add guardrails, tracing, and audit logging, and integrate a separate governance platform. But the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override of running processes, pre-deployment classification, and a sealed audit artifact. Bolt-on tools observe after the fact and cannot gate a deployment. Akka embeds all of this and covers pre-deployment governance.",
+      "new": "CrewAI AMP adds task guardrails, tracing, audit logging, and Agent Control Plane policies that mask PII, restrict models and tools, and can pause runs on AMP. CrewAI publishes no EU AI Act mapping, pre-deployment classification, or sealed audit artifact, and its policies do not reach agents running outside AMP. Akka Verify applies any control to any AI system and covers pre-deployment governance.",
+      "why": "claims #6, #7, #9",
+      "sources": [
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane",
+        "https://docs.crewai.com/en/concepts/flows"
+      ]
+    },
+    {
+      "old": "- **CrewAI durable-execution gap:** speakeasy.com/blog/ai-agent-framework-comparison; diagrid.io/solutions/crewai-production — `@persist()` saves flow state, but crash recovery is not built in; failures detected and replayed manually; inner agent loop not persisted; Diagrid adds true durable execution via Dapr",
+      "new": "- **CrewAI durability:** docs.crewai.com/en/concepts/checkpointing; docs.crewai.com/en/concepts/flows — checkpoints of crew, flow, and agent state per task or per LLM call (JSON or SQLite); resume is an explicit `restore_from` call; auto-checkpoint writes best-effort; diagrid.io/solutions/crewai-production adds durable execution via Dapr",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://docs.crewai.com/en/concepts/checkpointing",
+        "https://docs.crewai.com/en/concepts/flows"
+      ]
+    },
+    {
+      "old": "- **CrewAI pricing:** techjacksolutions.com/ai-tools/crewai/crewai-pricing; toolworthy.ai/tool/crewai — execution-metered; Enterprise up to 30,000 executions/mo, additional at $0.50 each",
+      "new": "- **CrewAI pricing:** crewai.com/pricing — execution-metered; Basic free with 50 workflow executions/month; Enterprise custom, with no published execution count or overage price\n- **CrewAI Agent Control Plane:** crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane (GA 2026-10-16) — 13 out-of-the-box policies across AMP deployments; PII masking, model and tool restrictions, execution windows, content filters; cost limits notify-only; pause and resume runs; governs only automations on AMP\n- **CrewAI human-in-the-loop:** crewai.com/blog/a-missing-layer-in-agentic-systems (2026-01-21) — `@human_feedback` pauses a flow for review; AMP logs every request, response, and decision",
+      "why": "claims #12; new sources",
+      "sources": [
+        "https://www.crewai.com/pricing",
+        "https://crewai.com/blog/how-to-govern-enterprise-agents-at-runtime-with-the-crewai-agent-control-plane",
+        "https://crewai.com/blog/a-missing-layer-in-agentic-systems"
+      ]
+    },
+    {
+      "old": "*June 2026*",
+      "new": "*October 2026*",
+      "why": "brief item 3: footer date",
+      "sources": []
+    }
+  ]
+}

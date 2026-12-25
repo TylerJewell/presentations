@@ -1,0 +1,124 @@
+{
+  "page": "llamaindex",
+  "edits": [
+    {
+      "old": "LlamaIndex gives a model the right context; putting an agent into production is a separate job it leaves to you. With a framework you assemble the parts and operate the result",
+      "new": "LlamaIndex gives a model the right context, and LlamaParse can host document agents built with LlamaIndex Workflows. With a framework you assemble the parts and own the result",
+      "why": "claims #6 (llamactl deploys workflows to the hosted platform)",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/",
+        "https://www.llamaindex.ai/blog/llamaagents-builder-idea-to-deployed-agent-in-minutes"
+      ]
+    },
+    {
+      "old": "<h3>You build and operate it</h3>",
+      "new": "<h3>You build it and own its uptime</h3>",
+      "why": "claims #6 (hosted deployment exists); claims #3 (no SLA covers customer agents)",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": ", along with LlamaCloud for managed parsing and indexing.",
+      "new": ". LlamaParse, formerly LlamaCloud, provides managed parsing, extraction, and indexing.",
+      "why": "claims #1, #2",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24",
+        "https://www.llamaindex.ai/"
+      ]
+    },
+    {
+      "old": "There is no numeric availability SLA on the running system; that is yours to guarantee.",
+      "new": "LlamaIndex states 99.9% uptime for the LlamaParse service. No published SLA covers the agents you run, so their availability is yours to guarantee.",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/",
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "<td>No published numeric SLA; \"uptime SLAs\" are referenced only for the enterprise tier, with no stated percentage, RTO, or RPO. Application uptime and recovery are your team's to own.</td>",
+      "new": "<td>LlamaIndex states 99.9% uptime for the LlamaParse service, with contractual terms negotiated per Enterprise agreement and no published RTO or RPO. No published SLA covers your agents, so their uptime and recovery are your team's to own.</td>",
+      "why": "claims #3",
+      "sources": [
+        "https://www.llamaindex.ai/pricing",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/support/"
+      ]
+    },
+    {
+      "old": "<td><b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>",
+      "new": "<td><b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement, including HITL, HOTL, guardrails, and evaluations, and records every call in tamper-evident storage.</td>",
+      "why": "brief §3: Governance row Akka cell",
+      "sources": []
+    },
+    {
+      "old": "          <tr>\n            <td>Runtime track record</td>",
+      "new": "          <tr>\n            <td>Spec-driven delivery</td>\n            <td>LlamaAgents Builder, in beta, turns a plain-language description of a document-extraction workflow into Python Workflow code and deploys it. You check the result in its extraction and review interface.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>LlamaParse Auto Mode routes each page to a parsing tier. OpenDocRouter serves frontier and open-source document models behind one API, with the model chosen per request. The open-source framework includes guides for fine-tuning embeddings and distilling GPT-4 into gpt-3.5-turbo.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Runtime track record</td>",
+      "why": "new: spec row; new: model optimization row (Equivalents)",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaagents-builder-idea-to-deployed-agent-in-minutes",
+        "https://www.llamaindex.ai/pricing",
+        "https://www.llamaindex.ai/blog/introducing-opendocrouter",
+        "https://developers.llamaindex.ai/python/framework/optimizing/fine-tuning/fine-tuning/"
+      ]
+    },
+    {
+      "old": "<td>LlamaCloud meters parsing",
+      "new": "<td>LlamaParse meters parsing",
+      "why": "claims #2 (rename); claims #7 (credit metering current; page states no credit price)",
+      "sources": [
+        "https://www.llamaindex.ai/blog/llamaindex-newsletter-2026-02-24",
+        "https://www.llamaindex.ai/pricing"
+      ]
+    },
+    {
+      "old": "<td>A production deployment accretes dependencies on hosted parsing, indexing, and observability services metered per credit and per trace.</td>",
+      "new": "<td>A production deployment accretes dependencies on hosted parsing and indexing services metered per credit.</td>",
+      "why": "claims #8 (no LlamaIndex per-trace meter)",
+      "sources": [
+        "https://www.llamaindex.ai/pricing"
+      ]
+    },
+    {
+      "old": "With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "brief §3 intro last sentence",
+      "sources": []
+    },
+    {
+      "old": "<div class=\"vlabel\">LlamaIndex — Observe</div>",
+      "new": "<div class=\"vlabel\">LlamaIndex — Measure</div>",
+      "why": "brief §3 card labels; claims #10 (human review exists)",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "<h3>After the fact</h3>",
+      "new": "<h3>In workflow code</h3>",
+      "why": "brief §3 card labels; claims #10",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "<p class=\"sub\">Measure &amp; score</p>",
+      "new": "<p class=\"sub\">Score &amp; review</p>",
+      "why": "brief §3 card labels; claims #10",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/"
+      ]
+    },
+    {
+      "old": "Because they work on the record of what already happened, real-time policy enforcement, human pause or override of a running process, an immutable interaction ledger, pre-deployment classification, and a sealed audit artifact are not provided — you assemble them yourself, project by project.",
+      "new": "Agent Workflows can pause for human review at steps developers write into the workflow. Real-time policy enforcement, an immutable interaction ledger, pre-deployment classification, and a sealed audit artifact are not provided, and LlamaIndex publishes no mapping to the EU AI Act.",
+      "why": "brief §3 card; claims #10, #5",
+      "sources": [
+        "https://developers.llamaindex.ai/python/llamaagents/",
+        "https://developers.llamaindex.ai/llamaparse/general/enterprise-readiness/compliance/"
+      ]
+    }
+  ]
+}

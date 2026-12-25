@@ -1,0 +1,35 @@
+# Databricks (Mosaic AI / Agent Bricks): fact-check 2026-10-26
+
+Page: `comparisons/compare-databricks.html`. Competitor facts last researched 2026-07-26.
+
+## Claims on the page
+
+| # | Claim | Status | Correct fact today | Source URL (+date) |
+|---|---|---|---|---|
+| 1 | Lakehouse = Delta Lake, Unity Catalog, Vector Search, Model Serving | CHANGED | Vector Search is now "Databricks AI Search (formerly Databricks Vector Search)". | https://docs.databricks.com/aws/en/ai-search/ai-search (2026-10-21) |
+| 2 | Agent layer = Agent Bricks and Mosaic AI Agent Framework | CHANGED | Docs call Agent Bricks "the Databricks agent developer platform": Agent Bricks CLI, Agent Runtime, AgentKit, DurableAgentServer, Genie Agents. Knowledge Assistant and Supervisor Agent became legacy 2026-10-12. | https://docs.databricks.com/aws/en/agents/concepts (2026-10-13); https://docs.databricks.com/aws/en/release-notes/product/2026/october |
+| 3 | Agents run on stateless serving endpoints | WRONG | "Agents run on Agent Runtime, which runs the agent server on Databricks Apps." DurableAgentServer recovers runs interrupted by a crash or restart, runs a session's invocations in order, supports background runs; run state sits in a Databricks-managed Lakebase database. Databricks recommends Apps over Model Serving. | https://docs.databricks.com/aws/en/agents/concepts/faq (2026-10-06); https://docs.databricks.com/gcp/en/agents/deploy/agent-server (2026-10-13); https://docs.databricks.com/aws/en/agents/custom-agents/migrate-agent-to-apps (2026-09-11) |
+| 4 | Session/long-term memory in Lakebase, re-read each turn | CURRENT | Managed sessions and memory are Lakebase-backed; "The agent reads it at the start of a turn." | https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents (2026-10-14) |
+| 5 | 99.9% control-plane SLA | CURRENT | Marketing also states "a platform uptime SLA of 99.9% or higher (99.95% on Azure)". | https://docs.databricks.com/aws/en/lakehouse-architecture/reliability/best-practices (2026-09-11); https://www.databricks.com/databricks-vs-snowflake |
+| 6 | No published six-nines figure for agent-serving tier | CURRENT | No uptime figure published for Model Serving or Agent Runtime. | reliability best-practices, above |
+| 7 | DR customer-architected, typically active-passive | CHANGED | Managed DR now exists (gated access; failover "completes in minutes"). DR guide still says "Most teams run … active-passive." | https://docs.databricks.com/aws/en/admin/managed-disaster-recovery (2026-10-21); https://docs.databricks.com/aws/en/admin/disaster-recovery (2026-09-11) |
+| 8 | RTO <1 h / RPO <15 min for critical workloads | CURRENT | Example tier in guide, not a commitment. | https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/ha-dr (2026-09-11) |
+| 9 | Model Serving endpoints not replicated in managed DR | CURRENT | Still excluded, along with ML models and AI Search indexes; page does not mention Apps or Lakebase. | managed-disaster-recovery, above |
+| 10 | Unity Catalog access, lineage, audit; agents/tools/models as catalog assets with on-behalf-of | CURRENT | — | https://www.databricks.com/blog/agent-bricks-dais-2026 (2026-06-16) |
+| 11 | AI-governance frameworks; "committed to" EU AI Act | CURRENT | DASF v3.0: 97 risks, 73 controls, mapped to MITRE ATLAS, OWASP, NIST, CSA (no EU AI Act named). Customers assess high-risk use themselves. | https://www.databricks.com/blog/agentic-ai-security-new-risks-and-controls-databricks-ai-security-framework-dasf-v30 (2026-03-20); https://www.databricks.com/trust/responsibleAI |
+| 12 | Governance "does not enforce on the running agent"; cannot block an action before it executes | WRONG | Unity Gateway service policies evaluate an MCP tool call before it runs and can "allow, block, or require approval"; built-in policies for PII, prompt injection, unsafe content; partner guardrails fail closed. Service policies Beta; Unity Gateway GA 2026-08-04. Halting a running agent: not documented. | https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service (2026-10-23); https://docs.databricks.com/gcp/en/ai-gateway/ai-governance (2026-10-19); https://www.databricks.com/blog/unity-ai-gateway-generally-available (2026-08-04) |
+| 13 | No pre-deployment regulatory classification | CURRENT | None found. | trust/responsibleAI, above |
+| 14 | DBU metering: per-token + provisioned-throughput DBUs; each layer separate | CURRENT | Per-token "DBU Per 1M Tokens"; provisioned "DBU Per Hour Per 50 Model Units"; Agent Bricks bills at underlying product rates. | https://www.databricks.com/product/pricing/foundation-model-serving; https://www.databricks.com/product/artificial-intelligence/agent-bricks |
+| 15 | (battlecard) Supervisor Agent GA Feb 2026 | CHANGED | Legacy since 2026-10-12. | October release notes, above |
+
+## New since 2026-07-26
+
+- 2026-08-04 Unity Gateway GA (service policies, agent services Beta). 2026-08-13 Sensitive Data Detection guardrail (Beta), Smart Routing (Beta). 2026-08-28 external-provider spend caps (Beta). 2026-10-07 to 10-21 partner guardrails, LLM-judge policies, MCP jailbreak screening (all Beta). https://docs.databricks.com/aws/en/release-notes/unity-gateway/
+- Foundation Model Fine-tuning "has reached end of life"; AI Runtime recommended. https://docs.databricks.com/aws/en/large-language-models/foundation-model-training/ (2026-09-11)
+- 2026-10-05 agent docs refocused on DurableAgentServer and Agent Runtime; 2026-10-06 Genie Code CLI (Beta); 2026-10-12 Knowledge Assistant and Supervisor Agent legacy, agent memory pipelines (Beta). https://docs.databricks.com/aws/en/release-notes/product/2026/october
+
+## Equivalents
+
+- **Spec-driven:** no spec-driven product found. Genie Code "builds a structured plan you can review and approve before it executes" and builds pipelines from natural language (https://www.databricks.com/product/genie-code/). Agent Bricks auto-generates synthetic data, benchmarks, and evaluation criteria (https://www.databricks.com/product/artificial-intelligence/agent-bricks).
+- **Model optimization:** Smart Routing (Beta) selects "the lowest-cost model capable of handling your task," coding agents only (https://docs.databricks.com/aws/en/ai-gateway/smart-routing, 2026-10-23). Gateway fallbacks and rate limits (Agent Bricks page). Fine-tuning on AI Runtime serverless GPUs (EoL page above). Data + AI Summit 2026 lists prompt optimization, fine-tuning, RL; models registered in Unity Catalog (https://www.databricks.com/blog/agent-bricks-dais-2026). No distillation product found.
+- **Governance:** Unity Gateway service policies (row 12); MLflow 3 LLM judges offline and on sampled production traffic (https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor, 2026-10-08); BlackIce red-teaming container, 14 open-source tools mapped to MITRE ATLAS and DASF (https://www.databricks.com/blog/announcing-blackice-containerized-red-teaming-toolkit-ai-security-testing, 2026-01-21); usage tables and inference tables with full request/response payloads (ai-governance guide); no EU AI Act mapping found.

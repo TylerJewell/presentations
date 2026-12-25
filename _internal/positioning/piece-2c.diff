@@ -1,0 +1,77 @@
+diff --git a/llms/llms-master.txt b/llms/llms-master.txt
+index 19f5d32..0701300 100644
+--- a/llms/llms-master.txt
++++ b/llms/llms-master.txt
+@@ -79,3 +79,3 @@ The platform includes:
+ - The Akka runtime, which handles the hard distributed-systems problems so your agents do not have to: clustering, resilience, zero-trust networking, data sharding, and traffic steering. You deploy on Akka's cloud, within your hyperscaler VPC, or on your own Kubernetes infrastructure.
+-- Continuous AI intelligence through Akka Optimize: inference, training, grading, and scoring for your agents' own models, routing each task to the best model from any vendor, training specialized models on your proprietary data with reinforcement learning and distillation, and governing what every AI call costs. Specialized models raise accuracy while lowering token cost.
++- Akka Optimize: inference, training, grading, and scoring for your agents' own models, routing each task to the best model from any vendor, training specialized models on your proprietary data with reinforcement learning and distillation, and governing what every AI call costs. Specialized models raise accuracy while lowering token cost.
+ - A governance platform for the full AI system lifecycle through Akka Verify: classify AI systems against 227 regulations and frameworks and 1,354 controls to derive their obligation set; run multi-persona sign-off workflows through a declarative recipe engine that routes change events to the right reviewers with dossiers, carry-forward rules, and quorum logic; and seal the result as a Governance Posture Package, a tamper-evident audit artifact ready for regulatory handoff. This covers everything from first classification to signed deployment bundle, inside the platform.
+@@ -84,2 +84,15 @@ The platform includes:
+ 
++### The Akka console
++
++The Akka console is one interface for developers, operators, risk teams and budget owners. The console reads the same records the runtime keeps. The console is organized into these sections:
++
++- System: the running system, its agents and services, and each agent's identity and cost.
++- Ask: an AI explorer that answers questions about the system from its own records.
++- Build: the specifications, self-documenting systems and self-explaining code, exit conditions, the agent playground, diagnosis of running services, and the tests: integration tests, evals, and adversarial tests with their red-team results.
++- Controls: the risk survey, the regulation corpus pinned to the project, the controls in force, the controls draft, and signed bundle versions.
++- Activity: historical conversations with their transcripts and flow maps, traces, and trace replay.
++- Human: decisions waiting for a reviewer, changes under review, halts, and the quality of human oversight.
++- Evidence: control outcomes and drift by control, every verdict with its evidence, online evaluations, compliance, and evidence packs.
++- Cost: spend, token efficiency, use cases, budgets with burn, forecast and variance, changes and rollouts with their savings, the cost–quality frontier, routing rulesets, model prices, the model registry with self-hosted models, and training.
++
+ ### What Makes Akka Unique
+@@ -113,5 +126,5 @@ These are guarantees and capabilities that no other agentic AI vendor delivers.
+ 
+-## Akka SDK — the component model and runtime
++## Akka SDK — the component model
+ 
+-Akka SDK removes infrastructure cost. It is the component model and runtime for agentic systems, and where resilience and scalability are guaranteed.
++Akka SDK removes infrastructure cost. Akka SDK is the component model for building agentic systems, and the platform's runtime guarantees the resilience and scalability of everything built with it.
+ 
+@@ -123,2 +136,4 @@ Agents, memory, orchestration, streaming, endpoints, guardrails, evaluations, tr
+ 
++The runtime records governance as it runs. A governance ledger stamps each record with the SPIFFE workload identity and the trace and span ids. Guardrails plug in through a guardrail SPI, including guardrails on tool calls. Evaluator components carry the id of the control they evaluate, and classifiers and scoped sanitizers act on content before it moves on. Model calls carry the calling agent's identity, and token counts include prompt-cache reads. Human-oversight records, scoped halts, retention and legal hold live in the same record. The SDK eval kit runs evaluations as part of a project's tests.
++
+ You deploy on Akka's cloud, inside your hyperscaler VPC, or on your own Kubernetes infrastructure. The runtime is BSL-licensed, so you keep the right to run, modify, and self-host it.
+@@ -140,2 +155,15 @@ One governed system comes out, with agents, safeguards, evidence, the semantic l
+ 
++Exit conditions define when an Akka system is done. The Akka plugin adds 22 commands to the harness, and beyond specify, plan, tasks and implement they include:
++
++- `/akka:status` shows every exit condition and its state without running any auditor.
++- `/akka:conform` runs the auditors in scope and returns READY_TO_SHIP or NOT_READY.
++- `/akka:ship` runs the auditors for a review or release target and, on a pass, the ship steps the organization declared.
++- `/akka:mode` switches a project between Enforced and À la carte conformance, within the set the organization allows.
++- `/akka:harnesses` generates the enterprise configuration a project needs, such as CI, scanning and supply-chain assets.
++- `/akka:converge` adds the work the specification still requires to the task list.
++- `/akka:reliability` adds resilience-testing instrumentation, and `/akka:inspect` exercises a running service's endpoints, state and UI.
++- `/akka:docs` generates the project's documentation and checks it for language, completeness and tone.
++
++In the console, Build shows the specifications, the code they produced, the exit conditions and the test results.
++
+ Because every change is verified against the specification, the specifications and the code cannot drift apart, so technical and knowledge debt stop accumulating over the life of the system. Dojo put AI-based merchant onboarding into production in weeks, built by college graduates.
+@@ -165,2 +193,4 @@ The loop runs on the same interaction record that Akka Verify uses for governanc
+ 
++Akka Optimize ships in the Akka CLI as `akka optimize`, and `akka models` serves open-weight models on vLLM. The gateway router applies rulesets and classifiers, discovers use cases in captured traffic, and routes each use case to its model. The trainer runs supervised fine-tuning and reinforcement learning. Models move through a lifecycle of promotion, deprecation, retirement and sign-off, and an artifact registry versions the datasets, bundles and models. A 90-day assessment runs in three phases: install, observe and witness. In the console, Cost shows spend, token efficiency, use cases, budgets, changes and their savings, model prices, the model registry and training.
++
+ ## Akka Verify — continuous enforcement and governance
+@@ -179,2 +209,4 @@ Safeguards do not require custom coding. They are driven by a policy matrix owne
+ 
++Risk teams work in the console's Controls, Human and Evidence sections: from the risk survey to signed control bundles, through human review and halts, to verdicts, compliance and evidence packs.
++
+ The governance detail that follows describes how Verify works.
+@@ -190,3 +222,3 @@ AI governance is the discipline of showing that an agentic AI system does what i
+ 
+-**The signed Eval Matrix is the control contract.** Your Risk Survey answers compile into one signed contract that lists every safeguard your system must implement and demonstrate. Rows come from three places: regulations, corporate policy, and the project itself. Each row carries its citation, its runtime binding, and its evidence event. A typical system has 30 to 60 controls, drawn from a corpus of 227 regulations and frameworks and 1,354 controls, 742 of which carry financial penalties. The same survey against the same corpus version produces the same matrix, so it is deterministic, reproducible, and replayable for auditors.
++**The signed Eval Matrix is the control contract.** Your Risk Survey answers compile into one signed contract that lists every safeguard your system must implement and demonstrate. Rows come from three places: regulations, corporate policy, and the project itself. Each row carries its citation, its runtime binding, and its evidence event. A typical system has 30 to 60 controls, drawn from a corpus of 227 regulations and frameworks and 1,354 controls, 830 of which carry financial penalties. The same survey against the same corpus version produces the same matrix, so it is deterministic, reproducible, and replayable for auditors.
+ 
+diff --git a/llms/llms.txt b/llms/llms.txt
+index b0b3a56..bad2038 100644
+--- a/llms/llms.txt
++++ b/llms/llms.txt
+@@ -52,2 +52,3 @@ Guarantees and capabilities that no other agentic AI vendor delivers:
+ - Akka Specify, spec-driven development tooling that builds a governed agentic system from plain-language specifications and checks every change against them, so specifications and code cannot drift apart.
++- The Akka console, one interface organized into System, Ask, Build, Controls, Activity, Human, Evidence and Cost, reading the same records the runtime keeps.
+ 

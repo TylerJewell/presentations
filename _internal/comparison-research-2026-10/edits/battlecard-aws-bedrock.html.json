@@ -1,0 +1,216 @@
+{
+  "file": "battlecards/battlecard-aws-bedrock.html",
+  "edits": [
+    {
+      "old": "\"dateModified\":\"2026-06-19\"",
+      "new": "\"dateModified\":\"2026-10-27\"",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    },
+    {
+      "old": "<div class=\"meta\">June 2026</div>",
+      "new": "<div class=\"meta\">October 2026</div>",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    },
+    {
+      "old": "\"text\":\"You can, but you are assembling and operating seven AgentCore services plus",
+      "new": "\"text\":\"You can, but you are assembling and operating AgentCore services plus",
+      "why": "claims #1 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "(Evaluations March 2026; Policy and Guardrails June 2026). Akka has operated since 2009 across 100,000+ production deployments behind a single, integrated platform.\"}}",
+      "new": "(Policy and Evaluations March 2026; Guardrails in Policy June 2026). Akka has operated since 2009 across 100,000+ production deployments behind a single, integrated platform.\"}}",
+      "why": "claims #11 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "\"text\":\"Guardrails enforce content safety at the model layer and Policy enforces tool-access rules — both useful, neither is regulation enforcement.",
+      "new": "\"text\":\"Policy blocks tool calls that break a rule and can require human approval, and Guardrails screen those calls for prompt injection and sensitive data. Neither maps to a named regulation.",
+      "why": "claims #5, #6, #7 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+        "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html"
+      ]
+    },
+    {
+      "old": "AgentCore gives you seven modular building blocks (Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, Observability) that you assemble",
+      "new": "AgentCore gives you modular building blocks (including Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, Observability, Policy, Evaluations, Web Search) that you assemble",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<div class=\"number\">7</div><div class=\"label\">AgentCore Services to Wire</div>",
+      "new": "<div class=\"number\">Separate</div><div class=\"label\">AgentCore Services to Wire</div>",
+      "why": "claims #1 (count removed: the pricing page lists more services than the seven named)",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Seven AgentCore modules assembled on Bedrock model access",
+      "new": "<td class=\"comp-col\">AgentCore services assembled on Bedrock model access",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Guardrails (model layer) + AgentCore Policy (tool layer), assembled; no embedded regulation/control enforcement</td>",
+      "new": "<td class=\"comp-col\">AgentCore Policy blocks tool calls at the Gateway, with Guardrails in Policy and human approval through temporal policies; no mapping to a named regulation</td>",
+      "why": "claims #5, #6, #7",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+        "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Consumption-metered across the seven AgentCore services",
+      "new": "<td class=\"comp-col\">Consumption-metered across the AgentCore services",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">GA October 2025; Evaluations GA March 2026; Policy + Guardrails GA June 2026 &mdash; capabilities still landing</td>",
+      "new": "<td class=\"comp-col\">GA October 2025; Policy and Evaluations GA March 2026; Guardrails in Policy GA June 2026 &mdash; capabilities still landing</td>",
+      "why": "claims #11",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "general availability</a> it ships seven modular services &mdash; Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, and Observability &mdash; and an agent of substance",
+      "new": "general availability</a> in October 2025 it has added services; the pricing page now lists services including Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, Observability, Policy, Evaluations, and Web Search &mdash; and an agent of substance",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Policy + Guardrails, assembled</td>",
+      "new": "<td class=\"bad\">AgentCore Policy at the Gateway, with Guardrails in Policy; agents on AgentCore only</td>",
+      "why": "claims #5",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "AgentCore offers governance as assembled services, not embedded enforcement of regulation. <a href=\"https://aws.amazon.com/bedrock/guardrails/\">Bedrock Guardrails</a> operate at the model-inference layer (unsafe content, PII); AgentCore Policy operates at the tool-access layer. Both reached <a href=\"https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available/\">GA in policy in June 2026</a>. They enforce vendor-defined safety filters and tool rules &mdash; not the obligations of a named regulation. There is no built-in classification against the EU AI Act, no immutable hash-chained evidence ledger as a platform guarantee, no pre-deployment governance gate, and no sealed audit artifact.",
+      "new": "AgentCore Policy checks each tool call that passes through an AgentCore Gateway and denies calls that break a rule before they run; Policy reached <a href=\"https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/\">GA in March 2026</a>. Since <a href=\"https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available/\">June 2026</a>, <a href=\"https://aws.amazon.com/bedrock/guardrails/\">Bedrock Guardrails</a> screen the same calls for prompt injection and sensitive data. Since <a href=\"https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/\">August 2026</a>, temporal policies can require human approval before a privileged action. The controls cover agents whose traffic runs through an AgentCore Gateway on AWS. AWS maps them to no named regulation. Audit Manager&rsquo;s generative AI framework (110 controls) and Security Hub&rsquo;s AI Security Best Practices standard (31 controls) check AWS recommendations. There is no built-in classification against the EU AI Act.",
+      "why": "claims #5, #6, #7, #8, #9 (unverifiable negatives removed), #11",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+        "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security/"
+      ]
+    },
+    {
+      "old": "Building on AgentCore means engineers wiring and operating a set of AWS services; there is no first-class path for a product manager, domain expert, or risk officer to contribute, and governance is assembled from separate services rather than running as its own lifecycle.",
+      "new": "Building on AgentCore means engineers wiring and operating a set of AWS services. Security and compliance teams can write AgentCore Policy rules in natural language without changing agent code, and those rules cover tool calls through an AgentCore Gateway.",
+      "why": "claims #6 (Policy is authored outside agent code)",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ]
+    },
+    {
+      "old": "by different audiences &mdash; an audience and a workflow that a set of assembled cloud services has no equivalent for.</p>",
+      "new": "by different audiences.</p>",
+      "why": "claims #6 (negative no longer holds)",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">GA October 13, 2025; core capabilities still landing (Evaluations GA March 2026; Policy + Guardrails GA June 2026)</td>",
+      "new": "<td class=\"bad\">GA October 13, 2025; core capabilities still landing (Policy and Evaluations GA March 2026; Guardrails in Policy GA June 2026)</td>",
+      "why": "claims #11",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Seven AgentCore services + model access",
+      "new": "<td class=\"bad\">AgentCore services + model access",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">You can, but you are assembling and operating seven AgentCore services plus",
+      "new": "<div class=\"a\">You can, but you are assembling and operating AgentCore services plus",
+      "why": "claims #1",
+      "sources": [
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ]
+    },
+    {
+      "old": "(Evaluations March 2026; Policy and Guardrails June 2026). Akka has operated since 2009 across 100,000+ production deployments behind a single, integrated platform.</div>",
+      "new": "(Policy and Evaluations March 2026; Guardrails in Policy June 2026). Akka has operated since 2009 across 100,000+ production deployments behind a single, integrated platform.</div>",
+      "why": "claims #11",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">Guardrails enforce content safety at the model layer and Policy enforces tool-access rules &mdash; both useful, neither is regulation enforcement.",
+      "new": "<div class=\"a\">Policy blocks tool calls that break a rule and can require human approval, and Guardrails screen those calls for prompt injection and sensitive data. Neither maps to a named regulation.",
+      "why": "claims #5, #6, #7",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+        "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html"
+      ]
+    },
+    {
+      "old": "aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available (Policy + Guardrails GA June 2026)<br>",
+      "new": "aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available (Policy GA March 2026); aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available (Guardrails in Policy GA June 2026)<br>",
+      "why": "claims #11",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+      ]
+    },
+    {
+      "old": "Policy = tool-access-layer enforcement<br>",
+      "new": "Policy = tool-access-layer enforcement; aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore (temporal policies, human approval); docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html (72 automated + 38 manual controls); aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security (31 controls)<br>",
+      "why": "claims #6, #7 (sources)",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security/"
+      ]
+    },
+    {
+      "old": "<div>June 2026</div>",
+      "new": "<div>October 2026</div>",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    }
+  ]
+}

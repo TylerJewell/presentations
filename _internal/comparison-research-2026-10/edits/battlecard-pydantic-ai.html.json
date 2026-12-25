@@ -1,0 +1,207 @@
+{
+  "file": "battlecards/battlecard-pydantic-ai.html",
+  "edits": [
+    {
+      "old": "\"datePublished\":\"2026-06-19\",\"dateModified\":\"2026-06-19\"",
+      "new": "\"datePublished\":\"2026-06-19\",\"dateModified\":\"2026-10-27\"",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    },
+    {
+      "old": "<div class=\"meta\">June 2026</div>",
+      "new": "<div class=\"meta\">October 2026</div>",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    },
+    {
+      "old": "  <div>June 2026</div>\n</div>",
+      "new": "  <div>October 2026</div>\n</div>",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    },
+    {
+      "old": "It is a framework, not a platform: no durable runtime, no HA/DR, no embedded governance, no operational SLA.",
+      "new": "It is a framework, not a platform: no durable runtime of its own, no HA/DR, no operational SLA, and guardrails that cover PydanticAI agents only.",
+      "why": "claims #3, #5",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/",
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "<div class=\"number\">4</div><div class=\"label\">External Engines PydanticAI Leans On</div>",
+      "new": "<div class=\"number\">8</div><div class=\"label\">External Engines PydanticAI Leans On</div>",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "None native &mdash; wrapped around external engines (Temporal, DBOS, Prefect, Restate)",
+      "new": "None native &mdash; wrapped around one of eight external engines (Temporal, DBOS, Prefect, Restate, AWS Lambda, and others)",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "Process memory; durability via the external engine's database",
+      "new": "Process memory; Harness step persistence to a store you choose; crash recovery via an external engine",
+      "why": "claims #4",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/",
+        "https://github.com/pydantic/pydantic-ai/releases"
+      ]
+    },
+    {
+      "old": "Observability and evals via Logfire (after-the-fact); no inline enforcement or classification",
+      "new": "Inline guardrails and human tool approval in agent code (Harness); Logfire tracing and evals; no named AI regulation",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/security"
+      ]
+    },
+    {
+      "old": "the API tier, embedded governance, and the operational SLA are <strong>not in the framework</strong>",
+      "new": "the API tier, governance beyond each agent's own guardrails, and the operational SLA are <strong>not in the framework</strong>",
+      "why": "claims #5",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Customer-owned (external engine's DB)</td>",
+      "new": "<td class=\"bad\">Customer-owned (Harness store or engine DB)</td>",
+      "why": "claims #4",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Observe and evaluate (Logfire)</td>",
+      "new": "<td>Inline guardrails and tool approval in agent code; Logfire evals</td>",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire"
+      ]
+    },
+    {
+      "old": "it ships co-maintained integrations with <strong>Temporal, DBOS, Prefect, and Restate</strong>, each of which",
+      "new": "it supports eight engines, <strong>Temporal, DBOS, Prefect, Restate, AWS Lambda, Absurd, pgtask, and Apache Airflow</strong>, each of which",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Delegated to Temporal / DBOS / Prefect / Restate</td>",
+      "new": "<td class=\"bad\">Delegated to one of eight engines (Temporal, DBOS, Prefect, Restate, others)</td>",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "PydanticAI reached <strong>V1 in September 2025</strong>; the current stable release is 1.107.0 (June 2026), marked Production/Stable, with V2 in beta.",
+      "new": "PydanticAI reached <strong>V1 in September 2025</strong> and V2 on June 23, 2026; the current release is 2.61.0 (October 2026), and the 1.x line receives security fixes only.",
+      "why": "claims #7, #8",
+      "sources": [
+        "https://pypi.org/project/pydantic-ai/",
+        "https://github.com/pydantic/pydantic-ai/releases"
+      ]
+    },
+    {
+      "old": "PydanticAI's governance story is observability. Through Pydantic Logfire &mdash; the team's commercial product &mdash; you get tracing, evaluations, and agent monitoring, with SOC 2 Type II, HIPAA, and GDPR for the observability service and an EU data region. That is real, and it matters for debugging and quality. It is observe-and-evaluate, applied to logs after execution: it does not enforce policy inline, pause or override a running process, classify a system before it ships, produce an immutable hash-chained interaction ledger, or seal an audit artifact. Those obligations remain the customer's.",
+      "new": "PydanticAI enforces guardrails inside each agent. Pydantic AI Harness guardrails block or redact a prompt before the model call, block a tool call before it runs, and hold a tool call for human approval. Engineers write each guardrail into the agent's Python code, and the guardrails cover PydanticAI agents only. Pydantic Logfire, the team's commercial product, traces runs and scores a sample of live traffic with online evaluations, with SOC 2 Type II, HIPAA, and GDPR for the observability service and an EU data region. Logfire keeps traces for 30 days on Team and up to 90 days on Growth. Pydantic maps its controls to no AI regulation such as the EU AI Act.",
+      "why": "claims #5, #6, #9; BRIEF.md §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/pricing",
+        "https://pydantic.dev/security"
+      ]
+    },
+    {
+      "old": "Governance a PydanticAI team would assemble and bolt on, Akka enforces inline.",
+      "new": "Governance a PydanticAI team writes into each agent, Akka Verify applies to any AI system.",
+      "why": "claims #5; BRIEF.md §3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md"
+      ]
+    },
+    {
+      "old": "Building with PydanticAI means engineers writing Python agent code; there is no built-in path for a product manager, domain expert, or risk officer to contribute, and no built-in governance lifecycle.",
+      "new": "Building with PydanticAI means engineers writing Python agent code, with Agent Specs that move an agent's model, instructions, and capabilities into a YAML or JSON file; there is no built-in governance lifecycle for a risk officer to author.",
+      "why": "claims #1 (Agent Specs); research Equivalents › Spec-driven",
+      "sources": [
+        "https://pydantic.dev/docs/ai/core-concepts/agent-spec/"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">PydanticAI integrates with external durable-execution engines &mdash; Temporal, DBOS, Prefect, and Restate &mdash; and its own docs",
+      "new": "<div class=\"a\">PydanticAI integrates with eight external durable-execution engines, among them Temporal, DBOS, Prefect, Restate, and AWS Lambda, and its own docs",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">Logfire gives you tracing and evaluations &mdash; observe-and-evaluate on logs after execution. The EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, pre-deployment classification, and a sealed audit artifact. Bolt-on observability cannot gate a deployment or classify a system before it ships. Akka embeds inline enforcement and covers pre-deployment governance.</div>",
+      "new": "<div class=\"a\">Pydantic AI Harness adds inline guardrails and human approval of tool calls, and Logfire adds tracing and online evaluations. Engineers write those guardrails into each PydanticAI agent, and Pydantic maps them to no named regulation. The EU AI Act expects immutable records witnessed as they happen and classification before a system ships. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.</div>",
+      "why": "claims #5, #6; BRIEF.md §3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/security"
+      ]
+    },
+    {
+      "old": "<strong>PydanticAI durable execution:</strong> ai.pydantic.dev/durable_execution/overview &mdash; co-maintained integrations with Temporal, DBOS, Prefect, Restate; durability delegated to external engines<br>",
+      "new": "<strong>PydanticAI durable execution:</strong> pydantic.dev/docs/ai/integrations/durable_execution/overview &mdash; eight engines (Temporal, DBOS, Prefect, Restate, AWS Lambda, Absurd, pgtask, Apache Airflow); durability delegated to external engines<br>",
+      "why": "claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "V1 since Sept 2025; stable 1.107.0 (June 10, 2026); V2 in beta; \"Production/Stable\"<br>",
+      "new": "V1 since Sept 2025; V2.0.0 on June 23, 2026; current 2.61.0 (Oct 2026); 1.x security fixes only<br>",
+      "why": "claims #8",
+      "sources": [
+        "https://pypi.org/project/pydantic-ai/",
+        "https://github.com/pydantic/pydantic-ai/releases"
+      ]
+    },
+    {
+      "old": "<strong>Pydantic funding:</strong>",
+      "new": "<strong>Pydantic AI Harness &amp; Logfire online evals:</strong> pydantic.dev/docs/ai/harness/guardrails, pydantic.dev/articles/online-evals-pydantic-logfire, pydantic.dev/security &mdash; inline guardrails with human approval; sampled production scoring; no AI regulation named<br>\n    <strong>Pydantic funding:</strong>",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/security"
+      ]
+    },
+    {
+      "old": "PydanticAI integrates with external durable-execution engines — Temporal, DBOS, Prefect, and Restate — and its own docs",
+      "new": "PydanticAI integrates with eight external durable-execution engines, among them Temporal, DBOS, Prefect, Restate, and AWS Lambda, and its own docs",
+      "why": "head JSON-LD FAQPage mirror of the body FAQ edit (coordinator approved head edits 2026-10-27); claims #3",
+      "sources": [
+        "https://pydantic.dev/docs/ai/integrations/durable_execution/overview/"
+      ]
+    },
+    {
+      "old": "\"text\":\"Logfire gives you tracing and evaluations — observe-and-evaluate on logs after execution. The EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, pre-deployment classification, and a sealed audit artifact. Bolt-on observability cannot gate a deployment or classify a system before it ships. Akka embeds inline enforcement and covers pre-deployment governance.\"",
+      "new": "\"text\":\"Pydantic AI Harness adds inline guardrails and human approval of tool calls, and Logfire adds tracing and online evaluations. Engineers write those guardrails into each PydanticAI agent, and Pydantic maps them to no named regulation. The EU AI Act expects immutable records witnessed as they happen and classification before a system ships. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.\"",
+      "why": "head JSON-LD FAQPage mirror of the body FAQ edit (coordinator approved head edits 2026-10-27); claims #5, #6",
+      "sources": [
+        "https://pydantic.dev/docs/ai/harness/guardrails/index.md",
+        "https://pydantic.dev/articles/online-evals-pydantic-logfire",
+        "https://pydantic.dev/security"
+      ]
+    }
+  ]
+}

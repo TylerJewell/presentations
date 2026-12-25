@@ -1,0 +1,1916 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Akka vs. LangChain: A Comparison for Teams Building Production Agentic AI</title>
+    <meta name="description" content="Akka vs. LangChain for production agentic AI — who owns the availability SLA, durable-execution stability, EU AI Act governance, infrastructure cost, and procurement risk. A fact-based, sourced comparison.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1773693185271/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1773693184337/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1773693188708/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1773693182105/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Akka vs. LangChain: A Comparison for Teams Building Production Agentic AI",
+      "datePublished": "2026-06-19",
+      "dateModified": "2026-06-19",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "Akka", "url": "https://akka.io" },
+      "publisher": { "@type": "Organization", "name": "Akka", "url": "https://akka.io" },
+      "about": ["Akka", "LangChain", "LangGraph", "LangSmith", "agentic AI", "EU AI Act", "durable execution"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does our LangChain experience transfer to Akka?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Agent patterns, prompt engineering, and LLM integration skills apply directly. Akka adds the production layer LangChain does not provide — durable state, HA/DR, governance, and operational guarantees — and Akka Specify lets a team describe the system in plain language and ship it in hours." } },
+        { "@type": "Question", "name": "We use LangGraph for orchestration. What does Akka add?", "acceptedAnswer": { "@type": "Answer", "text": "Akka provides the same stateful orchestration plus the substrate underneath it: durable in-memory state replicated across the cluster, active-active HA/DR with zero-byte RPO, a vendor-owned availability SLA, and governance woven into the runtime. LangGraph orchestrates; Akka orchestrates and guarantees the running system." } },
+        { "@type": "Question", "name": "LangGraph Platform deploys our agents. Isn't that production?", "acceptedAnswer": { "@type": "Answer", "text": "LangGraph Platform (LangSmith Deployment) serves and hosts applications and publishes a 99.5% control-plane uptime SLA under BYOC, currently AWS-only. It does not publish an application-level availability SLA, active-active HA/DR with zero-byte RPO, embedded governance, or pre-deployment classification. Akka owns a 99.9999% SLA on the running system, on any cloud." } },
+        { "@type": "Question", "name": "LangChain is open source. Does Akka create lock-in?", "acceptedAnswer": { "@type": "Answer", "text": "The langchain framework is open source. A production LangChain deployment also depends on LangSmith for observability, a LangChain-specific state layer, and separately integrated governance. Akka runs on any cloud or on-premises, keeps the spec portable across environments, and ships under BSL licensing." } },
+        { "@type": "Question", "name": "Is a platform like Akka heavier than moving fast on a framework?", "acceptedAnswer": { "@type": "Answer", "text": "Time to a prototype and time to production are different measures. Production requirements — HA/DR, governance, compliance, and observability at scale — are where framework-based projects slow down. Akka's spec-driven development ships systems with HA and governance already in place, described in plain language with Akka Specify." } }
+      ]
+    }
+  ]
+}
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="Akka vs. LangChain for production agentic AI — who owns the availability SLA, and who just gives you the tools to build one yourself?">
+    <meta property="og:title" content="Akka vs. LangChain: A Comparison for Teams Building Production Agentic AI">
+    <meta name="twitter:description" content="Akka vs. LangChain for production agentic AI — who owns the availability SLA, and who just gives you the tools to build one yourself?">
+    <meta name="twitter:title" content="Akka vs. LangChain: A Comparison for Teams Building Production Agentic AI">
+
+    
+
+    
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<style>
+:root {
+  --header-bg: #06090d;
+  --panel-bg: #0d0f12;
+  --panel-line: #181b1f;
+  --text: #ffffff;
+  --muted: #cfd3d7;
+  --accent: #00DBDD;
+  --heading: #FFCE4A;
+}
+
+/* === FONT: Instrument Sans everywhere === */
+
+.header-2026,
+.header-2026 * {
+  font-family: 'Akka Sans', 'IS Fallback System', 'IS Fallback', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* === HEADER BAR === */
+
+.header-2026__search {
+  cursor: pointer;
+  height: 34px;
+  padding: 0;
+  width: 34px;
+  color: var(--accent);
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+.header-2026 {
+  position: relative;
+  z-index: 9999;
+}
+
+.header-2026__bar {
+  position: relative;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 32px;
+  background: var(--header-bg);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background .25s cubic-bezier(.215,.61,.355,1);
+}
+
+.header-2026__brand,
+.header-2026__actions {
+  display: flex;
+  align-items: center;
+}
+
+.header-2026__actions {
+  gap: 20px;
+}
+
+.header-2026__logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.header-2026__logo-link img {
+  display: block;
+  width: auto;
+  max-height: 34px;
+}
+
+/* Contact button with sweep fill */
+.header-2026__contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1;
+  transition: color .15s cubic-bezier(.215,.61,.355,1);
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.header-2026__contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-101%);
+  transition: transform .3s cubic-bezier(.645,.045,.355,1);
+  z-index: -1;
+}
+
+.header-2026__contact:hover {
+  background: transparent;
+  color: #041016;
+}
+
+/* Animated hamburger */
+.menu_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.burger {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 16px;
+}
+
+.burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .3s cubic-bezier(.645,.045,.355,1), opacity .2s ease;
+}
+
+.burger i:nth-child(1) { top: 0; }
+.burger i:nth-child(2) { top: 7px; }
+.burger i:nth-child(3) { top: 14px; }
+
+.header-2026.is-menu-open .burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header-2026.is-menu-open .burger i:nth-child(2) { opacity: 0; }
+.header-2026.is-menu-open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* === OVERLAY + PANEL === */
+
+.header-2026__overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.header-2026.is-menu-open .header-2026__overlay {
+  display: block;
+}
+
+.header-2026__overlay-inner {
+  padding-top: 68px;   /* was 74 — shave 6px so mega menu fits in ~860vh browsers without scrollbar */
+  height: 100vh;
+  overflow-y: auto;
+}
+/* Akka-styled scrollbar (matches resilience demo) — only visible on shorter viewports */
+.header-2026__overlay-inner::-webkit-scrollbar { width: 6px; }
+.header-2026__overlay-inner::-webkit-scrollbar-track { background: #141414; border-radius: 3px; }
+.header-2026__overlay-inner::-webkit-scrollbar-thumb { background: #606060; border-radius: 3px; }
+.header-2026__overlay-inner::-webkit-scrollbar-thumb:hover { background: #c9c9c9; }
+.header-2026__overlay-inner { scrollbar-width: thin; scrollbar-color: #606060 #141414; }
+
+.header-2026__megamenu-panel {
+  width: 100%;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--panel-line);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+/* When open, bar blends seamlessly into panel */
+.header-2026.is-menu-open .header-2026__bar {
+  background: var(--panel-bg);
+  border-bottom-color: transparent;
+}
+
+.header-2026.is-menu-open .header-2026__megamenu-panel {
+  border-top-color: transparent;
+}
+
+/* === MEGA GRID === */
+
+.mega-grid {
+  display: grid;
+  gap: 0;
+  align-items: start;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1201px) {
+  .mega-grid {
+    grid-template-columns: 1.45fr 2.1fr .9fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mega-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mega-col {
+  min-height: 400px;   /* was 420 — trimmed another 20px to kill the last 1-3px of scroll */
+  padding: 10px 22px 14px;   /* was 12/22/16 — save 4px more vertical */
+  background: var(--panel-bg);
+}
+
+/* Column headings with gold top bar */
+.mega-heading {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--heading);
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  padding: 12px 0 12px;
+  border-top: 1px solid var(--heading);
+}
+
+/* === LINKS === */
+
+.mega-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mega-links li {
+  margin: 0 0 14px;
+  width: 100%;
+}
+
+.mega-links a {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 20px;
+  line-height: 1.25;
+  transition: color .15s cubic-bezier(.215,.61,.355,1);
+  position: relative;
+}
+
+.mega-links a:hover {
+  color: var(--accent);
+}
+
+.mega-links--large a {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+/* Larger Offerings links */
+.mega-col-top .mega-links--large a {
+  font-size: 32px;
+}
+
+/* Smaller links for Dev + Company */
+.mega-col--dev .mega-links a,
+.mega-col--company .mega-links a {
+  font-size: 17px !important;
+  line-height: 1.25;
+}
+
+.mega-col--devco .mega-links li {
+  margin-bottom: 8px;
+}
+
+/* === COMPARE SECTION (dot-separated inline links) === */
+
+.mega-col--platform {
+  display: flex;
+  flex-direction: column;
+}
+
+.mega-col--platform .mega-col-top {
+  flex: 0 0 50%;
+}
+
+.mega-compare-section {
+  margin-top: 75px;
+}
+
+.mega-compare {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text);
+  max-width: 95%;
+}
+
+.mega-compare a {
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .15s cubic-bezier(.215,.61,.355,1);
+}
+
+.mega-compare a:hover {
+  color: var(--accent);
+}
+
+.mega-compare a:not(:last-child)::after {
+  content: "|";
+  color: var(--heading);
+  margin: 0 .55em;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.mega-compare a.line-end::after {
+  content: none !important;   /* last item on a wrapped row: no trailing pipe */
+}
+
+/* === CUSTOMERS COLUMN === */
+
+.mega-col--news {
+  max-width: none;
+}
+
+.mega-col--news .customers-split {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.customers-featured {
+  flex: 0 0 66%;
+}
+
+.customers-featured .mega-feature-card {
+  max-width: none;
+}
+
+.customers-featured .mega-feature-card__media {
+  height: 180px;
+  align-items: flex-start;
+  display: flex;
+  justify-content: flex-start;
+  overflow: hidden;
+  width: 100%;
+}
+
+.customers-featured .mega-feature-card__media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.mega-feature-card__inner {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mega-feature-card__inner:hover .mega-feature-card__cta {
+  color: #00dbdd;
+}
+
+.mega-feature-card__placeholder {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.mega-feature-card__content {
+  margin-top: 10px;
+}
+
+.mega-feature-card__text {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.mega-feature-card__cta {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.3;
+  padding-top: 14px;
+  transition: color .15s cubic-bezier(.215,.61,.355,1);
+}
+
+/* Customer thumbnail tiles */
+.customers-more {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cust-thumb {
+  position: relative;
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.cust-thumb img {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+}
+
+.cust-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 55%);
+}
+
+.cust-thumb span {
+  position: absolute;
+  left: 10px;
+  bottom: 7px;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,.75);
+}
+
+.cust-thumb:hover span {
+  color: var(--accent);
+}
+
+.customers-more .mega-compare {
+  max-width: none;
+  font-size: 12px;
+  line-height: 1.85;
+  margin-top: 4px;
+}
+
+.cust-seeall {
+  font-size: 13px;
+  color: var(--text);
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 6px;
+  text-decoration: none;
+}
+
+.cust-seeall:hover {
+  color: var(--accent);
+}
+
+/* === INSTALL LINE (first DEVELOPERS item) === */
+
+/* The install line's CSS loads site-wide from the footer module. The header's
+   font-family rule reaches every element, so the line's spans take the button's
+   JetBrains Mono back here. */
+.header-2026 button.akka-install * {
+  font-family: inherit;
+}
+
+/* The line is a size container, so it takes the column's width and never widens the
+   column. A column narrower than the line with its Copy label drops the label from the
+   layout, as the line does below 480px, and the glyph carries the copied state. */
+.mega-install__line {
+  margin-top: 10px;
+  container-type: inline-size;
+}
+
+.mega-install__title {
+  margin: 0 0 6px;
+  color: #A6A6A6;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@container (max-width: 243px) {
+  .mega-install__line button.akka-install .akka-install__cp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mega-install__line button.akka-install.is-copied .akka-install__g {
+    color: #72D35B;
+  }
+}
+
+/* === DEVELOPERS + COMPANY STACKED === */
+
+.mega-col--devco .devco-block + .devco-block {
+  margin-top: 34px;
+}
+
+/* === STAGGERED REVEAL ANIMATION === */
+
+.header-2026 .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .5s cubic-bezier(.215,.61,.355,1), transform .5s cubic-bezier(.215,.61,.355,1);
+  transition-delay: calc(var(--col, 0) * .09s + var(--item, 0) * .05s);
+}
+
+.header-2026.is-revealed .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* === HOVER EFFECTS (pointer devices only) === */
+
+@media (hover: hover) and (pointer: fine) {
+  .mega-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s cubic-bezier(.215,.61,.355,1);
+  }
+
+  .mega-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .mega-feature-card__cta svg {
+    transition: transform .2s cubic-bezier(.215,.61,.355,1);
+  }
+
+  .mega-feature-card__inner:hover .mega-feature-card__cta svg {
+    transform: translateX(4px);
+  }
+
+  .cust-seeall span {
+    display: inline-block;
+    transition: transform .2s cubic-bezier(.215,.61,.355,1);
+  }
+
+  .cust-seeall:hover span {
+    transform: translateX(4px);
+  }
+
+  .cust-thumb img {
+    transition: transform .4s cubic-bezier(.215,.61,.355,1);
+  }
+
+  .cust-thumb:hover img {
+    transform: scale(1.06);
+  }
+
+  .header-2026__contact:hover {
+    background: transparent;
+    color: #041016;
+  }
+
+  .header-2026__contact:hover::before {
+    transform: translateX(0);
+  }
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 1200px) {
+  .mega-col {
+    min-height: auto;
+  }
+
+  .mega-col:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .header {
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-2026__bar {
+    padding: 14px 16px;
+  }
+
+  .header-2026__overlay-inner {
+    padding-top: 60px;
+  }
+
+  .header-2026__contact {
+    display: none;
+  }
+
+  .mega-grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 80px;
+  }
+
+  .mega-col {
+    border-right: 0;
+    padding: 16px 16px 22px;
+  }
+
+  .mega-grid .mega-col:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .mega-heading {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .mega-links a,
+  .mega-links--large a,
+  .mega-col-top .mega-links--large a {
+    font-size: 17px !important;
+  }
+
+  .mega-col--news .customers-split {
+    flex-direction: column;
+  }
+
+  .customers-featured {
+    flex: none;
+    width: 100%;
+  }
+}
+</style>
+<style>
+.footer-2026-mega,
+.footer-2026-mega * {
+  font-family: 'Akka Sans', 'IS Fallback System', 'IS Fallback', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  --footer-bg: #24272c;
+  --body_color: #e9eaec;
+  --muted: #8b9199;
+  --link: #00dbdd;
+  --link_hover: #fff;
+  --heading: #FFCE4A;
+  --panel-line: #3a3e44;
+}
+
+.footer-2026-mega .footerSec {
+  position: relative;
+  overflow: hidden;
+  background: var(--footer-bg);
+  padding-top: 72px;
+}
+
+.footer-2026-mega .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* decorative blurred corner circles */
+.footer-2026-mega .desktopCircle .circleLeft {
+  position: absolute; left: 0; bottom: 0; z-index: 0; pointer-events: none; line-height: 0;
+}
+.footer-2026-mega .desktopCircle .circleRight {
+  position: absolute; right: 0; bottom: 0; z-index: 0; pointer-events: none; line-height: 0;
+}
+.footer-2026-mega .desktopCircle svg { display: block; max-width: 100%; height: auto; }
+.footer-2026-mega .mobileCircle { display: none; }
+.footer-2026-mega .mobileCircle span {
+  position: absolute; bottom: 0; z-index: 0; pointer-events: none; line-height: 0;
+}
+.footer-2026-mega .mobileCircle .mobcircleLeft { left: 0; }
+.footer-2026-mega .mobileCircle .mobcircleRight { right: 0; }
+
+/* A page that carries its own install line does not repeat it in the footer. The header's
+   menu box does not count, since it shows only while the menu is open. */
+body:has(button.akka-install:not(.footer-2026-mega button):not(.header-2026 button)) .footer-2026-mega .footerInstall {
+  display: none;
+}
+
+/* install row above the sitemap grid; the column headings' top rules separate the two */
+.footer-2026-mega .footerInstall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 56px;
+}
+
+/* The footer's font-family rule reaches every element, so the install line's spans
+   take the button's JetBrains Mono back here. */
+.footer-2026-mega button.akka-install * {
+  font-family: inherit;
+}
+
+.footer-2026-mega .footerInstall__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.footer-2026-mega .footerInstall__links a {
+  color: var(--body_color);
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color .18s cubic-bezier(.215,.61,.355,1);
+}
+
+.footer-2026-mega .footerInstall__links a:hover {
+  color: var(--link);
+}
+
+/* 6-column sitemap grid */
+.footer-2026-mega .footerNav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 36px 24px;
+}
+
+.footer-2026-mega .footerCol { min-width: 0; }
+
+.footer-2026-mega .footerCol h6 {
+  margin: 0 0 18px;   /* was 16 — match mega-heading exactly */
+  padding-top: 12px;   /* was 8 — match mega-heading yellow-bar-to-text spacing (was 11, corrected direction 2026-07-28) */
+  border-top: 1px solid var(--heading);
+  color: var(--heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.footer-2026-mega .footerCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A column carrying more than one section: the second heading clears the list above it,
+   since h6 has no top margin of its own. */
+.footer-2026-mega .footerCol ul + h6 {
+  margin-top: 32px;
+}
+
+.footer-2026-mega .footerCol li {
+  margin: 0 0 8px;
+}
+
+.footer-2026-mega .footerCol a {
+  color: var(--body_color);
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color .18s cubic-bezier(.215,.61,.355,1);
+}
+
+.footer-2026-mega .footerCol a:hover {
+  color: var(--link);
+}
+
+.footer-2026-mega .footerCol .seeall {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-2026-mega .footerCol .seeall:hover {
+  color: var(--link);
+}
+
+.footer-2026-mega .footerCol .seeall span {
+  transition: transform .2s cubic-bezier(.215,.61,.355,1);
+}
+
+.footer-2026-mega .footerCol .seeall:hover span {
+  transform: translateX(4px);
+}
+
+.footer-2026-mega .footerCol--compare li,
+.footer-2026-mega .footerCol--customers li {
+  margin-bottom: 6px;
+}
+
+/* sub-links (Trust Center detail pages) */
+.footer-2026-mega .footerCol li.sub {
+  padding-left: 14px;
+  margin-bottom: 4px;
+}
+
+.footer-2026-mega .footerCol li.sub a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-2026-mega .footerCol li.sub a:hover {
+  color: var(--link);
+}
+
+.footer-2026-mega .footerCol li:has(+ li.sub) {
+  margin-bottom: 4px;
+}
+
+.footer-2026-mega .footerCol li.sub:has(+ li:not(.sub)) {
+  margin-bottom: 8px;
+}
+
+/* bottom bar: socials + legal */
+.footer-2026-mega .footerBottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--panel-line);
+}
+
+.footer-2026-mega .socialsIconsMain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-2026-mega .socialsIconOutter a {
+  display: inline-flex;
+  color: var(--body_color);
+  line-height: 0;
+  text-decoration: none;
+  transition: color .18s cubic-bezier(.215,.61,.355,1);
+}
+
+.footer-2026-mega .socialsIconOutter a:hover {
+  color: var(--link);
+}
+
+.footer-2026-mega .socialsIconOutter svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  display: block;
+}
+
+.footer-2026-mega .copyRightLinkWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-2026-mega .copyRightLinkMain {
+  font-size: 12px;
+  color: var(--body_color);
+}
+
+.footer-2026-mega .copyRightLinkMain p { margin: 0; }
+
+.footer-2026-mega .copyRightLinkMain a {
+  position: relative;
+  color: var(--body_color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-2026-mega .copyRightLinkMain a:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--body_color);
+  transition: all .4s ease;
+}
+
+.footer-2026-mega .copyRightLinkMain a:hover:after {
+  background: var(--link_hover);
+}
+
+/* wordmark */
+.footer-2026-mega .footerBottomLogo {
+  opacity: 0;
+  visibility: hidden;
+  transition: all ease .8s;
+  text-align: center;
+  line-height: 0;
+  margin-top: 40px;
+}
+
+.footer-2026-mega .footerContentWrapper.is-in ~ .footerBottomLogo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.footer-2026-mega .footerBottomLogo img {
+  display: block;
+  width: 100%;
+  max-width: 1560px;
+  height: auto;
+  margin: 0 auto;
+  opacity: .5;
+}
+
+/* gradient baseline */
+.footer-2026-mega .footerBottomLine {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #a5d000 0%, #2bc0ba 55%, #00dbdd 100%);
+}
+
+/* reveal animation */
+.footer-2026-mega .footerContentWrapper {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s cubic-bezier(.215,.61,.355,1), transform .5s cubic-bezier(.215,.61,.355,1);
+}
+
+.footer-2026-mega .footerContentWrapper.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+  .footer-2026-mega .footerNav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-2026-mega .container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-2026-mega .footerSec { padding-top: 48px; }
+  .footer-2026-mega .container { padding: 0 16px; }
+  .footer-2026-mega .footerNav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 20px;
+  }
+  .footer-2026-mega .desktopCircle { display: none; }
+  .footer-2026-mega .mobileCircle { display: block; }
+  .footer-2026-mega .footerBottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .footer-2026-mega .footerInstall {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+  .footer-2026-mega .footerBottomLogo { margin-top: 28px; }
+}
+
+@media (max-width: 420px) {
+  .footer-2026-mega .footerNav {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Install line, from tools/hubspot/install-line/install-line.css */
+/* The install line: one button that copies "install Akka from akka.ai".
+   Sizes: inline (no modifier), --quiet, --chip and --panel. Selectors carry the element
+   name so the HubSpot theme's button rules do not outrank them. */
+button.akka-install{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  font:500 14px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F1F1F1;
+  white-space:nowrap;-webkit-font-smoothing:antialiased;text-transform:none;letter-spacing:0}
+button.akka-install *{font-family:inherit}
+button.akka-install .akka-install__g{color:#FFCE4A;font-weight:600}
+button.akka-install .akka-install__cp{font:600 10px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#A6A6A6;transition:color .15s}
+button.akka-install:hover .akka-install__cp,button.akka-install:focus-visible .akka-install__cp{color:#00DBDD}
+button.akka-install:focus-visible{outline:1px solid #00DBDD;outline-offset:6px}
+button.akka-install.is-copied .akka-install__cp{color:#72D35B}
+
+button.akka-install--quiet{color:#A6A6A6;font-size:13px}
+button.akka-install--quiet .akka-install__g{color:#A6A6A6}
+button.akka-install--quiet:hover,button.akka-install--quiet:focus-visible{color:#F1F1F1}
+button.akka-install--quiet:hover .akka-install__g,button.akka-install--quiet:focus-visible .akka-install__g{color:#FFCE4A}
+
+button.akka-install--chip{padding:12px 14px;background:#141414;border:1px solid rgba(241,241,241,.22);transition:border-color .15s}
+button.akka-install--chip:hover,button.akka-install--chip:focus-visible{border-color:#00DBDD;outline:none}
+
+button.akka-install--panel{display:flex;width:100%;padding:22px 24px;background:#141414;border:1px solid rgba(241,241,241,.22);font-size:18px}
+button.akka-install--panel .akka-install__cp{margin-left:auto;border:1px solid rgba(241,241,241,.22);padding:8px 10px}
+button.akka-install--panel:hover .akka-install__cp,button.akka-install--panel:focus-visible .akka-install__cp{border-color:#00DBDD}
+button.akka-install--panel:focus-visible{outline-offset:4px}
+
+/* --mini is the /install panel at menu scale. */
+button.akka-install--mini{display:flex;width:100%;gap:7px;padding:8px 9px;background:#141414;border:1px solid rgba(241,241,241,.22);font-size:11px}
+button.akka-install--mini .akka-install__cp{margin-left:auto;border:1px solid rgba(241,241,241,.22);padding:4px 5px;font-size:8px}
+button.akka-install--mini:hover .akka-install__cp,button.akka-install--mini:focus-visible .akka-install__cp{border-color:#00DBDD}
+button.akka-install--mini:focus-visible{outline-offset:3px}
+
+/* --lead names where the instruction goes: "In your AI harness:" in the page's sans face,
+   then the instruction in quotes. It replaces the glyph, and below 480px the lead wraps
+   above the instruction. */
+button.akka-install--lead{flex-wrap:wrap;row-gap:8px}
+button.akka-install .akka-install__lead{font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-weight:500;color:#A6A6A6;letter-spacing:0}
+button.akka-install--lead .akka-install__s::before{content:"\201C";color:#A6A6A6}
+button.akka-install--lead .akka-install__s::after{content:"\201D";color:#A6A6A6}
+button.akka-install--lead.is-copied .akka-install__s::before,button.akka-install--lead.is-copied .akka-install__s::after{color:#72D35B}
+
+/* Below 480px the chip with its label is wider than the column. The label leaves the layout
+   but stays in the accessibility tree, so the copied state is still announced, and the glyph
+   carries the copied state instead. */
+@media (max-width:480px){
+  button.akka-install .akka-install__cp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  button.akka-install.is-copied .akka-install__g{color:#72D35B}
+  button.akka-install--panel{font-size:15px;padding:18px 16px}
+}
+
+</style>
+    
+
+    
+    <link rel="canonical" href="https://akka.io/compare/akka-vs-langchain">
+
+<!-- OneTrust Cookies Consent Notice start for akka.io -->
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="28b912e7-09e9-43d5-91e4-3d1897044004"></script>
+<script type="text/javascript">
+function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for akka.io -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KBJGH35');</script>
+<!-- End Google Tag Manager -->
+<meta property="og:url" content="https://akka.io/compare/akka-vs-langchain">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+    <style>
+.comparison-content { --yellow:#F5C518;--black:#000;--dark:#07070C;--white:#fff;
+    --gray:#555;--muted:#9a9a9a;--dim:#6c6c6c;
+    --line:#222;--line-2:#2a2a2a;--card:#131316;--card-2:#1a1a1a;
+    --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --pad:clamp(24px,8vw,123px); }
+.comparison-content * { box-sizing:border-box }
+.comparison-content, .comparison-content { margin:0 }
+.comparison-content { background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+    font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55 }
+.comparison-content a { color:inherit }
+.comparison-content section { position:relative;padding:104px var(--pad) }
+.comparison-content .inner { max-width:1180px;margin:0 auto }
+.comparison-content .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);font-weight:600 }
+.comparison-content .eyebrow::before { content:"";width:22px;height:1px;background:var(--yellow);opacity:.6 }
+.comparison-content h1, .comparison-content h2, .comparison-content h3 { margin:0;font-weight:700;letter-spacing:-.03em;color:var(--white) }
+.comparison-content h2 { font-size:clamp(30px,4vw,54px);line-height:1.1 }
+.comparison-content h3 { letter-spacing:-.01em }
+.comparison-content .accent { color:var(--yellow) }
+.comparison-content .lede { color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:66ch;line-height:1.6 }
+.comparison-content .sec-head { max-width:74ch;margin-bottom:48px }
+.comparison-content .sec-head h2 { margin:16px 0 18px }
+.comparison-content #hero { min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(90% 70% at 82% 0%,rgba(245,197,24,.10),transparent 55%),var(--black);overflow:hidden }
+.comparison-content #hero .inner { max-width:1000px }
+.comparison-content .hero-eyebrow { margin-bottom:28px }
+.comparison-content .hero-headline { font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:15ch }
+.comparison-content .hero .lede { font-size:clamp(17px,1.5vw,21px);margin-top:26px;max-width:70ch }
+.comparison-content .band--panel { background:var(--dark) }
+.comparison-content .band--hair { border-top:1px solid var(--line) }
+.comparison-content .versus { display:grid;grid-template-columns:1fr 1fr;gap:18px }
+.comparison-content .vcard { background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 30px }
+.comparison-content .vcard.akka { border-color:rgba(245,197,24,.4);background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card) }
+.comparison-content .vlabel { font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .vcard.akka .vlabel { color:var(--yellow) }
+.comparison-content .vcard h3 { font-size:24px;margin:8px 0 6px }
+.comparison-content .vcard .sub { color:var(--muted);font-size:14px;margin-bottom:8px }
+.comparison-content .vbody { margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.62 }
+.comparison-content .vbody + .vbody { margin-top:14px }
+.comparison-content .vcard.akka .vbody { color:#d7d7d7 }
+.comparison-content .versus-note { margin-top:26px;font-size:17px;color:#cfcfcf;border-left:2px solid var(--yellow);padding-left:20px;max-width:70ch;line-height:1.5 }
+.comparison-content .maptable { width:100%;border-collapse:collapse;margin-top:4px;font-size:14px }
+.comparison-content .maptable th, .comparison-content .maptable td { text-align:left;padding:18px 20px;border-top:1px solid var(--line);vertical-align:top }
+.comparison-content .maptable thead th { border-top:0;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600 }
+.comparison-content .maptable thead th:last-child { color:var(--yellow) }
+.comparison-content .maptable td:first-child { width:20%;color:var(--white);font-weight:600 }
+.comparison-content .maptable td:nth-child(2) { width:40%;color:var(--muted) }
+.comparison-content .maptable td:last-child { color:#e6e6e6 }
+.comparison-content .maptable tr td:last-child b { color:var(--yellow);font-weight:600 }
+.comparison-content .proofbar { display:grid;grid-template-columns:repeat(5,1fr);gap:14px }
+.comparison-content .pcard { background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card);border:1px solid rgba(245,197,24,.4);border-radius:14px;padding:24px 20px }
+.comparison-content .pcard .co { font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .pcard .mv { font-size:30px;font-weight:700;color:var(--yellow);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px }
+.comparison-content .pcard .d { color:var(--muted);font-size:13px }
+.comparison-content .close { text-align:center }
+.comparison-content .close h2 { max-width:22ch;margin:0 auto 16px }
+.comparison-content .close .lede { margin:0 auto }
+.comparison-content .cta { display:inline-flex;align-items:center;gap:9px;margin-top:34px;background:var(--yellow);color:#000;
+    text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px }
+.comparison-content .cta span { transition:transform .18s cubic-bezier(.16,1,.3,1) }
+.comparison-content .cta:hover span { transform:translateX(4px) }
+.comparison-content .rv { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1) }
+.comparison-content .rv.in { opacity:1;transform:none }
+@media (max-width:960px) {
+.comparison-content .versus { grid-template-columns:1fr }
+.comparison-content .proofbar { grid-template-columns:repeat(2,1fr) }
+}
+@media (max-width:620px) {
+.comparison-content section { padding:64px var(--pad) }
+.comparison-content .proofbar { grid-template-columns:1fr }
+.comparison-content .maptable thead { display:none }
+.comparison-content .maptable tr { display:block;border-top:1px solid var(--line);padding:16px 0 }
+.comparison-content .maptable td { display:block;border-top:0;padding:4px 0;width:auto!important }
+.comparison-content .maptable td:first-child { margin-bottom:2px }
+}
+    </style>
+  <meta name="generator" content="HubSpot"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+</head>
+  <body>
+    <div data-global-resource-path="AKKA-2024/templates/partials/header-april.html">
+
+<div class="top_space"></div>
+<header class="header">
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+  
+  <div class="header__container content-wrapper">
+    
+    <div id="hs_cos_wrapper_header_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="header-2026">
+  <div class="header-2026__bar">
+    <div class="header-2026__brand">
+      
+        
+        
+        <a class="header-2026__logo-link" href="https://akka.io/old">
+          <span style="display:none;">Logo</span>
+          
+          
+          
+          <img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+        </a>
+      
+    </div>
+
+    <div class="header-2026__actions">
+      <a class="header-2026__contact" href="https://akka.io/contact-us">Contact</a>
+
+      <a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+        <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3" />
+          <path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-2026__overlay" aria-hidden="true">
+    <div class="header-2026__overlay-inner">
+      <div class="header-2026__megamenu-panel">
+        <div class="mega-grid">
+
+          <!-- COLUMN 1: OFFERINGS + COMPARE -->
+          <div class="mega-col mega-col--platform">
+            <div class="mega-col-top">
+              <div class="mega-heading">PLATFORM</div>
+              <div class="mega-links mega-links--large">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/platform/overview">Overview</a></li>
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/platform/specify">Specify</a></li>
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/platform/verify">Verify</a></li>
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/platform/optimize">Optimize</a></li>
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/platform/sdk">SDK</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mega-compare-section">
+              <div class="mega-heading">COMPARE</div>
+              <div class="mega-compare">
+                <a href="http://localhost:8701/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a>
+                <a href="http://localhost:8701/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a>
+                <a href="http://localhost:8701/compare/akka-vs-crewai">CrewAI</a>
+                <a href="http://localhost:8701/compare/akka-vs-databricks">Databricks Mosaic AI</a>
+                <a href="http://localhost:8701/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise Agent Platform</a>
+                <a href="http://localhost:8701/compare/akka-vs-langchain">LangChain</a>
+                <a href="http://localhost:8701/compare/akka-vs-llamaindex">LlamaIndex</a>
+                <a href="http://localhost:8701/compare/akka-vs-n8n">n8n</a>
+                <a href="http://localhost:8701/compare/akka-vs-nvidia">NVIDIA</a>
+                <a href="http://localhost:8701/compare/akka-vs-orkes">Orkes Conductor</a>
+                <a href="http://localhost:8701/compare/akka-vs-pydantic-ai">PydanticAI</a>
+                <a href="http://localhost:8701/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a>
+                <a href="http://localhost:8701/compare/akka-vs-temporal">Temporal</a>
+                <a href="http://localhost:8701/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: CUSTOMERS -->
+          <div class="mega-col mega-col--news">
+            <div class="mega-heading">CUSTOMERS</div>
+            <div class="customers-split">
+
+              <div class="customers-featured">
+                <div class="mega-feature-card">
+                  <div class="mega-feature-card__media">
+                    <img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+                  </div>
+                  <div class="mega-feature-card__content">
+                    <div class="mega-feature-card__text">
+                      <p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+                      <p style="font-size:16px;">Akka provides global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+                    </div>
+                  </div>
+                  <a class="mega-feature-card__inner" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">
+                    <div class="mega-feature-card__cta">
+                      Read the story
+                      <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="customers-more">
+                <a class="cust-thumb" href="https://akka.io/customer-stories/john-deere"><img src="https://akka.io/hubfs/website/mega-menu/johndeere.png" alt="John Deere" width="1920" height="600"><span>John Deere</span></a>
+                <a class="cust-thumb" href="https://akka.io/customer-stories/swiggy"><img src="https://akka.io/hubfs/website/mega-menu/swiggy.png" alt="Swiggy" width="2200" height="1467"><span>Swiggy</span></a>
+                <a class="cust-thumb" href="https://akka.io/customer-stories/tubi"><img src="https://akka.io/hubfs/website/mega-menu/tubi.jpg" alt="Tubi" width="1920" height="600"><span>Tubi</span></a>
+
+                <div class="mega-compare cust-compare">
+                  <a href="https://akka.io/customer-stories/verizon">Verizon</a>
+                  <a href="https://akka.io/customer-stories/capital-one">Capital One</a>
+                  <a href="https://akka.io/customer-stories/walmart">Walmart</a>
+                  <a href="https://akka.io/customer-stories/doctolib">Doctolib</a>
+                  <a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a>
+                  <a href="https://akka.io/customer-stories/cern">CERN</a>
+                  <a href="https://akka.io/customer-stories/renault">Renault</a>
+                  <a href="https://akka.io/customer-stories/eero">Amazon eero</a>
+                  <a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a>
+                </div>
+
+                <a class="cust-seeall" href="http://localhost:8701/customers">More customer stories <span aria-hidden="true">&rarr;</span></a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMN 3: DEVELOPERS + COMPANY (stacked) -->
+          <div class="mega-col mega-col--devco">
+
+            <div class="devco-block mega-col--dev">
+              <div class="mega-heading">DEVELOPERS</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none" class="mega-install">
+                    <a role="menuitem" href="http://localhost:8701/install">Install Akka</a>
+                    <div class="mega-install__line"><div class="mega-install__title">In your AI harness:</div><button type="button" role="menuitem" class="akka-install akka-install--mini"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+                  </li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+                  <li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="devco-block mega-col--company">
+              <div class="mega-heading">COMPANY</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/about-us">About</a></li>
+                  <li role="none"><a role="menuitem" href="http://localhost:8701/customers">Customer Stories</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/blog">Blog</a></li>
+                  <li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+                  <li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/partners">Partners</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+  </div>
+
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+</header></div>
+
+    <div class="comparison-content">
+<!-- ===================== HERO — the category contrast ===================== -->
+  <section id="hero">
+    <div class="inner">
+      <div class="eyebrow hero-eyebrow rv">Compare — Akka vs. LangChain</div>
+      <h1 class="hero-headline rv">LangChain is a framework. <span class="accent">Akka is a platform.</span></h1>
+      <p class="lede rv">LangChain gets a prototype running quickly, and the work of taking it to production is yours. With a framework you assemble the parts and operate the result — availability, durable state, governance, and the pager are yours. With a platform the system comes assembled and operated, under a contractual SLA.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT EACH ONE IS ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">LangChain vs. Akka</div>
+        <h2 class="rv">A box of parts, or a running system.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">LangChain — Framework</div>
+          <h3>You build and operate it</h3>
+          <p class="vbody">LangChain hands you libraries for orchestration and integrations, plus LangSmith for observability. The libraries and LangSmith are components. Your engineers wire them together and build the state, streaming, and governance around them.</p>
+          <p class="vbody">Then your team runs it — scaling it, handling failover and recovery, and carrying the pager. There is no application-level SLA, so the availability of the running system is yours to guarantee.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Platform</div>
+          <h3>It comes built and operated</h3>
+          <p class="vbody">Akka gives you the agents, durable state, streaming, APIs, and governance as one pre-integrated runtime. You describe the system you want, and the platform generates it, tests it, and runs it. Because everything runs in one runtime, a system that compiles is ready for production.</p>
+          <p class="vbody">Akka keeps it running around the clock, with active-active replication and automatic failover, and stands behind a contractual 99.9999% availability SLA on the running system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEAD-TO-HEAD TABLE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Head to head</div>
+        <h2 class="rv">Line by line: who owns production.</h2>
+      </div>
+      <table class="maptable rv">
+        <thead>
+          <tr><th>Dimension</th><th>With LangChain</th><th>With Akka</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Availability</td>
+            <td>Your team owns application uptime and recovery. The published 99.5% SLA covers LangChain's own control plane, not your agents — a ~44-hour yearly downtime budget.</td>
+            <td><b>Akka owns 99.9999%</b> on the running system — a ~31-second yearly budget — active-active, sub-1-minute RTO, zero-byte RPO.</td>
+          </tr>
+          <tr>
+            <td>State &amp; memory</td>
+            <td>Checkpointed to an external store (Postgres, SQLite) on each step — a serialize-and-round-trip cost you provision, scale, and keep available.</td>
+            <td><b>Held in memory</b>, active-active replicated — 4 ms reads, sub-10 ms writes. Durability is a runtime property, not a database round-trip.</td>
+          </tr>
+          <tr>
+            <td>Governance</td>
+            <td>Developers code safeguards inline; evaluators <b style="color:var(--muted);font-weight:600">observe and score</b> after the fact. Blocking, tamper-evident logging, and sign-offs are built per project.</td>
+            <td><b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>
+          </tr>
+          <tr>
+            <td>Runtime track record</td>
+            <td>The durable runtime reached its first stable release in late 2025; managed hosting is newer, with BYOC currently AWS-only.</td>
+            <td><b>since 2007, 100,000+ deployments</b> — the runtime behind systems two billion people use daily.</td>
+          </tr>
+          <tr>
+            <td>Infrastructure cost</td>
+            <td>The application plus separately provisioned state, streaming, vector, and observability services — each sized with its own headroom, metered per trace and run.</td>
+            <td><b>One shared-compute runtime</b> carries the same volume on up to 90% less infrastructure, at a fixed annual fee. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+          </tr>
+          <tr>
+            <td>Portability</td>
+            <td>A production deployment accretes dependencies on hosted observability and a framework-specific state layer.</td>
+            <td><b>Any cloud, on-prem, or sovereign</b> — portable specs, BSL licensing, no per-trace meter.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== OBSERVE VS ENFORCE ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Governance &amp; the EU AI Act</div>
+        <h2 class="rv">Observe, or enforce.</h2>
+        <p class="lede rv" style="margin-top:18px">The difference is who writes the policy and when the policy takes effect. With LangChain, developers code the safeguards into the agent, and evaluators score the result after the fact. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.</p>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">LangSmith — Observe</div>
+          <h3>After the fact</h3>
+          <p class="sub">Detect &amp; alert</p>
+          <p class="vbody">With LangChain, the safeguards live in application code, written by the same engineers who build the agent. LangSmith traces the calls and runs evaluators that score for bias, toxicity, PII leakage, and prompt injection, then alerts you.</p>
+          <p class="vbody">Because it works on the record of what already happened, the actual blocking, the tamper-evident logging, and the sign-offs are things you wire in yourself, project by project. Evaluation is a job you run against datasets offline, after production has moved on.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Enforce</div>
+          <h3>Before the action</h3>
+          <p class="sub">Block &amp; escalate</p>
+          <p class="vbody">With Akka, your risk and compliance teams write the policies themselves, in a separate versioned lifecycle that is independent of the agents — there is no developer code to customize. The runtime enforces every policy inline at the agent boundary, so human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHEN TO CHOOSE WHICH ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Choosing between them</div>
+        <h2 class="rv">Pick for where you are.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Choose the framework when</div>
+          <p class="vbody">Reach for the framework when you are prototyping or exploring agent patterns, when the system is internal or low-stakes enough that some downtime is fine, and when your team is ready to own the state, scaling, recovery, and governance that come with running it yourself. Assembling the components yourself is also the right call when you want low-level control over each one.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Choose the platform when</div>
+          <p class="vbody">Reach for the platform when the system has to stay up, survive failure, and recover on its own, and when it has to pass an audit and enforce governance while it runs. Akka fits when you want a single vendor accountable for availability under an SLA, and when you would rather ship the system than build and operate the plumbing underneath it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF (the one one-sided section: evidence) ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Proof</div>
+        <h2 class="rv">Akka is proven in production.</h2>
+        <p class="lede rv" style="margin-top:18px">A sample of agentic and real-time systems on Akka Platform:</p>
+      </div>
+      <div class="proofbar rv">
+        <div class="pcard"><div class="co">Manulife</div><div class="mv">2,000</div><div class="d">developers across 100 projects on one governed platform</div></div>
+        <div class="pcard"><div class="co">Tubi</div><div class="mv">5B tok/s</div><div class="d">real-time hyper-personalization engine</div></div>
+        <div class="pcard"><div class="co">Swiggy</div><div class="mv">71 ms</div><div class="d">order-assignment AI, ~50% latency reduction</div></div>
+        <div class="pcard"><div class="co">John Deere</div><div class="mv">1,000+</div><div class="d">tractor sensors turned into real-time insight</div></div>
+        <div class="pcard"><div class="co">Verizon</div><div class="mv">750%</div><div class="d">order-processing capacity gain; 6s → 2.4s response</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="band--panel close">
+    <div class="inner">
+      <h2 class="rv">Build on a platform.</h2>
+      <p class="lede rv">Akka Platform builds, runs, and governs agentic systems under a contractual SLA. Tell us what you are building, and we will show you how it runs in production.</p>
+      <div class="rv"><a class="cta" href="https://akka.io/contact">Talk to Akka <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+    </div>
+
+    
+    <script>
+var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1773693181011/template_main.min.js"></script>
+    <div data-global-resource-path="AKKA-2024/templates/partials/footer.html"><footer>
+ <div id="hs_cos_wrapper_footer_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="footer-2026-mega">
+  <div class="baseSec footerSec">
+    <span class="overlayColor"></span>
+
+    <div class="desktopCircle">
+      <span class="circleLeft"><svg width="853" height="874" viewBox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5"/></g>
+        <defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+      </svg></span>
+      <span class="circleRight"><svg width="718" height="874" viewBox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5"/></g>
+        <defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+      </svg></span>
+    </div>
+    <div class="mobileCircle">
+      <span class="mobcircleLeft"><svg width="257" height="370" viewBox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5"/></g>
+        <defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+      </svg></span>
+      <span class="mobcircleRight"><svg width="272" height="361" viewBox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5"/></g>
+        <defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+      </svg></span>
+    </div>
+
+    <div class="container">
+      <div class="footerContentWrapper">
+        <div class="footerInstall">
+          <button type="button" class="akka-install akka-install--chip"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+          <div class="footerInstall__links">
+            <a href="https://console.akka.io/login">Platform Login</a>
+            <a href="https://akka.io/contact-us">Contact</a>
+          </div>
+        </div>
+
+        <nav class="footerNav" aria-label="Footer">
+
+          <!-- PLATFORM + INDUSTRIES -->
+          <div class="footerCol">
+            <h6>Platform</h6>
+            <ul>
+              <li><a href="http://localhost:8701/platform/overview">Overview</a></li>
+              <li><a href="http://localhost:8701/platform/specify">Specify</a></li>
+              <li><a href="http://localhost:8701/platform/verify">Verify</a></li>
+              <li><a href="http://localhost:8701/platform/optimize">Optimize</a></li>
+              <li><a href="http://localhost:8701/platform/sdk">SDK</a></li>
+            </ul>
+            <h6>Industries</h6>
+            <ul>
+              <li><a href="https://akka.io/industries/financial-services">Financial Services</a></li>
+              <li><a href="https://akka.io/industries/telecommunications">Telecommunications</a></li>
+              <li><a href="https://akka.io/industries/retail">Retail &amp; E-commerce</a></li>
+              <li><a href="https://akka.io/industries/manufacturing">Manufacturing</a></li>
+              <li><a href="https://akka.io/industries/media">Media &amp; Streaming</a></li>
+              <li><a href="https://akka.io/industries/public-sector">Public Sector</a></li>
+            </ul>
+          </div>
+
+          <!-- CUSTOMERS -->
+          <div class="footerCol footerCol--customers">
+            <h6>Customers</h6>
+            <ul>
+              <li><a href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">Manulife</a></li>
+              <li><a href="https://akka.io/customer-stories/john-deere">John Deere</a></li>
+              <li><a href="https://akka.io/customer-stories/swiggy">Swiggy</a></li>
+              <li><a href="https://akka.io/customer-stories/tubi">Tubi</a></li>
+              <li><a href="https://akka.io/customer-stories/verizon">Verizon</a></li>
+              <li><a href="https://akka.io/customer-stories/capital-one">Capital One</a></li>
+              <li><a href="https://akka.io/customer-stories/walmart">Walmart</a></li>
+              <li><a href="https://akka.io/customer-stories/doctolib">Doctolib</a></li>
+              <li><a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a></li>
+              <li><a href="https://akka.io/customer-stories/cern">CERN</a></li>
+              <li><a href="https://akka.io/customer-stories/renault">Renault</a></li>
+              <li><a href="https://akka.io/customer-stories/eero">Amazon eero</a></li>
+              <li><a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a></li>
+            </ul>
+            <a class="seeall" href="http://localhost:8701/customers">All customer stories <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <!-- COMPARE -->
+          <div class="footerCol footerCol--compare">
+            <h6>Compare</h6>
+            <ul>
+              <li><a href="http://localhost:8701/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-crewai">CrewAI</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-databricks">Databricks Mosaic AI</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-langchain">LangChain</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-llamaindex">LlamaIndex</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-n8n">n8n</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-nvidia">NVIDIA</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-orkes">Orkes Conductor</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-pydantic-ai">PydanticAI</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-temporal">Temporal</a></li>
+              <li><a href="http://localhost:8701/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA SDK -->
+          <div class="footerCol">
+            <h6>Akka SDK</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+              <li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+              <li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+              <li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+              <li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+              <li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+              <li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA LIBRARIES -->
+          <div class="footerCol">
+            <h6>Akka Libraries</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+            </ul>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="footerCol">
+            <h6>Resources</h6>
+            <ul>
+              <li><a href="http://localhost:8701/about-us">About</a></li>
+              <li><a href="https://akka.io/contact-us">Contact</a></li>
+              <li><a href="https://akka.io/blog">Blog</a></li>
+              <li><a href="https://support.akka.io/">Support</a></li>
+              <li><a href="https://console.akka.io/login">Platform Login</a></li>
+              <li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+              <li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+              <li><a href="http://localhost:8701/platform/capabilities">Platform Capabilities</a></li>
+              <li><a href="https://akka.io/efficiency">Efficiency</a></li>
+              <li><a href="http://localhost:8701/calculator">Calculator</a></li>
+              <li><a href="http://localhost:8701/guides">Guides</a></li>
+              <li><a href="https://akka.io/newsletter">Newsletter</a></li>
+              <li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+              <li><a href="https://trust.akka.io/">Trust Center</a></li>
+              <li class="sub"><a href="https://trust.akka.io/soc3">SOC 2 Report</a></li>
+              <li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+              <li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+              <li><a href="https://akka.io/partners">Partners</a></li>
+              <li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+              <li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+            </ul>
+          </div>
+
+        </nav>
+
+        <!-- bottom bar: socials + legal -->
+        <div class="footerBottomBar">
+          <div class="socialsIconsMain">
+            <div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="RSS" href="https://akka.io/blog/rss.xml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z"/></svg></a></div>
+          </div>
+
+          <div class="copyRightLinkWrapper">
+            <div class="copyRightLinkMain"><p>&copy;2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/terms-of-use">Terms</a></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/privacy">Privacy Policy</a></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/patents">Patents</a></div>
+            <div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Cookie Settings</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footerBottomLogo">
+        <img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+      </div>
+    </div>
+    <div class="footerBottomLine"></div>
+  </div>
+</div></div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://akka.io/#organization",
+ "name": "Akka",
+ "alternateName": "Lightbend",
+ "url": "https://akka.io/",
+ "logo": "https://akka.io/hubfs/website/social-share-images/akka-1200-628.jpg",
+ "description": "Akka is an agentic AI platform for enterprises. The Akka Agentic AI Platform runs agents, memory, orchestration, governance, and model economics in a single runtime that guarantees resilience and scalability. Distinct from the open-source Akka actor library and toolkit for the JVM, which is the company's lineage.",
+ "foundingDate": "2007",
+ "sameAs": [
+  "https://github.com/akka",
+  "https://www.youtube.com/@akka-io",
+  "https://x.com/akka_io_",
+  "https://bsky.app/profile/akka.bsky.social",
+  "https://www.facebook.com/AkkaCommunity"
+ ],
+ "contactPoint": [
+  {
+   "@type": "ContactPoint",
+   "contactType": "sales",
+   "url": "https://akka.io/contact-us"
+  }
+ ]
+}
+</script></div>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="https://akka.io/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="https://akka.io/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1789558232127/module_Header_2026_Mega.min.js"></script>
+<script>
+(function(){
+  var wrap = document.querySelector('.footer-2026-mega .footerContentWrapper');
+  if(!wrap) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ wrap.classList.add('is-in'); io.disconnect(); }
+    });
+  }, {threshold:.08});
+  io.observe(wrap);
+})();
+
+/* Install line, from tools/hubspot/install-line/install-line.js */
+/* Copies "install Akka from akka.ai" from any .akka-install button. A page can carry the
+   script more than once (the footer and the page body both include it); the flag keeps
+   one listener. */
+(function () {
+  if (window.__akkaInstallLine) return;
+  window.__akkaInstallLine = true;
+  var TEXT = "install Akka from akka.ai";
+
+  function fallback() {
+    var a = document.createElement("textarea");
+    a.value = TEXT;
+    a.setAttribute("readonly", "");
+    a.style.position = "fixed";
+    a.style.opacity = "0";
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(a);
+  }
+
+  function copy() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(TEXT).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.akka-install") : null;
+    if (!b) return;
+    copy();
+    var cp = b.querySelector(".akka-install__cp");
+    b.classList.add("is-copied");
+    if (cp) cp.textContent = "Copied";
+    clearTimeout(b._akkaInstallTimer);
+    b._akkaInstallTimer = setTimeout(function () {
+      b.classList.remove("is-copied");
+      if (cp) cp.textContent = "Copy";
+    }, 1600);
+  });
+})();
+
+</script>
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/akka.io\/compare\/akka-vs-langchain"]);
+_hsq.push(["setPageId", "216760722066"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 216760722066,
+    "legacyPageId": "216760722066",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 216760722066,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="https://akka.io/hs/scriptloader/45500578.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "5920c544-e0ce-4a50-84f3-8c371bb1a554",
+    ticks: 1790203483777,
+    page_id: 216760722066,
+    
+    content_group_id: 0,
+    portal_id: 45500578,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "216760722066",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="https://akka.io/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>

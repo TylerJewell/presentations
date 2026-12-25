@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 12: the timeline runs on into 2027</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A;
+    --line: rgba(241, 241, 241, .35); --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+
+  /* The calendar runs down a vertical line, one tick per year. The gap between years widens down the page. */
+  .axis { position: absolute; left: 262px; width: 0; border-left: 1.5px solid var(--line); }
+  .yr { position: absolute; left: 150px; width: 92px; text-align: right; transform: translateY(-50%);
+    font: 600 20px/1 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .yr.on { color: var(--ink); font-size: 24px; }
+  .tick { position: absolute; left: 256px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink-3); transform: translateY(-50%); }
+  .tick.on { background: var(--yellow); }
+  /* 2027 is an open ring with nothing beside it, and the line runs past it and fades out. */
+  .tick.next { background: #000; border: 2.5px solid var(--yellow); width: 17px; height: 17px; left: 254px; }
+  .yr.next { color: var(--yellow); font-size: 24px; }
+  .fade { position: absolute; left: 262px; width: 0; height: 60px; border-left: 1.5px solid; border-image: linear-gradient(var(--line), transparent) 1; }
+
+  /* Unit words shrink by a constant ratio, one per row, each beside the year it belongs to. */
+  .unit { position: absolute; left: 320px; transform: translateY(-50%); font: 700 64px/1 var(--sans); letter-spacing: -.04em; white-space: nowrap; }
+
+  /* Each system: a fixed-width time, right-aligned and level with the logo, then the logo over its use case. */
+  .ent { position: absolute; width: 440px; transform: translateY(-50%); display: grid; grid-template-columns: 150px 1fr; align-items: start; }
+  .ent .t { height: 44px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 26px 2px 0; font: 700 32px/1 var(--sans); letter-spacing: -.02em; color: var(--yellow); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ent .lw { height: 44px; display: flex; align-items: flex-end; }
+  .ent p { margin: 8px 0 0; font: 500 22px/1.15 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .lg { display: block; }
+  .bank { font: 700 22px/1 var(--sans); letter-spacing: -.01em; white-space: nowrap; padding-bottom: 6px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <div id="tl"></div>
+</div>
+<script>
+// Each row sits beside a year on the axis: y is the row's centre.
+const ROWS = [
+  { unit: 'Years',  size: 112, at: 2019.6, e: [
+    { logo: 'verizon', t: '2 yrs', line: 'Commerce platform' },
+    { logo: 'swiggy', t: '1.5 yrs', line: 'AI-driven driver routing' } ] },
+  { unit: 'Months', size: 88, at: 2024, e: [
+    { logo: 'coupang', t: '9 mos', line: '.NET application' },
+    { logo: 'ccsmedical', t: '2 mos', line: 'Model training' } ] },
+  { unit: 'Weeks',  size: 68, at: 2025, e: [
+    { logo: 'dojo', t: '12 wks', line: 'Merchant onboarding' },
+    { logo: 'bank', t: '8 wks', line: 'Cheque-deposit system' } ] },
+  { unit: 'Days',   size: 52, at: 2026, e: [
+    { logo: 'manulife', t: '4 days', line: 'Underwriting calculator' },
+    { logo: 'johnhancock', t: '3 days', line: 'Licensing and compensation' } ] },
+  { unit: 'Hours',  size: 40, at: 2026.5, e: [
+    { logo: 'aircanada', t: '36 hrs', line: 'RAG chat application' },
+    { logo: 'johnhancock', t: '12 hrs', line: 'Illustration system' } ] },
+];
+// The y of each year's tick. Gaps widen down the page: 22 px between 2018 and 2019, 260 px between 2026 and 2027.
+const TICK = { 2018: 322, 2019: 344, 2020: 368, 2021: 395, 2022: 425, 2023: 458, 2024: 494, 2025: 622, 2026: 750, 2027: 1006 };
+const yAt = v => { const a = Math.floor(v); return TICK[a] + (v - a) * (TICK[a + 1] - TICK[a]); };
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .74, swiggy: .96, coupang: .86, manulife: .74, johnhancock: .86, dojo: .64, ccsmedical: .84, aircanada: .58 };
+const H = 44;
+const logo = d => d.logo === 'bank' ? '<span class="bank">Top-5 North American bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const entry = (d, x, y) => `<div class="ent" style="left:${x}px;top:${y}px">
+  <span class="t">${d.t}</span><div><div class="lw">${logo(d)}</div><p>${d.line}</p></div></div>`;
+const years = Object.keys(TICK).map(Number).filter(y => y <= 2026);
+document.getElementById('tl').innerHTML =
+  `<div class="axis" style="top:${TICK[2018]}px;height:${TICK[2027] - TICK[2018]}px"></div>` +
+  `<div class="fade" style="top:${TICK[2027]}px"></div>` +
+  `<div class="yr next" style="top:${TICK[2027]}px">2027</div><div class="tick next" style="top:${TICK[2027]}px"></div>` +
+  years.map(y => `<div class="yr${y === 2026 ? ' on' : ''}" style="top:${TICK[y]}px">${y}</div>
+    <div class="tick${y === 2026 ? ' on' : ''}" style="top:${TICK[y]}px"></div>`).join('') +
+  ROWS.map(r => { const y = yAt(r.at);
+    return `<div class="unit" style="top:${y}px;font-size:${r.size}px">${r.unit}</div>` +
+      r.e.map((d, i) => entry(d, i ? 1296 : 836, y)).join(''); }).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

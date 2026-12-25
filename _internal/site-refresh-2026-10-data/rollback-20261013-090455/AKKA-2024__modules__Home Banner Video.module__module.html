@@ -1,0 +1,62 @@
+<section class="home_banner_section home_banner_video_section home_banner_video_section--{{ module.section_height }} {% if module.custom_style.custom_class %}{{ module.custom_style.custom_class }}{% endif %}"
+  {% if module.custom_style.custom_id %}id="{{ module.custom_style.custom_id }}"{% endif %}
+  style="--hero-overlay-opacity: {{ module.overlay_opacity|default(55) }}%; --hero-title-max-width: {{ module.title_max_width|default(900) }}px; --hero-content-max-width: {{ module.content_max_width|default(980) }}px;"
+>
+  <div class="hero_video_wrap">
+    <video
+      id="heroVideo"
+      class="hero_video"
+      {% if module.autoplay_video %}autoplay{% endif %}
+      {% if module.mute_on_load %}muted{% endif %}
+      {% if module.loop_video %}loop{% endif %}
+      playsinline
+      preload="auto"
+      {% if module.poster_image.src %}
+        poster="{{ module.poster_image.src|escape_url }}"
+      {% endif %}
+    >
+      <source src="{{ module.video_file.url|default(module.video_file)|escape_url }}" type="video/mp4">
+    </video>
+
+    <div class="hero_video_overlay"></div>    
+  </div>
+
+  <div class="container hero_content_inner">
+    <div class="hero_content_center">
+      {% if module.play_button_enabled %}
+        <button
+          type="button"
+          class="hero_video_play_btn is-playing"
+          id="heroVideoToggle"
+          aria-label="Pause background video"
+          aria-pressed="true"
+        >
+          <span class="play-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l10-6.86a1 1 0 0 0 0-1.72l-10-6.86A1 1 0 0 0 8 5.14z"></path>
+            </svg>
+          </span>
+          <span class="pause-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+          </span>
+        </button>
+      {% endif %}
+      {% if module.main_title %}
+        <div class="home_banner_title">
+          <h1>{{ module.main_title }}</h1>
+        </div>
+      {% endif %}
+
+      {% if module.sub_content %}
+        <div class="home_banner_content">
+          <div class="prose">
+            {{ module.sub_content }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

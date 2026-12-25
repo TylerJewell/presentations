@@ -1,0 +1,116 @@
+{
+ "page": "aws-bedrock",
+ "edits": [
+  {
+   "old": "Bedrock provides model access and seven modular AgentCore services — Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, and Observability — plus Guardrails and Knowledge Bases.",
+   "new": "Bedrock provides model access and modular AgentCore services, including Runtime, Memory, Gateway, Identity, Code Interpreter, Browser, Observability, Policy, Evaluations, and Web Search, plus Guardrails and Knowledge Bases.",
+   "why": "claims #1",
+   "sources": [
+    "https://aws.amazon.com/bedrock/agentcore/pricing/"
+   ]
+  },
+  {
+   "old": "<td>Guardrails filter model content and AgentCore Policy governs tool access, assembled as separate services. No classification against named regulations and no immutable evidence ledger as a platform guarantee.</td>",
+   "new": "<td>AgentCore Policy blocks tool calls that break a rule before they run, for agents routed through an AgentCore Gateway. Bedrock Guardrails screen the same calls. AWS maps these controls to no named regulation.</td>",
+   "why": "claims #5, #6, #7; #9 (unverifiable negative removed)",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+    "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security/"
+   ]
+  },
+  {
+   "old": "<b>Risk teams define policies independently</b>; the runtime enforces them on every action, with pre-deployment classification",
+   "new": "<b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement, with pre-deployment classification",
+   "why": "brief §3 (Governance row Akka cell)",
+   "sources": []
+  },
+  {
+   "old": "<tr>\n            <td>Runtime track record</td>",
+   "new": "<tr>\n            <td>Spec-driven delivery</td>\n            <td>Kiro, an IDE built by AWS, turns prompts into requirements, a design, and sequenced tasks, and checks the requirements for contradictions. AgentCore Evaluations scores agents against reference answers and expected tool sequences.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>Intelligent Prompt Routing picks between models in one family for $1 per 1,000 requests. Model Distillation trains a smaller model on a larger model's responses, including logged production traffic. AgentCore Optimization recommends and A/B-tests prompt and tool-description changes (preview).</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Runtime track record</td>",
+   "why": "new: spec row, model optimization row",
+   "sources": [
+    "https://kiro.dev/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+    "https://aws.amazon.com/bedrock/pricing/",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities"
+   ]
+  },
+  {
+   "old": "Evaluations GA in March 2026 and Policy and Guardrails GA in June 2026",
+   "new": "Policy and Evaluations GA in March 2026 and Guardrails in Policy GA in June 2026",
+   "why": "claims #11",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+   ]
+  },
+  {
+   "old": "Consumption meters across the seven AgentCore services",
+   "new": "Consumption meters across the AgentCore services",
+   "why": "claims #1",
+   "sources": [
+    "https://aws.amazon.com/bedrock/agentcore/pricing/"
+   ]
+  },
+  {
+   "old": "<td class=\"meter\">Per record stored, per retrieval</td>",
+   "new": "<td class=\"meter\">Per GB ingested, retrieved, and stored; per record, per retrieval</td>",
+   "why": "claims #13",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/10/agentcore-memory-consumption-based-pricing",
+    "https://aws.amazon.com/bedrock/agentcore/pricing/"
+   ]
+  },
+  {
+   "old": "<td>AgentCore Evaluations</td><td class=\"meter\">Per evaluation</td>",
+   "new": "<td>AgentCore Evaluations</td><td class=\"meter\">Per token, per evaluation</td>",
+   "why": "claims #15",
+   "sources": [
+    "https://aws.amazon.com/bedrock/agentcore/pricing/"
+   ]
+  },
+  {
+   "old": "<td class=\"meter\">Per training run</td>",
+   "new": "<td class=\"meter\">Per teacher token, per training token</td>",
+   "why": "claims #17",
+   "sources": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+    "https://aws.amazon.com/bedrock/pricing/"
+   ]
+  },
+  {
+   "old": "<h2 class=\"rv\">Observe, or enforce.</h2>",
+   "new": "<h2 class=\"rv\">Apply any control to any AI system.</h2>",
+   "why": "claims #6 (heading says the competitor only observes); Tyler-approved headline verbatim",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/"
+   ]
+  },
+  {
+   "old": "The difference is where governance runs: inside the runtime, or in a separate service alongside it. Bedrock offers content filters and tool-access rules as separate services you assemble on top of the agent. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+   "new": "AgentCore Policy and Bedrock Guardrails enforce rules on the tool calls of agents whose traffic passes through an AgentCore Gateway. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+   "why": "claims #5, #6; brief §3 intro",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available"
+   ]
+  },
+  {
+   "old": "<div class=\"vlabel\">AWS Bedrock — Observe</div>\n          <h3>After the fact</h3>\n          <p class=\"sub\">Filter &amp; detect</p>\n          <p class=\"vbody\">Bedrock Guardrails filter unsafe content and PII at the model-inference layer, and AgentCore Policy governs agent-to-tool access; Observability reports to CloudWatch. The controls enforce vendor-defined safety filters and tool rules. The obligations of a named regulation are not among them.</p>\n          <p class=\"vbody\">There is no built-in classification against the EU AI Act, no immutable hash-chained evidence ledger as a platform guarantee, no pre-deployment governance gate, and no sealed audit artifact. Governance is assembled from separate services, each configured and operated on its own.</p>",
+   "new": "<div class=\"vlabel\">AWS Bedrock — AgentCore Policy</div>\n          <h3>At the AgentCore Gateway</h3>\n          <p class=\"sub\">Authorize, filter &amp; approve</p>\n          <p class=\"vbody\">AgentCore Policy checks each tool call that passes through an AgentCore Gateway and denies calls that break a rule before they run. Bedrock Guardrails screen the same calls for prompt injection and sensitive data. Temporal policies can require human approval before a privileged action. AWS logs every policy evaluation to AgentCore Observability.</p>\n          <p class=\"vbody\">AgentCore Policy covers agents whose traffic runs through an AgentCore Gateway on AWS. AWS maps its AI controls to no named regulation. Audit Manager's generative AI framework (110 controls) and Security Hub's AI Security Best Practices standard (31 controls) check AWS recommendations.</p>",
+   "why": "claims #6, #7, #8, #9; brief §3 competitor card",
+   "sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available",
+    "https://aws.amazon.com/about-aws/whats-new/2026/08/temporal-policies-agentcore/",
+    "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html",
+    "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-security-hub-cspm-ai-security/"
+   ]
+  }
+ ]
+}

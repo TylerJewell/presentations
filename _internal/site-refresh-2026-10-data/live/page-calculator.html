@@ -1,0 +1,1561 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>What your AI agents will cost — Akka</title>
+    <meta name="description" content="Estimate what an agentic AI workload costs to run on AWS, Azure or Google Cloud for a year, and what the same workload costs on the Akka Agentic AI Platform.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1783700344298/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1783700345343/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1785440087003/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1783700345998/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=optional" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="Estimate what an agentic AI workload costs to run on AWS, Azure or Google Cloud for a year, and what the same workload costs on the Akka Agentic AI Platform.">
+    <meta property="og:title" content="What your AI agents will cost — Akka">
+    <meta name="twitter:description" content="Estimate what an agentic AI workload costs to run on AWS, Azure or Google Cloud for a year, and what the same workload costs on the Akka Agentic AI Platform.">
+    <meta name="twitter:title" content="What your AI agents will cost — Akka">
+
+    
+
+    
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1789558232127/module_Header_2026_Mega.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1786650535480/module_Footer_2026_Mega.min.css">
+    
+
+    
+    <link rel="canonical" href="https://akka.io/calculator">
+
+<!-- OneTrust Cookies Consent Notice start for akka.io -->
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="28b912e7-09e9-43d5-91e4-3d1897044004"></script>
+<script type="text/javascript">
+function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for akka.io -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KBJGH35');</script>
+<!-- End Google Tag Manager -->
+<meta property="og:url" content="https://akka.io/calculator">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+    <style>
+
+.calculator-content { color-scheme:dark;
+  --black:#000000;
+  --medium-black:#141414;
+  --white:#F1F1F1;
+  --yellow:#FFCE4A;
+  --blue:#00DBDD;
+  --red:#FF5400;
+  --green:#72D35B;
+  --soft-grey:#A6A6A6;
+  --medium-grey:#4E4E4E;
+
+  --line:rgba(78,78,78,.5);
+  --hair:rgba(78,78,78,.24);
+  --fill:linear-gradient(180deg,#101010,#080808);
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ctl-h:60px; }
+.calculator-content *, .calculator-content *::before, .calculator-content *::after { margin:0;padding:0;box-sizing:border-box; }
+.calculator-content { -webkit-text-size-adjust:100%; }
+.calculator-content { background:var(--black);color:var(--soft-grey);
+  font-family:var(--sans);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(circle,rgba(255,206,74,.035) 1px,transparent 1px);
+  background-size:48px 48px; }
+.calculator-content .wrap { max-width:1120px;margin:0 auto;padding:22px 5vw 48px; }
+.calculator-content header { margin-bottom:14px; }
+.calculator-content .brand { color:var(--white);line-height:1;margin-bottom:2px; }
+.calculator-content h1 { font-size:clamp(22px,3.4vw,32px);font-weight:700;letter-spacing:-.028em;line-height:1.1;color:var(--white);margin:6px 0 0; }
+.calculator-content h1 .accent { color:var(--yellow); }
+.calculator-content .hsub { font-size:13px;color:var(--soft-grey);margin-top:6px;max-width:72ch;line-height:1.5; }
+.calculator-content .kpis { display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:12px 0; }
+.calculator-content .hero, .calculator-content .metric { border:1px solid var(--line);border-radius:10px;background:var(--fill); }
+.calculator-content .hero { padding:14px 18px;border-color:rgba(255,206,74,.45); }
+.calculator-content .hero .lbl, .calculator-content .metric .lbl { font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft-grey);font-weight:600; }
+.calculator-content .hero .val { font-family:var(--mono);font-size:clamp(30px,4.4vw,42px);color:var(--yellow);margin-top:6px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:600; }
+.calculator-content .hero .sublbl { font-size:11.5px;color:var(--soft-grey);margin-top:8px; }
+.calculator-content .hero .sublbl:empty { display:none; }
+.calculator-content .metric { padding:14px 17px; }
+.calculator-content .metric .val { font-family:var(--mono);font-size:clamp(21px,2.6vw,26px);color:var(--white);margin-top:6px;line-height:1;font-variant-numeric:tabular-nums;font-weight:600; }
+.calculator-content .metric .val.acc { color:var(--yellow); }
+.calculator-content .metric .val.good { color:var(--green); }
+.calculator-content .mini { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.calculator-content .mini.four { grid-template-columns:repeat(4,1fr); }
+.calculator-content .mini .metric { padding:12px 15px; }
+.calculator-content .mini .metric .val { font-size:clamp(17px,2vw,20px); }
+.calculator-content .mini .metric .sub { font-size:10px;color:var(--soft-grey);margin-top:5px;line-height:1.4; }
+.calculator-content .vs { display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:clamp(16px,4vw,44px);
+  border:1px solid var(--line);border-radius:12px;background:var(--fill);
+  padding:clamp(18px,3vw,26px) clamp(18px,4vw,34px);margin:14px 0 0; }
+.calculator-content .vs-side { min-width:0; }
+.calculator-content .vs-aws { text-align:right; }
+.calculator-content .vs-l { font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:2px;color:var(--soft-grey);min-height:2.6em; }
+.calculator-content .vs-v { font-family:var(--mono);font-size:clamp(34px,6.6vw,60px);font-weight:600;line-height:1;
+  letter-spacing:-.035em;margin-top:10px;color:var(--white);font-variant-numeric:tabular-nums; }
+.calculator-content .vs-akka .vs-v { color:var(--green); }
+.calculator-content .vs-aws .vs-v { color:var(--red); }
+.calculator-content .vs-n { font-family:var(--mono);font-size:10px;color:var(--medium-grey);margin-top:9px; }
+.calculator-content .vs-n:empty { display:none; }
+.calculator-content .vs-akka .vs-n { color:var(--yellow); }
+.calculator-content .vs-mid { display:flex;flex-direction:column;align-items:center;gap:10px;align-self:stretch;
+  justify-content:center; }
+.calculator-content .vs-mid::before, .calculator-content .vs-mid::after { content:"";flex:1;width:1px;background:var(--line);min-height:14px; }
+.calculator-content .vs-mid span { font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--medium-grey); }
+@media (max-width:620px) {
+.calculator-content .vs { grid-template-columns:1fr;gap:14px;text-align:left; }
+.calculator-content .vs-aws { text-align:left; }
+.calculator-content .vs-mid { flex-direction:row;align-self:auto;gap:12px; }
+.calculator-content .vs-mid::before, .calculator-content .vs-mid::after { width:auto;height:1px;min-height:0; }
+}
+.calculator-content .tabs { display:flex;gap:5px;border-bottom:1px solid var(--line);margin:20px 0 2px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none; }
+.calculator-content .tabs::-webkit-scrollbar { display:none; }
+.calculator-content .tab { background:var(--medium-black);border:1px solid var(--line);border-bottom:none;color:var(--soft-grey);
+  font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.6px;text-transform:uppercase;
+  padding:9px 16px;cursor:pointer;border-radius:6px 6px 0 0;margin-bottom:-1px;white-space:nowrap;flex:none; }
+.calculator-content .tab:hover { color:var(--soft-grey);border-color:var(--soft-grey); }
+.calculator-content .tab.on { color:var(--black);background:var(--yellow);border-color:var(--yellow);border-radius:6px 6px 0 0;padding:10px 16px; }
+.calculator-content .panel { display:none; }
+.calculator-content .panel.on { display:block; }
+.calculator-content .grid.bectl { grid-template-columns:.8fr 1.1fr 1.1fr auto; }
+.calculator-content [data-panel="3"] select, .calculator-content [data-panel="3"] .tglbox { height:40px;font-size:12.5px; }
+.calculator-content [data-panel="3"] input[type=number] { height:40px;font-size:15px;letter-spacing:0;padding:0 12px; }
+.calculator-content [data-panel="3"] select { padding:0 12px; }
+.calculator-content .tglbox { height:var(--ctl-h);display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap; }
+.calculator-content .tglbox:focus-visible { outline:1px solid var(--blue);outline-offset:3px;border-radius:6px; }
+.calculator-content .tglstate { font-family:var(--mono);font-size:13px;font-weight:600;color:var(--blue); }
+.calculator-content .behero { border:1px solid var(--yellow);border-radius:10px;background:rgba(255,206,74,.06);
+  padding:clamp(18px,3vw,26px) clamp(18px,4vw,34px);margin:12px 0 0;text-align:center; }
+.calculator-content .behero .lbl { font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft-grey); }
+.calculator-content .behero .val { font-family:var(--mono);font-size:clamp(34px,6.4vw,54px);color:var(--yellow);line-height:1;
+  margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:600; }
+.calculator-content .behero.none .val { font-size:clamp(24px,4vw,32px); }
+.calculator-content .behero .bsub { font-size:12px;color:var(--soft-grey);margin-top:10px;line-height:1.5;max-width:76ch;margin-left:auto;margin-right:auto; }
+.calculator-content .behero .bsub:empty { display:none; }
+.calculator-content #beTbl { table-layout:fixed;width:100%;min-width:600px; }
+.calculator-content #beTbl th, .calculator-content #beTbl td { overflow:hidden;text-overflow:ellipsis; }
+.calculator-content #beTbl th.akka { padding-top:18px;padding-bottom:18px;vertical-align:middle; }
+.calculator-content #beTbl thead th:not(.akka) { vertical-align:bottom; }
+.calculator-content #beTbl col.c1 { width:22%; }
+.calculator-content #beTbl col.c2 { width:26%; }
+.calculator-content #beTbl col.c3 { width:26%; }
+.calculator-content #beTbl col.c4 { width:26%; }
+.calculator-content #beTbl tr.cross td:not(.akka) { background:rgba(255,206,74,.09); }
+.calculator-content #beTbl tr.cross td.n { color:var(--yellow);font-weight:600; }
+.calculator-content #beTbl td.pos { color:var(--green); }
+.calculator-content #beTbl td.neg { color:var(--red); }
+.calculator-content .form { border:1px solid var(--line);border-radius:10px;padding:15px 18px;background:var(--fill);margin:12px 0; }
+.calculator-content .form h4 { font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft-grey);margin:0 0 12px; }
+.calculator-content .form h4:not(:first-child) { margin-top:15px;padding-top:13px;border-top:1px solid var(--hair); }
+.calculator-content .form h4 .r { float:right;text-transform:none;letter-spacing:.3px;color:var(--yellow); }
+.calculator-content .form h4 .r.off { color:var(--red); }
+.calculator-content .grid { display:grid;grid-template-columns:1fr 1fr;gap:13px 18px; }
+.calculator-content .grid.three { grid-template-columns:1fr 1fr 1fr; }
+.calculator-content .grid.five { grid-template-columns:repeat(5,1fr); }
+.calculator-content .field label { display:block;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--soft-grey);margin-bottom:5px;font-weight:600; }
+.calculator-content .field label .v { float:right;color:var(--blue);letter-spacing:0;font-size:11px; }
+.calculator-content .field .hint { font-family:var(--mono);color:var(--soft-grey);font-size:10.5px;margin-top:5px; }
+.calculator-content input[type=number] { width:100%;height:var(--ctl-h);background:rgba(0,219,221,.06);
+  border:1px solid rgba(0,219,221,.45);border-radius:8px;color:var(--blue);caret-color:var(--blue);
+  font-family:var(--mono);font-size:clamp(24px,3.1vw,31px);font-weight:600;letter-spacing:-.02em;
+  padding:0 16px;font-variant-numeric:tabular-nums; }
+.calculator-content select { width:100%;height:var(--ctl-h);background:rgba(0,219,221,.06);border:1px solid rgba(0,219,221,.45);
+  border-radius:8px;color:var(--blue);font-family:var(--mono);font-size:14px;font-weight:600;
+  padding:0 14px;cursor:pointer; }
+.calculator-content select:focus { outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,219,221,.16); }
+.calculator-content select option { background:var(--medium-black);color:var(--white);font-weight:400; }
+.calculator-content select optgroup { background:var(--black);color:var(--yellow);font-weight:600; }
+.calculator-content .provsel { width:auto;height:17px;font-family:var(--sans);font-size:11.5px;font-weight:700;
+  padding:0 18px 0 6px;border:1px solid var(--blue);border-radius:3px;
+  background-color:rgba(0,219,221,.12);color:var(--blue);cursor:pointer;color-scheme:dark;
+  -webkit-appearance:none;appearance:none;position:relative;top:1px;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300DBDD' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 5px center; }
+.calculator-content .provsel:hover { background-color:rgba(0,219,221,.20); }
+.calculator-content .provsel:focus { outline:none;box-shadow:0 0 0 3px rgba(0,219,221,.20); }
+.calculator-content .provsel option { background:var(--medium-black);color:var(--white);font-weight:400; }
+.calculator-content .srcpick { display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:9px; }
+.calculator-content .srcq { font-size:10.5px;color:var(--soft-grey);white-space:nowrap; }
+.calculator-content .srcpick select { width:auto;height:18px;line-height:18px;font-size:9.5px;font-weight:600;
+  padding:0 5px;border-radius:3px;background:var(--medium-black);color:var(--blue);
+  border:1px solid rgba(0,219,221,.4);color-scheme:dark;
+  min-width:0;text-overflow:ellipsis; }
+.calculator-content .srcpick select option { background:var(--medium-black);color:var(--white); }
+.calculator-content .srcnote { font-size:10px;color:var(--medium-grey);margin-top:5px;line-height:1.45;max-width:44ch; }
+.calculator-content .srcnote:empty { display:none; }
+.calculator-content .srcnote:empty { display:none; }
+.calculator-content input[type=number]:focus { outline:none;border-color:var(--blue);background:rgba(0,219,221,.11);
+  box-shadow:0 0 0 3px rgba(0,219,221,.16); }
+.calculator-content input[type=range] { width:100%;accent-color:var(--blue);height:18px;cursor:pointer;display:block; }
+.calculator-content .presets { display:flex;gap:6px; }
+.calculator-content .pbtn { flex:1;min-width:0;height:var(--ctl-h);font-family:var(--mono);font-size:14px;letter-spacing:.3px;
+  padding:0;border-radius:8px;border:1px solid var(--line);background:none;color:var(--soft-grey);
+  cursor:pointer;font-weight:600; }
+.calculator-content .pbtn:hover { border-color:var(--blue);color:var(--blue); }
+.calculator-content .pbtn.on { border-color:var(--blue);color:var(--blue);background:rgba(0,219,221,.10); }
+.calculator-content .tgl { display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--hair); }
+.calculator-content .tgl:first-child { border-top:0;padding-top:0; }
+.calculator-content .tgl .tx { flex:1;min-width:0; }
+.calculator-content .tgl .tn { font-size:12px;color:var(--soft-grey);line-height:1.35; }
+.calculator-content .tgl .td { font-size:10.5px;color:var(--soft-grey);margin-top:2px;line-height:1.4; }
+.calculator-content .sw { position:relative;width:34px;height:19px;border-radius:10px;background:rgba(241,241,241,.05);border:1px solid var(--line);cursor:pointer;flex:none; }
+.calculator-content .sw::after { content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--medium-grey);transition:left .13s,background .13s; }
+.calculator-content .sw.on { background:rgba(0,219,221,.16);border-color:var(--blue); }
+.calculator-content .sw.on::after { left:17px;background:var(--blue); }
+.calculator-content table { width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums; }
+.calculator-content th { font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:var(--soft-grey);font-weight:600;
+  text-align:left;padding:0 12px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap; }
+.calculator-content td { font-size:11.5px;color:var(--soft-grey);padding:6px 12px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.5; }
+.calculator-content th.n, .calculator-content td.n { text-align:right;padding-right:16px; }
+.calculator-content th.n:last-child, .calculator-content td.n:last-child { padding-right:0; }
+.calculator-content th:not(.n), .calculator-content td:not(.n) { padding-right:16px; }
+.calculator-content td.n { font-family:var(--mono);white-space:nowrap; }
+.calculator-content td.nm { color:var(--white);font-weight:500; }
+.calculator-content td.acc { color:var(--yellow); }
+.calculator-content td.ok { color:var(--green); }
+.calculator-content td.dim { color:var(--medium-grey); }
+.calculator-content td.mny { color:var(--white); }
+.calculator-content tr.tot td { border-top:3px double var(--line);border-bottom:1px solid var(--line);color:var(--white);font-weight:600;padding-top:9px;padding-bottom:9px; }
+.calculator-content tr.tot td.n { font-size:14px; }
+.calculator-content #tco tr.tot td.n { color:var(--red); }
+.calculator-content tr.tot td.akka { color:var(--green);font-size:15px; }
+.calculator-content #tco tr.tot td.akka { color:var(--green); }
+.calculator-content td.akka, .calculator-content th.akka { background:rgba(255,206,74,.10);box-shadow:inset 3px 0 0 var(--yellow);padding-left:18px;padding-right:16px; }
+.calculator-content th.akka { color:var(--yellow);font-size:10px; }
+.calculator-content td.akka { color:var(--white); }
+.calculator-content #tco { table-layout:fixed;min-width:700px; }
+.calculator-content #tco th:first-child { width:auto; }
+.calculator-content #tco th:not(:first-child):not(.akka) { width:10.5%; }
+.calculator-content #tco th.akka { width:19%; }
+.calculator-content #tco tr.tot td.akka { font-size:17px; }
+.calculator-content #tco th.akka, .calculator-content #tco td.akka { padding-left:18px;padding-right:16px; }
+.calculator-content #tco th.akka { padding-top:10px;vertical-align:middle; }
+.calculator-content #tco td.akka .tag { border-radius:0; }
+.calculator-content th.akka .akka-mark { height:12px;position:static; }
+.calculator-content .scroller { overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black); }
+.calculator-content .scroller::-webkit-scrollbar { height:9px; }
+.calculator-content .scroller::-webkit-scrollbar-track { background:var(--medium-black); }
+.calculator-content .scroller::-webkit-scrollbar-thumb { background:var(--medium-grey); }
+.calculator-content .scroller::-webkit-scrollbar-thumb:hover { background:var(--blue); }
+.calculator-content .tag { font-family:var(--mono);font-size:8.5px;line-height:17px;height:17px;padding:0 7px;border-radius:3px;white-space:nowrap;display:inline-block;vertical-align:top; }
+.calculator-content .tag.yes { color:var(--green);background:rgba(114,211,91,.20);border:1px solid rgba(114,211,91,.75);font-weight:600; }
+.calculator-content .tag.no { color:var(--medium-grey);background:rgba(241,241,241,.03);border:1px solid var(--line); }
+.calculator-content tr.tot td.akka .mrgn { display:block;font-family:var(--mono);font-size:8px;font-weight:400;
+  line-height:1;letter-spacing:.2px;color:var(--soft-grey);margin-top:-1px; }
+.calculator-content details { border-top:1px solid var(--hair);margin-top:16px;padding-top:14px; }
+.calculator-content details summary { font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft-grey);cursor:pointer;list-style:none; }
+.calculator-content details summary::-webkit-details-marker { display:none; }
+.calculator-content details summary::before { content:'▸ ';color:var(--yellow); }
+.calculator-content details[open] summary::before { content:'▾ '; }
+.calculator-content details summary:hover { color:var(--soft-grey); }
+.calculator-content details .body { margin-top:13px; }
+.calculator-content .note { font-size:11px;color:var(--soft-grey);line-height:1.6;margin-top:11px;max-width:80ch; }
+.calculator-content .note.wide { max-width:none; }
+.calculator-content .note b { color:var(--soft-grey);font-weight:600; }
+.calculator-content .note a { color:var(--blue);text-decoration:none; }
+.calculator-content .note a:hover { text-decoration:underline; }
+.calculator-content .split { display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start; }
+.calculator-content .split .form { margin:12px 0 0; }
+.calculator-content .srows { margin-top:12px; }
+.calculator-content .srow { display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;color:var(--soft-grey);padding:5px 0; }
+.calculator-content .srow ~ .srow { border-top:1px solid var(--hair); }
+.calculator-content .srow b { font-family:var(--mono);font-size:11.5px;color:var(--white);font-weight:600;font-variant-numeric:tabular-nums; }
+.calculator-content .srow b.good { color:var(--green); }
+.calculator-content .akka-mark { display:inline-block;width:auto;fill:currentColor;vertical-align:middle; }
+.calculator-content .brand .akka-mark { height:16px; }
+.calculator-content th.akka .akka-mark { height:11px;position:relative;top:-1px; }
+.calculator-content .para { font-size:12.5px;line-height:1.65;color:var(--soft-grey);margin:0; }
+.calculator-content .para b { color:var(--white);font-weight:600; }
+.calculator-content .para:last-child { margin-bottom:0; }
+.calculator-content .incl { border:1px solid rgba(114,211,91,.45);border-radius:10px;padding:13px 18px 15px;
+  background:linear-gradient(180deg,rgba(114,211,91,.05),rgba(114,211,91,.012));margin-top:14px; }
+.calculator-content .incl-h { font-family:var(--mono);font-size:10.5px;font-weight:600;text-transform:uppercase;
+  letter-spacing:2.6px;color:var(--green);text-align:center; }
+.calculator-content .incl-h::before, .calculator-content .incl-h::after { content:"\2022";margin:0 12px; }
+.calculator-content .incl-h .dot { display:inline-block;padding:0 18px; }
+.calculator-content .incl-lede { font-size:12px;color:var(--soft-grey);text-align:center;margin-top:7px;
+  padding-bottom:11px;border-bottom:1px solid rgba(114,211,91,.22); }
+.calculator-content .incl-lede b { color:var(--green);font-weight:600; }
+.calculator-content .incl-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:9px 20px;margin-top:12px; }
+.calculator-content .ic { display:flex;gap:8px;align-items:flex-start;min-width:0; }
+.calculator-content .ic>div { min-width:0; }
+.calculator-content .ick { color:var(--green);font-size:11px;line-height:1.45;flex:none; }
+.calculator-content .ict { font-size:11.5px;font-weight:600;color:var(--white);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.calculator-content .ics { font-size:10.5px;color:var(--soft-grey);line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.calculator-content .incl-foot { font-size:10.5px;color:var(--medium-grey);text-align:center;margin-top:13px;
+  padding-top:11px;border-top:1px solid rgba(114,211,91,.22); }
+.calculator-content .incl-foot a { color:var(--blue);text-decoration:none; }
+.calculator-content .incl-foot a:hover { text-decoration:underline; }
+@media (max-width:980px) {
+.calculator-content .incl-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:520px) {
+.calculator-content .incl-grid { grid-template-columns:1fr; }
+}
+.calculator-content .legal { max-width:1120px;margin:24px auto 0;padding:15px 5vw 30px;border-top:1px solid var(--line); }
+.calculator-content .legal .lh { font-family:var(--mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.6px;color:var(--soft-grey);margin-bottom:9px; }
+.calculator-content .legal p { font-size:9.5px;line-height:1.55;color:var(--medium-grey);margin:0 0 7px;text-align:justify;hyphens:auto; }
+.calculator-content .legal p b { color:var(--soft-grey);font-weight:600; }
+.calculator-content .daybar { display:flex;height:52px;border:1px solid var(--line);border-radius:6px;overflow:hidden; }
+.calculator-content .dseg { flex:1;position:relative;border-right:1px solid rgba(0,0,0,.6); }
+.calculator-content .dseg:last-child { border-right:0; }
+.calculator-content .dfill { position:absolute;left:0;right:0;bottom:0;background:var(--yellow); }
+.calculator-content .didle { position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(241,241,241,.06) 3px,rgba(241,241,241,.06) 6px); }
+.calculator-content .daxis { display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--soft-grey);margin-top:5px; }
+.calculator-content .key { display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-family:var(--mono);font-size:9.5px;color:var(--soft-grey); }
+.calculator-content .key i { display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px; }
+.calculator-content .key i.serve { background:var(--yellow); }
+.calculator-content .key i.idle { background:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(241,241,241,.25) 2px,rgba(241,241,241,.25) 4px);border:1px solid var(--line); }
+.calculator-content .barr { display:grid;grid-template-columns:70px 1fr 128px;gap:11px;align-items:center;padding:5px 0; }
+.calculator-content .barr .c { font-family:var(--mono);font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--soft-grey);font-weight:600; }
+.calculator-content .barr.akka .c { color:var(--yellow); }
+.calculator-content .btrack { height:17px;position:relative;background:rgba(241,241,241,.035);border-radius:3px;overflow:hidden; }
+.calculator-content .bfill { height:100%;background:var(--medium-grey); }
+.calculator-content .bfill.y { background:var(--yellow); }
+.calculator-content .bvar { height:100%;position:absolute;top:0;background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(241,241,241,.16) 3px,rgba(241,241,241,.16) 6px); }
+.calculator-content .bval { font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--white);font-variant-numeric:tabular-nums;white-space:nowrap; }
+.calculator-content .bval span { color:var(--soft-grey);font-size:9.5px;margin-left:5px; }
+.calculator-content .hl { border:1px solid var(--yellow);border-radius:9px;padding:14px 17px;background:rgba(255,206,74,.06);margin-top:14px; }
+.calculator-content .hl .h { font-size:14.5px;font-weight:700;color:var(--white);line-height:1.35;text-align:center; }
+.calculator-content .hl .p { font-size:11.5px;color:var(--soft-grey);margin-top:6px;line-height:1.55; }
+.calculator-content .navf { display:flex;justify-content:space-between;gap:10px;margin-top:16px; }
+.calculator-content .nbtn { font-family:var(--sans);font-size:12px;font-weight:700;padding:11px 20px;border-radius:7px;
+  border:1px solid var(--line);background:none;color:var(--soft-grey);cursor:pointer; }
+.calculator-content .nbtn:hover { border-color:var(--blue);color:var(--blue); }
+.calculator-content .nbtn.pri { background:var(--yellow);border-color:var(--yellow);color:var(--black); }
+.calculator-content .nbtn.pri:hover { background:var(--white);border-color:var(--white); }
+.calculator-content .nbtn:disabled { opacity:.3;cursor:default; }
+.calculator-content .nbtn:disabled:hover { border-color:var(--line);color:var(--soft-grey); }
+@media (max-width:900px) {
+.calculator-content .tabs { flex-wrap:wrap;overflow:visible;gap:5px;border-bottom:none;margin:16px 0 0; }
+.calculator-content .tab { flex:1 1 calc(50% - 3px);text-align:center;padding:10px 6px;font-size:10px;
+    letter-spacing:.4px;border:1px solid var(--line);border-radius:6px;margin-bottom:0; }
+.calculator-content .tab.on { padding:10px 6px;border-radius:6px; }
+.calculator-content #tco td:first-child, .calculator-content #tco th:first-child { position:sticky;left:0;z-index:2;background:#0C0C0C;padding-right:10px; }
+.calculator-content .split { grid-template-columns:1fr; }
+.calculator-content .kpis { grid-template-columns:1fr 1fr; }
+.calculator-content .kpis .hero { grid-column:1 / -1; }
+.calculator-content .grid.five { grid-template-columns:1fr 1fr 1fr; }
+.calculator-content .mini.four { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:820px) {
+.calculator-content table.stack thead { display:none; }
+.calculator-content table.stack tr { display:block;border-bottom:1px solid var(--line);padding:10px 0; }
+.calculator-content table.stack tr:last-child { border-bottom:0; }
+.calculator-content table.stack td { display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    border:0;padding:3px 0;text-align:right; }
+.calculator-content table.stack td.n { text-align:right; }
+.calculator-content table.stack td::before { content:attr(data-l);font-family:var(--mono);font-size:9px;
+    text-transform:uppercase;letter-spacing:1.1px;color:var(--soft-grey);
+    text-align:left;flex:none;padding-top:1px; }
+.calculator-content table.stack td:first-child { display:block;font-size:13px;font-weight:600;color:var(--white);
+    text-align:left;padding-bottom:5px; }
+.calculator-content table.stack td:first-child::before { display:none; }
+.calculator-content table.stack tr.tot td:first-child { color:var(--yellow); }
+.calculator-content table.stack td[data-l="Method"], .calculator-content table.stack td[data-l="Meaning"], .calculator-content table.stack td[data-l="What it runs"], .calculator-content table.stack td[data-l="What it is"] { display:block;text-align:left; }
+.calculator-content table.stack td[data-l="Method"]::before, .calculator-content table.stack td[data-l="Meaning"]::before, .calculator-content table.stack td[data-l="What it runs"]::before, .calculator-content table.stack td[data-l="What it is"]::before { display:block;margin-bottom:2px; }
+}
+@media (max-width:620px) {
+.calculator-content .wrap { padding:20px 16px 60px; }
+.calculator-content header { gap:8px; }
+.calculator-content .kpis { grid-template-columns:1fr 1fr;gap:10px; }
+.calculator-content .grid, .calculator-content .grid.three, .calculator-content .grid.five { grid-template-columns:1fr 1fr; }
+.calculator-content .mini, .calculator-content .mini.four { grid-template-columns:1fr 1fr; }
+.calculator-content .barr { grid-template-columns:52px 1fr 104px;gap:8px; }
+}
+@media (max-width:420px) {
+.calculator-content .grid, .calculator-content .grid.three, .calculator-content .grid.five, .calculator-content .mini, .calculator-content .mini.four { grid-template-columns:1fr; }
+.calculator-content .navf .nbtn { flex:1;padding:11px 8px; }
+}
+
+
+.calculator-content h1, .calculator-content h2, .calculator-content h3,
+.calculator-content h4, .calculator-content h5, .calculator-content h6 {
+  color: #F1F1F1 !important; font-family: 'Instrument Sans', sans-serif !important;
+}
+/* The theme draws a 3px black border on the top, left and right of every cell, which
+   reads as a grid over the calculator's own bottom-rule rows. The borders reset here and
+   the fill resets below; a page that paints cells of its own restores them in its own
+   block. */
+.calculator-content td, .calculator-content th {
+  border-top: 0 !important; border-left: 0 !important; border-right: 0 !important;
+}
+.calculator-content tr.tot td { border-top: 3px double var(--line) !important; }
+/* Cells arrive with a #1A1A1A fill the exemplar does not have. */
+.calculator-content td, .calculator-content th { background-color: transparent !important; }
+.calculator-content blockquote {
+  border: 0 !important; background: transparent !important; padding: 0 !important;
+}
+/* === Header offset === The header is fixed and theme-overrides.css already clears it
+   with body padding-top (78px desktop / 64px mobile), so the wrapper adds none of its
+   own. Anchors still need it: fragment navigation scrolls the target to viewport 0,
+   which is behind the header. */
+.calculator-content [id] { scroll-margin-top: 88px; }
+/* The scoped rules paint the calculator's ground inside the wrapper only; the strip
+   behind the header and footer takes it here. */
+body { background: #000000; }
+
+.calculator-content td.akka, .calculator-content th.akka {
+  background-color: rgba(255, 206, 74, .10) !important;
+}
+/* The API-vs-Akka table marks the row at the entered volume with a fill on the whole
+   row. */
+.calculator-content #beTbl tr.cross td:not(.akka) {
+  background-color: rgba(255, 206, 74, .09) !important;
+}
+/* The first column is only sticky below 900px, and only then does it need a fill of its
+   own to hide the columns scrolling under it. */
+@media (max-width: 900px) {
+  .calculator-content #tco td:first-child, .calculator-content #tco th:first-child {
+    background-color: #0C0C0C !important;
+  }
+}
+/* .tabs is a horizontal scroll container, so overflow-y computes to auto and the
+   scrollport eats the 1px top border the tabs draw on hover. A row of top padding puts
+   it back inside. */
+.calculator-content .tabs { padding-top: 1px; }
+/* The neocloud label and its select share a line wherever the column is wide enough to
+   hold both; below that they stack rather than truncating the option text. */
+@media (min-width: 992px) {
+  .calculator-content .srcpick { flex-wrap: nowrap; }
+  .calculator-content .srcq { white-space: nowrap; }
+}
+
+    </style>
+  <meta name="generator" content="HubSpot"></head>
+  <body>
+    <div data-global-resource-path="AKKA-2024/templates/partials/header-april.html">
+
+<div class="top_space"></div>
+<header class="header">
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+  
+  <div class="header__container content-wrapper">
+    
+    <div id="hs_cos_wrapper_header_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="header-2026">
+  <div class="header-2026__bar">
+    <div class="header-2026__brand">
+      
+        
+        
+        <a class="header-2026__logo-link" href="https://akka.io/old?hsLang=en">
+          <span style="display:none;">Logo</span>
+          
+          
+          
+          <img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+        </a>
+      
+    </div>
+
+    <div class="header-2026__actions">
+      <a class="header-2026__contact" href="/contact-us?hsLang=en">Contact</a>
+
+      <a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+        <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3" />
+          <path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-2026__overlay" aria-hidden="true">
+    <div class="header-2026__overlay-inner">
+      <div class="header-2026__megamenu-panel">
+        <div class="mega-grid">
+
+          <!-- COLUMN 1: OFFERINGS + COMPARE -->
+          <div class="mega-col mega-col--platform">
+            <div class="mega-col-top">
+              <div class="mega-heading">PLATFORM</div>
+              <div class="mega-links mega-links--large">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="/platform/overview?hsLang=en">Overview</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/specify?hsLang=en">Specify</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/verify?hsLang=en">Verify</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/optimize?hsLang=en">Optimize</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/sdk?hsLang=en">SDK</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mega-compare-section">
+              <div class="mega-heading">COMPARE</div>
+              <div class="mega-compare">
+                <a href="/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a>
+                <a href="/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a>
+                <a href="/compare/akka-vs-crewai?hsLang=en">CrewAI</a>
+                <a href="/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a>
+                <a href="/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise Agent Platform</a>
+                <a href="/compare/akka-vs-langchain?hsLang=en">LangChain</a>
+                <a href="/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a>
+                <a href="/compare/akka-vs-n8n?hsLang=en">n8n</a>
+                <a href="/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a>
+                <a href="/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a>
+                <a href="/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a>
+                <a href="/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a>
+                <a href="/compare/akka-vs-temporal?hsLang=en">Temporal</a>
+                <a href="/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: CUSTOMERS -->
+          <div class="mega-col mega-col--news">
+            <div class="mega-heading">CUSTOMERS</div>
+            <div class="customers-split">
+
+              <div class="customers-featured">
+                <div class="mega-feature-card">
+                  <div class="mega-feature-card__media">
+                    <img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+                  </div>
+                  <div class="mega-feature-card__content">
+                    <div class="mega-feature-card__text">
+                      <p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+                      <p style="font-size:16px;">Akka provides global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+                    </div>
+                  </div>
+                  <a class="mega-feature-card__inner" href="/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">
+                    <div class="mega-feature-card__cta">
+                      Read the story
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="customers-more">
+                <a class="cust-thumb" href="/customer-stories/john-deere?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png" alt="John Deere" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=960&amp;height=300&amp;name=johndeere.png 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=2880&amp;height=900&amp;name=johndeere.png 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=3840&amp;height=1200&amp;name=johndeere.png 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=4800&amp;height=1500&amp;name=johndeere.png 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=5760&amp;height=1800&amp;name=johndeere.png 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>John Deere</span></a>
+                <a class="cust-thumb" href="/customer-stories/swiggy?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png" alt="Swiggy" width="2200" height="1467" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=1100&amp;height=734&amp;name=swiggy.png 1100w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png 2200w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=3300&amp;height=2201&amp;name=swiggy.png 3300w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=4400&amp;height=2934&amp;name=swiggy.png 4400w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=5500&amp;height=3668&amp;name=swiggy.png 5500w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=6600&amp;height=4401&amp;name=swiggy.png 6600w" sizes="(max-width: 2200px) 100vw, 2200px"><span>Swiggy</span></a>
+                <a class="cust-thumb" href="/customer-stories/tubi?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg" alt="Tubi" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=960&amp;height=300&amp;name=tubi.jpg 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=2880&amp;height=900&amp;name=tubi.jpg 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=3840&amp;height=1200&amp;name=tubi.jpg 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=4800&amp;height=1500&amp;name=tubi.jpg 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=5760&amp;height=1800&amp;name=tubi.jpg 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>Tubi</span></a>
+
+                <div class="mega-compare cust-compare">
+                  <a href="/customer-stories/verizon?hsLang=en">Verizon</a>
+                  <a href="/customer-stories/capital-one?hsLang=en">Capital One</a>
+                  <a href="/customer-stories/walmart?hsLang=en">Walmart</a>
+                  <a href="/customer-stories/doctolib?hsLang=en">Doctolib</a>
+                  <a href="/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a>
+                  <a href="/customer-stories/cern?hsLang=en">CERN</a>
+                  <a href="/customer-stories/renault?hsLang=en">Renault</a>
+                  <a href="/customer-stories/eero?hsLang=en">Amazon eero</a>
+                  <a href="/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a>
+                </div>
+
+                <a class="cust-seeall" href="/customers?hsLang=en">More customer stories <span aria-hidden="true">→</span></a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMN 3: DEVELOPERS + COMPANY (stacked) -->
+          <div class="mega-col mega-col--devco">
+
+            <div class="devco-block mega-col--dev">
+              <div class="mega-heading">DEVELOPERS</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+                  <li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="devco-block mega-col--company">
+              <div class="mega-heading">COMPANY</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="/about-us?hsLang=en">About</a></li>
+                  <li role="none"><a role="menuitem" href="/customers?hsLang=en">Customer Stories</a></li>
+                  <li role="none"><a role="menuitem" href="/blog?hsLang=en">Blog</a></li>
+                  <li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+                  <li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+                  <li role="none"><a role="menuitem" href="/partners?hsLang=en">Partners</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+  </div>
+
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+</header></div>
+
+<div class="calculator-content">
+<div class="wrap">
+
+<header>
+  <h1>What your AI agents <span class="accent">will cost you</span></h1>
+  <p class="hsub">Tell us how much AI work you expect next year. We will show you what it costs to build on <select id="prov" class="provsel"></select> and what it costs with us.</p>
+</header>
+
+<div class="vs">
+  <div class="vs-side vs-akka">
+    <p class="vs-l" id="kFeeLbl">With Akka</p>
+    <p class="vs-v" id="kFee">—</p>
+    <p class="vs-n" id="kFeeSub"></p>
+    <div class="srcpick">
+      <span class="srcq">You can save even more with a neocloud</span>
+      <select id="src"></select>
+    </div>
+  </div>
+  <div class="vs-mid"><span>vs</span></div>
+  <div class="vs-side vs-aws">
+    <p class="vs-l" id="kAwsLbl">Integrating it yourself on AWS</p>
+    <p class="vs-v" id="kAws">—</p>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<!-- ============ 1 ============ -->
+<section class="panel on" data-panel="0">
+  <div class="form">
+    <h4>How many tokens will you consume in Y1?</h4>
+    <div class="grid">
+      <div class="field">
+        <label>Billion tokens</label>
+        <input type="number" id="vol" value="5000" min="100" max="50000" step="100" aria-label="Billion tokens a year">
+        <div class="hint">A token is about ¾ of a word</div>
+      </div>
+      <div class="field">
+        <label>Or pick a size</label>
+        <div class="presets" id="presets"></div>
+        <div class="hint">Most mid-size firms run 2,000–8,000B</div>
+      </div>
+    </div>
+
+    <h4>What is your AI use case split? <span class="r" id="alloc">100%</span></h4>
+    <div class="grid five" id="mix"></div>
+    <p class="note wide">The types of AI use cases you expect determines which kinds of models we need and whether any SLMs can be trained from narrow, repetitive work. For example, reading documents looks similar each time, so a small trained model can do it for a fraction of the price. Akka will automatically train the right models for you.</p>
+  </div>
+
+  <div class="mini four">
+    <div class="metric"><div class="lbl">You send in</div><div class="val" id="c1In">—</div><div class="sub">tokens</div></div>
+    <div class="metric"><div class="lbl">Comes back</div><div class="val" id="c1Out">—</div><div class="sub">tokens</div></div>
+    <div class="metric"><div class="lbl">Conversations</div><div class="val" id="c1Sess">—</div><div class="sub">A year</div></div>
+    <div class="metric"><div class="lbl">Computing needed</div><div class="val" id="c1Gpu">—</div><div class="sub">Machine-hours, untuned</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="panel" data-panel="1">
+  <div class="kpis">
+    <div class="hero">
+      <div class="lbl">Work we train away</div>
+      <div class="val" id="c2Rem">—</div>
+      <div class="sublbl" id="c2RemSub">—</div>
+    </div>
+    <div class="metric"><div class="lbl">Computing saved</div><div class="val good" id="c2Cut">—</div></div>
+    <div class="metric"><div class="lbl">Training costs you</div><div class="val good">$0</div></div>
+  </div>
+
+  <div class="split">
+    <div class="form">
+      <h4>Specialist models and inference techniques</h4>
+      <div id="techs"></div>
+    </div>
+
+    <div class="form">
+      <h4>How busy your machines are <span class="r" id="c2Util">—</span></h4>
+      <div class="daybar" id="dayBar"></div>
+      <div class="daxis"><span>Midnight</span><span>Noon</span><span>Midnight</span></div>
+      <div class="key"><span><i class="serve"></i>Working for you</span><span><i class="idle"></i>Idle, where we train</span></div>
+      <div class="srows">
+        <div class="srow"><span>Machines held</span><b id="c2Nodes">—</b></div>
+        <div class="srow"><span>Average in use</span><b id="c2Avg">—</b></div>
+        <div class="srow"><span>Idle machine-hours</span><b id="c2Idle">—</b></div>
+        <div class="srow"><span>Idle time the training uses</span><b class="good" id="c2Head">—</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h4>What we train, and what it takes off your bill</h4>
+    <p class="note" style="margin:0 0 11px">A specialist model handles only the part of a job that repeats. The task is built into the model, so each request carries far less instruction and comes back shorter: about 40% of the tokens going in, and 60% coming back. Any job that repeats at least 40% of the time is eligible for an SLM.</p>
+    <div class="scroller">
+      <table class="stack">
+        <thead><tr>
+          <th>Kind of work</th>
+          <th class="n">You send</th>
+          <th class="n">Of that, repeats</th>
+          <th>What we do</th>
+          <th class="n">You still pay for</th>
+          <th class="n">You stop paying for</th>
+        </tr></thead>
+        <tbody id="trainBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="panel" data-panel="2">
+  <div id="sizeNote"></div>
+  <div class="form">
+    <h4>Next twelve months estimate</h4>
+    <div class="scroller">
+      <table id="tco">
+        <thead><tr><th>Billed for</th><th class="n">Low</th><th class="n">Base</th><th class="n">High</th><th class="n">Max</th><th class="n akka"><svg class="akka-mark" viewbox="0 0 780 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Akka"><polygon points="324.67856 .12152 259.48772 72.62656 259.48772 0 216.25386 0 216.25386 177.95226 259.48772 177.95226 259.48772 105.32551 324.67856 177.83055 381.64294 177.83055 301.75157 88.97603 381.64294 .12152 324.67856 .12152" /><polygon points="516.96368 .12152 451.77284 72.62656 451.77284 0 408.53899 0 408.53899 177.95226 451.77284 177.95226 451.77284 105.32551 516.96368 177.83055 573.92807 177.83055 494.0367 88.97603 573.92807 .12152 516.96368 .12152" /><path d="M114.05281.12191h-32.65812L0,177.83094h45.97063l11.10147-25.74347h82.39016l11.10147,25.74347h45.97063L115.13967.12191h-1.08685ZM72.87776,115.43539l25.38942-58.87581,25.38942,58.87581h-50.77884Z" /><path d="M697.67508.12191h-33.74498l-81.39469,177.70903h45.97063l11.10147-25.74347h82.39016l11.10147,25.74347h45.97063L697.67508.12191ZM655.41317,115.43539l25.38942-58.87581,25.38942,58.87581h-50.77884Z" /></svg></th></tr></thead>
+        <tbody id="tcoBody"></tbody>
+      </table>
+    </div>
+
+
+    <div class="hl" id="hlBox"><p class="h" id="hlH">—</p></div>
+
+    <div class="incl">
+      <p class="incl-h">Included in the Akka configuration<span class="dot">•</span><span id="inclVpc">Akka installs in your AWS VPC</span></p>
+      <p class="incl-lede" id="inclLede">—</p>
+      <div class="incl-grid" id="akkaSpec"></div>
+      <p class="incl-foot"><a href="https://akka.io/platform/capabilities?hsLang=en" target="_blank" rel="noopener">See all of Akka’s 400 capabilities</a></p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="panel" data-panel="3">
+  <div class="form">
+    <div class="grid bectl">
+      <div class="field">
+        <label>Billion tokens</label>
+        <input type="number" id="beVol" min="1" step="500">
+        <div class="hint" id="beUnits"></div>
+      </div>
+      <div class="field">
+        <label>vs. AI provided via API</label>
+        <select id="beApi"></select>
+      </div>
+      <div class="field">
+        <label>For this use case</label>
+        <select id="beUc"></select>
+      </div>
+      <div class="field">
+        <label>Train an SLM</label>
+        <div class="tglbox" id="beSlm" role="switch" aria-checked="false" tabindex="0">
+          <div class="sw" id="beSw"></div>
+          <span class="tglstate" id="beState">No</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form">
+    <div class="scroller"><table id="beTbl"></table></div>
+  </div>
+</section>
+<section class="panel" data-panel="4">
+  <div class="form">
+    <h4>How much work the same reserve carries</h4>
+    <div class="scroller">
+      <table id="outlook" class="stack">
+        <thead><tr>
+          <th>Year</th>
+          <th class="n">Tokens you could consume</th>
+          <th class="n">Growth on year one</th>
+          <th class="n">What you pay us</th>
+          <th class="n">Cost per million tokens</th>
+        </tr></thead>
+        <tbody id="outlookBody"></tbody>
+      </table>
+    </div>
+    <h4>Why the same machines carry more work every year</h4>
+    <p class="para">A reserved fleet behaves unlike most capital equipment. Its productive capacity rises each year while the cost basis stays fixed, so unit cost deflates. Part of that gain is <b>exogenous</b>. Open-weight releases arrive from outside your organisation and raise output per unit of hardware at no cost to you, the way an economy-wide productivity shock does: Qwen3 Coder Next reaches 74.2% while activating three billion parameters, so one chip now carries work that recently took several. Part is <b>process improvement on the same capital</b>, where a small model drafts and the large one verifies in a single pass, lowering the marginal cost of every answer. The rest is <b>learning by doing</b>: each month of production reveals repeating patterns, each pattern becomes a trained specialist, and your own accumulated output lowers your own future cost. What follows is ordinary operating leverage. A fixed fee spread across a rising output ceiling means average cost per million tokens falls.</p>
+</div>
+</section>
+
+
+<div class="navf">
+  <button class="nbtn" id="prev">Back</button>
+  <button class="nbtn pri" id="next">Continue</button>
+</div>
+
+</div>
+
+<footer class="legal">
+  <p class="lh">Basis of estimate, sources and definitions</p>
+  <div id="legalMain">
+  <p><b>What each case runs.</b> <b>Low</b> — the smallest models available (Ministral 3B 70%, Ministral 8B 20%, Llama 4 Scout 10%), memory held on self-managed storage, 5% of payload sampled to logging; approx. 10% accuracy, 3.7s latency. <b>Base</b> — a middle mix (Ministral 8B 50%, Llama 4 Scout 25%, Qwen3 Next 80B 15%, imported SLM 10%) on the managed memory service, 5% sampled; approx. 22% accuracy, 5.0s. <b>High</b> — GPT-5.6 Luna at $0.20/$1.20 per million tokens, asked once, full payload capture; 80% accuracy, 3.2s. <b>Max</b> — the same model asked three times per task with a fourth pass reading all three candidates and picking the winner, which multiplies tokens by 3.35 and raises accuracy by roughly 8 points to 88%, at 6.5s because the three samples run in parallel and only the verifier is serial. High and Max therefore differ in method rather than in model, and the same is true of Akka: 80.2% asking once, 88% asking three times. OpenAI cut Luna 80% from $1.00/$6.00 on 30 July 2026, AWS passed it through on Bedrock the same day and Microsoft matched it at parity on Azure from 1 August. Google Vertex carries no OpenAI proprietary models, so both tiers there run its strongest open weight instead, reaching 73% asked once and 81% asked three times. OpenAI published no SWE-bench Verified score for the GPT-5.6 family; published figures are SWE-bench Pro 62.7%, Terminal-Bench 2.1 84.7% and a Coding Agent Index of 75. On SWE-bench Pro, Luna leads DeepSeek V4 Pro at 55.4%, and V4 Pro scores 80.6% on Verified, so the 80% single-pass placement is reasoned rather than measured. Luna runs on AWS-managed infrastructure with in-region processing and the model provider has no access to prompts or completions, so its data-residency posture matches an open-weight model on the same platform; what a proprietary model cannot do is carry a trained adapter, run on capacity you reserve, or get cheaper as your own traffic accumulates.</p>
+  <p><b>Akka</b> — MiniMax M2.5 and Qwen3 Coder Next with customer-trained LoRA adapters, served in a single pass on reserved capacity; 80.2% accuracy, 4.5s. Best-of-three sampling is not applied, so the Akka figure is the published score of the base model rather than a modelled uplift.</p>
+  <p><b>Model inference.</b> Input tokens × input rate plus output tokens × output rate, summed across each mix. Rates per million tokens, Amazon Bedrock public list, on-demand, US East: Ministral 3B $0.10/$0.10; Ministral 8B $0.15/$0.15; Llama 4 Scout $0.20/$1.00; Qwen3 Next 80B $0.15/$1.20; Mistral Large 3 $0.50/$1.50; Qwen3 VL 235B $0.53/$2.66; DeepSeek V3.2 $0.62/$1.85; MiniMax M2.5 $0.30/$1.20, corroborated by one published rate card, with a second showing $0.36/$1.44, exactly 20% higher, which is consistent with a gateway uplift rather than a differing Bedrock rate. The Amazon Bedrock model card for MiniMax M2.5 records a launch date of 12 February 2026, a 196K context window and an 8K maximum output, and refers pricing to the Bedrock pricing page. <b>Best-of-three sampling</b> applies a 3.35× multiplier: each attempt re-reads the full context, tripling both input and output, plus one verifier pass reading the context and all three candidates. <b>Customer-trained models on Bedrock</b> bill through Custom Model Import at $0.05718 per Custom Model Unit-minute, divided by 120,000 tokens per minute at an assumed 2,000 tokens per second per unit, giving $0.4765 per million. Amazon Bedrock documentation states that a model unit specifies the input and output tokens it can process in one minute, and directs customers to their AWS account manager for the figure rather than publishing it. The 2,000 tokens per second assumption is therefore ours, and it decides whether an imported-model strategy has a cost basis at all.</p>
+  <p><b>GCP basis.</b> Vertex AI does not sell open-weight models by the token. Google models bill per token, third-party models follow vendor pricing, and open models bill per endpoint instance hour plus a per-model container fee. The inference rates here are therefore derived rather than quoted. An a4-highgpu-8g endpoint carrying eight NVIDIA B200 lists at $16.11 per GPU-hour, and is used in preference to a3-highgpu-8g at $88.49 an hour for eight H100, because three times the serving throughput for 1.46 times the rate is 51% cheaper per token and is the fairer basis for Google. Dividing that rate by the serving throughput modelled elsewhere on this page, and again by 40% endpoint utilisation since a rented endpoint bills whether or not it is serving, yields approximately $0.09/$0.62 per million tokens for a small model, $0.25/$2.39 for a mid-size model and $0.37/$4.14 for a large one. The per-model container fee is charged on top, is published per Marketplace listing rather than centrally, and is excluded here, so the Google figures understate the real cost. Reserved capacity inside a Google VPC uses the published three-year committed-use discount of 6% on a3, the only committed rate of the three hyperscalers that is published rather than assumed; a4 is excluded from that discount because Google routes A4 through its AI Hypercomputer reservation system rather than the committed-use machinery a3 uses. The Max case runs the strongest open model in Model Garden, reaching approximately 81%.</p>
+  <p><b>Agent runtime and memory differ by provider.</b> These two lines are derived per hyperscaler because the billing models diverge far more than the rates. <b>AWS</b> bills AgentCore Runtime at $0.0895 per vCPU-hour and $0.00945 per GB-hour, and AgentCore Memory at $0.25 per 1,000 events, $0.75 per 1,000 records per month against the accumulated balance, and $0.50 per 1,000 retrievals; the monthly charge against a growing balance is why the AWS memory line compounds. <b>Azure</b> makes no charge to create or run an agent in Foundry Agent Service, but that service is a control plane rather than a runtime: Microsoft bills model tokens, search services, storage and compute invoked by the agent. Agent code and tools are modelled on Azure Container Apps at $0.000024 per vCPU-second and $0.000003 per GiB-second, which is $0.0864 per vCPU-hour and $0.0108 per GiB-hour, plus $0.40 per million requests. That makes Azure compute dearer than AgentCore Runtime, not free. Memory is modelled at $670,000 a year covering Azure Cosmos DB for conversation history, Azure Storage for files, and Azure AI Search for vector retrieval at S3 pricing of $981 per search unit per month, which bills for every hour a unit exists regardless of query volume. That remains an infrastructure comparison rather than a capability one: AgentCore Memory performs extraction and consolidation that a customer assembling Cosmos DB and AI Search would have to build. <b>Google</b> bills Vertex AI Agent Engine at $0.0864 per vCPU-hour and $0.0090 per GB-hour, and sessions and Memory Bank events at $0.25 per 1,000 with no monthly charge against stored records, so its memory line does not compound. Observability, storage, support and professional services carry the AWS figures on every provider: Google Cloud Logging bills $0.50 per GiB with thirty days of storage included against CloudWatch Logs at $0.50 per GB plus $0.03 per GB-month, and Google Premium Support bills the greater of $15,000 a month or 10% to $150,000, 7% to $500,000, 5% to $1,000,000 and 3% above, identical to AWS Enterprise Support. Akka charges no fee per agent execution on any provider.</p>
+  <p><b>Azure basis.</b> Azure AI Foundry serverless rates per million tokens: Ministral 3B $0.04/$0.04, Phi-4 $0.125/$0.50, Llama 4 Scout $0.20/$0.78, Mistral Medium 2505 $0.40/$2.00, Mistral Large 3 $0.50/$1.50, DeepSeek V3.2 $0.58/$1.68. Azure prices at or below Bedrock on every model both platforms carry. The mixes differ from the AWS ones because Azure does not serve Ministral 8B, Qwen3 Next 80B, Qwen3 Coder Next, Qwen3 VL 235B or MiniMax M2.5. Phi-4 and Mistral Medium substitute for the Qwen and Ministral 8B positions. The Max case runs DeepSeek V3.2, the strongest model with a published Azure rate, so its ceiling is approximately 81% rather than the 88% MiniMax M2.5 reaches on Bedrock. Llama 4 Maverick is excluded: the published rate of $1.41 input against $0.35 output appears transposed. Durable memory, agent hosting, observability, storage, support and professional services carry the AWS figures, on the basis that those services price comparably across hyperscalers; only inference and reserved GPU are re-derived. Reserved capacity inside an Azure VPC is modelled at $59.00 an hour for an ND96isr H100 v5, a 40% reduction on the $98.32 on-demand rate, which is an assumption rather than a quoted figure.</p>
+  <p><b>Durable memory.</b> Bedrock AgentCore. Short-term events $0.25 per 1,000; long-term storage billed monthly against the accumulated balance at $0.75 per 1,000 per month, or $0.25 per 1,000 per month self-managed; retrieval $0.50 per 1,000. Volumetrics assume 50,000 tokens per session, with 8 short-term events, 3 long-term records and 2 retrievals per session. The billed balance is the mean of a linear ramp to full year-one accrual; because stored records accumulate, year two bills approximately 2.5× year one at flat token volume. <b>Agent hosting.</b> AgentCore Runtime, $0.0895 per vCPU-hour billed on active execution and $0.00945 per GB-hour billed across the full session wall clock including time blocked awaiting a model response; session profiles 1 vCPU / 2 GB / 120s, 2 / 4 / 300s and 3 / 6 / 400s. <b>Observability.</b> Payload estimated at 4 bytes per token; CloudWatch Logs Standard ingestion $0.50 per GB, storage $0.03 per GB-month, custom metrics $0.30 per metric per month; routing payload to S3 Standard at $0.023 per GB-month approximately halves the same volume. CloudWatch does operate volume tiers of $0.50 per GB to 10 TB a month, then $0.25, $0.10 and $0.05, but those tiers apply only to AWS vended logs such as VPC Flow Logs and Route 53 query logs. Agent request and response payload reaches CloudWatch through PutLogEvents and the CloudWatch agent, which are excluded from tiering and bill flat at $0.50 per GB. Tiering is also assessed per account and cannot be aggregated across a multi-account structure. The Infrequent Access log class at $0.25 per GB has supported full Logs Insights queries since early 2026 and halves ingestion where it is acceptable.</p>
+  <p><b>Enterprise Support Plan.</b> Billed as the greater of $15,000 per month or a tiered percentage of monthly consumption: 10% to $150,000, 7% to $500,000, 5% to $1,000,000, 3% thereafter; a Technical Account Manager is included at this tier at no separate charge. <b>Professional services.</b> Blended at $350 per hour; Low approx. 500 hours, Base two engineers for six months (1,920 hours), High and Max three to four engineers for twelve months. <b>Availability.</b> The AWS figure of 99.9% is the monthly uptime percentage committed in the Amazon Bedrock Service Level Agreement. The Akka figure of 99.9999% is the availability commitment of the Akka Agentic AI Platform.</p>
+  <p><b>Reserved capacity.</b> Sized as continuous demand × 2.8 for peak, plus one spare node, and never below the two nodes required to hold MiniMax M2.5 and Qwen3 Coder Next resident with high availability across two availability zones. Two fleets are sized against the same work and the cheaper is taken: p5.48xlarge carrying eight NVIDIA H100 at 80GB, and p6-b200.48xlarge carrying eight NVIDIA B200 at 180GB and modelled at three times the H100 serving throughput. Below roughly 20 trillion tokens a year the H100 fleet wins, because node count is set by peak headroom rather than by throughput and the cheaper node carries the idle hours. Above that the B200 throughput advantage overtakes its higher hourly rate. Per-GPU serving throughput modelled at 25,000 tokens per second prefill and 3,000 tokens per second decode; prefill is compute-bound and decode is bound by memory bandwidth. The 2.8 peak-to-average factor is the measured figure for coding workloads across 44 million requests over nine days in the published Microsoft Azure LLM inference traces; conversational workloads in the same traces measure 1.7. Supporting compute and storage scale with deployed agents and end-user traffic at 12.5% of reserved capacity, subject to a $50,000 annual minimum. <b>Adapter training</b> executes against idle reserved capacity and carries no incremental charge; a trained workload consumes approximately 40% of prior input tokens and 60% of prior output tokens on a model requiring half the compute per token, and adapters are served as LoRA weights on a shared base model, adding under 1 GB of GPU memory each.</p>
+  <p><b>Accuracy.</b> SWE-bench Verified, a public benchmark scoring resolution of real software defects, weighted by each mix. Published results: Llama 4 Scout 47.3%; DeepSeek V3.2 73.1%; Qwen3 Coder Next 74.2%; MiniMax M2.5 80.2%. Estimated where no result is published: Ministral 3B 5%; Ministral 8B and customer-trained models 8%; Qwen3 Next 80B 35%; Mistral Large 3 40%; Qwen3 VL 235B 55%. The 8% estimate uses Qwen3-8B, measured at 8.0%, as a size-class proxy; neither Ministral variant publishes a SWE-bench result. Best-of-three sampling with a verifier rerank is modelled as adding approximately 8 percentage points, anchored on a published result in which a 77.2% model reached 90.0% within an engineered agent scaffold. That uplift is applied only to the Max case, which pays for three samples and a verifier pass. It is not applied to Akka. Adapters trained on repeating work raise reliability on those tasks, and that gain is not claimed here because SWE-bench Verified measures general software engineering rather than the narrow tasks an adapter serves. <b>Latency.</b> Blended time to first token plus 500 output tokens at blended output speed, from Artificial Analysis: Ministral 3B 188.4 tokens/second at 0.64s; Ministral 8B 113.6 at 0.73s; Llama 4 Scout 119.9 at 0.83s; Qwen3 Next 80B 187.5 at 2.20s; Mistral Large 3 40.3 at 1.37s; DeepSeek V3.2 108.8 on Bedrock at 0.92s.</p>
+  <p><b>Three-year projection.</b> Throughput per GPU-hour is projected to rise 1.6× in year two and 2.6× cumulatively in year three on unchanged hardware, from speculative decoding (1.30×), four-bit quantisation on tolerant traffic (1.25×), newer open-weight models activating fewer parameters (1.40×), inference engine improvements (1.15×) and additional trained adapters (1.15×), which compound to 3.00×; the published projection takes approximately half. Independently observed open-weight inference cost decline runs 30% to 50% annually.</p>
+  <p><b>General.</b> All AWS amounts are public list price at on-demand rates, US East, as of August 2026. No Enterprise Discount Program, Private Pricing Agreement, Reserved Instance, Savings Plan, Capacity Block or other committed-use discount is applied; rates already held with AWS reduce these amounts. Amounts exclude customer personnel, third-party software and non-AWS infrastructure. This estimate is a planning aid. It is not a quotation and it commits neither Akka nor Amazon Web Services. Sources: Amazon Bedrock, Bedrock AgentCore, AWS Support and Amazon CloudWatch pricing pages; Amazon EC2 instance pricing; the Amazon Bedrock Service Level Agreement; Artificial Analysis; the Microsoft Azure LLM inference traces; Epoch AI inference price trends.</p>
+  </div>
+  <div id="legalApi" style="display:none">
+  <p><b>Scope.</b> One use case carries the entire volume entered above. Inference and specialist training are both directed at that use case. Amounts are annual.</p>
+  <p><b>Base model.</b> Each API model is matched to a base model. Where the API model is open weight, the base model is that same model, self-hosted. Where it is proprietary, the base model is the nearest open weight by capability class: Claude Fable 5 and Claude Cowork take Kimi K3 at 2.8 trillion total and 104 billion active parameters, the largest open-weight model; Claude Opus 5 and GPT-5.6 Sol take DeepSeek V4-Pro at 1.6 trillion total and 49 billion active; Claude Sonnet 5 takes Kimi K2.6 at 1 trillion total and 32 billion active; GPT-5.6 Terra takes GLM-5.2 at 744 billion total and 40 billion active; GPT-5.6 Luna takes MiniMax M2.5; Claude Haiku 4.5 takes Qwen3 Coder Next.</p>
+  <p><b>Parameter counts.</b> Throughput scales on active parameters rather than total, since a mixture-of-experts model activates a subset of its weights per token. Qwen3 Coder Next activates three billion parameters. Kimi K3, DeepSeek V4-Pro, Kimi K2.6 and GLM-5.2 carry the active counts stated above. Ministral 3B, Ministral 8B, Phi-4 and Mistral Large 3 are dense, so active and total are the same.</p>
+  <p><b>Accuracy.</b> A trained specialist model reaches approximately 90% on the task it is trained for. That figure applies where the use case is narrow. Breadth of the use case, rather than its subject, determines whether it is reached.</p>
+  <p><b>Training.</b> With training off, the base model is self-hosted and served as published, and the comparison is the cost of running that model against the cost of calling an API. With training on, a specialist model is trained on the use case: it consumes 40% of the prior input tokens and produces 60% of the prior output tokens, on a model requiring half the compute per token. Prompt caching and speculative decoding apply in both cases. Off-peak batching applies in neither.</p>
+  <p><b>Token split by use case.</b> Writing software 90% input, answering customers 80%, reading documents 95%, search and summary 92%, tidying data 85%. The API rate applied is the blend of that provider's input and output rates at this split, not its headline rate.</p>
+  <p><b>Fleet sizing.</b> Continuous demand multiplied by 2.8 for peak, plus one spare node, and never below two nodes. The 2.8 peak-to-average factor is the measured figure for coding workloads across 44 million requests in the published Microsoft Azure LLM inference traces. Hyperscalers bill whole nodes of eight GPUs; neoclouds bill per GPU. The compute is the one selected in the provider list and the capacity picker above.</p>
+  <p><b>Akka fee.</b> The Akka figure is the fee, which carries margin. Margin is 50% at or below five trillion tokens a year and declines on a logarithmic curve to 18.8% at one thousand trillion. Compute and storage follow a declining schedule per five trillion tokens: $100,000 for the first block, decaying toward a $15,000 floor, subject to a $50,000 annual minimum. Network and licence costs add $12,500 a year, plus $35,000 a year for private connectivity where Akka runs outside the customer's own cloud.</p>
+  <p><b>Per-token rates.</b> Anthropic, OpenAI and DeepSeek first-party rates verified 16 August 2026. AWS Bedrock rates verified 12 August 2026 from the published pricing page. Azure AI Foundry rates verified 12 August 2026 from an aggregator; Azure renders its pricing pages client-side. DeepSeek rates are cache-miss input; peak and off-peak pricing was announced for 16:00 UTC on 16 August 2026. Anthropic and OpenAI models are proprietary: weights and adapters are not distributed, so a fine-tuned workload runs only on open-weight models.</p>
+  <p><b>Serving throughput.</b> 25,000 tokens per second prefill and 3,000 tokens per second decode per H100 at a 12B dense equivalent, both scaling as 1/N with active parameter count, derived from floating-point throughput and memory bandwidth. Those figures are first-principles rather than benchmarked, and mixed sequence lengths are expected to reach only half to two-thirds of them, so a factor of 1.75 is applied to the Akka side throughout this tab.</p>
+  <p><b>Prompt caching.</b> The input side of every per-token rate is charged at 12.07% of list. That figure is measured across 969 Claude Code transcripts and 50,279 API calls: 98.2% of context tokens were served from cache, 1.8% written to it, and a negligible share billed fresh, with cache reads billing at a tenth of the input rate and writes at 1.25 times it. Output is charged in full. Batch processing at 50% and committed-spend discounts, reported to average 28% on negotiated enterprise agreements, are available on several of these providers and are not applied. Per-outcome products bill a completed unit of work, so their price does not move with how cacheable a workload is and no cache discount is applied to them.</p>
+  <p><b>Per-outcome rates.</b> Some products price a completed unit of work rather than a token. Each is converted to a per-million-token equivalent by dividing its rate by the tokens that unit consumes. Microsoft Copilot Studio bills 2 Copilot Credits a generative answer at $0.01 a credit. Salesforce Agentforce bills 20 Flex Credits an action at $500 per 100,000 credits, which is $0.10 an action; its alternative conversation model is $2.00. HubSpot Breeze bills $0.50 a resolved conversation, Aissist $0.60 a resolution, Gorgias $0.90, Intercom Fin $0.99 and Zendesk AI Agents $1.50. Claude Cowork bills $13.57 a task, reported as Claude 5 Fable High in the Creative Strategies Diligence Stack Agent Bench for financial analysis and research. Where a vendor publishes a range the lower bound is used. A resolution or conversation is converted at 50,000 tokens, an action or generative answer at 5,000, and a Cowork task at 985,000 — the median session measured across 969 Claude Code transcripts and 50,279 API calls, at 981,000 context tokens and 4,000 output tokens, running 349 input tokens to every output token with 98.2% of context served from cache. Sierra, Decagon and Ada advertise per-outcome pricing without publishing a rate. ServiceNow Now Assist bills per assist, 25 for a small generative task and 150 for a large agentic action, without a published price per assist. Workday Illuminate includes credits in the subscription without a published per-agent rate.</p>
+  <p><b>General.</b> All amounts are in US dollars at list price. No enterprise discount, private pricing agreement, reserved instance, savings plan, capacity block or other committed-use discount is applied beyond those stated in the reserved capacity rates. Amounts exclude customer personnel, third-party software and infrastructure outside the fleet described. Sources: Amazon Bedrock and Amazon EC2 pricing; Azure AI Foundry and Azure Virtual Machines pricing; Google Cloud Vertex AI and Compute Engine pricing; Anthropic, OpenAI and DeepSeek platform pricing; Creative Strategies Diligence Stack Agent Bench; the Microsoft Azure LLM inference traces; Artificial Analysis.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+// GENERATED from audit/rates.json by build/build.js. Do not edit here.
+// Baseline 2026-08-12. Regenerate with: node build/build.js
+const TABS=["Your workload","SLM savings","AWS vs Akka","API vs Akka","Future savings"];
+const SLUGS=["workload","savings","compare","apivsakka","outlook"];
+const PRESETS=[1000,2500,5000,10000,20000];
+const WORKLOADS=[{"key":"swe","name":"Writing software","short":"Software","inRatio":0.9,"repeat":0.15,"def":30},{"key":"support","name":"Answering customers","short":"Customers","inRatio":0.8,"repeat":0.6,"def":25},{"key":"extract","name":"Reading documents","short":"Documents","inRatio":0.95,"repeat":0.85,"def":20},{"key":"rag","name":"Search and summary","short":"Search","inRatio":0.92,"repeat":0.45,"def":15},{"key":"transform","name":"Tidying data","short":"Data","inRatio":0.85,"repeat":0.8,"def":10}];
+const TECHS=[{"key":"adapters","name":"Specialist models for routine work","on":true,"desc":"A trained job needs 40% of the question and gives a shorter answer, on a model half the size."},{"key":"cache","name":"Remembering what you asked before","on":true,"desc":"Agents repeat the same instructions every turn. Reading them back costs a fraction of reading them fresh."},{"key":"spec","name":"Guessing ahead while writing","on":true,"desc":"A small fast model guesses the next words and the big model checks them together."},{"key":"batch","name":"Running unattended work off-peak","on":false,"desc":"Anything with nobody waiting runs later, on machines that would sit idle."}];
+const PROV={"aws":{"label":"AWS","vpcLabel":"AWS reserved capacity","vpcH100":27.52,"vpcB200":56.97,"vpcOdLabel":"AWS on-demand","vpcOdH100":55.04,"vpcOdB200":113.93,"mixes":{"low":[{"s":0.7,"i":0.1,"o":0.1},{"s":0.2,"i":0.15,"o":0.15},{"s":0.1,"i":0.2,"o":1}],"base":[{"s":0.5,"i":0.15,"o":0.15},{"s":0.25,"i":0.2,"o":1},{"s":0.15,"i":0.15,"o":1.2},{"s":0.1,"i":0.4765,"o":0.4765}],"high":[{"s":1,"i":0.2,"o":1.2}],"max":[{"s":1,"i":0.2,"o":1.2}]},"maxMult":3.35,"host":{"v":0.0895,"g":0.00945},"mem":{"ev":0.25,"store":0.75,"retr":0.5},"acc":{"low":10,"base":22,"high":80,"max":88},"lat":{"low":3.7,"base":5,"high":3.2,"max":6.5}},"azure":{"label":"Azure","vpcLabel":"Azure reserved capacity","vpcH100":59,"vpcB200":121,"vpcOdLabel":"Azure on-demand","vpcOdH100":98.32,"vpcOdB200":201.67,"mixes":{"low":[{"s":0.7,"i":0.04,"o":0.04},{"s":0.2,"i":0.125,"o":0.5},{"s":0.1,"i":0.2,"o":0.78}],"base":[{"s":0.5,"i":0.125,"o":0.5},{"s":0.25,"i":0.2,"o":0.78},{"s":0.15,"i":0.4,"o":2},{"s":0.1,"i":0.4765,"o":0.4765}],"high":[{"s":1,"i":0.2,"o":1.2}],"max":[{"s":1,"i":0.2,"o":1.2}]},"maxMult":3.35,"host":{"v":0.0864,"g":0.0108},"mem":{"flat":670000},"acc":{"low":10,"base":22,"high":80,"max":88},"lat":{"low":3.7,"base":5,"high":3.2,"max":6.5}},"gcp":{"label":"GCP","vpcLabel":"Google reserved capacity","vpcH100":83.19,"vpcB200":128.88,"vpcOdLabel":"Google on-demand","vpcOdH100":88.49,"vpcOdB200":128.88,"mixes":{"low":[{"s":0.7,"i":0.093,"o":0.622},{"s":0.2,"i":0.093,"o":0.622},{"s":0.1,"i":0.249,"o":2.391}],"base":[{"s":0.5,"i":0.093,"o":0.622},{"s":0.25,"i":0.249,"o":2.391},{"s":0.15,"i":0.249,"o":2.391},{"s":0.1,"i":0.093,"o":0.622}],"high":[{"s":1,"i":0.373,"o":4.144}],"max":[{"s":1,"i":0.373,"o":4.144}]},"maxMult":3.35,"host":{"v":0.0864,"g":0.009},"mem":{"ev":0.25,"store":0,"retr":0.25},"acc":{"low":10,"base":22,"high":73,"max":81},"lat":{"low":3.7,"base":5,"high":7.4,"max":9}}};
+let MIXES=PROV.aws.mixes;
+const MAX_MULT=3.35;
+const ACC=Object.assign({},PROV.aws.acc,{akka:80.2});
+const LAT=Object.assign({},PROV.aws.lat,{akka:4.5});
+const HOST={"low":{"v":1,"g":2,"w":120,"c":20},"base":{"v":2,"g":4,"w":300,"c":90},"high":{"v":3,"g":6,"w":400,"c":120},"max":{"v":3,"g":6,"w":400,"c":120}};
+const SVC={"low":150000,"base":700000,"high":2500000,"max":2500000};
+const STO5={"low":80000,"base":180000,"high":300000,"max":300000};
+let PRE=25000,DEC=3000;const PRE0=PRE,DEC0=DEC,N0=12;
+const GPN=8,HRS=8760,PEAK=2.8;
+const SRC={"aws":{"label":"AWS reserved capacity","h100":27.52,"b200":56.97,"vpc":true,"link":0},"awsod":{"label":"AWS on-demand","h100":55.04,"b200":113.93,"vpc":true,"link":0},"lambdalow":{"label":"Lambda, $1.49/GPU-hr","h100":11.92,"b200":44,"vpc":false,"link":35000},"lambda":{"label":"Lambda, $2.99/GPU-hr","h100":23.92,"b200":44,"vpc":false,"link":35000},"nebiusc":{"label":"Nebius, committed","h100":20.02,"b200":28.6,"vpc":false,"link":35000},"nebius":{"label":"Nebius, on-demand","h100":30.8,"b200":44,"vpc":false,"link":35000},"coreweavec":{"label":"CoreWeave, committed","h100":36.96,"b200":39,"vpc":false,"link":35000},"coreweave":{"label":"CoreWeave, on-demand","h100":49.28,"b200":52,"vpc":false,"link":35000}};
+const FLEETS=[{"node":"p5.48xlarge","gpu":"NVIDIA H100 80GB","rateKey":"h100","tp":1},{"node":"p6-b200.48xlarge","gpu":"NVIDIA B200 180GB","rateKey":"b200","tp":3}];
+const fleets=k=>FLEETS.map(f=>({node:f.node,gpu:f.gpu,rate:SRC[k][f.rateKey],tp:f.tp}));
+const MIN_NODES=2,CPU_MIN=50000,MISC=12500;
+// compute and storage follow deployed agents and end-user traffic, not GPU spend,
+// so they depend on volume alone and are identical on every cloud
+const CPU_FIRST=100000,CPU_FLOOR=15000,CPU_DECAY=0.85,CPU_BLOCK=5000;
+function cpuStorageFor(volB){
+  const full=Math.ceil(volB/CPU_BLOCK); let t=0;
+  for(let n=0;n<full;n++) t+=CPU_FLOOR+(CPU_FIRST-CPU_FLOOR)*Math.pow(CPU_DECAY,n);
+  const frac=(volB%CPU_BLOCK)||CPU_BLOCK;
+  t-=(CPU_FLOOR+(CPU_FIRST-CPU_FLOOR)*Math.pow(CPU_DECAY,full-1))*(1-frac/CPU_BLOCK);
+  return Math.max(CPU_MIN,t);
+}
+const ADAPT={"inputRetained":0.4,"outputRetained":0.6,"computeMultiple":0.5,"threshold":0.4};
+const CACHE_SAVING=0.3,SPEC_MULT=0.82,BATCH_MULT=0.94,FLOOR_FRAC=0.16;
+const TRAIN_HOURS_5T=4750;
+const MRG_HI=0.5,MRG_LO=0.188,MRG_V0=5000,MRG_V1=1000000;
+const MIN_VOLUME_B=1000,Y2=1.6,Y3=2.6;
+const CAP={low:"Low",base:"Base",high:"High",max:"Max"};
+const BE_APIS=[{"g":"Anthropic","m":"claude-haiku-4-5","i":1,"o":5,"b":"Qwen3 Coder Next","n":3},{"g":"Anthropic","m":"claude-sonnet-5","i":3,"o":15,"b":"Kimi K2.6","n":32},{"g":"Anthropic","m":"claude-opus-5","i":5,"o":25,"b":"DeepSeek V4-Pro","n":49},{"g":"Anthropic","m":"claude-fable-5","i":10,"o":50,"b":"Kimi K3","n":104},{"g":"OpenAI","m":"gpt-5.6-luna","i":0.2,"o":1.2,"b":"MiniMax M2.5","n":10},{"g":"OpenAI","m":"gpt-5.6-terra","i":2,"o":12,"b":"GLM-5.2","n":40},{"g":"OpenAI","m":"gpt-5.6-sol","i":2.5,"o":15,"b":"DeepSeek V4-Pro","n":49},{"g":"DeepSeek","m":"deepseek-v4-flash","i":0.14,"o":0.28,"b":"DeepSeek V4-Flash","n":15},{"g":"DeepSeek","m":"deepseek-v4-pro","i":0.435,"o":0.87,"b":"DeepSeek V4-Pro","n":49},{"g":"AWS Bedrock","m":"ministral-3b","i":0.1,"o":0.1,"b":"Ministral 3B","n":3},{"g":"AWS Bedrock","m":"ministral-8b","i":0.15,"o":0.15,"b":"Ministral 8B","n":8},{"g":"AWS Bedrock","m":"llama-4-scout","i":0.2,"o":1,"b":"Llama 4 Scout","n":17},{"g":"AWS Bedrock","m":"qwen3-next-80b","i":0.15,"o":1.2,"b":"Qwen3 Next 80B","n":3},{"g":"AWS Bedrock","m":"qwen3-coder-next","i":0.6,"o":1.44,"b":"Qwen3 Coder Next","n":3},{"g":"AWS Bedrock","m":"mistral-large-3","i":0.5,"o":1.5,"b":"Mistral Large 3","n":123},{"g":"AWS Bedrock","m":"qwen3-vl-235b","i":0.53,"o":2.66,"b":"Qwen3 VL 235B","n":22},{"g":"AWS Bedrock","m":"deepseek-v3.2","i":0.62,"o":1.85,"b":"DeepSeek V3.2","n":37},{"g":"AWS Bedrock","m":"minimax-m2.5","i":0.3,"o":1.2,"b":"MiniMax M2.5","n":10},{"g":"AWS Bedrock","m":"gpt-5.6-luna","i":0.2,"o":1.2,"b":"MiniMax M2.5","n":10},{"g":"Azure AI Foundry","m":"ministral-3b","i":0.04,"o":0.04,"b":"Ministral 3B","n":3},{"g":"Azure AI Foundry","m":"phi-4","i":0.125,"o":0.5,"b":"Phi-4","n":14},{"g":"Azure AI Foundry","m":"llama-4-scout","i":0.2,"o":0.78,"b":"Llama 4 Scout","n":17},{"g":"Azure AI Foundry","m":"mistral-medium-2505","i":0.4,"o":2,"b":"Mistral Medium","n":24},{"g":"Azure AI Foundry","m":"mistral-large-3","i":0.5,"o":1.5,"b":"Mistral Large 3","n":123},{"g":"Azure AI Foundry","m":"deepseek-v3.2","i":0.58,"o":1.68,"b":"DeepSeek V3.2","n":37},{"g":"Azure AI Foundry","m":"deepseek-r1","i":1.35,"o":5.4,"b":"DeepSeek R1","n":37},{"g":"Azure AI Foundry","m":"llama-4-maverick","i":1.41,"o":0.35,"b":"Llama 4 Maverick","n":17},{"g":"Azure AI Foundry","m":"gpt-5.6-luna","i":0.2,"o":1.2,"b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Microsoft Copilot Studio","task":0.02,"tpt":5000,"u":"generative answer","b":"Qwen3 Coder Next","n":3},{"g":"Per outcome","m":"HubSpot Breeze","task":0.5,"tpt":50000,"u":"resolved conversation","b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Aissist.io","task":0.6,"tpt":50000,"u":"resolution","b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Gorgias AI Agent","task":0.9,"tpt":50000,"u":"resolution","b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Intercom Fin","task":0.99,"tpt":50000,"u":"resolution","b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Salesforce Agentforce","task":0.1,"tpt":5000,"u":"action","b":"Qwen3 Coder Next","n":3},{"g":"Per outcome","m":"Zendesk AI Agents","task":1.5,"tpt":50000,"u":"resolution","b":"MiniMax M2.5","n":10},{"g":"Per outcome","m":"Claude Cowork","task":13.57,"tpt":985000,"u":"task","b":"Kimi K3","n":104}];
+const BE_CACHE=0.1207;
+const BE_HAIRCUT=1.75;
+
+const $=id=>document.getElementById(id);
+const money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1000)+"K";
+const bn=n=>Math.round(n).toLocaleString()+"B";
+const kh=n=>Math.round(n).toLocaleString();
+let mixVals={},techOn={},tab=0;
+WORKLOADS.forEach(w=>mixVals[w.key]=w.def);
+TECHS.forEach(t=>techOn[t.key]=t.on);
+
+$("tabs").innerHTML=TABS.map((t,i)=>'<button class="tab'+(i===0?" on":"")+'" data-t="'+i+'">'+t+'</button>').join("");
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.t)));
+$("prov").innerHTML=Object.keys(PROV).map(k=>
+  '<option value="'+k+'">'+PROV[k].label+'</option>').join("");
+$("prov").addEventListener("change",render);
+$("src").innerHTML=Object.keys(SRC).map(k=>
+  '<option value="'+k+'">'+SRC[k].label+'</option>').join("");
+$("src").addEventListener("change",render);
+$("presets").innerHTML=PRESETS.map(p=>'<button class="pbtn" data-vol="'+p+'">'+(p/1000)+'T</button>').join("");
+$("mix").innerHTML=WORKLOADS.map(w=>
+  '<div class="field"><label>'+w.short+'<span class="v" id="pc_'+w.key+'">'+w.def+'%</span></label>'+
+  '<input type="range" min="0" max="100" step="1" value="'+w.def+'" id="mx_'+w.key+'" aria-label="'+w.name+'">'+
+  '<div class="hint" id="ab_'+w.key+'">—</div></div>').join("");
+WORKLOADS.forEach(w=>$("mx_"+w.key).addEventListener("input",e=>{mixVals[w.key]=+e.target.value;render();}));
+$("techs").innerHTML=TECHS.map(t=>
+  '<div class="tgl"><div class="tx"><div class="tn">'+t.name+'</div><div class="td">'+t.desc+'</div></div>'+
+  '<div class="sw'+(t.on?" on":"")+'" data-tech="'+t.key+'" role="switch" tabindex="0"></div></div>').join("");
+document.querySelectorAll(".sw").forEach(s=>{
+  const flip=()=>{const k=s.dataset.tech;techOn[k]=!techOn[k];s.classList.toggle("on",techOn[k]);render();};
+  s.addEventListener("click",flip);
+  s.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}});});
+document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",()=>{
+  $("vol").value=b.dataset.vol;render();}));
+$("vol").addEventListener("input",render);
+$("prev").addEventListener("click",()=>go(tab-1));
+$("next").addEventListener("click",()=>go(tab+1));
+
+function go(i,quiet){
+  tab=Math.max(0,Math.min(TABS.length-1,i));
+  document.querySelectorAll(".tab").forEach((b,j)=>b.classList.toggle("on",j===tab));
+  document.querySelectorAll(".panel").forEach((p,j)=>p.classList.toggle("on",j===tab));
+  $("prev").disabled=tab===0; $("next").disabled=tab===TABS.length-1;
+  $("next").textContent=["SLM savings","Compare prices","API vs Akka","Future savings","Future savings"][tab];
+  if(tab===0){
+    if(location.hash){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
+  }else{
+    const want="#"+SLUGS[tab];
+    if(location.hash!==want){
+      try{history.replaceState(null,"",want);}catch(e){location.hash=SLUGS[tab];}
+    }
+  }
+  if(!quiet)window.scrollTo({top:0,behavior:"smooth"});
+  render();
+}
+
+function tabFromHash(){
+  const h=(location.hash||"").replace(/^#/,"").toLowerCase();
+  const i=SLUGS.indexOf(h);
+  return i<0?0:i;
+}
+window.addEventListener("hashchange",()=>{
+  const i=tabFromHash();
+  if(i!==tab)go(i,true);
+});
+function marginAt(v){
+  if(v<=MRG_V0)return MRG_HI;
+  const t=(Math.log10(v)-Math.log10(MRG_V0))/(Math.log10(MRG_V1)-Math.log10(MRG_V0));
+  return Math.max(MRG_LO,MRG_HI-(MRG_HI-MRG_LO)*t);
+}
+function support(a){const m=a/12;let s=Math.min(m,150000)*.10;
+  if(m>150000)s+=(Math.min(m,500000)-150000)*.07;
+  if(m>500000)s+=(Math.min(m,1e6)-500000)*.05;
+  if(m>1e6)s+=(m-1e6)*.03;return Math.max(s,15000)*12;}
+const mixCost=(mx,i,o)=>mx.reduce((a,m)=>a+(i*m.s/1e6)*m.i+(o*m.s/1e6)*m.o,0);
+
+function compute(){
+  const totalB=Math.max(1,+$("vol").value||0),tok=totalB*1e9;
+  const srcKey=($("src")&&$("src").value)||"aws";
+  const provKey=($("prov")&&$("prov").value)||"aws";
+  const P=PROV[provKey];
+  MIXES=P.mixes;
+  // the two in-VPC sources are the selected provider's own capacity, so they carry
+  // its label and its rates; only the neoclouds are fixed across providers
+  SRC.aws.label=P.vpcLabel; SRC.aws.h100=P.vpcH100; SRC.aws.b200=P.vpcB200;
+  SRC.awsod.label=P.vpcOdLabel; SRC.awsod.h100=P.vpcOdH100; SRC.awsod.b200=P.vpcOdB200;
+  ["low","base","high","max"].forEach(k=>{ACC[k]=P.acc[k];LAT[k]=P.lat[k];});
+  const rs=WORKLOADS.reduce((a,w)=>a+mixVals[w.key],0)||1;
+  const parts=WORKLOADS.map(w=>{const share=mixVals[w.key]/rs,t=tok*share;
+    return{...w,share,tok:t,inTok:t*w.inRatio,outTok:t*(1-w.inRatio)};});
+  const inTok=parts.reduce((a,p)=>a+p.inTok,0),outTok=parts.reduce((a,p)=>a+p.outTok,0);
+  const sessions=tok/50000;
+  const aws={};
+  ["low","base","high","max"].forEach(k=>{
+    let inf=mixCost(MIXES[k],inTok,outTok);if(k==="max")inf*=(P.maxMult!==undefined?P.maxMult:MAX_MULT);
+    const MM=P.mem;
+    const store=(k==="low"&&MM.store)?0.25:MM.store;
+    const mem=MM.flat!==undefined ? MM.flat
+      : (sessions*8/1000)*MM.ev+((sessions*3/2)/1000)*store*12+(sessions*2/1000)*MM.retr;
+    const h=HOST[k];
+    const host=(sessions*h.c/3600)*h.v*P.host.v+(sessions*h.w/3600)*h.g*P.host.g;
+    const gb=tok*4/1e9,smp=(k==="low"||k==="base")?.05:1;
+    const met=k==="low"?20000:k==="base"?40000:100000;
+    const obs=gb*smp*.50+gb*smp*.03*6+met, sto=STO5[k]*(tok/5e12);
+    const cons=inf+mem+host+obs+sto;
+    aws[k]={inf,mem,host,obs,sto,cons,sup:support(cons),svc:SVC[k]};
+    aws[k].total=cons;});
+  const pH=1/(PRE*3600),dH=1/(DEC*3600);
+  let base=0,adHr=0,tailHr=0,removed=0,adapters=0;
+  const rows=parts.map(p=>{
+    const use=techOn.adapters,r=use?p.repeat:0,isAd=use&&p.repeat>=.40;
+    if(isAd)adapters++;
+    base+=p.inTok*pH+p.outTok*dH;
+    adHr  += p.inTok*r*.40*pH*.5 + p.outTok*r*.60*dH*.5;
+    tailHr+= p.inTok*(1-r)*pH    + p.outTok*(1-r)*dH;
+    const rm=isAd?(p.inTok*r*.60+p.outTok*r*.40):0;removed+=rm;
+    return{...p,isAd,rm};});
+  const trained=adHr+tailHr;
+  let f=1;
+  if(techOn.cache)f*=1-(inTok*pH*.30)/trained;
+  if(techOn.spec)f*=.82;
+  if(techOn.batch)f*=.94;
+  let gpuHr=Math.max(trained*f,base*.16);
+  const scale=gpuHr/(trained*f||1);
+  const adEff=adHr*f*scale, tailEff=tailHr*f*scale;
+  // size both fleets against the same work and keep whichever costs less
+  const size=(g,k)=>fleets(k).map(h=>{
+    const eff=g/h.tp;
+    const nodes=Math.max(MIN_NODES,Math.ceil(eff/GPN/HRS*PEAK)+1);
+    return{...h,eff,nodes,gpu:nodes*HRS*h.rate};
+  }).sort((a,b)=>a.gpu-b.gpu)[0];
+
+  // compute and storage depend on volume only, so the GPU source cannot move them
+  const cpu=cpuStorageFor(totalB);
+
+  const src=SRC[srcKey], hw=size(gpuHr,srcKey);
+  const nodes=hw.nodes, cost=hw.gpu+cpu+MISC+src.link;
+  const price=cost;
+  // the 88% tier runs best-of-three over the work no adapter serves
+  const upHw=size(adEff+tailEff*MAX_MULT,srcKey);
+  const upCost=upHw.gpu+cpu+MISC+src.link, upPrice=upCost;
+  const cont=hw.eff/GPN/HRS;
+  const fleet=nodes*HRS,serve=hw.eff/GPN,idle=fleet-serve,need=4750*(tok/5e12);
+  return{totalB,tok,inTok,outTok,sessions,parts:rows,aws,nodes,cont,base,gpuHr,hw,cost,
+    removed,adapters,price,cost,cpu,src,srcKey,prov:P,provKey,fleet,serve,idle,need,upPrice,upCost,upNodes:upHw.nodes,
+    below:totalB<MIN_VOLUME_B};
+}
+
+function render(){
+  const d=compute(),K=["low","base","high","max"];
+  const diff=d.aws.high.total-d.price;
+
+  $("kFee").textContent=d.below?"—":money(d.price);
+  $("kFeeSub").textContent=d.below?"too small for us to price well":"";
+  $("kAws").textContent=money(d.aws.high.total);
+  TABS[2]=d.prov.label+" vs Akka";
+  $("inclVpc").textContent="Akka installs in your "+d.prov.label+" VPC";
+  $("kFeeLbl").textContent="With Akka";
+  $("kAwsLbl").textContent="Integrating it yourself on "+d.prov.label;
+  // the in-VPC option text is provider-dependent, so it is written here rather than
+  // once at build of the list
+  document.querySelectorAll("#src option").forEach(o=>{o.textContent=SRC[o.value].label;});
+  document.querySelectorAll(".tab").forEach((b,i)=>{if(i===2)b.textContent=TABS[2];});
+
+  document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",+b.dataset.vol===d.totalB));
+  const sum=WORKLOADS.reduce((a,w)=>a+mixVals[w.key],0);
+  $("alloc").textContent=sum+"%";
+  $("alloc").className="r"+(sum===100?"":" off");
+  d.parts.forEach(p=>{
+    $("pc_"+p.key).textContent=Math.round(p.share*100)+"%";
+    $("ab_"+p.key).textContent=bn(p.tok/1e9);});
+  $("c1In").textContent=bn(d.inTok/1e9);
+  $("c1Out").textContent=bn(d.outTok/1e9);
+  $("c1Sess").textContent=(d.sessions/1e6).toFixed(0)+"M";
+  $("c1Gpu").textContent=kh(d.base);
+
+  $("c2Rem").textContent=Math.round(d.removed/d.tok*100)+"%";
+  $("c2RemSub").textContent="Up to "+(d.removed/1e12).toFixed(2)+"T tokens can be handled by SLMs we train for you";
+  $("c2Cut").textContent=Math.round((1-d.gpuHr/d.base)*100)+"%";
+  $("c2Util").textContent=Math.round(d.serve/d.fleet*100)+"% used";
+  $("trainBody").innerHTML=d.parts.map(p=>
+    '<tr><td class="nm">'+p.name+'</td>'+
+    '<td class="n" data-l="You send">'+bn(p.tok/1e9)+'</td>'+
+    '<td class="n" data-l="Of that, repeats">'+bn(p.tok*p.repeat/1e9)+' <span style="color:var(--soft-grey)">('+Math.round(p.repeat*100)+'%)</span></td>'+
+    '<td data-l="What we do">'+(p.isAd
+        ?'<span class="tag yes">train a specialist</span>'
+        :'<span class="tag no">too varied to train</span>')+'</td>'+
+    '<td class="n" data-l="You still pay for">'+bn((p.tok-p.rm)/1e9)+'</td>'+
+    '<td class="n '+(p.rm>0?"ok":"dim")+'" data-l="You stop paying for">'+(p.rm>0?"−"+bn(p.rm/1e9):"nothing")+'</td></tr>').join("")
+    +'<tr class="tot"><td>All work</td>'+
+     '<td class="n">'+bn(d.tok/1e9)+'</td>'+
+     '<td class="n">'+bn(d.parts.reduce((a,p)=>a+p.tok*p.repeat,0)/1e9)+'</td>'+
+     '<td>'+d.adapters+' specialists</td>'+
+     '<td class="n">'+bn((d.tok-d.removed)/1e9)+'</td>'+
+     '<td class="n ok">−'+bn(d.removed/1e9)+'</td></tr>';
+  $("c2Nodes").textContent=d.nodes;
+  $("c2Avg").textContent=d.cont.toFixed(2);
+  $("c2Idle").textContent=kh(d.idle);
+  $("c2Head").textContent=Math.round(d.need/d.idle*100)+"%";
+  const shape=[.18,.14,.12,.12,.14,.22,.42,.68,.92,1,.96,.84,.78,.92,1,.94,.82,.62,.44,.34,.30,.26,.22,.20];
+  $("dayBar").innerHTML=shape.map(s=>{const h=Math.min(100,(d.cont*PEAK*s/d.nodes)*100);
+    return '<div class="dseg"><div class="didle" style="height:'+(100-h)+'%"></div><div class="dfill" style="height:'+h+'%"></div></div>';}).join("");
+
+  $("sizeNote").innerHTML=d.below
+    ?'<div class="hl" style="margin:12px 0 0"><p class="h">At this size you are better off on '+d.prov.label+', and we would rather say so.</p><p class="p">Under 1,000 billion tokens a year, keeping the two big models loaded in two data centres costs more than metered inference. Come back when your volume grows.</p></div>':"";
+  const inc='<span class="tag yes">included</span>';
+  const line=(l,f,a)=>"<tr><td>"+l+"</td>"+K.map(k=>'<td class="n mny" data-l="'+CAP[k]+'">'+money(f(d.aws[k]))+"</td>").join("")+'<td class="n akka" data-l="Akka">'+a+"</td></tr>";
+  let h="";
+  h+=line("Model inference",a=>a.inf,inc);
+  h+=line("Durable memory",a=>a.mem,inc);
+  h+=line("Running the agents",a=>a.host,inc);
+  h+=line("Logging",a=>a.obs,inc);
+  h+=line("Storage and transfer",a=>a.sto,inc);
+  h+='<tr class="tot"><td>Your first year</td>'+K.map(k=>'<td class="n">'+money(d.aws[k].total)+"</td>").join("")+
+     '<td class="n akka">'+(d.below?"—":money(d.price)+'<span class="mrgn">+ our margin</span>')+"</td></tr>";
+  h+='<tr><td>Accuracy</td>'+K.map(k=>'<td class="n acc">'+ACC[k]+"%</td>").join("")+'<td class="n akka acc">'+ACC.akka+"%</td></tr>";
+  h+='<tr><td>Latency</td>'+K.map(k=>'<td class="n">'+LAT[k].toFixed(1)+"s</td>").join("")+'<td class="n akka">'+LAT.akka.toFixed(1)+"s</td></tr>";
+  h+='<tr><td>Availability SLA</td>'+K.map(()=>'<td class="n">99.9%</td>').join("")+'<td class="n akka acc">99.9999%</td></tr>';
+  $("tcoBody").innerHTML=h;
+
+  if(!d.below){
+    const gap=ACC.max-ACC.akka;
+    $("hlBox").style.display=gap>=5?"":"none";
+    if(gap>=5)$("hlH").textContent="Akka can reach "+ACC.max+"% accuracy for an additional "+money(d.upCost-d.cost)+".";
+  }else{
+    $("hlBox").style.display="";
+    $("hlH").textContent="Building this yourself costs you "+money(d.aws.high.total)+" at the same accuracy.";
+  }
+
+  $("inclLede").innerHTML="Reserved for you and run around the clock, at <b>99.9999% availability across two zones</b>.";
+  const spec=[
+    ["MiniMax M2.5, Qwen3 Coder Next","Open-weight base models"],
+    [d.adapters+" trained LoRA adapters","Built from your own traffic"],
+    [d.nodes+" \u00d7 "+d.hw.node+" reserved",(d.nodes*8)+" \u00d7 "+d.hw.gpu],
+    [(d.nodes*192).toLocaleString()+" vCPU, "+(d.nodes*2)+" TiB","Committed with the GPU"],
+    ["vLLM multi-LoRA serving","Every adapter on one base"],
+    ["Kubernetes on Amazon EKS","Node pool and autoscaling"],
+    ["Akka cluster sharding","Placement and failover"],
+    ["agentgateway","Routing, tools and identity"],
+    ["Unlimited agent runs","No charge per execution"],
+    ["Event-sourced memory","Postgres, replicated"],
+    ["Object storage tracing","Full retention, no metering"],
+    ["Continuous observability","OTEL, Prometheus, Splunk"],
+    ["Active-active HA and DR","Sub-1 min RTO, 0-byte RPO"],
+    ["Live CVE patching","Patched with zero downtime"],
+    ["No-downtime rolling updates","No maintenance windows"],
+    ["Automatic failure recovery","State snapshot and replay"],
+    ["24/7 on-call","Someone is always watching"]
+  ];
+  $("akkaSpec").innerHTML=spec.map(r=>
+    '<div class="ic"><span class="ick">\u2713</span><div><p class="ict">'+r[0]+'</p><p class="ics">'+r[1]+'</p></div></div>').join("");
+
+  const caps=[d.totalB,d.totalB*Y2,d.totalB*Y3],mults=[1,Y2,Y3];
+  $("outlookBody").innerHTML=caps.map((c,i)=>
+    '<tr><td class="nm">Year '+(i+1)+'</td>'+
+    '<td class="n acc" data-l="Tokens you could consume">'+bn(c)+'</td>'+
+    '<td class="n" data-l="Growth on year one">'+(i===0?'\u2014':mults[i].toFixed(1)+'\u00d7')+'</td>'+
+    '<td class="n ok" data-l="What you pay us">'+(d.below?'\u2014':money(d.price))+'</td>'+
+    '<td class="n '+(i===0?'':'ok')+'" data-l="Cost per million tokens">'+
+      (d.below?'\u2014':'$'+(d.price/(c*1000)).toFixed(3))+'</td></tr>').join("");
+  beRender();
+}
+
+/* ---------- break even ---------- */
+// Priced without touching compute()'s inputs: the other four tabs read the volume,
+// source and technique switches from the DOM, and this tab must not disturb them.
+// N is the base model's active parameter count; throughput scales 1/N from N0.
+function bePrice(volB,srcKey,ucKey,slm,N){
+  const tok=volB*1e9, w=WORKLOADS.find(x=>x.key===ucKey);
+  const inTok=tok*w.inRatio, outTok=tok*(1-w.inRatio);
+  // Throughput carries the register's own 1.5-2x mixed-sequence-length haircut, so the
+  // Akka side is not modelled at the optimistic figure.
+  const Ne=N*BE_HAIRCUT;
+  const pH=1/(PRE0*N0/Ne*3600), dH=1/(DEC0*N0/Ne*3600);
+  const r=slm?w.repeat:0;
+  const base=inTok*pH+outTok*dH;
+  const adHr=inTok*r*ADAPT.inputRetained*pH*ADAPT.computeMultiple
+            +outTok*r*ADAPT.outputRetained*dH*ADAPT.computeMultiple;
+  const tailHr=inTok*(1-r)*pH+outTok*(1-r)*dH;
+  const trained=adHr+tailHr;
+  let f=(1-(inTok*pH*CACHE_SAVING)/trained)*SPEC_MULT;   // caching and speculative
+  const gpuHr=Math.max(trained*f,base*FLOOR_FRAC);       // decoding apply either way
+  const hw=FLEETS.map(fl=>{
+    const eff=gpuHr/fl.tp, rate=SRC[srcKey][fl.rateKey];
+    return Math.max(MIN_NODES,Math.ceil(eff/GPN/HRS*PEAK)+1)*HRS*rate;
+  }).sort((a,b)=>a-b)[0];
+  const cost=hw+cpuStorageFor(volB)+MISC+SRC[srcKey].link;
+  return cost/(1-marginAt(volB));
+}
+const BE_TAB=SLUGS.indexOf("apivsakka");
+const BE_MARK=document.querySelector("#tco th.akka .akka-mark").outerHTML;
+let beApiI=BE_APIS.findIndex(a=>a.m==="claude-fable-5"), beUcK="support", beSlm=false;
+const beRate=()=>{const a=BE_APIS[beApiI],w=WORKLOADS.find(x=>x.key===beUcK);
+  // a per-task rate covers a whole session, so it converts without an input split
+  // Input is discounted for prompt caching. A per-outcome product bills a completed
+  // unit of work, so its price does not move with how cacheable the workload is.
+  return a.task!==undefined?a.task*1e6/a.tpt:w.inRatio*a.i*BE_CACHE+(1-w.inRatio)*a.o;};
+const beApiBill=v=>v*1000*beRate();
+const beAkka=v=>bePrice(v,($("src")&&$("src").value)||"aws",beUcK,beSlm,BE_APIS[beApiI].n);
+function beSolve(){
+  const lo0=1,hi0=4e6;
+  if(beAkka(hi0)>beApiBill(hi0))return null;
+  if(beAkka(lo0)<beApiBill(lo0))return lo0;
+  let lo=lo0,hi=hi0;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2; if(beAkka(m)>beApiBill(m))lo=m; else hi=m;}
+  return hi;
+}
+const beVol=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+"T":Math.round(v)+"B";
+function beInit(){
+  let og="",last="";
+  BE_APIS.forEach((a,i)=>{ if(a.g!==last){ if(last)og+="</optgroup>"; og+='<optgroup label="'+a.g+'">'; last=a.g; }
+    og+='<option value="'+i+'">'+a.m+'</option>'; });
+  $("beApi").innerHTML=og+"</optgroup>"; $("beApi").value=beApiI;
+  $("beUc").innerHTML=WORKLOADS.map(w=>'<option value="'+w.key+'">'+w.name+'</option>').join("");
+  $("beUc").value=beUcK;
+  $("beVol").value=$("vol").value;   // starts where Your workload is, then diverges
+  $("beVol").addEventListener("input",beRender);
+  $("beApi").addEventListener("change",e=>{beApiI=+e.target.value;beRender();});
+  $("beUc").addEventListener("change",e=>{beUcK=e.target.value;beRender();});
+  const flip=()=>{beSlm=!beSlm;$("beSw").classList.toggle("on",beSlm);
+    $("beState").textContent=beSlm?"Yes":"No";$("beSlm").setAttribute("aria-checked",String(beSlm));beRender();};
+  $("beSlm").addEventListener("click",flip);
+  $("beSlm").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}});
+}
+function beRender(){
+  const a=BE_APIS[beApiI], rate=beRate();
+  const volB=Math.max(1,+$("beVol").value||0);
+  const ak=beAkka(volB), pc=beApiBill(volB);
+  // The top box is shared with every other tab, so it is only retitled and
+  // overwritten while this one is showing; render() restores it otherwise.
+  const onBe=tab===BE_TAB;
+  $("legalMain").style.display=onBe?"none":"";
+  $("legalApi").style.display=onBe?"":"none";
+  if(onBe){
+    $("kFeeLbl").textContent="Self-hosted on Akka * "+a.b+" · "+a.n+"B active";
+    $("kFee").textContent=money(ak);
+    $("kFeeSub").textContent="";
+    $("kAwsLbl").textContent="Integrating with an AI API";
+    $("kAws").textContent=money(pc);
+  }
+  if(a.task!==undefined){
+    const n=volB*1e9/a.tpt;
+    const c=n>=1e9?(n/1e9).toFixed(1)+"bn":n>=1e6?Math.round(n/1e6)+"M":n>=1e3?Math.round(n/1e3)+"K":Math.round(n);
+    $("beUnits").textContent="= "+c+" "+a.u+"s a year";
+  }else $("beUnits").textContent="";
+  const marks=[1000,2500,5000,10000,25000,100000];
+  if(!marks.includes(volB))marks.push(volB);
+  marks.sort((x,y)=>x-y);
+  $("beTbl").innerHTML=
+    "<colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'></colgroup>"+
+    "<thead><tr><th>Tokens a year</th><th class='n' title='"+a.m+"'>AI API</th>"+
+    "<th class='n akka'>"+BE_MARK+"</th><th class='n'>Savings</th></tr></thead><tbody>"+
+    marks.map(v=>{
+      const c=beAkka(v),b=beApiBill(v),d=b-c;
+      return '<tr'+(v===volB?' class="cross"':'')+'><td>'+beVol(v)+'</td>'+
+        '<td class="n">'+money(b)+'</td><td class="n akka">'+money(c)+'</td>'+
+        '<td class="n '+(d>0?'pos':'neg')+'">'+money(d)+'</td></tr>';
+    }).join("")+"</tbody>";
+}
+beInit();
+
+go(tabFromHash(),true);render();
+</script>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1783700343576/template_main.min.js"></script>
+    <div data-global-resource-path="AKKA-2024/templates/partials/footer.html"><footer>
+ <div id="hs_cos_wrapper_footer_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="footer-2026-mega">
+  <div class="baseSec footerSec">
+    <span class="overlayColor"></span>
+
+    <div class="desktopCircle">
+      <span class="circleLeft"><svg width="853" height="874" viewbox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="circleRight"><svg width="718" height="874" viewbox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+    <div class="mobileCircle">
+      <span class="mobcircleLeft"><svg width="257" height="370" viewbox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="mobcircleRight"><svg width="272" height="361" viewbox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+
+    <div class="container">
+      <div class="footerContentWrapper">
+        <nav class="footerNav" aria-label="Footer">
+
+          <!-- PLATFORM + INDUSTRIES -->
+          <div class="footerCol">
+            <h6>Platform</h6>
+            <ul>
+              <li><a href="/platform/overview?hsLang=en">Overview</a></li>
+              <li><a href="/platform/specify?hsLang=en">Specify</a></li>
+              <li><a href="/platform/verify?hsLang=en">Verify</a></li>
+              <li><a href="/platform/optimize?hsLang=en">Optimize</a></li>
+              <li><a href="/platform/sdk?hsLang=en">SDK</a></li>
+            </ul>
+            <h6>Industries</h6>
+            <ul>
+              <li><a href="/industries/financial-services?hsLang=en">Financial Services</a></li>
+              <li><a href="/industries/telecommunications?hsLang=en">Telecommunications</a></li>
+              <li><a href="/industries/retail?hsLang=en">Retail &amp; E-commerce</a></li>
+              <li><a href="/industries/manufacturing?hsLang=en">Manufacturing</a></li>
+              <li><a href="/industries/media?hsLang=en">Media &amp; Streaming</a></li>
+              <li><a href="/industries/public-sector?hsLang=en">Public Sector</a></li>
+            </ul>
+          </div>
+
+          <!-- CUSTOMERS -->
+          <div class="footerCol footerCol--customers">
+            <h6>Customers</h6>
+            <ul>
+              <li><a href="/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">Manulife</a></li>
+              <li><a href="/customer-stories/john-deere?hsLang=en">John Deere</a></li>
+              <li><a href="/customer-stories/swiggy?hsLang=en">Swiggy</a></li>
+              <li><a href="/customer-stories/tubi?hsLang=en">Tubi</a></li>
+              <li><a href="/customer-stories/verizon?hsLang=en">Verizon</a></li>
+              <li><a href="/customer-stories/capital-one?hsLang=en">Capital One</a></li>
+              <li><a href="/customer-stories/walmart?hsLang=en">Walmart</a></li>
+              <li><a href="/customer-stories/doctolib?hsLang=en">Doctolib</a></li>
+              <li><a href="/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a></li>
+              <li><a href="/customer-stories/cern?hsLang=en">CERN</a></li>
+              <li><a href="/customer-stories/renault?hsLang=en">Renault</a></li>
+              <li><a href="/customer-stories/eero?hsLang=en">Amazon eero</a></li>
+              <li><a href="/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a></li>
+            </ul>
+            <a class="seeall" href="/customers?hsLang=en">All customer stories <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- COMPARE -->
+          <div class="footerCol footerCol--compare">
+            <h6>Compare</h6>
+            <ul>
+              <li><a href="/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a></li>
+              <li><a href="/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a></li>
+              <li><a href="/compare/akka-vs-crewai?hsLang=en">CrewAI</a></li>
+              <li><a href="/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a></li>
+              <li><a href="/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise</a></li>
+              <li><a href="/compare/akka-vs-langchain?hsLang=en">LangChain</a></li>
+              <li><a href="/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a></li>
+              <li><a href="/compare/akka-vs-n8n?hsLang=en">n8n</a></li>
+              <li><a href="/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a></li>
+              <li><a href="/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a></li>
+              <li><a href="/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a></li>
+              <li><a href="/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a></li>
+              <li><a href="/compare/akka-vs-temporal?hsLang=en">Temporal</a></li>
+              <li><a href="/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA SDK -->
+          <div class="footerCol">
+            <h6>Akka SDK</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+              <li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+              <li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+              <li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+              <li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+              <li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+              <li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA LIBRARIES -->
+          <div class="footerCol">
+            <h6>Akka Libraries</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+            </ul>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="footerCol">
+            <h6>Resources</h6>
+            <ul>
+              <li><a href="/about-us?hsLang=en">About</a></li>
+              <li><a href="/contact-us?hsLang=en">Contact</a></li>
+              <li><a href="/blog?hsLang=en">Blog</a></li>
+              <li><a href="https://support.akka.io/">Support</a></li>
+              <li><a href="https://console.akka.io/login">Platform Login</a></li>
+              <li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+              <li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+              <li><a href="/platform/capabilities?hsLang=en">Platform Capabilities</a></li>
+              <li><a href="/efficiency?hsLang=en">Efficiency</a></li>
+              <li><a href="/calculator?hsLang=en">Calculator</a></li>
+              <li><a href="/guides?hsLang=en">Guides</a></li>
+              <li><a href="/newsletter?hsLang=en">Newsletter</a></li>
+              <li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+              <li><a href="https://trust.akka.io/">Trust Center</a></li>
+              <li class="sub"><a href="https://trust.akka.io/soc3">SOC 2 Report</a></li>
+              <li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+              <li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+              <li><a href="/partners?hsLang=en">Partners</a></li>
+              <li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+              <li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+            </ul>
+          </div>
+
+        </nav>
+
+        <!-- bottom bar: socials + legal -->
+        <div class="footerBottomBar">
+          <div class="socialsIconsMain">
+            <div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="RSS" href="/blog/rss.xml?hsLang=en" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z" /></svg></a></div>
+          </div>
+
+          <div class="copyRightLinkWrapper">
+            <div class="copyRightLinkMain"><p>©2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+            <div class="copyRightLinkMain"><a href="/legal/terms-of-use?hsLang=en">Terms</a></div>
+            <div class="copyRightLinkMain"><a href="/legal/privacy?hsLang=en">Privacy Policy</a></div>
+            <div class="copyRightLinkMain"><a href="/legal/patents?hsLang=en">Patents</a></div>
+            <div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Cookie Settings</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footerBottomLogo">
+        <img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+      </div>
+    </div>
+    <div class="footerBottomLine"></div>
+  </div>
+</div></div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://akka.io/#organization",
+ "name": "Akka",
+ "alternateName": "Lightbend",
+ "url": "https://akka.io/",
+ "logo": "https://akka.io/hubfs/website/social-share-images/akka-1200-628.jpg",
+ "description": "Akka is an agentic AI platform for enterprises. The Akka Agentic AI Platform runs agents, memory, orchestration, governance, and model economics in a single runtime that guarantees resilience and scalability. Distinct from the open-source Akka actor library and toolkit for the JVM, which is the company's lineage.",
+ "foundingDate": "2007",
+ "sameAs": [
+  "https://github.com/akka",
+  "https://www.youtube.com/@akka-io",
+  "https://x.com/akka_io_",
+  "https://bsky.app/profile/akka.bsky.social",
+  "https://www.facebook.com/AkkaCommunity"
+ ],
+ "contactPoint": [
+  {
+   "@type": "ContactPoint",
+   "contactType": "sales",
+   "url": "https://akka.io/contact-us"
+  }
+ ]
+}
+</script></div>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1789558232127/module_Header_2026_Mega.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1786650535480/module_Footer_2026_Mega.min.js"></script>
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/akka.io\/calculator"]);
+_hsq.push(["setPageId", "219394855194"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 219394855194,
+    "legacyPageId": "219394855194",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 219394855194,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="/hs/scriptloader/45500578.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "5a3d7092-d7d6-42d6-96a9-7bf512dd94b2",
+    ticks: 1790203488611,
+    page_id: 219394855194,
+    
+    content_group_id: 0,
+    portal_id: 45500578,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "219394855194",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>

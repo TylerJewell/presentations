@@ -1,0 +1,297 @@
+{
+  "file": "battlecards/battlecard-langchain.md",
+  "edits": [
+    {
+      "old": "**June 2026**",
+      "new": "**October 2026**",
+      "why": "brief item 3: date stamp",
+      "sources": []
+    },
+    {
+      "old": "the moment you ship, you own availability, durability, governance, and operations.",
+      "new": "the moment you ship, you own application availability, recovery planning, and governance.",
+      "why": "claims #3, #5 (LangChain operates Cloud/BYOC; LangGraph has checkpoint persistence)",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://docs.langchain.com/langsmith/shared-responsibility-model"
+      ]
+    },
+    {
+      "old": "LangChain is a developer framework: the application is yours to build, run, and operate.",
+      "new": "LangChain is a developer framework with managed hosting in LangSmith: the application is yours to build, and its availability is yours to guarantee.",
+      "why": "claims #3",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "A developer framework and observability product; the customer builds, runs, and operates the application",
+      "new": "A developer framework plus LangSmith for observability, evaluation, deployment, and a model gateway; the customer builds the application and owns its availability",
+      "why": "claims #1, #3",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "LangSmith provides tracing and evals; inline enforcement, tamper-evident logging, and sign-offs are the customer's responsibility",
+      "new": "Guardrail middleware coded into each agent can block or pause for approval; the LLM Gateway (beta) enforces spend, rate, and PII policies on model calls; LangSmith adds tracing and online evals; sign-offs are the customer's responsibility",
+      "why": "claims #6, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/langsmith/online-evaluations"
+      ]
+    },
+    {
+      "old": "Durable runtime with a limited production track record (LangGraph, stable late 2025); customer-operated",
+      "new": "Durable runtime with a limited production track record (LangGraph, stable late 2025); customer-operated, or operated by LangChain on LangSmith Cloud and BYOC",
+      "why": "claims #3",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws"
+      ]
+    },
+    {
+      "old": "Software engineers (Python / JS); safeguards coded inline by the same engineers",
+      "new": "Software engineers (Python / JS) write agents and their safeguards; LangSmith Fleet builds no-code agents; administrators set model-call policies in the LLM Gateway",
+      "why": "claims #6; equivalents: Fleet",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://docs.langchain.com/langsmith/fleet",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "LangGraph recovery is a replay from the last checkpoint; the availability and disaster recovery of that checkpoint store is the customer's responsibility.",
+      "new": "LangGraph recovery is a replay from the last checkpoint. LangChain operates the checkpoint database on LangSmith Cloud and BYOC deployments; on hybrid and self-hosted deployments its availability and disaster recovery are the customer's responsibility.",
+      "why": "claims #3, #5",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/deployments"
+      ]
+    },
+    {
+      "old": "application availability is owned and operated by the customer's team.",
+      "new": "application availability is owned by the customer's team.",
+      "why": "claims #3",
+      "sources": [
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/shared-responsibility-model"
+      ]
+    },
+    {
+      "old": "LangSmith — the commercial agent-engineering platform that provides observability, evaluation, and LangSmith Deployment for hosting. The customer assembles and operates these into a running application.",
+      "new": "LangSmith — the commercial agent-engineering platform that provides observability, evaluation, LangSmith Deployment for hosting, Fleet for no-code agents, and, in beta, Engine, the LLM Gateway, and Fine-Tuning. The customer assembles these into a running application and owns its availability.",
+      "why": "claims #1, #3",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing",
+        "https://docs.langchain.com/langsmith/fleet",
+        "https://langchain.com/blog/introducing-langsmith-engine",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://www.langchain.com/blog/langsmith-fine-tuning"
+      ]
+    },
+    {
+      "old": "| Per-trace billing (LangSmith), plus separately provisioned state, streaming, observability, and governance |",
+      "new": "| Usage billing in LangChain Standard Units: per trace, per vCPU-hour and GiB-hour for managed deployments and their databases, per agent run when self-managed; streaming and governance tooling provisioned separately |",
+      "why": "claims #12",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing"
+      ]
+    },
+    {
+      "old": "| LangSmith provides observability and evals; runtime enforcement and conformance are built per project |",
+      "new": "| Guardrail middleware coded per agent; LLM Gateway (beta) policies on model calls only; LangSmith observability and online evals; conformance built per project |",
+      "why": "claims #6, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/langsmith/online-evaluations"
+      ]
+    },
+    {
+      "old": "A production LangChain application requires the customer to build and operate a state persistence layer, failover and recovery logic, an observability pipeline, governance and compliance tooling, and scaling and deployment automation.",
+      "new": "On LangSmith Cloud and BYOC, LangChain runs the persistence store, scaling, and deployment, and LangSmith supplies observability. The customer still owns application failover and recovery planning, agent-level governance, and compliance tooling, and on hybrid and self-hosted deployments also runs the persistence store and scaling.",
+      "why": "claims #3, #5",
+      "sources": [
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://docs.langchain.com/langsmith/shared-responsibility-model"
+      ]
+    },
+    {
+      "old": "and managed hosting through LangGraph Platform (LangSmith Deployment) is newer still, with bring-your-own-cloud currently limited to AWS. In every deployment model, the customer assembles the framework, the durable runtime, and the hosting into an application and operates it.",
+      "new": "and managed hosting through LangSmith Deployment is newer still, with bring-your-own-cloud generally available on AWS since August 2026 and other clouds planned. LangChain operates Cloud and BYOC deployments; on hybrid and self-hosted deployments the customer operates the agent servers.",
+      "why": "claims #3, #11",
+      "sources": [
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/byoc",
+        "https://docs.langchain.com/langsmith/deployments"
+      ]
+    },
+    {
+      "old": "application availability is owned and operated by the customer. A 99.5% target",
+      "new": "application availability is owned by the customer. A 99.5% target",
+      "why": "claims #3",
+      "sources": [
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/shared-responsibility-model"
+      ]
+    },
+    {
+      "old": "| Published SLA | 99.5% API uptime (SaaS & BYOC), quarterly |",
+      "new": "| Published SLA | 99.5% API uptime (SaaS & BYOC control plane), quarterly; LLM Gateway 99.9%, monthly |",
+      "why": "claims #4",
+      "sources": [
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "trace retention of 14 days (base) or 400 days (extended) in managed cloud",
+      "new": "trace retention of 14 days (base) or up to 180 days (extended; the SaaS maximum since 14 September 2026) in managed cloud",
+      "why": "new: trace retention change",
+      "sources": [
+        "https://docs.langchain.com/langsmith/administration-overview"
+      ]
+    },
+    {
+      "old": "- **Data protection:** client-side PII masking of trace data before it is sent to LangSmith, and SOC 2 Type II certification.",
+      "new": "- **Data protection:** client-side PII masking of trace data before it is sent to LangSmith, and SOC 2 Type II certification.\n- **Runtime controls:** built-in middleware, coded into each agent, that blocks PII or pauses tool calls for human approval; and the LLM Gateway (public beta since July 2026), which enforces spend caps, rate limits, and PII redaction on model calls without agent code changes.",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "These are observability and evaluation capabilities: LangSmith records, evaluates, and surfaces what an agent did, and the developer wires any enforcement into the graph. By LangChain's own account, the policy work and the design of the risk-management system are the customer's responsibility, and LangSmith does not provide tamper-evident logging, pre-deployment risk classification, sign-off workflows, or a sealed audit artifact.",
+      "new": "Enforcement on agent actions is coded by the developer into each agent, and the LLM Gateway covers model calls only. LangChain's EU AI Act material is published guidance. Enterprise audit logs record administrative and configuration actions for up to 400 days. LangSmith does not provide pre-deployment risk classification, sign-off workflows, or a sealed audit artifact.",
+      "why": "claims #6, #7; unverified 'by LangChain's own account' removed",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://www.langchain.com/blog/langsmith-langchain-oss-eu-ai-act",
+        "https://docs.langchain.com/langsmith/audit-logs"
+      ]
+    },
+    {
+      "old": "| End-to-end tracing of calls, tools, and steps; 14- or 400-day retention |",
+      "new": "| End-to-end tracing of calls, tools, and steps; 14-day or up to 180-day retention |",
+      "why": "new: trace retention change",
+      "sources": [
+        "https://docs.langchain.com/langsmith/administration-overview"
+      ]
+    },
+    {
+      "old": "| Trace records in LangSmith's store; tamper-evidence not claimed |",
+      "new": "| Trace records in LangSmith's store; tamper-evidence not claimed for traces; admin audit logs described as tamper-resistant |",
+      "why": "claims #7",
+      "sources": [
+        "https://docs.langchain.com/langsmith/audit-logs"
+      ]
+    },
+    {
+      "old": "| Observes and evaluates; blocking is wired into the graph by the developer |",
+      "new": "| Developer-coded middleware blocks or pauses inside each agent; LLM Gateway (beta) enforces administrator policies on model calls only |",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "| Client-side masking of trace data |",
+      "new": "| Client-side masking of trace data; LLM Gateway redaction on model calls (Enterprise, beta) |",
+      "why": "claims #6",
+      "sources": [
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "rather than consumption metering (per trace, per run, per compute unit) that moves with load.",
+      "new": "rather than consumption metering (per trace, per run, per vCPU-hour) that moves with load.",
+      "why": "claims #12",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing"
+      ]
+    },
+    {
+      "old": "LangGraph Platform offers a managed bring-your-own-cloud deployment, but it is currently limited to AWS.",
+      "new": "LangSmith BYOC is generally available on AWS only, with other clouds planned; hybrid deployments run the data plane on any Kubernetes cluster.",
+      "why": "claims #11",
+      "sources": [
+        "https://docs.langchain.com/langsmith/byoc",
+        "https://docs.langchain.com/langsmith/deploy-hybrid"
+      ]
+    },
+    {
+      "old": "and any safeguards are written by those same engineers inside the application code. There is no independent place for risk, security, and compliance to own governance, and no path for a product manager or domain expert to contribute.",
+      "new": "and agent safeguards are written by those same engineers inside the application code. LangSmith Fleet lets non-developers build no-code agents, and LLM Gateway administrators set policies on model calls. Risk, security, and compliance have no independent place to own safeguards on agent actions.",
+      "why": "claims #6; equivalents: Fleet",
+      "sources": [
+        "https://docs.langchain.com/langsmith/fleet",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/oss/python/langchain/guardrails"
+      ]
+    },
+    {
+      "old": "| Consumption-metered (per trace, per run, per compute unit) |",
+      "new": "| Consumption-metered (per trace, per run, per vCPU-hour) |",
+      "why": "claims #12",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing"
+      ]
+    },
+    {
+      "old": "LangGraph Platform (LangSmith Deployment) serves and hosts applications and publishes a 99.5% control-plane uptime SLA under BYOC, which is currently AWS-only. It does not publish an application-level availability SLA, active-active HA/DR with zero-byte RPO, embedded governance, or pre-deployment classification.",
+      "new": "LangSmith Deployment hosts applications. LangChain operates Cloud and BYOC deployments and publishes a 99.5% uptime SLA for the SaaS API and the BYOC control plane; BYOC has been generally available on AWS since August 2026. It does not publish an application-level availability SLA, active-active HA/DR with zero-byte RPO, or pre-deployment classification.",
+      "why": "claims #3, #4, #6, #11",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://www.langchain.com/support-plans",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "- LangChain & LangSmith pricing — langchain.com/pricing (Developer $0 / 5k base traces; Plus $39/seat / 10k; $2.50/1k base, $5.00/1k extended; deployment $0.005/run, $0.0036/min, $0.05/fleet run, $1.50/LCU; sandboxes metered)",
+      "new": "- LangChain & LangSmith pricing — langchain.com/pricing; langchain.com/enterprise-pricing, updated 2026-10-01 (Developer $0 / 5k base traces; Plus $39/seat / 10k; usage in LangChain Standard Units at $1 each: 0.0075 LSU/trace; deployment 0.0675 LSU/vCPU-hr and 0.0090 LSU/GiB-hr, database 0.177 LSU/vCPU-hr; self-managed 0.01 LSU/agent run; 0.05 LSU/Fleet run; sandboxes metered)",
+      "why": "claims #12",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing",
+        "https://www.langchain.com/pricing"
+      ]
+    },
+    {
+      "old": "- LangGraph Platform deployment options & SLA — langchain.com/support-plans (Self-Hosted Lite, Cloud SaaS, BYOC AWS-only, Self-Hosted Enterprise; 99.5% control-plane uptime, quarterly, service credits)",
+      "new": "- LangSmith deployment options & SLA — docs.langchain.com/langsmith/deployments; docs.langchain.com/langsmith/byoc; langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws (2026-08-12); langchain.com/support-plans (Cloud on AWS and GCP, hybrid on any Kubernetes cluster, BYOC GA on AWS with other clouds planned, self-hosted; 99.5% API uptime for SaaS and the BYOC control plane, quarterly, service credits; LLM Gateway 99.9% monthly)",
+      "why": "claims #3, #4, #11",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://docs.langchain.com/langsmith/byoc",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "- LangSmith trace data masking — docs.langchain.com/langsmith/mask-inputs-outputs (client-side PII masking of trace data)",
+      "new": "- LangSmith trace data masking — docs.langchain.com/langsmith/mask-inputs-outputs (client-side PII masking of trace data)\n- LangChain guardrails — docs.langchain.com/oss/python/langchain/guardrails (PII middleware with a block strategy; human-in-the-loop middleware; configured in application code)\n- LangSmith LLM Gateway — langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents (public beta 2026-07-30; spend caps, rate limits, PII and secret redaction, routing and fallbacks on model calls)\n- LangSmith online evaluations and audit logs — docs.langchain.com/langsmith/online-evaluations; docs.langchain.com/langsmith/audit-logs (Enterprise; administrative and configuration actions; up to 400 days)\n- LangSmith trace retention — docs.langchain.com/langsmith/administration-overview (14-day base; extended up to 180 days, the SaaS maximum from 2026-09-14)",
+      "why": "new sources",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/langsmith/online-evaluations",
+        "https://docs.langchain.com/langsmith/audit-logs",
+        "https://docs.langchain.com/langsmith/administration-overview"
+      ]
+    }
+  ]
+}

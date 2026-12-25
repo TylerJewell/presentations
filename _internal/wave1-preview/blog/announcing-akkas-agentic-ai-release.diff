@@ -1,0 +1,15 @@
+--- live/announcing-akkas-agentic-ai-release
++++ patched/announcing-akkas-agentic-ai-release
+@@ -24,3 +24,3 @@
+ <div class="enote">
+-<p>Install the <a href="https://doc.akka.io/operations/cli/installation.html" rel="noopener" target="_blank">Akka CLI</a> and run any of the examples with <code>akka code init</code></p>
++<p><span class="tyler-slot" data-tyler-slot="enote-install-lead" style="display:inline-block;border:1px dashed #4E4E4E;color:#A6A6A6;font:500 12px/1.3 'JetBrains Mono',ui-monospace,monospace;padding:4px 6px">[enote-install-lead: Tyler]</span> <code style="white-space:nowrap">install Akka from akka.ai</code> · <a href="https://akka.io/install">akka.io/install</a></p>
+ </div>
+@@ -117,4 +117,5 @@
+ <td>
+-<p>Build services with an AI-assisted DevEx that uses event-driven, component composition. Support for Qodo, Windsurf, and Cursor.</p>
+-<ul>
++<p>Build services with an AI-assisted DevEx that uses event-driven, component composition. <span class="tyler-slot" data-tyler-slot="devex-harnesses" style="display:inline-block;border:1px dashed #4E4E4E;color:#A6A6A6;font:500 12px/1.3 'JetBrains Mono',ui-monospace,monospace;padding:4px 6px">[devex-harnesses: Tyler]</span></p>
++<ul>
++<li><a href="https://akka.io/install">Install Akka</a></li>
+ <li><a target="_blank" rel="noopener" href="https://doc.akka.io/java/ai-coding-assistant.html">Docs: AI coding assistant</a></li>

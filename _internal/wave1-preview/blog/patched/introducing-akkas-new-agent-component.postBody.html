@@ -1,0 +1,372 @@
+<div class="body col">
+
+<p class="lede">A part of Akka Agents, the Akka SDK introduces an Agent component for creating goal-directed agents that have their own memory and interoperate with other agents, tools, and semantic stores.</p>
+
+<p>Today, Akka <a href="/blog/announcing-akkas-agentic-ai-release" rel="noopener">introduced the Akka Agentic Platform</a> with new offerings: Akka Orchestration, Akka Agents, Akka Memory, and Akka Streaming. They are a comprehensive solution for building, operating, and evaluating autonomous, adaptive, and real-time agentic systems.</p>
+<p>As part of Akka Agents, we released an Agent component that enables the creation of goal-directed agents that have their own memory.</p>
+<pre><code class="language-java">@ComponentId("my-agent")
+public class MyAgent extends Agent {
+
+  public Effect&lt;String&gt; query(String question) {
+    return effects()
+        .systemMessage("You are a helpful agent...")
+        .userMessage(question)
+        .thenReply();
+  }
+}
+</code></pre>
+<p>We have numerous resources to get you started and productive immediately.</p>
+<div class="enote">
+<p><span class="tyler-slot" data-tyler-slot="enote-install-lead" style="display:inline-block;border:1px dashed #4E4E4E;color:#A6A6A6;font:500 12px/1.3 'JetBrains Mono',ui-monospace,monospace;padding:4px 6px">[enote-install-lead: Tyler]</span> <code style="white-space:nowrap">install Akka from akka.ai</code> · <a href="https://akka.io/install">akka.io/install</a></p>
+<div class="table-scroll tight">
+<table style="table-layout:fixed"><colgroup><col style="width:27.5%"><col style="width:72.5%"></colgroup><tbody>
+<tr>
+<td>
+<p>Docs</p>
+</td>
+<td><a href="https://doc.akka.io/java/agents.html" rel="noopener" target="_blank">Akka documentation</a></td>
+</tr>
+<tr>
+<td>
+<p>Demo</p>
+</td>
+<td><a href="/blog/new-akka-sdk-component-agent" rel="noopener">New Akka SDK Component: Agent</a></td>
+</tr>
+<tr>
+<td>
+<p>Examples</p>
+</td>
+<td>
+<ul>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_multi_agent_planning_and_execution" target="_blank" rel="noopener">Multi-agent planning and execution</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_chat_agent_with_rag" target="_blank" rel="noopener">Chat agent with RAG</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_travel_planning_agent" target="_blank" rel="noopener">Travel planning agent</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_medical_discharge_summary_tagging" target="_blank" rel="noopener">Medical discharge summary tagging</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_iot_sensor_monitoring" target="_blank" rel="noopener">IoT sensor monitoring</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_release_note_summarizer" target="_blank" rel="noopener">Release note summarizer</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_customer_service_chat_workflow" target="_blank" rel="noopener">Customer service chat workflow</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_multi_source_health_sensor_analysis" target="_blank" rel="noopener">Multi-source health sensor analysis</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_akka_chess" target="_blank" rel="noopener">Akka Chess</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_shopping_cart" target="_blank" rel="noopener">Shopping cart</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_customer_data_store" target="_blank" rel="noopener">Customer data store</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_wallet_transfer" target="_blank" rel="noopener">Wallet transfer</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_wallet_transfer_with_failure_compensation" target="_blank" rel="noopener">Wallet transfer with failure compensation</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_choreographed_user_signup_flow" target="_blank" rel="noopener">Choreographed user signup flow</a></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p>Get Started</p>
+</td>
+<td><a href="/get-started/build" rel="noopener">Clone and deploy</a> a multi-agent system in minutes.</td>
+</tr>
+<tr>
+<td>
+<p>Author your first agent</p>
+</td>
+<td>Create your first agent in a <a href="https://doc.akka.io/getting-started/author-your-first-service.html" rel="noopener" target="_blank">few lines of code</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+</div>
+
+<div class="body col">
+
+<h2>Abstractions to simplify agent development</h2>
+
+
+<div class="wide">
+<div class="table-scroll">
+<table style="table-layout:fixed"><colgroup><col style="width:19.6%"><col style="width:80.4%"></colgroup><tbody>
+<tr>
+<td>
+<p><strong>Delegation with effects</strong></p>
+</td>
+<td>
+<p>A simple, chainable structure for creating instructions that are delegated to the Akka runtime to enact a variety of behaviors.</p>
+<p>In Akka, the <a href="https://doc.akka.io/concepts/declarative-effects.html" rel="noopener" target="_blank">behavior of your agents is decoupled from their execution</a>, enabling you to focus on defining the behavior of agents while Akka decides how the agent’s implementation will be executed. Delegation removes you from worrying about distributed systems, persistence, elasticity, or networking. With Akka’s hosted services, we use delegation to enable swapping out new, improved runtimes while your services are running without a recompilation or redeployment!</p>
+<p>Effects include:</p>
+<ul>
+<li>declare which model will be used</li>
+<li>specify system messages, user messages and additional context (prompts)</li>
+<li>configure session memory</li>
+<li>define available tools whether local or remote MCP</li>
+<li>fail a command by returning an error</li>
+<li>return an error message</li>
+<li>transform responses from a model and reply to incoming commands</li>
+</ul>
+<pre><code class="language-java">effects()
+  .systemMessage("")
+  .memory(&lt;&lt;memory_provider&gt;&gt;)
+  .tools(&lt;&lt;local_or_remote_MCP&gt;&gt;)
+  .userMessage(question)
+  .thenReply()</code></pre>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Intrinsic memory</strong></p>
+</td>
+<td>
+<p>Akka agents each <a href="https://doc.akka.io/java/agents.html#session_memory" rel="noopener" target="_blank">include session memory</a>. Session memory (usually called short-term memory) provides a durable history for agents to maintain context across multiple interactions. Memory can also be shared across multiple agents collaborating on the same goal.</p>
+<pre><code class="language-java">effects()
+  .memory(MemoryProvider.limitedWindow().readLast(5))
+  .systemMessage("You are a helpful...")
+  .userMessage(question)
+  .thenReply();</code></pre>
+<p>Akka memory is kept in-memory, in-context and durably persisted automatically by the Akka runtime. The Akka runtime is tested against terabytes of data with an embedded data sharding and rebalancing within Akka clusters. Agents deployed into multiple regions have their memory automatically replicated (and persisted) between regions for failover and disaster recovery.</p>
+<p>Akka saves user messages, intermediate tool interactions, and AI responses automatically into session memory. Developers do not need to directly invoke or manage memory. Memory can be compressed or managed against a window for managing tokens and performance.</p>
+<p>You can also <a href="https://doc.akka.io/java/agents.html#_different_memory_providers" rel="noopener" target="_blank">integrate third party memory</a> stores using a MemoryProvider.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Composable</strong></p>
+</td>
+<td>
+<p><a href="https://doc.akka.io/concepts/concepts.html#_composability" rel="noopener" target="_blank">Akka agents are composable</a> with other Akka components, which when combined enable the creation of multi-agent systems and other types of agentic systems including transactional, digital twin, edge, analytical, and autonomous.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Model providers</strong></p>
+</td>
+<td>
+<p>We have support for every major model type including those from Anthropic, Gemini, Hugging Face, OpenAI, LocalAI, and Ollama. You can add your own models with a custom ModelProvider. You can define a model in an agent from code or configuration.</p>
+<pre><code class="language-java">effects()
+  .model(ModelProvider
+    .openAi()
+    .withApiKey(System.getenv("OPENAI_API_KEY"))
+    .withModelName("gpt-4o")
+    .withTemperature(0.6)
+    .withMaxTokens(10000))
+  .systemMessage("You are a helpful...")
+  .userMessage(question)
+  .thenReply();</code></pre>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Dynamic prompting</strong></p>
+</td>
+<td>
+<p>Support for both system and user messages, defined within code, configuration, or 3rd party evaluations.</p>
+<p><a href="https://doc.akka.io/java/agents.html#_using_dynamic_prompts_with_templates" rel="noopener" target="_blank">You can define prompts within a template that are stored</a> in Akka entities (durably persisted, event-driven, and customizable).</p>
+<pre><code class="language-java">componentClient
+  .forEventSourcedEntity("activity-agent-prompt")
+  .method(PromptTemplate::update)
+  .invoke(prompt);</code></pre>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Inline evaluation</strong></p>
+</td>
+<td>
+<p>Execute evaluations of input and output responses to an LLM within the execution context of each call. Create cost- or quality-interrupts that alter agentic workflow.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Agent orchestration</strong></p>
+</td>
+<td>
+<p>Drive agents from an <a href="https://doc.akka.io/concepts/grpc-vs-http-endpoints.html" rel="noopener" target="_blank">Endpoint</a>, <a href="https://doc.akka.io/java/consuming-producing.html" rel="noopener" target="_blank">Consumer</a> (streaming ingest) or <a href="https://doc.akka.io/java/workflows.html" rel="noopener" target="_blank">Workflow</a>. Leverage <a href="/akka-orchestration" rel="noopener">Akka Orchestration</a> to guide, control and manage multi-agent systems.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Memory compaction</strong></p>
+</td>
+<td>
+<p>Streaming events combined with a summarizer agent offer multiple techniques for memory compaction to reduce the size of the context that is provided to an LLM.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Function tools</strong></p>
+</td>
+<td>
+<p>Define tools that are required by an LLM and handled by an agent.</p>
+<ol>
+<li>Tools as functions within an agent.</li>
+<li>Tools as separate objects outside an agent. Akka will use dependency injection to insert the tool at runtime.</li>
+<li>Tools that are remote MCP servers.</li>
+</ol>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Agent exceptions</strong></p>
+</td>
+<td>
+<p>Handle exceptions as part of an effect framework with AI-specific error conditions and handling methods.</p>
+<pre><code class="language-java">return effects()
+  .systemMessage(SYSTEM_MESSAGE)
+  .userMessage(message)
+  .onFailure(exception -&gt; {
+    return switch (exception) {
+      case RateLimitException exc -&gt;
+      case ModelTimeoutException exc -&gt;
+      case ToolCallExecutionException exc -&gt;
+      default -&gt;
+    };
+  })
+  .thenReply();</code></pre>
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td><strong>Streaming agents</strong></td>
+<td>
+<p>Agents can stream the model response tokens to an endpoint. These tokens can then be pushed to a client using server-sent events (SSE). You can create endpoints that are streaming aware that know how to invoke streaming-aware agents.</p>
+<pre><code class="language-java">// An endpoint that calls an agent
+// The agent’s response is streamed over SSE
+@Post("/ask")
+public HttpResponse ask(Request request) {
+  var responseStream = componentClient
+    .forAgent()
+    .inSession(request.sessionId)
+    .tokenStream(agent::query)
+    .source(request.question);
+
+  return HttpResponses.
+    serverSentEvents(responseStream);</code></pre>
+</td>
+</tr>
+<tr>
+<td><strong>MCP clients</strong></td>
+<td>
+<p>Agents can act as MCP clients with the tools available to the agent defined as part of its effects.</p>
+<pre><code class="language-java">return effects()
+  .systemMessage(SYSTEM_MESSAGE)
+  .mcpTools(
+    RemoteMcpTools.fromService("weather"),
+    RemoteMcpTools.fromServer(remote_mcp_server)
+      .addClientHeader(api_token)
+      .withAllowedToolNames(tool_names)
+  )</code></pre>
+</td>
+</tr>
+<tr>
+<td><strong>MCP endpoints</strong></td>
+<td>
+<p>You can now create MCP servers and host them as an endpoint service. MCP servers can be part of your agentic service or deployed separately. <code>MCP Endpoints</code> support and ACLs, JWTs for authenticated access. They can have suggested client prompts and enforced structured data types for requests to it. <code>MCP Endpoints</code> are composable with other Akka services, so it’s possible to invoke workflows, other <code>HTTP Endpoints</code>, or even other agents from within an <code>MCP Endpoint</code>.</p>
+</td>
+</tr>
+<tr>
+<td><strong>Structured responses</strong></td>
+<td>
+<p>Automatic mapping of structured LLM responses into Java data structures with type and error checking. For example, an LLM that is guided to respond in JSON can have that response mapped to a typed field.</p>
+<pre><code class="language-java">.responseAs(Activity.class)
+.onFailure(//handle-bad-response)</code></pre>
+</td>
+</tr>
+<tr>
+<td><strong>Agent TestKit</strong></td>
+<td>
+<p><a href="https://doc.akka.io/java/agents.html#_testing_the_agent" rel="noopener" target="_blank">Integrated Testkit for executing agent</a> unit and integration tests. You can assert facts (deterministic responses) and integrate evaluation functions (non-deterministic responses).</p>
+<pre><code class="language-java">var response = client
+  .forAgent()
+  .inSession(sessionId)
+  .method(Agent::ask)
+  .invoke()
+
+assertThat(response).contains(...)</code></pre>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+
+</div>
+
+<div class="body col">
+
+<h2>Agentic, composable systems</h2>
+
+
+<p>Akka Agents are&nbsp;composable and interoperable with Akka Orchestration, Akka Memory, and Akka Streaming.</p>
+
+
+<div class="wide">
+<div class="table-scroll">
+<table style="table-layout:fixed"><colgroup><col style="width:16.5%"><col style="width:83.5%"></colgroup><tbody>
+<tr>
+<td><strong>Akka Memory</strong></td>
+<td>
+<p>In addition to Akka Agents having built-in session memory that is durable, you can use <a href="/akka-memory" rel="noopener">Akka Memory to create long-term memory</a> that is shared by multiple agents, users, or sessions. Akka Memory is automatically replicated across regions when deployed across different regions.</p>
+<p>Additionally, you can create read-only Views of aggregated data across long-term and short-term memory. Think of Views as a pre-defined, read-only query against a cross-section of your memory. Views enable the separation of read/write compute, a critical design pattern when scaling memory into millions of Transactions per Second (TPS).</p>
+</td>
+</tr>
+<tr>
+<td><strong>Akka Orchestration</strong></td>
+<td>
+<p><a href="/akka-orchestration" rel="noopener" target="_blank">Guide, moderate, and control multi-agent systems</a> even across crashes, delays, or infrastructure failures with sequential, parallel, hierarchical, and human-in-the-loop workflows. Embed a registry for agent, tool, API, and resource governance.</p>
+</td>
+</tr>
+<tr>
+<td><strong>Akka Streaming</strong></td>
+<td>
+<p><a href="/akka-streaming" rel="noopener">High performance stream processing for ambient</a>, adaptive, and real-time AI. Continuous processing, aggregation and augmentation of live data, metrics, audio and video. Streams ingest from any source and stream between agents, Akka services and the outside world.</p>
+<ul>
+<li><a href="https://doc.akka.io/getting-started/samples.html#_iot_sensor_monitoring" target="_blank" rel="noopener">Example: Real-time temperature agent</a></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+
+</div>
+
+<div class="body col">
+
+<h2>Akka Agent runtime behavior</h2>
+
+
+<p>To support scalability and resilience the Akka runtime forms a cluster and distributes the component instances (including agents) over the nodes in the cluster. The cluster is automatically scaled horizontally by adding or removing nodes depending on the load. Built on the battle-tested, 15-year hardened Akka actor implementation, the runtime provides a proven and highly reliable foundation.</p>
+<p><a href="https://doc.akka.io/concepts/state-model.html?__hstc=45788219.2b2d18552120143cb4ce4ba158fc3a02.1752235578538.1752235578538.1752235578538.1&amp;__hssc=45788219.1.1752235578538&amp;__hsfp=604052937" rel="noopener" target="_blank">Entity</a> and Workflow components optimize performance by keeping critical data in memory, eliminating the need for constant durable storage access. The runtime intelligently handles sharding and lifecycle management (including passivation), ensuring efficient resource utilization. Notably, Agent session memory leverages Entities and thereby has the same characteristics, including cross-region and cross-cloud replication.</p>
+<p>The runtime uses an append-only event log for durable storage, recording all entity changes as events for robust state recovery. Crucially, this event log is also a source for query models, event processing consumers, inter-service communication, and replication.</p>
+<p>In contrast, stateless Agent components can run concurrently on all cluster nodes, deriving their state from surrounding Entity and Workflow components. The runtime efficiently manages communication with AI models and tools, eliminating the need for asynchronous programming constructs in your application code.</p>
+<p>The integrated component client simplifies development by enabling seamless, location-transparent communication between components (e.g., Workflows calling Entities or Agents) which can be running on different nodes across time and space, with the runtime handling all routing automatically. This component model offers flexibility, enabling the composition of highly advanced systems from focused, single-task components.</p>
+
+</div>
+
+<div class="body col">
+
+<h2>Agent deployment and operations</h2>
+<p>Akka agentic services execute on our award-winning actor-based runtime that clusters agents from within to create infinite scale and guaranteed resilience.</p>
+<p>Akka agentic services can run on any infrastructure, any cloud, any location. You can deploy them with self-managed instances on bare metal, Kubernetes, Docker, VM, or edge environments. Or, optionally, add Akka Automated Operations to gain multi-region failover, auto-elasticity, persistence management, and multi-tenancy.</p>
+<p>
+</div>
+
+<div class="wide">
+<figure class="viz">
+  <p class="viz-title">Figure 1</p>
+  <div class="plot-wrap">
+    <div class="plate plate--flush"><img src="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/blog/images/announcing-akka-agentic-ai-release-image2.png" loading="lazy" alt="announcing-akka-agentic-ai-release-image2"></div>
+  </div>
+</figure>
+</div>
+
+<div class="body col">
+</p>
+<p>&nbsp;</p>
+<div class="enote">
+<p><a href="https://content.akka.io/webinar-creating-certainty-in-the-age-of-agentic-ai" rel="noopener" target="_blank">Join our announcement Webinar</a> on July 17 at 11 am ET. <br>We will show live demos and share examples.</p>
+</div>
+
+</div>

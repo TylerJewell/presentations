@@ -1,0 +1,139 @@
+{
+  "wheel_notches": 7,
+  "split_frames_ms": [
+    0,
+    65,
+    132,
+    198,
+    265,
+    334,
+    398,
+    460,
+    529,
+    599,
+    666,
+    730,
+    798,
+    864,
+    930,
+    995,
+    1060
+  ],
+  "hold_notches_after": 6,
+  "steady_notches": {
+    "300": 10,
+    "150": 13
+  },
+  "checks": [
+    {
+      "check": "wheel: start",
+      "pass": true,
+      "detail": "section top at the header, story distance 594px, pinned distance 1233px, box hidden"
+    },
+    {
+      "check": "wheel: notches to the box",
+      "pass": true,
+      "detail": "7 notches of 100px from the section top at the header, then the box is fully shown about 1060 ms after the last notch; 700px scrolled of 1233px pinned"
+    },
+    {
+      "check": "wheel: scrolling back",
+      "pass": true,
+      "detail": "60px back inside the story the figure is at full width and the box is hidden"
+    },
+    {
+      "check": "wheel: script errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "steady: a notch every 300 ms",
+      "pass": true,
+      "detail": "box fully shown after 10 notches (3360 ms), box at y 427..714"
+    },
+    {
+      "check": "steady: a notch every 150 ms",
+      "pass": true,
+      "detail": "box fully shown after 13 notches (2442 ms), box at y 360..647"
+    },
+    {
+      "check": "fast: scroll from the top of the page, stop in the section",
+      "pass": true,
+      "detail": "stopped 1126px into the section, box fully shown 1081 ms after the stop"
+    },
+    {
+      "check": "fast: past the section, then back up into it",
+      "pass": true,
+      "detail": "box fully shown 1 ms after coming back to 826px"
+    },
+    {
+      "check": "fast: script errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "anchor: page opened at #delivery",
+      "pass": true,
+      "detail": "section top at the header (-1px), box hidden, as at the start of the section"
+    },
+    {
+      "check": "anchor: scrolling on from #delivery",
+      "pass": true,
+      "detail": "box fully shown after 7 notches"
+    },
+    {
+      "check": "anchor: page opened at #platform, four notches back up",
+      "pass": true,
+      "detail": "box fully shown 2 ms after the last notch, 1655px into the section"
+    },
+    {
+      "check": "anchor: one jump from the top of the page to the middle of the section",
+      "pass": true,
+      "detail": "box fully shown 120 ms after the jump, 894px into the section"
+    },
+    {
+      "check": "anchor: script errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "reload: inside the section, after the story",
+      "pass": true,
+      "detail": "scroll position restored to 3068px, box fully shown with no scrolling (250 ms after load: on True, opacities [1, 1, 1, 1, 1], scale 0.645)"
+    },
+    {
+      "check": "reload: inside the section, during the story",
+      "pass": true,
+      "detail": "restored at 297px with the box hidden, then fully shown after 4 more notches"
+    },
+    {
+      "check": "reload: script errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "reduced motion: settled directly",
+      "pass": true,
+      "detail": "box fully shown while the section rises and at the header, figure at scale 0.645, no pinned distance (0px)"
+    },
+    {
+      "check": "reduced motion: script errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "1024 x 768: box under the figure",
+      "pass": true,
+      "detail": "shown 59 ms after it came on screen; pinned distance 507px"
+    },
+    {
+      "check": "390 x 844: box under the phone drawing",
+      "pass": true,
+      "detail": "shown 2 ms after it came on screen, no sideways scroll"
+    },
+    {
+      "check": "390 x 844: script errors",
+      "pass": true,
+      "detail": "none"
+    }
+  ]
+}

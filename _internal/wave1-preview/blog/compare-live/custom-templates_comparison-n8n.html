@@ -1,0 +1,282 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: false
+    label: Comparison - Akka vs. n8n
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Akka vs. n8n: A Comparison for Teams Building Production Agentic AI</title>
+    <meta name="description" content="Akka vs. n8n for agentic AI — n8n is visual workflow automation with AI Agent nodes; Akka is the full agentic platform. Compare scope, availability/SLA, durable execution, governance, cost, and the Sustainable Use License.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1773693185271/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1773693184337/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1773693188708/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1773693182105/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{ "@context":"https://schema.org","@graph":[
+  {"@type":"TechArticle","headline":"Akka vs. n8n: A Comparison for Teams Building Production Agentic AI","datePublished":"2026-06-19","dateModified":"2026-06-19","inLanguage":"en","author":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"publisher":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"about":["Akka","n8n","workflow automation","durable execution","agentic AI","AI governance"]},
+  {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"We already run n8n for our automations. Why add Akka?","acceptedAnswer":{"@type":"Answer","text":"Keep n8n for what it is excellent at — integrations and internal automations. When you move into production agentic AI you also need durable execution, horizontal agentic scale, durable memory, streaming, and runtime governance, which n8n does not provide. Akka runs the agentic systems on one platform while n8n keeps handling your automations."}},
+    {"@type":"Question","name":"n8n has AI Agent nodes and raised $180M at a $2.5B valuation. Doesn't that close the gap?","acceptedAnswer":{"@type":"Answer","text":"n8n's AI Agent node is a LangChain-based step inside a workflow, and strong funding reflects real demand for automation. But agent nodes on an automation engine are not a production agent runtime: there is no durable-execution substrate, no inline governance, and no platform-wide SLA. Capitalization does not add those layers."}},
+    {"@type":"Question","name":"Can we add governance on top of n8n?","acceptedAnswer":{"@type":"Answer","text":"You can add log streaming and audit logs, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, classification before a system ships, and a sealed audit artifact. Telemetry read after the fact cannot gate a deployment. Akka embeds all of this and covers pre-deployment governance."}},
+    {"@type":"Question","name":"Isn't n8n cheaper because it is free to self-host?","acceptedAnswer":{"@type":"Answer","text":"The n8n engine is source-available under the Sustainable Use License (fair-code, not open source), and self-hosting means you build and operate scale, HA/DR, durability, and everything around it. Cloud bills per execution. Akka's shared-compute model is up to 90% cheaper to operate than the equivalent assembled stack, on a fixed annual fee — and the license is a procurement gate: reselling n8n as a service is prohibited and embedding requires a commercial license."}}
+  ]}
+]}
+</script>
+    {{ standard_header_includes }}
+    <style>
+.comparison-content { --yellow:#F5C518;--black:#000;--dark:#07070C;--white:#fff;
+    --gray:#555;--muted:#9a9a9a;--dim:#6c6c6c;
+    --line:#222;--line-2:#2a2a2a;--card:#131316;--card-2:#1a1a1a;
+    --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --pad:clamp(24px,8vw,123px); }
+.comparison-content * { box-sizing:border-box }
+.comparison-content, .comparison-content { margin:0 }
+.comparison-content { background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+    font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55 }
+.comparison-content a { color:inherit }
+.comparison-content section { position:relative;padding:104px var(--pad) }
+.comparison-content .inner { max-width:1180px;margin:0 auto }
+.comparison-content .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);font-weight:600 }
+.comparison-content .eyebrow::before { content:"";width:22px;height:1px;background:var(--yellow);opacity:.6 }
+.comparison-content h1, .comparison-content h2, .comparison-content h3 { margin:0;font-weight:700;letter-spacing:-.03em;color:var(--white) }
+.comparison-content h2 { font-size:clamp(30px,4vw,54px);line-height:1.1 }
+.comparison-content h3 { letter-spacing:-.01em }
+.comparison-content .accent { color:var(--yellow) }
+.comparison-content .lede { color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:66ch;line-height:1.6 }
+.comparison-content .sec-head { max-width:74ch;margin-bottom:48px }
+.comparison-content .sec-head h2 { margin:16px 0 18px }
+.comparison-content #hero { min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(90% 70% at 82% 0%,rgba(245,197,24,.10),transparent 55%),var(--black);overflow:hidden }
+.comparison-content #hero .inner { max-width:1000px }
+.comparison-content .hero-eyebrow { margin-bottom:28px }
+.comparison-content .hero-headline { font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:15ch }
+.comparison-content .hero .lede { font-size:clamp(17px,1.5vw,21px);margin-top:26px;max-width:70ch }
+.comparison-content .band--panel { background:var(--dark) }
+.comparison-content .band--hair { border-top:1px solid var(--line) }
+.comparison-content .versus { display:grid;grid-template-columns:1fr 1fr;gap:18px }
+.comparison-content .vcard { background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 30px }
+.comparison-content .vcard.akka { border-color:rgba(245,197,24,.4);background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card) }
+.comparison-content .vlabel { font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .vcard.akka .vlabel { color:var(--yellow) }
+.comparison-content .vcard h3 { font-size:24px;margin:8px 0 6px }
+.comparison-content .vcard .sub { color:var(--muted);font-size:14px;margin-bottom:8px }
+.comparison-content .vbody { margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.62 }
+.comparison-content .vbody + .vbody { margin-top:14px }
+.comparison-content .vcard.akka .vbody { color:#d7d7d7 }
+.comparison-content .versus-note { margin-top:26px;font-size:17px;color:#cfcfcf;border-left:2px solid var(--yellow);padding-left:20px;max-width:70ch;line-height:1.5 }
+.comparison-content .maptable { width:100%;border-collapse:collapse;margin-top:4px;font-size:14px }
+.comparison-content .maptable th, .comparison-content .maptable td { text-align:left;padding:18px 20px;border-top:1px solid var(--line);vertical-align:top }
+.comparison-content .maptable thead th { border-top:0;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600 }
+.comparison-content .maptable thead th:last-child { color:var(--yellow) }
+.comparison-content .maptable td:first-child { width:20%;color:var(--white);font-weight:600 }
+.comparison-content .maptable td:nth-child(2) { width:40%;color:var(--muted) }
+.comparison-content .maptable td:last-child { color:#e6e6e6 }
+.comparison-content .maptable tr td:last-child b { color:var(--yellow);font-weight:600 }
+.comparison-content .proofbar { display:grid;grid-template-columns:repeat(5,1fr);gap:14px }
+.comparison-content .pcard { background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card);border:1px solid rgba(245,197,24,.4);border-radius:14px;padding:24px 20px }
+.comparison-content .pcard .co { font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .pcard .mv { font-size:30px;font-weight:700;color:var(--yellow);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px }
+.comparison-content .pcard .d { color:var(--muted);font-size:13px }
+.comparison-content .close { text-align:center }
+.comparison-content .close h2 { max-width:22ch;margin:0 auto 16px }
+.comparison-content .close .lede { margin:0 auto }
+.comparison-content .cta { display:inline-flex;align-items:center;gap:9px;margin-top:34px;background:var(--yellow);color:#000;
+    text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px }
+.comparison-content .cta span { transition:transform .18s cubic-bezier(.16,1,.3,1) }
+.comparison-content .cta:hover span { transform:translateX(4px) }
+.comparison-content .rv { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1) }
+.comparison-content .rv.in { opacity:1;transform:none }
+@media (max-width:960px) {
+.comparison-content .versus { grid-template-columns:1fr }
+.comparison-content .proofbar { grid-template-columns:repeat(2,1fr) }
+}
+@media (max-width:620px) {
+.comparison-content section { padding:64px var(--pad) }
+.comparison-content .proofbar { grid-template-columns:1fr }
+.comparison-content .maptable thead { display:none }
+.comparison-content .maptable tr { display:block;border-top:1px solid var(--line);padding:16px 0 }
+.comparison-content .maptable td { display:block;border-top:0;padding:4px 0;width:auto!important }
+.comparison-content .maptable td:first-child { margin-bottom:2px }
+}
+    </style>
+  </head>
+  <body>
+    {% global_partial path="AKKA-2024/templates/partials/header-april.html" %}
+
+    <div class="comparison-content">
+<!-- ===================== HERO — the category contrast ===================== -->
+  <section id="hero">
+    <div class="inner">
+      <div class="eyebrow hero-eyebrow rv">Compare — Akka vs. n8n</div>
+      <h1 class="hero-headline rv">n8n is a workflow-automation tool. <span class="accent">Akka is a platform.</span></h1>
+      <p class="lede rv">n8n is the fast path to an internal automation and a slow path to a production agentic system. n8n connects apps and APIs on a visual canvas, with AI Agent nodes added on top. A production agentic system needs durable execution, agentic scale, memory, streaming, and runtime governance — with n8n you provision and operate those yourself. Akka delivers them as one operated runtime, and stands behind it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT EACH ONE IS ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">n8n vs. Akka</div>
+        <h2 class="rv">An automation canvas, or an operated system.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">n8n — Workflow-automation tool</div>
+          <h3>You wire it and operate it</h3>
+          <p class="vbody">n8n is a visual workflow-automation tool that connects 400+ apps and APIs on a node-based canvas, with an AI Agent node built on the LangChain JavaScript framework. n8n fits integrations and internal automations, and self-hosting gives a team full control of its data.</p>
+          <p class="vbody">To scale, n8n runs in queue mode: a Redis broker distributes executions to worker processes, PostgreSQL is required, and multiple main instances provide availability. Enterprise Cloud carries a 99.5% uptime commitment. Durable execution, agentic scale, memory, streaming, and AI governance fall outside that scope, and you provision and operate them.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Platform</div>
+          <h3>It comes built and operated</h3>
+          <p class="vbody">Akka gives you agents, durable state, streaming, APIs, and governance as one pre-integrated runtime. You describe the system you want, and the platform generates it, tests it, and runs it — with the runtime owning recovery so application code does not have to. Because everything runs in one runtime, a system that compiles is ready for production.</p>
+          <p class="vbody">Akka keeps it running around the clock, with active-active replication across regions and automatic failover, and stands behind a contractual 99.9999% availability SLA on the entire platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEAD-TO-HEAD TABLE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Head to head</div>
+        <h2 class="rv">Line by line: who owns production.</h2>
+      </div>
+      <table class="maptable rv">
+        <thead>
+          <tr><th>Dimension</th><th>With n8n</th><th>With Akka</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scope</td>
+            <td>Visual workflow automation and integrations across 400+ apps, with AI Agent nodes on top. Durable execution, agentic scale, memory, streaming, and governance are layers you provision and operate.</td>
+            <td><b>Automation plus the whole system</b> — agents, memory, streaming, APIs, and governance on one pre-integrated, operated runtime.</td>
+          </tr>
+          <tr>
+            <td>Availability</td>
+            <td>99.5% uptime on Enterprise Cloud — roughly 1.8 days a year — excluding planned maintenance, with no published RTO or RPO.</td>
+            <td><b>99.9999% on the entire platform</b> — about 31 seconds a year — active-active across regions, sub-1-minute RTO, zero-byte RPO.</td>
+          </tr>
+          <tr>
+            <td>State &amp; memory</td>
+            <td>No native memory. Memory is added through bolt-on sub-nodes backed by an external store you provision.</td>
+            <td><b>Durable state held in memory</b>, active-active replicated — 4 ms reads, sub-10 ms writes.</td>
+          </tr>
+          <tr>
+            <td>Durable execution</td>
+            <td>Execution state is persisted to PostgreSQL. When a worker dies mid-execution, in-flight runs can be marked "crashed," and recovery is the operator's responsibility.</td>
+            <td><b>Event-sourced durable execution</b> — the runtime manages recovery and replays from the journal, with no operator intervention.</td>
+          </tr>
+          <tr>
+            <td>Governance</td>
+            <td>Audit logs and log streaming on Enterprise. No inline policy enforcement, decision explainability, pre-deployment classification, or sealed audit artifact; any AI governance reads logs after the fact.</td>
+            <td><b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>
+          </tr>
+          <tr>
+            <td>Infrastructure cost</td>
+            <td>Per-execution metering (€24 to €800 a month by plan; Enterprise custom), and that meter covers automation only; memory, streaming, agent infrastructure, and the database are provisioned and billed separately.</td>
+            <td><b>One shared-compute runtime</b> carries the same volume on up to 90% less infrastructure, at a fixed annual fee. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== OBSERVE VS ENFORCE ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Governance &amp; the EU AI Act</div>
+        <h2 class="rv">Bolt on, or enforce.</h2>
+        <p class="lede rv" style="margin-top:18px">The difference is where governance runs: inside the runtime, or in a separate service alongside it. n8n streams audit logs and leaves AI governance to tools you add on top. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.</p>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">n8n — Bolt-on</div>
+          <h3>After the fact</h3>
+          <p class="sub">Add it around the canvas</p>
+          <p class="vbody">n8n Enterprise provides audit logs and log streaming — operational telemetry for the automation layer. n8n publishes no AI-governance capability: no inline policy enforcement, no decision explainability, no human pause or override of a running agent, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact.</p>
+          <p class="vbody">Any AI governance is a separate tool you add and operate. Log-based tools report after the fact and cannot gate a deployment or stop an action before it happens.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Enforce</div>
+          <h3>Before the action</h3>
+          <p class="sub">Block &amp; escalate</p>
+          <p class="vbody">With Akka, your risk and compliance teams write the policies themselves, in a separate versioned lifecycle that is independent of the agents — there is no developer code to customize. The runtime enforces every policy inline at the agent boundary, so human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHEN TO CHOOSE WHICH ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Choosing between them</div>
+        <h2 class="rv">Pick for what you are building.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Choose the automation tool when</div>
+          <p class="vbody">Reach for n8n when you need quick, low-code internal automations, when you are connecting apps and APIs on a visual canvas, and when triggering an LLM step inside a workflow is enough — and your team is ready to provision and operate whatever scale, durability, and governance those automations happen to touch.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Choose the platform when</div>
+          <p class="vbody">Reach for Akka when you are building a production agentic system — agents, memory, streaming, APIs, and governance — and you want them pre-integrated and operated under one SLA, with durable execution, recovery, and governance built into the runtime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF (the one one-sided section: evidence) ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Proof</div>
+        <h2 class="rv">Akka is proven in production.</h2>
+        <p class="lede rv" style="margin-top:18px">A sample of agentic and real-time systems on Akka Platform:</p>
+      </div>
+      <div class="proofbar rv">
+        <div class="pcard"><div class="co">Manulife</div><div class="mv">2,000</div><div class="d">developers across 100 projects on one governed platform</div></div>
+        <div class="pcard"><div class="co">Tubi</div><div class="mv">5B tok/s</div><div class="d">real-time hyper-personalization engine</div></div>
+        <div class="pcard"><div class="co">Swiggy</div><div class="mv">71 ms</div><div class="d">order-assignment AI, ~50% latency reduction</div></div>
+        <div class="pcard"><div class="co">John Deere</div><div class="mv">1,000+</div><div class="d">tractor sensors turned into real-time insight</div></div>
+        <div class="pcard"><div class="co">Verizon</div><div class="mv">750%</div><div class="d">order-processing capacity gain; 6s → 2.4s response</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="band--panel close">
+    <div class="inner">
+      <h2 class="rv">Build on a platform.</h2>
+      <p class="lede rv">Akka Platform builds, runs, and governs the entire agentic system under a contractual SLA — durable execution, memory, streaming, and governance included. Tell us what you are building, and we will show you how it runs in production.</p>
+      <div class="rv"><a class="cta" href="https://akka.io/contact">Talk to Akka <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+    </div>
+
+    
+    <script>
+var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1773693181011/template_main.min.js"></script>
+    {% global_partial path="AKKA-2024/templates/partials/footer.html" %}
+    {{ standard_footer_includes }}
+  </body>
+</html>

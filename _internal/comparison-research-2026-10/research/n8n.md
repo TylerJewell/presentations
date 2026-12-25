@@ -1,0 +1,33 @@
+# n8n: competitor fact-check, 2026-10-26
+
+Page: `comparisons/compare-n8n.html`. Battlecard: `battlecards/battlecard-n8n.md`. Previous research date: 2026-07-26.
+
+## Claims on the page
+
+| # | Claim | Status | Correct fact today | Source |
+|---|---|---|---|---|
+| 1 | Connects 400+ apps | CHANGED | n8n claims "2,000+" integrations; the listing shows 2,466 | https://n8n.io/integrations/ |
+| 2 | AI Agent node built on LangChain JS | CURRENT | "n8n's AI nodes use LangChain's JavaScript framework." | https://docs.n8n.io/advanced-ai/langchain/overview/ |
+| 3 | Queue mode needs Redis and PostgreSQL; multi-main for availability | CURRENT | SQLite unsupported for distributed setups; multi-main is self-hosted Enterprise only, not on n8n Cloud; worker concurrency default 10; workers get 30 s by default to finish jobs on shutdown | https://docs.n8n.io/hosting/scaling/queue-mode/ |
+| 4 | Enterprise Cloud 99.5%, planned maintenance excluded, no RTO/RPO | CURRENT | Reasonable efforts only; no service credits; maintenance window 10:00 to 17:00 German time; last updated 2025-12-09 | https://n8n.io/legal/cloud-enterprise-terms |
+| 5 | No native memory; memory from sub-nodes backed by an external store | WRONG | n8n Agents (Preview, from v2.32.3) have built-in session memory and opt-in episodic memory (needs an OpenAI credential). Simple Memory stores memory in workflow data with no external store and does not work in queue-mode production. | https://docs.n8n.io/build/build-and-manage-agents; https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/ |
+| 6 | A crashed worker leaves runs "crashed"; the operator recovers them | UNVERIFIABLE | Official docs are silent. The community forum reports "crashed" status, and stalled Bull jobs re-run from the trigger. | https://community.n8n.io/t/execustion-set-to-crashed/121724 (search only) |
+| 7 | Audit logs and log streaming on Enterprise | CURRENT | Confirmed | https://n8n.io/pricing/ |
+| 8 | No inline policy enforcement, no human pause or override ("publishes no AI-governance capability") | WRONG | Guardrails node: "Check Text for Violations" sends failing items to a Fail branch (jailbreak, NSFW, PII, secret keys, topical alignment, URLs, custom LLM and regex checks); "Sanitize Text" redacts. Human review of AI tool calls pauses before execution. Instance and project node and credential type policies refuse save, publish or manual execution (v2.42, 2026-09-29). Workflow review requests with approval (v2.37 and later). No pre-deployment classification or sealed audit artifact found. | https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/; https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/; https://docs.n8n.io/release-notes/ |
+| 9 | €24 to €800 a month | UNVERIFIABLE | Pricing page shows annual-billing rates only: Starter €20, Pro €50, Business €667 a month for 2.5K, 10K, 40K executions. Business is self-hosted only (hosted version on waitlist). Enterprise custom. | https://n8n.io/pricing/ |
+| 10 | Execution meter covers automation only | CHANGED | One agent turn counts as one execution. Gateway credits on Cloud Starter and Pro (v2.36+) bill model usage from a prepaid balance. | https://docs.n8n.io/build/build-and-manage-agents; https://docs.n8n.io/deploy/use-n8n-cloud/gateway-credits |
+| 11 | Battlecard: SOC 2 Type II, GDPR | CHANGED | n8n "aligns its security program to SOC 2" with annual independent audits; type not named; SOC 2 report for enterprise customers; SOC 3 report downloadable; GDPR. No EU AI Act mention. | https://n8n.io/legal/security |
+| 12 | Battlecard: Sustainable Use License | CURRENT | "only for your own internal business purposes or for non-commercial or personal use"; `.ee` files need an n8n Enterprise License | https://github.com/n8n-io/n8n/blob/master/LICENSE.md |
+| 13 | Battlecard: $180M Series C at $2.5B | CHANGED | SAP strategic investment 2026-05-12 at a $5.2B valuation; n8n to be embedded in Joule Studio | https://www.bolsamania.com/nota-de-prensa/mercados/n8n-valuation-doubles-to-52bn-as-sap-makes-strategic-investment-and-plans-to-embed-the-ai-platform-into-joule-studio--22470787.html (syndicated press release) |
+| 14 | Battlecard: 150,000+ GitHub stars | CHANGED | 208,729 stars on 2026-10-27 | https://api.github.com/repos/n8n-io/n8n |
+
+## New since 2026-07-26
+
+- n8n Agents (Preview), announced 2026-08-05 (v2.32.3): standalone agent object with instructions, tools, sub-agents, knowledge bases, session and episodic memory, Slack, Telegram and Linear channels, schedules, draft and publish versioning, tool approvals. Queue mode not yet supported. https://community.n8n.io/t/introducing-n8n-agents-a-new-way-to-build-agents-you-set-up-once-and-use-anywhere/306323; https://docs.n8n.io/build/build-and-manage-agents
+- Release notes, https://docs.n8n.io/release-notes/: v2.36 (2026-08-18) OpenRouter provider routing options and Gateway credits; v2.37 (08-25) workflow review status and diffs, "Any workflow" caller policy deprecated ahead of v3; v2.42 (09-29) node and credential policies refuse save, publish or execution; v2.43 (10-06) agent monthly budget and session spend cap; v2.44 (10-13) agent model picker respects policies restricting credential types; v2.45 (10-20) latest.
+
+## Equivalents
+
+- Spec-driven: n8n Assistant (Preview) plans, builds, tests and fixes workflows and agents from plain-language requests and asks for confirmation before publishing or deleting. Docs describe no verification against requirements or acceptance criteria. Not yet on Cloud Enterprise or self-hosted Enterprise. https://docs.n8n.io/build/ways-of-building-workflows/ai-assistant
+- Model optimization: per-node or per-agent model choice, OpenRouter provider routing, Gateway credits, agent budgets and spend caps, provider-restriction policies, metric-based evaluations on production-derived datasets. No fine-tuning, distillation or model registry found. https://docs.n8n.io/release-notes/; https://docs.n8n.io/deploy/use-n8n-cloud/gateway-credits; https://docs.n8n.io/advanced-ai/evaluations/overview/
+- Governance: Guardrails node; human review of AI tool calls; Evaluations (light during building, metric-based after deployment; no deploy gating documented); node and credential policies; workflow reviews and promotions; audit logs and log streaming on Enterprise. Security page names no EU AI Act; no red teaming or tamper-evident evidence found. https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/; https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/; https://docs.n8n.io/advanced-ai/evaluations/overview/; https://n8n.io/legal/security

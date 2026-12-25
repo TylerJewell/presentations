@@ -1,0 +1,355 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: false
+    label: Comparison - Akka vs. Azure AI Foundry
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI</title>
+    <meta name="description" content="Akka vs. Azure AI Foundry (Microsoft Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and its Agent Service has no availability or state-durability SLA. Compare scope, HA/DR, cost, governance, and lock-in.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1773693185271/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1773693184337/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1773693188708/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1773693182105/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{ "@context":"https://schema.org","@graph":[
+  {"@type":"TechArticle","headline":"Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI","datePublished":"2026-06-19","dateModified":"2026-06-19","inLanguage":"en","author":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"publisher":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"about":["Akka","Azure AI Foundry","Microsoft Foundry","agentic AI","high availability","EU AI Act"]},
+  {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"We're already on Azure. Why add Akka?","acceptedAnswer":{"@type":"Answer","text":"Akka deploys inside your Azure VPC. You keep your Azure infrastructure, your Entra ID, and your networking, and Akka runs alongside them, adding the integrated runtime, active-active HA/DR, the 99.9999% SLA, and inline governance that the Foundry Agent Service does not provide on its own."}},
+    {"@type":"Question","name":"Won't Microsoft close the HA/DR gap soon?","acceptedAnswer":{"@type":"Answer","text":"Microsoft's current documentation, updated April to May 2026, states the Agent Service has no availability or state-durability SLA, no automatic failover, no built-in disaster recovery, and that the recovery point can be total loss. Until that changes in the product, the availability of an assembled Foundry agent is the customer's responsibility. Akka delivers active-active HA/DR with a contractual SLA today."}},
+    {"@type":"Question","name":"Doesn't Microsoft already cover the EU AI Act?","acceptedAnswer":{"@type":"Answer","text":"Microsoft has real assessment tooling: Purview Compliance Manager extracts EU AI Act controls, maps improvement actions, and syncs Foundry evaluation results. That assesses and documents; it does not enforce inline. The EU AI Act expects immutable records witnessed as they happen, human override of a running process, authorization capture at execution time, and pre-deployment classification that gates a release. Akka enforces these in the runtime and produces a sealed posture package."}},
+    {"@type":"Question","name":"Isn't Foundry cheaper because we have an Enterprise Agreement?","acceptedAnswer":{"@type":"Answer","text":"Enterprise Agreement discounts apply to individual Azure services, but a production agent still meters across Azure OpenAI, Cosmos DB, AI Search, Storage, the gateway, and logging, each scaling independently. Akka's shared-compute model runs all of it on one runtime at a fixed annual fee, and is up to 90% cheaper to operate for the same agentic transaction volume."}}
+  ]}
+]}
+</script>
+    {{ standard_header_includes }}
+    <style>
+.comparison-content { --yellow:#F5C518;--black:#000;--dark:#07070C;--white:#fff;
+    --gray:#555;--muted:#9a9a9a;--dim:#6c6c6c;
+    --line:#222;--line-2:#2a2a2a;--card:#131316;--card-2:#1a1a1a;
+    --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --pad:clamp(24px,8vw,123px); }
+.comparison-content * { box-sizing:border-box }
+.comparison-content, .comparison-content { margin:0 }
+.comparison-content { background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+    font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55 }
+.comparison-content a { color:inherit }
+.comparison-content section { position:relative;padding:104px var(--pad) }
+.comparison-content .inner { max-width:1180px;margin:0 auto }
+.comparison-content .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);font-weight:600 }
+.comparison-content .eyebrow::before { content:"";width:22px;height:1px;background:var(--yellow);opacity:.6 }
+.comparison-content h1, .comparison-content h2, .comparison-content h3 { margin:0;font-weight:700;letter-spacing:-.03em;color:var(--white) }
+.comparison-content h2 { font-size:clamp(30px,4vw,54px);line-height:1.1 }
+.comparison-content h3 { letter-spacing:-.01em }
+.comparison-content .accent { color:var(--yellow) }
+.comparison-content .lede { color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:66ch;line-height:1.6 }
+.comparison-content .sec-head { max-width:74ch;margin-bottom:48px }
+.comparison-content .sec-head h2 { margin:16px 0 18px }
+.comparison-content #hero { min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(90% 70% at 82% 0%,rgba(245,197,24,.10),transparent 55%),var(--black);overflow:hidden }
+.comparison-content #hero .inner { max-width:1000px }
+.comparison-content .hero-eyebrow { margin-bottom:28px }
+.comparison-content .hero-headline { font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:15ch }
+.comparison-content .hero .lede { font-size:clamp(17px,1.5vw,21px);margin-top:26px;max-width:70ch }
+.comparison-content .band--panel { background:var(--dark) }
+.comparison-content .band--hair { border-top:1px solid var(--line) }
+.comparison-content .versus { display:grid;grid-template-columns:1fr 1fr;gap:18px }
+.comparison-content .vcard { background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 30px }
+.comparison-content .vcard.akka { border-color:rgba(245,197,24,.4);background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card) }
+.comparison-content .vlabel { font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .vcard.akka .vlabel { color:var(--yellow) }
+.comparison-content .vcard h3 { font-size:24px;margin:8px 0 6px }
+.comparison-content .vcard .sub { color:var(--muted);font-size:14px;margin-bottom:8px }
+.comparison-content .vbody { margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.62 }
+.comparison-content .vbody + .vbody { margin-top:14px }
+.comparison-content .vcard.akka .vbody { color:#d7d7d7 }
+.comparison-content .versus-note { margin-top:26px;font-size:17px;color:#cfcfcf;border-left:2px solid var(--yellow);padding-left:20px;max-width:70ch;line-height:1.5 }
+.comparison-content table th, .comparison-content table td { border:0;background:transparent }
+.comparison-content .maptable { width:100%;border-collapse:collapse;margin-top:4px;font-size:14px }
+.comparison-content .maptable th, .comparison-content .maptable td { text-align:left;padding:18px 20px;border-top:1px solid var(--line);vertical-align:top }
+.comparison-content .maptable thead th { border-top:0;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600 }
+.comparison-content .maptable thead th:last-child { color:var(--yellow) }
+.comparison-content .maptable td:first-child { width:20%;color:var(--white);font-weight:600 }
+.comparison-content .maptable td:nth-child(2) { width:40%;color:var(--muted) }
+.comparison-content .maptable td:last-child { color:#e6e6e6 }
+.comparison-content .maptable tr td:last-child b { color:var(--yellow);font-weight:600 }
+.comparison-content .costscroll { overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent }
+.comparison-content .costscroll::-webkit-scrollbar { height:8px }
+.comparison-content .costscroll::-webkit-scrollbar-track { background:transparent }
+.comparison-content .costscroll::-webkit-scrollbar-thumb { background:var(--line-2) }
+.comparison-content .costscroll::-webkit-scrollbar-thumb:hover { background:var(--yellow) }
+.comparison-content .costtable { width:100%;border-collapse:collapse;margin-top:4px;font-size:13.5px;line-height:1.35;min-width:760px }
+.comparison-content .costtable th, .comparison-content .costtable td { text-align:left;padding:5px 20px;vertical-align:middle;white-space:nowrap }
+.comparison-content .costtable thead th { border-bottom:1px solid var(--line);padding-bottom:10px }
+.comparison-content .costtable th.h-item { color:var(--dim);font-family:var(--mono);font-size:11px;
+    letter-spacing:2px;text-transform:uppercase;font-weight:600;width:34% }
+.comparison-content .costtable th.h-cmp { font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--white);width:34% }
+.comparison-content .costtable th.h-with { color:var(--yellow);background:rgba(245,197,24,.06);
+    border-left:1px solid rgba(245,197,24,.4);width:32% }
+.comparison-content .costtable td:first-child { color:var(--white);font-weight:600 }
+.comparison-content .costtable td.meter { color:var(--muted) }
+.comparison-content .costtable td.na { color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:1px }
+.comparison-content .costtable td.with { color:#e6e6e6;background:rgba(245,197,24,.06);border-left:1px solid rgba(245,197,24,.4) }
+.comparison-content .costtable tr.infra td { border-top:1px solid var(--line) }
+.comparison-content .costtable td.included { background:rgba(245,197,24,.12);border-left:1px solid rgba(245,197,24,.4);
+    text-align:center;vertical-align:middle;color:var(--yellow);font-size:24px;font-weight:700;
+    letter-spacing:-.02em }
+.comparison-content .costnote { color:var(--muted);font-size:14px;line-height:1.65;max-width:74ch;margin:26px 0 0 }
+.comparison-content .costnote b { color:var(--white);font-weight:600 }
+.comparison-content .proofbar { display:grid;grid-template-columns:repeat(5,1fr);gap:14px }
+.comparison-content .pcard { background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card);border:1px solid rgba(245,197,24,.4);border-radius:14px;padding:24px 20px }
+.comparison-content .pcard .co { font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .pcard .mv { font-size:30px;font-weight:700;color:var(--yellow);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px }
+.comparison-content .pcard .d { color:var(--muted);font-size:13px }
+.comparison-content .close { text-align:center }
+.comparison-content .close h2 { max-width:22ch;margin:0 auto 16px }
+.comparison-content .close .lede { margin:0 auto }
+.comparison-content .cta { display:inline-flex;align-items:center;gap:9px;margin-top:34px;background:var(--yellow);color:#000;
+    text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px }
+.comparison-content .cta span { transition:transform .18s cubic-bezier(.16,1,.3,1) }
+.comparison-content .cta:hover span { transform:translateX(4px) }
+.comparison-content .rv { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1) }
+.comparison-content .rv.in { opacity:1;transform:none }
+@media (max-width:960px) {
+.comparison-content .versus { grid-template-columns:1fr }
+.comparison-content .proofbar { grid-template-columns:repeat(2,1fr) }
+}
+@media (max-width:620px) {
+.comparison-content section { padding:64px var(--pad) }
+.comparison-content .proofbar { grid-template-columns:1fr }
+.comparison-content .maptable thead { display:none }
+.comparison-content .maptable tr { display:block;border-top:1px solid var(--line);padding:16px 0 }
+.comparison-content .maptable td { display:block;border-top:0;padding:4px 0;width:auto!important }
+.comparison-content .maptable td:first-child { margin-bottom:2px }
+}
+    </style>
+  </head>
+  <body>
+    {% global_partial path="AKKA-2024/templates/partials/header-april.html" %}
+
+    <div class="comparison-content">
+<!-- ===================== HERO — the category contrast ===================== -->
+  <section id="hero">
+    <div class="inner">
+      <div class="eyebrow hero-eyebrow rv">Compare — Akka vs. Azure AI Foundry</div>
+      <h1 class="hero-headline rv">Azure AI Foundry is a cloud AI toolkit. <span class="accent">Akka is a platform.</span></h1>
+      <p class="lede rv">Azure AI Foundry hands you Azure-locked building blocks — a model service, a database, a search index, a gateway — to assemble and operate into an agent. Akka delivers agents, memory, streaming, APIs, and governance as one runtime you can run on any cloud, on-prem, or in a sovereign region. Foundry leaves the integration and the recovery across your Azure estate for you to own. Akka is built, operated and portable.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT EACH ONE IS ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Azure AI Foundry vs. Akka</div>
+        <h2 class="rv">Blocks to assemble, or one operated platform.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Azure AI Foundry — Cloud AI toolkit</div>
+          <h3>You assemble it and operate it, on Azure</h3>
+          <p class="vbody">A production agent on Azure AI Foundry is stitched together from separately provisioned Azure services. Microsoft's Standard setup requires you to bring and operate a Cosmos DB account, an AI Search resource, an Azure Storage account, and a Key Vault; a realistic agent also draws in Azure OpenAI, an API Management gateway, and Azure Monitor. You integrate them, and you own the reliability and recovery across every seam.</p>
+          <p class="vbody">The assembled services run on Azure identity, gateway, and data. The Agent Service that ties them together carries no availability or state-durability SLA, and moving the system off Azure means rebuilding it.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Platform</div>
+          <h3>It comes built, operated, and portable</h3>
+          <p class="vbody">Akka gives you agents, durable memory, real-time streaming, an HTTP and gRPC API layer, orchestration, observability, and governance as one pre-integrated runtime — provisioned once and operated as one system. You describe the system you want, and the platform generates it, tests it, and runs it.</p>
+          <p class="vbody">Akka runs on any cloud, on-prem, or in a sovereign region, with portable specs and no lock-in to one provider's identity or data services. Akka keeps running with active-active replication and automatic failover under a contractual 99.9999% availability SLA on the entire platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEAD-TO-HEAD TABLE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Head to head</div>
+        <h2 class="rv">Line by line: who owns production.</h2>
+      </div>
+      <table class="maptable rv">
+        <thead>
+          <tr><th>Dimension</th><th>With Azure AI Foundry</th><th>With Akka</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scope</td>
+            <td>An agent service that orchestrates a set of separately provisioned Azure services — Cosmos DB, AI Search, Storage, Key Vault, OpenAI, API Management, Monitor — which you integrate and operate yourself.</td>
+            <td><b>Agents, memory, streaming, APIs, and governance</b> on one pre-integrated runtime, provisioned once and operated as one system.</td>
+          </tr>
+          <tr>
+            <td>Availability</td>
+            <td>The Agent Service carries no availability or state-durability SLA, and Foundry provides no automatic failover or built-in disaster recovery, per Microsoft's documentation.</td>
+            <td><b>99.9999% on the entire platform</b> — about 31 seconds a year — active-active, sub-1-minute RTO, zero-byte RPO, backed by contractual indemnities.</td>
+          </tr>
+          <tr>
+            <td>Recovery point</td>
+            <td>Recovery reconstructs a warm standby. The documented recovery point for agent state "can be total loss," and standby-region state is lost on failback.</td>
+            <td><b>Zero-byte RPO</b> — durable state is active-active replicated and fully preserved across a regional event.</td>
+          </tr>
+          <tr>
+            <td>State &amp; memory</td>
+            <td>The Agent Service has no native memory. Agent state and thread memory live in a Cosmos DB account you bring, size at a 3,000 RU/s minimum, and operate — including its backup, replication, and failover.</td>
+            <td><b>Durable state held in memory</b>, active-active replicated — 4 ms reads, sub-10 ms writes — built into the runtime.</td>
+          </tr>
+          <tr>
+            <td>Governance</td>
+            <td>Assessment and mapping spread across Purview Compliance Manager, Content Safety, API Management, Monitor, and Entra logs — several services that observe, score, and document after the fact.</td>
+            <td><b>Risk teams define policies independently</b>; the runtime enforces them inline on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>
+          </tr>
+          <tr>
+            <td>Portability</td>
+            <td>Built on Azure identity, gateway, and data services; the system is bound to Azure, and moving off means rebuilding it.</td>
+            <td><b>Any cloud, on-prem, or sovereign region</b> — portable specs, one runtime, no lock-in to a single provider's identity or data services.</td>
+          </tr>
+          <tr>
+            <td>Infrastructure cost</td>
+            <td>The agent service plus separately provisioned Cosmos DB, AI Search, Storage, Key Vault, OpenAI, API Management, and Monitor — each sized with its own headroom and on its own meter.</td>
+            <td><b>One shared-compute runtime</b> carries the same volume on up to 90% less infrastructure, at a fixed annual fee. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+          </tr>
+          <tr>
+            <td>Continuous intelligence</td>
+            <td>Model routing, evaluation, and fine-tuning are assembled from separate Azure services and operated yourself, each on its own meter.</td>
+            <td><b>Akka Optimize</b> runs one loop in the runtime that grades your production traffic, trains smaller models on your own data, and keeps cost per task falling as it runs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">What you pay for</div>
+        <h2 class="rv">You integrate numerous Azure services that are provided with Akka.</h2>
+        <p class="lede rv">To get the same capabilities of Akka, you need to integrate numerous, high-margin, meter-based services. Akka delivers higher performance and lower costs by only using Azure commodity infrastructure.</p>
+      </div>
+      <div class="costscroll rv">
+        <table class="costtable">
+          <thead>
+            <tr><th class="h-item">Azure chargeable item</th><th class="h-cmp">Without Akka</th><th class="h-cmp h-with">With Akka</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Azure AI Foundry Agent Service</td><td class="meter">Per token, per tool call</td><td class="included" rowspan="13">Included</td></tr>
+          <tr><td>Azure AI Foundry Models</td><td class="meter">Per token</td></tr>
+          <tr><td>Azure AI Content Safety</td><td class="meter">Per text record</td></tr>
+          <tr><td>Azure AI Search</td><td class="meter">Per search unit-hour</td></tr>
+          <tr><td>Azure Cosmos DB</td><td class="meter">Per request unit, per GB</td></tr>
+          <tr><td>Azure Cache for Redis</td><td class="meter">Per node-hour</td></tr>
+          <tr><td>Logic Apps, Durable Functions</td><td class="meter">Per action executed</td></tr>
+          <tr><td>Service Bus, Event Hubs, Event Grid</td><td class="meter">Per throughput unit, per message</td></tr>
+          <tr><td>Azure Stream Analytics</td><td class="meter">Per streaming unit-hour</td></tr>
+          <tr><td>Azure API Management</td><td class="meter">Per unit-hour</td></tr>
+          <tr><td>Azure Monitor, Application Insights</td><td class="meter">Per GB ingested</td></tr>
+          <tr><td>Azure AI Foundry evaluations</td><td class="meter">Per evaluation</td></tr>
+          <tr><td>Azure Machine Learning, Foundry Models fine-tuning</td><td class="meter">Per training hour, per hosting hour</td></tr>
+          <tr class="infra"><td>AKS</td><td class="na">N/A</td><td class="with">Per cluster-hour</td></tr>
+          <tr class="infra"><td>Azure Virtual Machines</td><td class="na">N/A</td><td class="with">Per instance-hour</td></tr>
+          <tr class="infra"><td>GPU virtual machines</td><td class="na">N/A</td><td class="with">Per accelerator-hour</td></tr>
+          <tr class="infra"><td>Azure Database for PostgreSQL</td><td class="na">N/A</td><td class="with">Per instance-hour plus storage</td></tr>
+          <tr class="infra"><td>Azure Blob Storage</td><td class="na">N/A</td><td class="with">Per GB stored and per request</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="costnote rv">Akka provides spec-driven delivery, guardrails, red teaming, evaluations, AI policies, AI orchestration, AI memory, AI routing, inference, and SLM training within a single integrated stack that depends upon commodity infrastructure provided by the hyperscaler. Akka charges a fixed, annual fee without metering. With the hyperscaler, you integrate various high margin services together to create an AI solution. Each of those metered services include the relevant compute, storage, and I/O infrastructure within their fees.</p>
+    </div>
+  </section>
+
+
+  <!-- ===================== OBSERVE VS ENFORCE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Governance &amp; the EU AI Act</div>
+        <h2 class="rv">Observe, or enforce.</h2>
+        <p class="lede rv" style="margin-top:18px">The difference is where governance runs: inside the runtime, or in a separate service alongside it. Azure AI Foundry assesses and documents through a set of services that observe and score after the fact. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.</p>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Azure AI Foundry — Observe</div>
+          <h3>After the fact</h3>
+          <p class="sub">Assess &amp; document across services</p>
+          <p class="vbody">Azure AI Foundry offers assessment and mapping spread across several services. Purview Compliance Manager ingests regulations such as the EU AI Act, extracts controls, maps improvement actions, and syncs Foundry evaluation results; Content Safety filters content, API Management applies gateway policies, and Monitor and Entra collect logs. Every one of those services observes, scores and records.</p>
+          <p class="vbody">No single enforcement plane is woven into the agent's execution. The evaluations score after the run and the logs are read after the fact. There is no built-in way to pause or override a running agent, capture authorization atomically at execution time, or gate a release on a pre-deployment classification.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Enforce</div>
+          <h3>Before the action</h3>
+          <p class="sub">Block &amp; escalate</p>
+          <p class="vbody">With Akka, your risk and compliance teams write the policies themselves, in a separate versioned lifecycle that is independent of the agents — there is no developer code to customize. The runtime enforces every policy inline at the agent boundary, so human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHEN TO CHOOSE WHICH ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Choosing between them</div>
+        <h2 class="rv">Pick for where you are.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Choose the cloud toolkit when</div>
+          <p class="vbody">Reach for Azure AI Foundry when your organization is committed to Azure and wants to build against the Azure OpenAI models and the surrounding Azure services, with a team ready to provision, integrate, and operate Cosmos DB, AI Search, Storage, the gateway, and monitoring — and to own the availability and recovery of the assembled agent yourself.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Choose the platform when</div>
+          <p class="vbody">Reach for Akka when you want agents, memory, streaming, APIs, and governance pre-integrated and operated under one SLA, when a regional outage cannot mean losing agent state, and when you need to run on any cloud, on-prem, or in a sovereign region without binding the system to a single provider's identity and data services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF (the one one-sided section: evidence) ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Proof</div>
+        <h2 class="rv">Akka is proven in production.</h2>
+        <p class="lede rv" style="margin-top:18px">A sample of agentic and real-time systems on Akka Platform:</p>
+      </div>
+      <div class="proofbar rv">
+        <div class="pcard"><div class="co">Manulife</div><div class="mv">2,000</div><div class="d">developers across 100 projects on one governed platform</div></div>
+        <div class="pcard"><div class="co">Tubi</div><div class="mv">5B tok/s</div><div class="d">real-time hyper-personalization engine</div></div>
+        <div class="pcard"><div class="co">Swiggy</div><div class="mv">71 ms</div><div class="d">order-assignment AI, ~50% latency reduction</div></div>
+        <div class="pcard"><div class="co">John Deere</div><div class="mv">1,000+</div><div class="d">tractor sensors turned into real-time insight</div></div>
+        <div class="pcard"><div class="co">Verizon</div><div class="mv">750%</div><div class="d">order-processing capacity gain; 6s → 2.4s response</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="band--hair close">
+    <div class="inner">
+      <h2 class="rv">Build on a portable platform.</h2>
+      <p class="lede rv">Azure AI Foundry gives you Azure-locked building blocks to assemble and operate. Akka Platform builds, runs, and governs the whole agentic system under a contractual SLA, on any cloud, on-prem, or in a sovereign region. Tell us what you are building, and we will show you how it runs in production.</p>
+      <div class="rv"><a class="cta" href="https://akka.io/contact">Talk to Akka <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+    </div>
+
+    
+    <script>
+var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1773693181011/template_main.min.js"></script>
+    {% global_partial path="AKKA-2024/templates/partials/footer.html" %}
+    {{ standard_footer_includes }}
+  </body>
+</html>

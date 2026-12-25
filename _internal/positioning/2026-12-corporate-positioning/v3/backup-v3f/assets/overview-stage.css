@@ -1,0 +1,40 @@
+/* The deck's slides on the platform overview. assets/overview-stage.js sets html.dk-on at 900px and wider and plays
+   a slide in each .stage; until then the stages are not shown and the .nar figures are.
+
+   A .track is as tall as the screen plus --scrub, the scroll distance its slide plays over, and its .pin stays under
+   the header for that distance. With no --scrub the pin is one screen that holds a headline and its slide. Below
+   900px and without scripts both are transparent to layout, so their children lay out as children of .inner. */
+.stage,.stage-wrap{display:none}
+.track,.pin{display:contents}
+
+html.dk-on .nar{display:none}
+html.dk-on .stage{display:block;position:relative;width:100%;aspect-ratio:var(--ar);margin-top:44px}
+/* a slide whose picture is a plain that runs past the column on both sides: cut at the top and bottom of the crop,
+   open at the sides, and faded out across the deck's side margins */
+html.dk-on .stage.bleed{overflow:visible;-webkit-clip-path:inset(0 -100vw);clip-path:inset(0 -100vw)}
+html.dk-on .stage.bleed>.dk.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent)}
+html.dk-on .stage.full{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
+/* the plain of the last slide runs to the foot of its section */
+html.dk-on #limits{padding-bottom:0}
+
+/* a slide's root: the deck's 1920 x 1080 stage, placed and scaled by the script so that the crop fills .stage */
+.stage>.dk.scene{inset:auto;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:none;display:block}
+/* the page sets the headline, the subtitle and the dot grid */
+.stage .tk-top,.stage>.dk>p.st,.stage .mk-dotgrid{visibility:hidden}
+
+/* overflow:visible is for a browser without overflow:clip, where the hidden overflow of .slide would stop the pin */
+html.dk-on .slide.play{overflow:visible;overflow:clip;padding-top:0;padding-bottom:0}
+html.dk-on .play .inner.split{display:block}
+html.dk-on .play .split .h2{font-size:clamp(34px,4.3vw,62px)}
+html.dk-on .track{display:block;height:calc(100vh - var(--head) + var(--scrub))}
+html.dk-on .pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));display:flex;flex-direction:column;justify-content:center;padding:36px 0 30px}
+html.dk-on .pin>*{flex:none}
+/* the room left under the headline; the script sizes the stage to fit it */
+html.dk-on .pin>.stage-wrap{display:flex;align-items:center;flex:0 1 auto;min-height:0;width:100%;aspect-ratio:var(--ar);margin-top:34px}
+html.dk-on .pin .stage{flex:none;margin-top:0;max-width:none;aspect-ratio:auto}
+/* on a short screen the headline gives room to the slide */
+@media (max-height:720px){
+  html.dk-on .pin{padding:22px 0 18px}
+  html.dk-on .pin .h2,html.dk-on .play .split .h2{font-size:clamp(28px,3.3vw,44px);margin-bottom:12px}
+  html.dk-on .pin>.stage-wrap{margin-top:20px}
+}

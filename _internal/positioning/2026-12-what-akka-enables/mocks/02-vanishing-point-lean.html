@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 02, variant without fact lines</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A; --green: #72D35B; --cyan: #00DBDD;
+    --line: rgba(241, 241, 241, .28); --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+  .team { position: absolute; left: 1150px; top: 112px; width: 620px; margin: 0; font: 500 24px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+  .key { position: absolute; left: 1150px; top: 232px; display: flex; gap: 34px; font: 600 19px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--green); }
+  .dot.live { background: var(--cyan); }
+  .key .dot { margin-right: 10px; }
+
+  /* One row per system: a run of month cells centred on one axis, so the rows narrow to a point. */
+  .row { position: absolute; left: 0; width: 1920px; height: 46px; }
+  .cells { position: absolute; top: 0; height: 46px; display: flex; gap: 5.17px; }
+  .cells i { display: block; height: 46px; background: var(--ink); }
+  .cells.y i { background: var(--yellow); }
+  .yr { position: absolute; left: 150px; top: 0; height: 46px; display: flex; align-items: center; font: 600 23px/1 var(--sans); letter-spacing: .02em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .yr.y { color: var(--yellow); }
+  .who { position: absolute; top: 0; height: 46px; display: flex; align-items: center; }
+  .lg { display: block; }
+  .bank { font: 600 21px/1.08 var(--sans); letter-spacing: -.01em; color: var(--ink); text-align: right; }
+  .what { position: absolute; top: -6px; height: 58px; display: flex; flex-direction: column; justify-content: center; gap: 5px; white-space: nowrap; }
+  .fig { display: flex; align-items: center; gap: 12px; font: 700 29px/1 var(--sans); letter-spacing: -.02em; }
+  .fig.y { color: var(--yellow); }
+  .fig em { font: 700 14.5px/1 var(--sans); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); margin-left: 4px; }
+  .fig em.live { color: var(--cyan); }
+  .what span { font: 600 22px/1.1 var(--sans); color: var(--ink); }
+  .ph { border: 1.5px dashed var(--ink-3); padding: 0 8px; color: var(--ink-2); font-weight: 500; }
+
+  .era { position: absolute; left: 252px; top: 728px; font: 700 46px/1.02 var(--sans); letter-spacing: -.035em; color: var(--yellow); white-space: nowrap; }
+  .zero { position: absolute; top: 986px; font: 700 24px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); transform: translateX(-50%); padding-left: .16em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <p class="team">Senior engineers built the Verizon, Swiggy and Coupang systems. College graduates and product managers built the Dojo and John Hancock systems.</p>
+  <div class="key"><span><i class="dot"></i>In production</span><span><i class="dot live"></i>Going live now</span><span>One block is one month</span></div>
+  <div id="rows"></div>
+  <div class="era">The last<br>12 months</div>
+  <div class="zero" id="zero">Instant</div>
+</div>
+<script>
+// m is the time to production in months, used for the blocks only. "A few weeks" is drawn as three weeks and
+// "under a week" as one week, the longest each can be.
+const D = [
+  { logo: 'verizon', sys: 'Commerce platform', yr: 2018, m: 24, fig: '24 months' },
+  { logo: 'swiggy', sys: '<span class="ph">[System name]</span>', yr: 2021, m: 14, fig: '14 months' },
+  { logo: 'coupang', sys: '20-year-old .NET application', yr: 2024, m: 9, fig: '9 months' },
+  { logo: 'manulife', sys: 'AI agents', yr: 2025, m: 4, fig: '4 months' },
+  { logo: 'dojo', sys: 'Merchant onboarding', yr: 2025, m: 2.76, fig: '12 weeks' },
+  { logo: 'ccsmedical', sys: 'Models and model training', yr: 2026, m: 2, fig: '2 months' },
+  { logo: 'bank', sys: 'Cheque-deposit system', yr: 2026, m: 0.69, fig: 'A few weeks', st: 'live' },
+  { logo: 'aircanada', sys: 'RAG chat application', yr: 2026, m: 0.0986, fig: '72 hours', st: 'rewrite' },
+  { logo: 'manulife', sys: 'Underwriting calculator', yr: 2026, m: 0.23, fig: 'Under a week' },
+  { logo: 'johnhancock', sys: 'Three mainframe systems', yr: 2026, m: 0.23, fig: 'Under a week' },
+  { logo: 'johnhancock', sys: 'Licensing and compensation mainframe', yr: 2026, m: 0.1315, fig: '96 hours', st: 'pre' },
+];
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .78, swiggy: 1.0, coupang: .86, manulife: .74, johnhancock: 1.2, dojo: .66, ccsmedical: .80, aircanada: .64 };
+const H = 46, XC = 960, CELL = 24, GAP = 5.17, TOP = 306, PITCH = 61;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const mark = { live: '<em class="live">Going live now</em>', rewrite: '<em>Rewrite</em>', pre: '<em>Pre-production</em>' };
+document.getElementById('rows').innerHTML = D.map((d, i) => {
+  const full = Math.floor(d.m + 1e-9), part = (d.m - full) * CELL, last = d.yr === 2026;
+  const cells = Array(full).fill(CELL).concat(part > 0.5 ? [Math.max(part, 2.5)] : []);
+  const w = cells.reduce((a, b) => a + b, 0) + GAP * (cells.length - 1);
+  const x0 = XC - w / 2, x1 = XC + w / 2;
+  return `<div class="row" style="top:${TOP + i * PITCH}px">
+    <div class="yr${last ? ' y' : ''}">${d.yr}</div>
+    <div class="who" style="right:${1920 - x0 + 30}px">${logo(d)}</div>
+    <div class="cells${last ? ' y' : ''}" style="left:${x0}px">${cells.map(c => `<i style="width:${c}px"></i>`).join('')}</div>
+    <div class="what" style="left:${x1 + 30}px">
+      <div class="fig${last ? ' y' : ''}">${d.fig}${mark[d.st] || '<i class="dot"></i>'}</div>
+      <span>${d.sys}</span></div></div>`;
+}).join('');
+document.getElementById('zero').style.left = XC + 'px';
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

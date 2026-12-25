@@ -1,0 +1,50 @@
+/* The copy box of a section marked .cbd: a title, a paragraph and a button in a .cbd-box after the section's
+   .track. overview-box.js sets html.cbd-side when a box has room beside its figure, moves the box into the
+   section's .pin, and sets --cbd-k, the figure's scale, and --cbd-y, its middle at that scale. Under a pinned
+   figure it sets --cbd-up, the room the pin leaves there. A section takes .cbd-on when its box is to show. */
+:root{--cbd-col:clamp(320px,27vw,384px);--cbd-gap:56px;--cbd-move:.8s cubic-bezier(.65,0,.35,1)}
+@property --cbd-fade{syntax:'<percentage>';inherits:true;initial-value:100%}
+
+/* ---------- the box ---------- */
+.cbd-box{position:relative;z-index:1;max-width:560px;margin-top:calc(40px - var(--cbd-up,0px))}
+.center .cbd-box{margin-left:auto;margin-right:auto}
+.cbd-t{margin:0 0 14px;font:600 24px/1.25 var(--sans);letter-spacing:-.01em;color:var(--white)}
+.cbd-p{--i:1;margin:0 0 22px;font:400 17px/1.55 var(--sans);color:var(--soft-grey);text-wrap:pretty}
+/* outlined, as the Contact button in akka.io's header is */
+.cbd-b{--i:2;display:inline-block;padding:11px 20px;border:1px solid var(--blue);font:400 16px/1.2 var(--sans);color:var(--white)}
+.cbd-b:hover{background:var(--blue);color:#041016;text-decoration:none}
+.cbd-box+.thin{margin-top:36px}
+
+/* ---------- showing it ---------- */
+/* each line rises into place after the one above it; --cbd-wait is how long the first one waits */
+html.cbd-js .cbd-box>*{opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease}
+html.cbd-js .cbd-on .cbd-box>*,html.cbd-js .cbd-box:focus-within>*{opacity:1;transform:none;
+  transition:opacity .5s cubic-bezier(.16,1,.3,1) calc(var(--cbd-wait,0s) + var(--i,0)*70ms),transform .55s cubic-bezier(.16,1,.3,1) calc(var(--cbd-wait,0s) + var(--i,0)*70ms),background .15s,color .15s}
+
+/* ---------- under the figure ---------- */
+/* a pinned section has no padding of its own, so the last block carries it */
+html.dk-on:not(.cbd-side) .cbd.play .cbd-box{padding-bottom:clamp(96px,11vh,136px)}
+html.ph-on .cbd-box{margin-top:calc(32px - var(--cbd-up,0px))}
+/* the one-column .split already puts a gap above the box */
+html.ph-on .split .cbd-box{margin-top:calc(0px - var(--cbd-up,0px))}
+html.ph-on .ph-sec .cbd-box:last-child,html.ph-on #limits .cbd-box{padding-bottom:84px}
+html.ph-on .ph-sec .cbd-box+.thin{margin-bottom:84px}
+
+/* ---------- beside the figure ---------- */
+/* the figure shrinks toward a point above its middle, so the row it shares with the box stays close under the headline */
+html.cbd-side .cbd .stage{transform-origin:0 30%;transition:transform var(--cbd-move)}
+html.cbd-side .cbd-on .stage{transform:scale(var(--cbd-k,.645))}
+/* a plain that runs past the column stops short of the box on the right */
+html.cbd-side .cbd .stage.bleed{transition:transform var(--cbd-move),-webkit-clip-path var(--cbd-move),clip-path var(--cbd-move),--cbd-fade var(--cbd-move)}
+html.cbd-side .cbd .stage.bleed>.dk.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent var(--cbd-fade));mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent var(--cbd-fade))}
+html.cbd-side .cbd-on .stage.bleed{--cbd-fade:94.2%;-webkit-clip-path:inset(0 -28px 0 -100vw);clip-path:inset(0 -28px 0 -100vw)}
+/* a figure set in the page's own type keeps its type size and gives up the box's column */
+html.cbd-side .cbd .kr{width:100%;transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1),width var(--cbd-move)}
+html.cbd-side .cbd-on .kr{width:calc(100% - var(--cbd-col) - var(--cbd-gap))}
+/* the box is centred on the middle of the figure */
+html.cbd-side .cbd-box{position:absolute;right:0;top:var(--cbd-y,50%);width:var(--cbd-col);max-width:none;margin:0;text-align:left;transform:translateY(-50%);--cbd-wait:.45s}
+html.cbd-side .cbd:not(.cbd-on) .cbd-box{pointer-events:none}
+
+/* ---------- no motion ---------- */
+/* html.cbd-still is set for the frame in which a reload, a resize or a move of more than a screen sets the state */
+html.cbd-still .cbd .stage,html.cbd-still .cbd .kr,html.cbd-still .cbd-box>*{transition:none!important}

@@ -1,0 +1,875 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI</title>
+    <meta name="description" content="Akka vs. Azure AI Foundry (Microsoft Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and its Agent Service has no availability or state-durability SLA. Compare scope, HA/DR, cost, governance, and lock-in.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1773693185271/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1773693184337/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1773693188708/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1773693182105/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{ "@context":"https://schema.org","@graph":[
+  {"@type":"TechArticle","headline":"Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI","datePublished":"2026-06-19","dateModified":"2026-06-19","inLanguage":"en","author":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"publisher":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"about":["Akka","Azure AI Foundry","Microsoft Foundry","agentic AI","high availability","EU AI Act"]},
+  {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"We're already on Azure. Why add Akka?","acceptedAnswer":{"@type":"Answer","text":"Akka deploys inside your Azure VPC. You keep your Azure infrastructure, your Entra ID, and your networking, and Akka runs alongside them, adding the integrated runtime, active-active HA/DR, the 99.9999% SLA, and inline governance that the Foundry Agent Service does not provide on its own."}},
+    {"@type":"Question","name":"Won't Microsoft close the HA/DR gap soon?","acceptedAnswer":{"@type":"Answer","text":"Microsoft's current documentation, updated April to May 2026, states the Agent Service has no availability or state-durability SLA, no automatic failover, no built-in disaster recovery, and that the recovery point can be total loss. Until that changes in the product, the availability of an assembled Foundry agent is the customer's responsibility. Akka delivers active-active HA/DR with a contractual SLA today."}},
+    {"@type":"Question","name":"Doesn't Microsoft already cover the EU AI Act?","acceptedAnswer":{"@type":"Answer","text":"Microsoft has real assessment tooling: Purview Compliance Manager extracts EU AI Act controls, maps improvement actions, and syncs Foundry evaluation results. That assesses and documents; it does not enforce inline. The EU AI Act expects immutable records witnessed as they happen, human override of a running process, authorization capture at execution time, and pre-deployment classification that gates a release. Akka enforces these in the runtime and produces a sealed posture package."}},
+    {"@type":"Question","name":"Isn't Foundry cheaper because we have an Enterprise Agreement?","acceptedAnswer":{"@type":"Answer","text":"Enterprise Agreement discounts apply to individual Azure services, but a production agent still meters across Azure OpenAI, Cosmos DB, AI Search, Storage, the gateway, and logging, each scaling independently. Akka's shared-compute model runs all of it on one runtime at a fixed annual fee, and is up to 90% cheaper to operate for the same agentic transaction volume."}}
+  ]}
+]}
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="Akka vs. Azure AI Foundry (Microsoft Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and its Agent Service has no availability or state-durability SLA. Compare scope, HA/DR, cost, governance, and lock-in.">
+    <meta property="og:title" content="Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI">
+    <meta name="twitter:description" content="Akka vs. Azure AI Foundry (Microsoft Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and its Agent Service has no availability or state-durability SLA. Compare scope, HA/DR, cost, governance, and lock-in.">
+    <meta name="twitter:title" content="Akka vs. Azure AI Foundry: A Comparison for Teams Building Production Agentic AI">
+
+    
+
+    
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1791989738419/module_Header_2026_Mega.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1792018849743/module_Footer_2026_Mega.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=optional">
+    
+
+    
+    <link rel="canonical" href="https://akka.io/compare/akka-vs-azure-ai-foundry">
+
+<!-- OneTrust Cookies Consent Notice start for akka.io -->
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="28b912e7-09e9-43d5-91e4-3d1897044004"></script>
+<script type="text/javascript">
+function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for akka.io -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KBJGH35');</script>
+<!-- End Google Tag Manager -->
+<meta property="og:url" content="https://akka.io/compare/akka-vs-azure-ai-foundry">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+    <style>
+.comparison-content { --yellow:#F5C518;--black:#000;--dark:#07070C;--white:#fff;
+    --gray:#555;--muted:#9a9a9a;--dim:#6c6c6c;
+    --line:#222;--line-2:#2a2a2a;--card:#131316;--card-2:#1a1a1a;
+    --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --pad:clamp(24px,8vw,123px); }
+.comparison-content * { box-sizing:border-box }
+.comparison-content, .comparison-content { margin:0 }
+.comparison-content { background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+    font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55 }
+.comparison-content a { color:inherit }
+.comparison-content section { position:relative;padding:104px var(--pad) }
+.comparison-content .inner { max-width:1180px;margin:0 auto }
+.comparison-content .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);font-weight:600 }
+.comparison-content .eyebrow::before { content:"";width:22px;height:1px;background:var(--yellow);opacity:.6 }
+.comparison-content h1, .comparison-content h2, .comparison-content h3 { margin:0;font-weight:700;letter-spacing:-.03em;color:var(--white) }
+.comparison-content h2 { font-size:clamp(30px,4vw,54px);line-height:1.1 }
+.comparison-content h3 { letter-spacing:-.01em }
+.comparison-content .accent { color:var(--yellow) }
+.comparison-content .lede { color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:66ch;line-height:1.6 }
+.comparison-content .sec-head { max-width:74ch;margin-bottom:48px }
+.comparison-content .sec-head h2 { margin:16px 0 18px }
+.comparison-content #hero { min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(90% 70% at 82% 0%,rgba(245,197,24,.10),transparent 55%),var(--black);overflow:hidden }
+.comparison-content #hero .inner { max-width:1000px }
+.comparison-content .hero-eyebrow { margin-bottom:28px }
+.comparison-content .hero-headline { font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:15ch }
+.comparison-content .hero .lede { font-size:clamp(17px,1.5vw,21px);margin-top:26px;max-width:70ch }
+.comparison-content .band--panel { background:var(--dark) }
+.comparison-content .band--hair { border-top:1px solid var(--line) }
+.comparison-content .versus { display:grid;grid-template-columns:1fr 1fr;gap:18px }
+.comparison-content .vcard { background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 30px }
+.comparison-content .vcard.akka { border-color:rgba(245,197,24,.4);background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card) }
+.comparison-content .vlabel { font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .vcard.akka .vlabel { color:var(--yellow) }
+.comparison-content .vcard h3 { font-size:24px;margin:8px 0 6px }
+.comparison-content .vcard .sub { color:var(--muted);font-size:14px;margin-bottom:8px }
+.comparison-content .vbody { margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.62 }
+.comparison-content .vbody + .vbody { margin-top:14px }
+.comparison-content .vcard.akka .vbody { color:#d7d7d7 }
+.comparison-content .versus-note { margin-top:26px;font-size:17px;color:#cfcfcf;border-left:2px solid var(--yellow);padding-left:20px;max-width:70ch;line-height:1.5 }
+.comparison-content table th, .comparison-content table td { border:0;background:transparent }
+.comparison-content .maptable { width:100%;border-collapse:collapse;margin-top:4px;font-size:14px }
+.comparison-content .maptable th, .comparison-content .maptable td { text-align:left;padding:18px 20px;border-top:1px solid var(--line);vertical-align:top }
+.comparison-content .maptable thead th { border-top:0;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600 }
+.comparison-content .maptable thead th:last-child { color:var(--yellow) }
+.comparison-content .maptable td:first-child { width:20%;color:var(--white);font-weight:600 }
+.comparison-content .maptable td:nth-child(2) { width:40%;color:var(--muted) }
+.comparison-content .maptable td:last-child { color:#e6e6e6 }
+.comparison-content .maptable tr td:last-child b { color:var(--yellow);font-weight:600 }
+.comparison-content .costscroll { overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent }
+.comparison-content .costscroll::-webkit-scrollbar { height:8px }
+.comparison-content .costscroll::-webkit-scrollbar-track { background:transparent }
+.comparison-content .costscroll::-webkit-scrollbar-thumb { background:var(--line-2) }
+.comparison-content .costscroll::-webkit-scrollbar-thumb:hover { background:var(--yellow) }
+.comparison-content .costtable { width:100%;border-collapse:collapse;margin-top:4px;font-size:13.5px;line-height:1.35;min-width:760px }
+.comparison-content .costtable th, .comparison-content .costtable td { text-align:left;padding:5px 20px;vertical-align:middle;white-space:nowrap }
+.comparison-content .costtable thead th { border-bottom:1px solid var(--line);padding-bottom:10px }
+.comparison-content .costtable th.h-item { color:var(--dim);font-family:var(--mono);font-size:11px;
+    letter-spacing:2px;text-transform:uppercase;font-weight:600;width:34% }
+.comparison-content .costtable th.h-cmp { font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--white);width:34% }
+.comparison-content .costtable th.h-with { color:var(--yellow);background:rgba(245,197,24,.06);
+    border-left:1px solid rgba(245,197,24,.4);width:32% }
+.comparison-content .costtable td:first-child { color:var(--white);font-weight:600 }
+.comparison-content .costtable td.meter { color:var(--muted) }
+.comparison-content .costtable td.na { color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:1px }
+.comparison-content .costtable td.with { color:#e6e6e6;background:rgba(245,197,24,.06);border-left:1px solid rgba(245,197,24,.4) }
+.comparison-content .costtable tr.infra td { border-top:1px solid var(--line) }
+.comparison-content .costtable td.included { background:rgba(245,197,24,.12);border-left:1px solid rgba(245,197,24,.4);
+    text-align:center;vertical-align:middle;color:var(--yellow);font-size:24px;font-weight:700;
+    letter-spacing:-.02em }
+.comparison-content .costnote { color:var(--muted);font-size:14px;line-height:1.65;max-width:74ch;margin:26px 0 0 }
+.comparison-content .costnote b { color:var(--white);font-weight:600 }
+.comparison-content .proofbar { display:grid;grid-template-columns:repeat(5,1fr);gap:14px }
+.comparison-content .pcard { background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card);border:1px solid rgba(245,197,24,.4);border-radius:14px;padding:24px 20px }
+.comparison-content .pcard .co { font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .pcard .mv { font-size:30px;font-weight:700;color:var(--yellow);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px }
+.comparison-content .pcard .d { color:var(--muted);font-size:13px }
+.comparison-content .close { text-align:center }
+.comparison-content .close h2 { max-width:22ch;margin:0 auto 16px }
+.comparison-content .close .lede { margin:0 auto }
+.comparison-content .cta { display:inline-flex;align-items:center;gap:9px;margin-top:34px;background:var(--yellow);color:#000;
+    text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px }
+.comparison-content .cta span { transition:transform .18s cubic-bezier(.16,1,.3,1) }
+.comparison-content .cta:hover span { transform:translateX(4px) }
+.comparison-content .rv { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1) }
+.comparison-content .rv.in { opacity:1;transform:none }
+@media (max-width:960px) {
+.comparison-content .versus { grid-template-columns:1fr }
+.comparison-content .proofbar { grid-template-columns:repeat(2,1fr) }
+}
+@media (max-width:620px) {
+.comparison-content section { padding:64px var(--pad) }
+.comparison-content .proofbar { grid-template-columns:1fr }
+.comparison-content .maptable thead { display:none }
+.comparison-content .maptable tr { display:block;border-top:1px solid var(--line);padding:16px 0 }
+.comparison-content .maptable td { display:block;border-top:0;padding:4px 0;width:auto!important }
+.comparison-content .maptable td:first-child { margin-bottom:2px }
+}
+    </style>
+  <meta name="generator" content="HubSpot"></head>
+  <body>
+    <div data-global-resource-path="AKKA-2024/templates/partials/header-april.html">
+
+<div class="top_space"></div>
+<header class="header">
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+  
+  <div class="header__container content-wrapper">
+    
+    <div id="hs_cos_wrapper_header_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="header-2026">
+  <div class="header-2026__bar">
+    <div class="header-2026__brand">
+      
+        
+        
+        <a class="header-2026__logo-link" href="https://akka.io/old?hsLang=en">
+          <span style="display:none;">Logo</span>
+          
+          
+          
+          <img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+        </a>
+      
+    </div>
+
+    <div class="header-2026__actions">
+      <a class="header-2026__contact" href="/contact-us?hsLang=en">Contact</a>
+
+      <a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+        <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3" />
+          <path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-2026__overlay" aria-hidden="true">
+    <div class="header-2026__overlay-inner">
+      <div class="header-2026__megamenu-panel">
+        <div class="mega-grid">
+
+          <!-- COLUMN 1: OFFERINGS + COMPARE -->
+          <div class="mega-col mega-col--platform">
+            <div class="mega-col-top">
+              <div class="mega-heading">PLATFORM</div>
+              <div class="mega-links mega-links--large">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="/platform/overview?hsLang=en">Overview</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/specify?hsLang=en">Specify</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/verify?hsLang=en">Verify</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/optimize?hsLang=en">Optimize</a></li>
+                  <li role="none"><a role="menuitem" href="/platform/sdk?hsLang=en">SDK</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mega-compare-section">
+              <div class="mega-heading">COMPARE</div>
+              <div class="mega-compare">
+                <a href="/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a>
+                <a href="/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a>
+                <a href="/compare/akka-vs-crewai?hsLang=en">CrewAI</a>
+                <a href="/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a>
+                <a href="/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise Agent Platform</a>
+                <a href="/compare/akka-vs-langchain?hsLang=en">LangChain</a>
+                <a href="/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a>
+                <a href="/compare/akka-vs-n8n?hsLang=en">n8n</a>
+                <a href="/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a>
+                <a href="/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a>
+                <a href="/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a>
+                <a href="/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a>
+                <a href="/compare/akka-vs-temporal?hsLang=en">Temporal</a>
+                <a href="/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: CUSTOMERS -->
+          <div class="mega-col mega-col--news">
+            <div class="mega-heading">CUSTOMERS</div>
+            <div class="customers-split">
+
+              <div class="customers-featured">
+                <div class="mega-feature-card">
+                  <div class="mega-feature-card__media">
+                    <img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+                  </div>
+                  <div class="mega-feature-card__content">
+                    <div class="mega-feature-card__text">
+                      <p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+                      <p style="font-size:16px;">Akka provides a global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+                    </div>
+                  </div>
+                  <a class="mega-feature-card__inner" href="/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">
+                    <div class="mega-feature-card__cta">
+                      Read the story
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="customers-more">
+                <a class="cust-thumb" href="/customer-stories/john-deere?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png" alt="John Deere" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=960&amp;height=300&amp;name=johndeere.png 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=2880&amp;height=900&amp;name=johndeere.png 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=3840&amp;height=1200&amp;name=johndeere.png 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=4800&amp;height=1500&amp;name=johndeere.png 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=5760&amp;height=1800&amp;name=johndeere.png 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>John Deere</span></a>
+                <a class="cust-thumb" href="/customer-stories/swiggy?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png" alt="Swiggy" width="2200" height="1467" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=1100&amp;height=734&amp;name=swiggy.png 1100w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png 2200w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=3300&amp;height=2201&amp;name=swiggy.png 3300w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=4400&amp;height=2934&amp;name=swiggy.png 4400w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=5500&amp;height=3668&amp;name=swiggy.png 5500w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=6600&amp;height=4401&amp;name=swiggy.png 6600w" sizes="(max-width: 2200px) 100vw, 2200px"><span>Swiggy</span></a>
+                <a class="cust-thumb" href="/customer-stories/tubi?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg" alt="Tubi" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=960&amp;height=300&amp;name=tubi.jpg 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=2880&amp;height=900&amp;name=tubi.jpg 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=3840&amp;height=1200&amp;name=tubi.jpg 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=4800&amp;height=1500&amp;name=tubi.jpg 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=5760&amp;height=1800&amp;name=tubi.jpg 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>Tubi</span></a>
+
+                <div class="mega-compare cust-compare">
+                  <a href="/customer-stories/verizon?hsLang=en">Verizon</a>
+                  <a href="/customer-stories/capital-one?hsLang=en">Capital One</a>
+                  <a href="/customer-stories/walmart?hsLang=en">Walmart</a>
+                  <a href="/customer-stories/doctolib?hsLang=en">Doctolib</a>
+                  <a href="/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a>
+                  <a href="/customer-stories/cern?hsLang=en">CERN</a>
+                  <a href="/customer-stories/renault?hsLang=en">Renault</a>
+                  <a href="/customer-stories/eero?hsLang=en">Amazon eero</a>
+                  <a href="/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a>
+                </div>
+
+                <a class="cust-seeall" href="/customers?hsLang=en">More customer stories <span aria-hidden="true">→</span></a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMN 3: DEVELOPERS + COMPANY (stacked) -->
+          <div class="mega-col mega-col--devco">
+
+            <div class="devco-block mega-col--dev">
+              <div class="mega-heading">DEVELOPERS</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none" class="mega-install">
+                    <a role="menuitem" href="/install?hsLang=en">Install Akka</a>
+                    <div class="mega-install__line"><div class="mega-install__title">In your AI harness:</div><button type="button" role="menuitem" class="akka-install akka-install--mini"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+                  </li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+                  <li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="devco-block mega-col--company">
+              <div class="mega-heading">COMPANY</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="/about-us?hsLang=en">About</a></li>
+                  <li role="none"><a role="menuitem" href="/customers?hsLang=en">Customer Stories</a></li>
+                  <li role="none"><a role="menuitem" href="/blog?hsLang=en">Blog</a></li>
+                  <li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+                  <li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+                  <li role="none"><a role="menuitem" href="/partners?hsLang=en">Partners</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+  </div>
+
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+</header></div>
+
+    <div class="comparison-content">
+<!-- ===================== HERO — the category contrast ===================== -->
+  <section id="hero">
+    <div class="inner">
+      <div class="eyebrow hero-eyebrow rv">Compare — Akka vs. Microsoft Foundry (formerly Azure AI Foundry)</div>
+      <h1 class="hero-headline rv">Microsoft Foundry is a cloud AI toolkit. <span class="accent">Akka is a platform.</span></h1>
+      <p class="lede rv">Foundry hands you Azure-locked building blocks — a model service, a database, a search index, a gateway — to assemble and operate into an agent. Akka delivers agents, memory, streaming, APIs, and governance as one runtime you can run on any cloud, on-prem, or in a sovereign region. Foundry leaves the integration and the recovery across your Azure estate for you to own. Akka is built, operated and portable.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT EACH ONE IS ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Foundry vs. Akka</div>
+        <h2 class="rv">Blocks to assemble, or one operated platform.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Foundry — Cloud AI toolkit</div>
+          <h3>You assemble it and operate it, on Azure</h3>
+          <p class="vbody">A production agent on Foundry is stitched together from separately provisioned Azure services. Microsoft's Standard setup requires you to bring and operate a Cosmos DB account, an AI Search resource, an Azure Storage account, and a Key Vault; a realistic agent also draws in Azure OpenAI, an API Management gateway, and Azure Monitor. You integrate them, and you own the reliability and recovery across every seam.</p>
+          <p class="vbody">The assembled services run on Azure identity, gateway, and data. Foundry provides no automatic failover or disaster recovery for the Agent Service that ties them together, and moving the system off Azure means rebuilding it.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Platform</div>
+          <h3>It comes built, operated, and portable</h3>
+          <p class="vbody">Akka gives you agents, durable memory, real-time streaming, an HTTP and gRPC API layer, orchestration, observability, and governance as one pre-integrated runtime — provisioned once and operated as one system. You describe the system you want, and the platform generates it, tests it, and runs it.</p>
+          <p class="vbody">Akka runs on any cloud, on-prem, or in a sovereign region, with portable specs and no lock-in to one provider's identity or data services. Akka keeps running with active-active replication and automatic failover under a contractual 99.9999% availability SLA on the entire platform.</p>
+          <p class="vbody">Akka Optimize puts each request on the best model for the task, including smaller models trained on your data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEAD-TO-HEAD TABLE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Head to head</div>
+        <h2 class="rv">Akka runs production under one SLA.</h2>
+      </div>
+      <table class="maptable rv">
+        <thead>
+          <tr><th>Dimension</th><th>With Foundry</th><th>With Akka</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scope</td>
+            <td>An agent service that orchestrates a set of separately provisioned Azure services — Cosmos DB, AI Search, Storage, Key Vault, OpenAI, API Management, Monitor — which you integrate and operate yourself.</td>
+            <td><b>Agents, memory, streaming, APIs, and governance</b> on one pre-integrated runtime, provisioned once and operated as one system.</td>
+          </tr>
+          <tr>
+            <td>Availability</td>
+            <td>Foundry provides no automatic failover or built-in disaster recovery, and the Agent Service has no supported active-active multi-region replication, per Microsoft's documentation.</td>
+            <td><b>99.9999% on the entire platform</b> — about 31 seconds a year — active-active, sub-1-minute RTO, zero-byte RPO, backed by contractual indemnities.</td>
+          </tr>
+          <tr>
+            <td>Recovery point</td>
+            <td>Recovery reconstructs a warm standby. The documented recovery point for agent state "can be total loss," and standby-region state is lost on failback.</td>
+            <td><b>Zero-byte RPO</b> — durable state is active-active replicated and fully preserved across a regional event.</td>
+          </tr>
+          <tr>
+            <td>State &amp; memory</td>
+            <td>Agent Service long-term memory is a managed feature in preview. Agent state and conversation threads live in a Cosmos DB account you bring, size at a 3,000 RU/s minimum, and operate — including its backup, replication, and failover.</td>
+            <td><b>Durable state held in memory</b>, active-active replicated — 4 ms reads, sub-10 ms writes — built into the runtime.</td>
+          </tr>
+          <tr>
+            <td>Governance</td>
+            <td>Guardrails check agent inputs, tool calls, tool responses, and outputs (agent support in preview) for agents built in Foundry Agent Service only. Purview Compliance Manager has assessment templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF.</td>
+            <td><b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement — HITL, HOTL, guardrails, evaluations — into tamper-evident storage.</td>
+          </tr>
+          <tr>
+            <td>Spec-driven delivery</td>
+            <td>GitHub's open-source Spec Kit takes a project from a written specification through a plan and tasks to implementation. Foundry scores agents with rubric evaluators (preview).</td>
+            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>
+          </tr>
+          <tr>
+            <td>Model optimization</td>
+            <td>Model router sends each prompt to one of 35 models from OpenAI, Anthropic, xAI, DeepSeek, Meta, and Fireworks. Fine-tuning supports supervised, preference, and reinforcement training.</td>
+            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>
+          </tr>
+          <tr>
+            <td>Portability</td>
+            <td>Built on Azure identity, gateway, and data services; the system is bound to Azure, and moving off means rebuilding it.</td>
+            <td><b>Any cloud, on-prem, or sovereign region</b> — portable specs, one runtime, no lock-in to a single provider's identity or data services.</td>
+          </tr>
+          <tr>
+            <td>Infrastructure cost</td>
+            <td>The agent service plus separately provisioned Cosmos DB, AI Search, Storage, Key Vault, OpenAI, API Management, and Monitor — each sized with its own headroom and on its own meter.</td>
+            <td><b>One shared-compute runtime</b> carries the same volume on up to 90% less infrastructure, at a fixed annual fee. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+          </tr>
+          <tr>
+            <td>Continuous intelligence</td>
+            <td>Model routing, evaluation, and fine-tuning are separate Foundry capabilities, each on its own meter.</td>
+            <td><b>Akka Optimize</b> runs one loop in the runtime that grades your production traffic, trains smaller models on your own data, and keeps cost per task falling as it runs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">What you pay for</div>
+        <h2 class="rv">You integrate numerous Azure services that are provided with Akka.</h2>
+        <p class="lede rv">To get the same capabilities of Akka, you need to integrate numerous, high-margin, meter-based services. Akka delivers higher performance and lower costs by only using Azure commodity infrastructure.</p>
+      </div>
+      <div class="costscroll rv">
+        <table class="costtable">
+          <thead>
+            <tr><th class="h-item">Azure chargeable item</th><th class="h-cmp">Without Akka</th><th class="h-cmp h-with">With Akka</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Foundry Agent Service</td><td class="meter">Per vCPU-hour and GiB-hour (hosted agents), per tool session or transaction</td><td class="included" rowspan="13">Included</td></tr>
+          <tr><td>Foundry Models</td><td class="meter">Per token</td></tr>
+          <tr><td>Azure AI Content Safety</td><td class="meter">Per text record</td></tr>
+          <tr><td>Azure AI Search</td><td class="meter">Per search unit-hour</td></tr>
+          <tr><td>Azure Cosmos DB</td><td class="meter">Per request unit, per GB</td></tr>
+          <tr><td>Azure Cache for Redis</td><td class="meter">Per node-hour</td></tr>
+          <tr><td>Logic Apps, Durable Functions</td><td class="meter">Per action executed</td></tr>
+          <tr><td>Service Bus, Event Hubs, Event Grid</td><td class="meter">Per throughput unit, per message</td></tr>
+          <tr><td>Azure Stream Analytics</td><td class="meter">Per streaming unit-hour</td></tr>
+          <tr><td>Azure API Management</td><td class="meter">Per unit-hour</td></tr>
+          <tr><td>Azure Monitor, Application Insights</td><td class="meter">Per GB ingested</td></tr>
+          <tr><td>Foundry evaluations</td><td class="meter">Per evaluation</td></tr>
+          <tr><td>Azure Machine Learning, Foundry Models fine-tuning</td><td class="meter">Per training token or hour, per hosting hour</td></tr>
+          <tr class="infra"><td>AKS</td><td class="na">N/A</td><td class="with">Per cluster-hour</td></tr>
+          <tr class="infra"><td>Azure Virtual Machines</td><td class="na">N/A</td><td class="with">Per instance-hour</td></tr>
+          <tr class="infra"><td>GPU virtual machines</td><td class="na">N/A</td><td class="with">Per accelerator-hour</td></tr>
+          <tr class="infra"><td>Azure Database for PostgreSQL</td><td class="na">N/A</td><td class="with">Per instance-hour plus storage</td></tr>
+          <tr class="infra"><td>Azure Blob Storage</td><td class="na">N/A</td><td class="with">Per GB stored and per request</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="costnote rv">Akka provides spec-driven delivery, guardrails, red teaming, evaluations, AI policies, AI orchestration, AI memory, AI routing, inference, and SLM training within a single integrated stack that depends upon commodity infrastructure provided by the hyperscaler. Akka charges a fixed, annual fee without metering. With the hyperscaler, you integrate various high margin services together to create an AI solution. Each of those metered services include the relevant compute, storage, and I/O infrastructure within their fees.</p>
+    </div>
+  </section>
+
+
+  <!-- ===================== OBSERVE VS ENFORCE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Governance &amp; the EU AI Act</div>
+        <h2 class="rv">Apply any control to any AI system.</h2>
+        <p class="lede rv" style="margin-top:18px">Foundry guardrails block flagged content in the inputs, tool calls, tool responses, and outputs of agents built in Foundry Agent Service.</p>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Foundry — Guardrails</div>
+          <h3>Inside Foundry Agent Service</h3>
+          <p class="sub">Block, stop &amp; assess</p>
+          <p class="vbody">Foundry guardrails check an agent's input, tool calls, tool responses, and output, and block content that breaks a control. Guardrails for agents are in preview and apply only to agents built in Foundry Agent Service. Control Plane lets an administrator stop a hosted agent or block requests to a registered agent.</p>
+          <p class="vbody">Purview Compliance Manager has assessment templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF, and syncs 15 automated Foundry evaluation results into them. Purview captures agent prompts and responses in its unified audit log.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Enforce</div>
+          <h3>Before the action</h3>
+          <p class="sub">Block &amp; escalate</p>
+          <p class="vbody">Risk teams govern every agentic system without waiting on its developers, and every control they apply is guaranteed to be enforced. Risk teams choose from 1,718 controls drawn from 241 regulations and frameworks. Human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHEN TO CHOOSE WHICH ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Choosing between them</div>
+        <h2 class="rv">Pick for where you are.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Choose the cloud toolkit when</div>
+          <p class="vbody">Reach for Foundry when your organization is committed to Azure and wants to build against the Azure OpenAI models and the surrounding Azure services, with a team ready to provision, integrate, and operate Cosmos DB, AI Search, Storage, the gateway, and monitoring — and to own the availability and recovery of the assembled agent yourself.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Choose the platform when</div>
+          <p class="vbody">Reach for Akka when you want agents, memory, streaming, APIs, and governance pre-integrated and operated under one SLA, when a regional outage cannot mean losing agent state, and when you need to run on any cloud, on-prem, or in a sovereign region without binding the system to a single provider's identity and data services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="band--hair close">
+    <div class="inner">
+      <h2 class="rv">Build on a portable platform.</h2>
+      <p class="lede rv">Foundry gives you Azure-locked building blocks to assemble and operate. The Akka Agentic AI Platform builds, runs, governs and optimizes the whole agentic system under a contractual SLA, on any cloud, on-prem, or in a sovereign region. Tell us what you are building, and we will show you how it runs in production.</p>
+      <div class="rv"><a class="cta" href="https://akka.io/contact-us?hsLang=en">Talk to Akka <span aria-hidden="true">→</span></a><!-- compare-install:start --><style>.close .rv:has(> button.akka-install){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 20px;margin-top:34px}.close .rv:has(> button.akka-install) .cta{margin-top:0}</style><button type="button" class="akka-install akka-install--chip akka-install--lead"><span class="akka-install__lead">In your AI harness:</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button><!-- compare-install:end --></div>
+    </div>
+  </section>
+    </div>
+
+    
+    <script>
+var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1773693181011/template_main.min.js"></script>
+    <div data-global-resource-path="AKKA-2024/templates/partials/footer.html"><footer>
+ <div id="hs_cos_wrapper_footer_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+<div class="footer-2026-mega">
+  <div class="baseSec footerSec">
+    <span class="overlayColor"></span>
+
+    <div class="desktopCircle">
+      <span class="circleLeft"><svg width="853" height="874" viewbox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="circleRight"><svg width="718" height="874" viewbox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+    <div class="mobileCircle">
+      <span class="mobcircleLeft"><svg width="257" height="370" viewbox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="mobcircleRight"><svg width="272" height="361" viewbox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+
+    <div class="container">
+      <div class="footerContentWrapper">
+        <div class="footerInstall">
+          <button type="button" class="akka-install akka-install--chip"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+          <div class="footerInstall__links">
+            <a href="https://console.akka.io/login">Platform Login</a>
+            <a href="/contact-us?hsLang=en">Contact</a>
+          </div>
+        </div>
+
+        <nav class="footerNav" aria-label="Footer">
+
+          <!-- PLATFORM + INDUSTRIES -->
+          <div class="footerCol">
+            <h6>Platform</h6>
+            <ul>
+              <li><a href="/platform/overview?hsLang=en">Overview</a></li>
+              <li><a href="/platform/specify?hsLang=en">Specify</a></li>
+              <li><a href="/platform/verify?hsLang=en">Verify</a></li>
+              <li><a href="/platform/optimize?hsLang=en">Optimize</a></li>
+              <li><a href="/platform/sdk?hsLang=en">SDK</a></li>
+            </ul>
+            <h6>Industries</h6>
+            <ul>
+              <li><a href="/industries/financial-services?hsLang=en">Financial Services</a></li>
+              <li><a href="/industries/telecommunications?hsLang=en">Telecommunications</a></li>
+              <li><a href="/industries/retail?hsLang=en">Retail &amp; E-commerce</a></li>
+              <li><a href="/industries/manufacturing?hsLang=en">Manufacturing</a></li>
+              <li><a href="/industries/media?hsLang=en">Media &amp; Streaming</a></li>
+              <li><a href="/industries/public-sector?hsLang=en">Public Sector</a></li>
+            </ul>
+          </div>
+
+          <!-- CUSTOMERS -->
+          <div class="footerCol footerCol--customers">
+            <h6>Customers</h6>
+            <ul>
+              <li><a href="/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">Manulife</a></li>
+              <li><a href="/customer-stories/john-deere?hsLang=en">John Deere</a></li>
+              <li><a href="/customer-stories/swiggy?hsLang=en">Swiggy</a></li>
+              <li><a href="/customer-stories/tubi?hsLang=en">Tubi</a></li>
+              <li><a href="/customer-stories/verizon?hsLang=en">Verizon</a></li>
+              <li><a href="/customer-stories/capital-one?hsLang=en">Capital One</a></li>
+              <li><a href="/customer-stories/walmart?hsLang=en">Walmart</a></li>
+              <li><a href="/customer-stories/doctolib?hsLang=en">Doctolib</a></li>
+              <li><a href="/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a></li>
+              <li><a href="/customer-stories/cern?hsLang=en">CERN</a></li>
+              <li><a href="/customer-stories/renault?hsLang=en">Renault</a></li>
+              <li><a href="/customer-stories/eero?hsLang=en">Amazon eero</a></li>
+              <li><a href="/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a></li>
+            </ul>
+            <a class="seeall" href="/customers?hsLang=en">All customer stories <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- COMPARE -->
+          <div class="footerCol footerCol--compare">
+            <h6>Compare</h6>
+            <ul>
+              <li><a href="/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a></li>
+              <li><a href="/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a></li>
+              <li><a href="/compare/akka-vs-crewai?hsLang=en">CrewAI</a></li>
+              <li><a href="/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a></li>
+              <li><a href="/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise</a></li>
+              <li><a href="/compare/akka-vs-langchain?hsLang=en">LangChain</a></li>
+              <li><a href="/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a></li>
+              <li><a href="/compare/akka-vs-n8n?hsLang=en">n8n</a></li>
+              <li><a href="/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a></li>
+              <li><a href="/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a></li>
+              <li><a href="/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a></li>
+              <li><a href="/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a></li>
+              <li><a href="/compare/akka-vs-temporal?hsLang=en">Temporal</a></li>
+              <li><a href="/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA SDK -->
+          <div class="footerCol">
+            <h6>Akka SDK</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+              <li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+              <li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+              <li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+              <li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+              <li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+              <li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA LIBRARIES -->
+          <div class="footerCol">
+            <h6>Akka Libraries</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+            </ul>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="footerCol">
+            <h6>Resources</h6>
+            <ul>
+              <li><a href="/about-us?hsLang=en">About</a></li>
+              <li><a href="/contact-us?hsLang=en">Contact</a></li>
+              <li><a href="/blog?hsLang=en">Blog</a></li>
+              <li><a href="https://support.akka.io/">Support</a></li>
+              <li><a href="https://console.akka.io/login">Platform Login</a></li>
+              <li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+              <li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+              <li><a href="/platform/capabilities?hsLang=en">Platform Capabilities</a></li>
+              <li><a href="/efficiency?hsLang=en">Efficiency</a></li>
+              <li><a href="/calculator?hsLang=en">Calculator</a></li>
+              <li><a href="/guides?hsLang=en">Guides</a></li>
+              <li><a href="/newsletter?hsLang=en">Newsletter</a></li>
+              <li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+              <li><a href="https://trust.akka.io/">Trust Center</a></li>
+              <li class="sub"><a href="https://trust.akka.io/soc3">SOC 3 Report</a></li>
+              <li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+              <li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+              <li><a href="/partners?hsLang=en">Partners</a></li>
+              <li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+              <li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+            </ul>
+          </div>
+
+        </nav>
+
+        <!-- bottom bar: socials + legal -->
+        <div class="footerBottomBar">
+          <div class="socialsIconsMain">
+            <div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="RSS" href="/blog/rss.xml?hsLang=en" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z" /></svg></a></div>
+          </div>
+
+          <div class="copyRightLinkWrapper">
+            <div class="copyRightLinkMain"><p>©2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+            <div class="copyRightLinkMain"><a href="/legal/terms-of-use?hsLang=en">Terms</a></div>
+            <div class="copyRightLinkMain"><a href="/legal/privacy?hsLang=en">Privacy Policy</a></div>
+            <div class="copyRightLinkMain"><a href="/legal/patents?hsLang=en">Patents</a></div>
+            <div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Cookie Settings</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footerBottomLogo">
+        <img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+      </div>
+    </div>
+    <div class="footerBottomLine"></div>
+  </div>
+</div></div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://akka.io/#organization",
+ "name": "Akka",
+ "alternateName": "Lightbend",
+ "url": "https://akka.io/",
+ "logo": "https://akka.io/hubfs/website/social-share-images/akka-1200-628.jpg",
+ "description": "Akka is an agentic AI platform for enterprises. The Akka Agentic AI Platform runs agents, memory, orchestration, governance, and model economics in a single runtime that guarantees resilience and scalability. Distinct from the open-source Akka actor library and toolkit for the JVM, which is the company's lineage.",
+ "foundingDate": "2009",
+ "sameAs": [
+  "https://github.com/akka",
+  "https://www.youtube.com/@akka-io",
+  "https://x.com/akka_io_",
+  "https://bsky.app/profile/akka.bsky.social",
+  "https://www.facebook.com/AkkaCommunity"
+ ],
+ "contactPoint": [
+  {
+   "@type": "ContactPoint",
+   "contactType": "sales",
+   "url": "https://akka.io/contact-us"
+  }
+ ]
+}
+</script></div>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1791989738419/module_Header_2026_Mega.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1792018849743/module_Footer_2026_Mega.min.js"></script>
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/akka.io\/compare\/akka-vs-azure-ai-foundry"]);
+_hsq.push(["setPageId", "216765401384"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 216765401384,
+    "legacyPageId": "216765401384",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 216765401384,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="/hs/scriptloader/45500578.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "0d3ecec3-f132-42d7-ae70-6c3e086cae2a",
+    ticks: 1793097374044,
+    page_id: 216765401384,
+    
+    content_group_id: 0,
+    portal_id: 45500578,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "216765401384",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>

@@ -1,0 +1,281 @@
+/* The Akka Verify page. Palette, type, spacing and the section frame come from site.css, which is a copy of
+   website/product-pages/assets/site.css.
+
+   At 900px and wider each section's figure is a slide (verify-deck.js, played by overview-stage.js). Below 900px
+   verify-phone.js plays each figure on a tall narrow stage. The .nar figures here are the same pictures as plain
+   HTML, each one finished: they show when scripts are off, and a phone figure is built from the same markup. No rule
+   reads prefers-reduced-motion. */
+
+/* review layer: marks for on-slide words and for drafts */
+.b-deck,.b-draft{display:inline-block;padding:3px 6px;border-radius:4px;font:600 9.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#000}
+.b-deck{background:var(--yellow)}.b-draft{background:var(--red)}.b-new{background:#e8e8e8}
+html.review [data-src="deck"]::after{background:var(--yellow)}
+html.review [data-src="draft"]::after{background:var(--red)}
+html.review [data-src="new"]::after{background:#e8e8e8}
+
+/* the yellow phrase of a headline is its second line */
+.h2.deck{max-width:none}
+
+/* the product name over the page's first headline */
+.eyebrow.nb::before{display:none}
+.eyebrow.nb{margin-bottom:16px}
+
+.fig{margin-top:52px}
+.lab{font:600 10.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft-grey)}
+
+/* ---------- your controls, Akka Verify, your systems: the first figure as plain HTML ---------- */
+.vf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:0;align-items:center}
+.vf ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.vf-ctl li{padding:10px 16px;border:1px solid var(--hair-hi);border-radius:999px;font-size:15px;font-weight:500}
+.vf-sys li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px;font-weight:600}
+.vf-sys li span{font-weight:400;font-size:13.5px;color:var(--soft-grey)}
+/* five marks beside a system: one for each control applied to it */
+.vf-sys li i{flex:none;margin-left:auto;width:51px;height:7px;background:repeating-linear-gradient(90deg,var(--green) 0 7px,transparent 7px 11px)}
+.vf-mid{display:flex;align-items:center}
+.vf-mid::before,.vf-mid::after{content:'';width:clamp(18px,4vw,64px);height:1px;background:var(--hair-hi)}
+.vf-mid b{padding:16px 20px;border:1px solid rgba(255,206,74,.45);border-radius:10px;background:var(--panel);font-size:17px;font-weight:600;white-space:nowrap}
+@media (max-width:980px){
+  .vf{grid-template-columns:minmax(0,1fr);gap:0}
+  .vf-mid{flex-direction:column;padding:6px 0}
+  .vf-mid::before,.vf-mid::after{width:1px;height:22px}
+}
+
+/* ---------- a thin table under a section's copy box ---------- */
+.vt{margin-top:44px}
+.vt .thin{max-width:var(--measure)}
+.vt .thin.w{max-width:none}
+.vt .thin td{font-size:15.5px;color:var(--soft-grey)}
+.vt .thin td.k,.vt .thin th{font:600 11px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.vt .thin td.k{color:var(--yellow);white-space:normal;width:16%;min-width:150px}
+.vt .thin th{padding:0 18px 10px 0;color:var(--soft-grey);font-weight:500}
+.vt .thin.w td{width:28%}
+.vt .thin.w td.k{width:16%}
+/* a pinned section has no padding of its own, so its last block carries it */
+html.dk-on .cbd.play .vt{padding-bottom:clamp(96px,11vh,136px)}
+html.dk-on:not(.cbd-side) .cbd.play.tb .cbd-box{padding-bottom:0}
+html.cbd-side .cbd.play .vt{margin-top:8px}
+@media (max-width:899px){
+  /* each row becomes labelled lines */
+  .vt .thin thead{display:none}
+  .vt .thin tr{display:block;border-bottom:1px solid var(--hair)}
+  .vt .thin td,.vt .thin.w td,.vt .thin td.k,.vt .thin.w td.k{display:block;width:auto;min-width:0;padding:0 0 12px;border:0}
+  .vt .thin td.k{padding:18px 0 6px}
+  .vt .thin tr:first-child{border-top:1px solid var(--hair)}
+  .vt .thin td[data-l]::before{content:attr(data-l);display:block;font:500 10px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+}
+
+/* ---------- the figures as plain HTML, and on a phone ---------- */
+.vx{max-width:430px;font:500 13px/1.35 var(--sans);color:var(--white)}
+.vx b{font-weight:600}
+.vx em{font-style:normal}
+.vx .lab{line-height:1.3}
+.vx-pill{display:inline-flex;align-items:center;box-sizing:border-box;min-height:28px;padding:4px 13px;border:1px solid rgba(241,241,241,.7);border-radius:14px;background:#000;font:600 12.5px/1.15 var(--sans);color:var(--white)}
+.vx-pill.y{border-color:var(--yellow);box-shadow:inset 0 0 0 .5px var(--yellow)}
+.vx-pill.f{background:var(--white);border-color:var(--white);color:#000}
+.vx-pill.o{border-style:dashed}
+.vx-box{border:1.5px solid var(--yellow);border-radius:8px;background:#000;padding:12px 14px}
+.vx-card{border:1px solid rgba(241,241,241,.35);border-radius:8px;background:#000;padding:11px 13px}
+.vx-g{color:var(--soft-grey)}
+.vx-w{font:700 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.vx-w.ok{color:var(--green)}.vx-w.bad{color:var(--red)}.vx-w.dim{color:var(--soft-grey)}.vx-w.y{color:var(--yellow)}
+/* a control's mark: a white outline, or filled yellow when the control is in force */
+.vx-m{flex:none;width:30px;height:30px;overflow:visible;fill:#000;stroke:var(--white);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.vx-m.y{fill:var(--yellow);stroke:var(--yellow)}
+.vx-m.w{fill:var(--white)}
+.vx-m.s{width:17px;height:17px;stroke-width:3.4}
+.vx-m.g{stroke:#6e6e6e}
+.vx-tk{flex:none;width:15px;height:12px;overflow:visible;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vx-lk{flex:none;width:13px;height:16px;overflow:visible;fill:none;stroke:var(--white);stroke-width:1.6;stroke-linejoin:round}
+.vx-dn{width:1px;height:18px;margin:0 auto;background:rgba(241,241,241,.38)}
+.vx-row{display:flex;align-items:center;gap:10px}
+.vx-hd{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.vx-dot{flex:none;width:11px;height:11px;box-sizing:border-box;border:1.5px solid var(--white);border-radius:50%}
+.vx-dot.w{background:var(--white)}
+.vx-dot.ok{background:var(--green);border-color:var(--green)}
+.vx-kv{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 10px;align-items:baseline}
+.vx-kv>span:nth-child(odd){font:600 9.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey)}
+
+/* where controls come from, and the sheet */
+.vx-rk-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px}
+.vx-rk-t .vx-card{padding:9px 9px 10px;font:600 11px/1.25 var(--sans)}
+.vx-rk-t b{display:block;font:700 24px/1 var(--sans);letter-spacing:-.03em;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.vx-rk-r{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(241,241,241,.2)}
+.vx-rk-r b{display:block;margin:2px 0 3px;font-size:13.5px;line-height:1.3}
+.vx-rk-r em{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft-grey)}
+
+/* the five kinds of control */
+.vx-kd .vx-row{gap:16px;padding:10px 0}
+.vx-kd .vx-row+.vx-row{border-top:1px solid rgba(241,241,241,.2)}
+.vx-kd .vx-m{width:44px;height:44px;stroke-width:2.2}
+.vx-kd b{display:block;font:700 15px/1.2 var(--sans);letter-spacing:-.01em}
+.vx-kd span{color:var(--soft-grey)}
+
+/* the risk officer, Akka Specify, the engineering team */
+.vx-bd-q{margin:8px 0 0;font:500 14.5px/1.4 var(--sans)}
+.vx-bd .vx-box{text-align:center}
+.vx-bd .vx-box>b{font:700 16px/1 var(--sans);letter-spacing:-.02em}
+.vx-bd-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;font-size:12px;color:var(--white)}
+.vx-bd-s span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vx-bd-r{font:700 15px/1 var(--sans);letter-spacing:-.01em}
+
+/* the corporate set and its programs */
+.vx-pg-c{display:flex;align-items:baseline;justify-content:center;gap:10px}
+.vx-pg-c b{font:700 14.5px/1 var(--sans)}
+.vx-pg .vx-card>b{font:700 14.5px/1.2 var(--sans);letter-spacing:-.01em}
+.vx-pg .vx-card+.vx-card{margin-top:6px}
+.vx-pg-ro{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 10px;font-size:11.5px;color:var(--soft-grey)}
+.vx-pg-ro span{display:flex;align-items:center;gap:5px}
+.vx-pg-sy{display:grid;gap:6px;margin-bottom:12px}
+.vx-pg-sy div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vx-pg-ph{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 8px;align-items:center}
+.vx-pg-ph>*{padding:5px 0}
+.vx-pg-ph span{font-weight:600}
+.vx-pg-ph i{display:flex;gap:5px}
+.vx-pg-n{margin:9px 0 0;font-size:11.5px;color:var(--soft-grey)}
+
+/* three kinds of test, the gate and production */
+.vx-ts-b{padding:12px 0;border-top:1px solid rgba(241,241,241,.2)}
+.vx-ts-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.vx-ts-c u{width:12px;height:1px;background:rgba(241,241,241,.45)}
+.vx-ts-c .vx-card{margin-left:10px;padding:6px 10px;font-size:11.5px;color:#cfcfcf}
+.vx-ts-e{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.vx-ts-g{display:grid;grid-template-columns:auto repeat(3,11px);gap:6px 6px;align-items:center;font-size:11.5px;color:var(--soft-grey)}
+.vx-bar{position:relative;height:9px;border:1px solid rgba(241,241,241,.55);border-radius:5px}
+.vx-bar i{position:absolute;inset:0;border-radius:4px;background:var(--green);transform-origin:0 50%}
+.vx-bar u{position:absolute;left:95%;top:-5px;bottom:-5px;width:1.5px;background:var(--white)}
+.vx-ts-a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;font-size:12px;color:#cfcfcf}
+.vx-ts-a u{position:relative;height:1px;background:rgba(255,84,0,.55)}
+.vx-ts-a u::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.vx-ts-r{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-ts-r>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vx-ts-r>span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.vx-ts-r i{display:flex;gap:3px}
+
+/* the ring of parties */
+.vx-rg svg{display:block;width:100%;height:auto;overflow:visible}
+.vx-rg text{font:600 12.5px var(--sans);fill:var(--white)}
+.vx-rg .ln{fill:none;stroke:rgba(241,241,241,.38);stroke-width:1}
+.vx-rg .rg{fill:none;stroke:var(--yellow);stroke-width:1.6}
+.vx-rg .nd{fill:#000;stroke:var(--white);stroke-width:1.3}
+.vx-rg .pl{fill:#000;stroke:rgba(241,241,241,.7);stroke-width:1}
+.vx-rg .yd{fill:var(--yellow)}
+.vx-rg .mk{fill:var(--yellow);stroke:var(--yellow);stroke-width:1.6;stroke-linejoin:round}
+.vx-rg .st{font:700 9.5px var(--sans);letter-spacing:.12em;fill:var(--red)}
+.vx-rg .tf{fill:var(--white)}
+
+/* the Human views */
+.vx-hm-v{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.vx-hm-v span{padding:5px 9px;border:1px solid rgba(241,241,241,.35);border-radius:12px;font:600 9.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf}
+.vx-hm-q{display:grid;gap:6px;margin:6px 0 16px}
+.vx-hm-q .vx-card{display:flex;align-items:center;gap:10px;padding:10px 13px}
+.vx-hm-q u{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.vx-hm-q s{height:4px;border-radius:2px;background:rgba(241,241,241,.3)}
+.vx-hm-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.vx-hm-o div{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--soft-grey)}
+.vx-hm-o b{font-size:12.5px;color:var(--white)}
+.vx-hm-o .q b,.vx-hm-o .q span{opacity:.5}
+.vx-hm-a{margin:6px 0 16px}
+.vx-hm-a b{display:block;margin-bottom:5px}
+.vx-hm-a span{display:block;margin-top:3px;font-size:12px;color:var(--soft-grey)}
+.vx-hm-h{display:grid;gap:9px;margin-top:9px}
+.vx-hm-h i{display:block;height:1px;background:rgba(241,241,241,.45)}
+.vx-hm-h i.c{background:linear-gradient(90deg,rgba(241,241,241,.45) 0 46%,transparent 46% 62%,rgba(241,241,241,.45) 62%);position:relative}
+.vx-hm-h i.c::before,.vx-hm-h i.c::after{content:'';position:absolute;top:-5px;width:2px;height:11px;background:var(--red);left:46%}
+.vx-hm-h i.c::after{left:62%}
+.vx-hm-h em{justify-self:center;margin-bottom:-4px}
+
+/* the fourteen patterns */
+.vx-pt-g{padding:11px 0;border-top:1px solid rgba(241,241,241,.2)}
+.vx-pt-g .lab{margin-bottom:8px}
+.vx-pt-l{display:flex;flex-wrap:wrap;gap:6px}
+.vx-pt-l span{padding:6px 11px;border:1px solid rgba(241,241,241,.35);border-radius:7px;font:600 12px/1.2 var(--sans)}
+.vx-pt-l span.y{background:var(--yellow);border-color:var(--yellow);color:#000}
+.vx-pt .vx-card{margin:10px 0 0}
+.vx-pt .vx-card>b{display:block;margin-bottom:9px;font-size:13.5px}
+
+/* a conversation, the path of a run and its waterfall */
+.vx-tr-c{display:grid;gap:7px;margin:6px 0 16px}
+.vx-tr-c i{display:block;height:30px;border-radius:14px;border:1px solid rgba(241,241,241,.7);width:62%}
+.vx-tr-c i.a{height:40px;width:70%;justify-self:end;border:0;background:var(--yellow)}
+.vx-tr-p{display:flex;flex-direction:column;align-items:flex-start;margin:6px 0 16px}
+.vx-tr-p u{width:1px;height:9px;margin-left:22px;background:rgba(241,241,241,.45)}
+.vx-tr-w{display:grid;grid-template-columns:70px minmax(0,1fr) 16px;gap:8px;align-items:center;font-size:11.5px;color:var(--soft-grey)}
+.vx-tr-w i{position:relative;height:11px}
+.vx-tr-w i u{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--yellow);transform-origin:0 50%}
+
+/* the ledger of verdicts and what is made from it */
+.vx-ev{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 16px}
+.vx-ev-s{display:flex;flex-direction:column;align-items:center}
+.vx-ev-s i{flex:none;width:16px;height:16px;border-radius:4px;background:var(--green)}
+.vx-ev-s i.r{background:var(--red)}
+.vx-ev-s i.g{background:#8a8a8a}
+.vx-ev-s u{flex:1 1 9px;min-height:9px;width:1.5px;background:rgba(241,241,241,.45)}
+.vx-ev-b>*+*{margin-top:12px}
+.vx-ev-k{display:flex;flex-wrap:wrap;gap:4px 12px}
+.vx-ev-v{display:flex;flex-wrap:wrap;gap:6px}
+.vx-ev-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* three systems that were built elsewhere */
+.vx-el-r{padding:12px 0}
+.vx-el-r+.vx-el-r{border-top:1px solid rgba(241,241,241,.2)}
+.vx-el svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.vx-el text{font:600 11.5px var(--sans);fill:var(--white)}
+.vx-el .cp{font:700 9px var(--sans);letter-spacing:.12em;fill:var(--soft-grey)}
+.vx-el .cp.w{fill:var(--white)}
+.vx-el .cp.r{fill:var(--red)}
+.vx-el .ln{fill:none;stroke:rgba(241,241,241,.4);stroke-width:1}
+.vx-el .gw{stroke:var(--yellow);stroke-width:1.6}
+.vx-el .mk{fill:var(--yellow);stroke:var(--yellow);stroke-width:1.6;stroke-linejoin:round}
+.vx-el .nd{fill:#000;stroke:var(--white);stroke-width:1.3}
+.vx-el .rd{fill:var(--red)}
+.vx-el .lg{fill:var(--white)}
+
+/* versions of the controls along a rail */
+.vx-rv{position:relative;padding-left:26px}
+.vx-rv::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(241,241,241,.45)}
+.vx-rv-n{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:7px 0}
+.vx-rv-n::before{content:'';position:absolute;left:-25px;top:9px;width:13px;height:13px;box-sizing:border-box;border:2px solid var(--yellow);border-radius:50%;background:#000}
+.vx-rv-n.y::before{background:var(--yellow)}
+.vx-rv-n.c::before{left:-23px;top:11px;width:9px;height:9px;border:0;background:var(--white)}
+.vx-rv .vx-card{margin:2px 0 8px}
+.vx-rv .vx-card div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.vx-rv .vx-card div+div{border-top:1px solid rgba(241,241,241,.2)}
+
+/* ---------- a phone figure before its parts have played ----------
+   verify-phone.js marks a figure it plays with .vx-go and gives a part .on at its time. */
+.vx-go [data-on]{transition:opacity .4s ease,fill .4s ease,stroke .4s ease,border-color .4s ease,background-color .4s ease,color .4s ease,box-shadow .4s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.vx-go .vx-m[data-on]:not(.on){fill:#000;stroke:var(--white)}
+.vx-go .vx-w[data-on]:not(.on),.vx-go .vx-tk[data-on]:not(.on),.vx-go .vx-lk[data-on]:not(.on),.vx-go .ap[data-on]:not(.on){opacity:0}
+.vx-go .vx-pill[data-on]:not(.on){border-color:rgba(241,241,241,.7);box-shadow:none}
+.vx-go .vx-dot[data-on]:not(.on){background:#000;border-color:var(--white)}
+.vx-go .vx-bar[data-on]:not(.on) i,.vx-go .vx-tr-w u[data-on]:not(.on){transform:scaleX(0)}
+.vx-go .vx-pt-l span[data-on]:not(.on){background:#000;border-color:rgba(241,241,241,.35);color:var(--white)}
+.vx-go .vx-rv-n[data-on]:not(.on)::before{background:#000}
+.vx-go .vx-rg .rg[data-on]:not(.on){stroke:rgba(241,241,241,.8);stroke-dasharray:5 5}
+.vx-go .vx-rg .mk[data-on]:not(.on),.vx-go .vx-el .mk[data-on]:not(.on){fill:#000;stroke:var(--white)}
+.vx-go .vx-rg .yd[data-on]:not(.on){opacity:0}
+/* kinds of test: three columns, a short line, a few checks, the results it can give */
+.kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.kt-c h4{margin:0 0 10px;font:600 20px/1.25 var(--display,'Instrument Sans'),sans-serif;color:var(--white)}
+.kt-c p{margin:0 0 18px;font-size:16px;line-height:1.5;color:var(--soft-grey)}
+.kt-c ul{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.kt-c li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15.5px;color:var(--white)}
+.kt-r{display:flex;flex-wrap:wrap;gap:8px}
+.kt-r span{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft-grey);border:1px solid rgba(255,255,255,.2);padding:7px 10px}
+@media (max-width:899px){.kt{grid-template-columns:1fr;gap:36px}}
+/* the fourteen patterns: four groups by when the person decides, a name and a short line each */
+.pt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
+.pt-g h4{margin:0 0 12px;font:600 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey)}
+.pt-g ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.pt-g li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pt-g b{display:block;font-weight:600;font-size:16px;color:var(--white)}
+.pt-g span{display:block;font-size:14.5px;line-height:1.4;color:var(--soft-grey)}
+@media (max-width:1100px){.pt{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 32px}}
+@media (max-width:599px){.pt{grid-template-columns:1fr}}
+/* what every trace gives you: a short name and one sentence each, in three columns */
+.ac ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.ac li{padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.ac b{display:block;font-weight:600;font-size:17px;color:var(--white);margin-bottom:4px}
+.ac span{display:block;font-size:15px;line-height:1.45;color:var(--soft-grey)}
+@media (max-width:1100px){.ac ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.ac ul{grid-template-columns:1fr}}

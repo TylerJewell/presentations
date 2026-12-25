@@ -1,0 +1,9 @@
+<div class="mx mx-termwin" data-new="The stage command, run by a person in a terminal: it records the next stage on the path and refuses any other. Specify shows the recorded stage as attested."><div class="mx-termbar">Terminal</div><pre class="mx-term"><i>$</i> akka specify migration stage 011-loan-servicing-migration payment-posting --to new-system
+<em>Refused:</em> Payment posting is at Canary 5%. The next stage on its path is Canary 25%.
+<i>The refusal is recorded in the capability's history.</i>
+
+<i>$</i> akka specify migration stage 011-loan-servicing-migration payment-posting --to canary-25
+<u>Recorded:</u> Payment posting · Canary 5% → Canary 25%
+  by      priya.raman@bank.example (attested)
+  at      2026-12-12 10:38
+  evidence parity 99.97% · errors 0.10% · data in sync</pre></div>

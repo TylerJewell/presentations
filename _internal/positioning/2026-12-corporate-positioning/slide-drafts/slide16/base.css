@@ -1,0 +1,40 @@
+/* Slide 16 concepts. One 1920x1080 stage, scaled to the window and centred; every element is placed in stage pixels.
+   The stage is centred from its own midpoint, so it stays centred in a window smaller than 1920x1080.
+   Two type styles only: the bold display (headline and figures) and one 27px text style for everything else. */
+:root {
+  --white: #F1F1F1;
+  --yellow: #FFCE4A;
+  --soft-grey: #A6A6A6;
+  --rule: rgba(241, 241, 241, .22);
+  --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; }
+p, h1 { margin: 0; }
+
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: #000;
+  transform: translate(-50%, -50%) scale(var(--k, 1)); color: var(--white); font: 500 27px/1.35 var(--sans); -webkit-font-smoothing: antialiased; }
+.a { position: absolute; }
+
+.dotgrid { position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 206, 74, .06) 1.2px, transparent 1.4px); background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.mark { position: absolute; right: 150px; top: 58px; line-height: 0; }
+
+/* the bold display */
+.head { position: absolute; left: 150px; top: 104px; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; }
+.head span { display: block; padding-bottom: .06em; }
+.fig { font: 700 150px/.8 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.y { color: var(--yellow); }
+.g { color: var(--soft-grey); }
+.say { text-wrap: balance; }
+
+/* the token table: three columns, a hairline above every row and one under the last */
+.rows { position: absolute; }
+.row { display: grid; grid-template-columns: var(--cols); align-items: center; height: var(--row); border-top: 1px solid var(--rule); white-space: nowrap; }
+.row:last-child { border-bottom: 1px solid var(--rule); }
+.row .c { color: var(--yellow); text-align: right; font-variant-numeric: tabular-nums; }
+.hair { position: absolute; height: 0; border-top: 1px solid var(--rule); transform-origin: left center; }
+.vhair { position: absolute; width: 0; border-left: 1px solid var(--rule); transform-origin: center top; }

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Akka plugin and the Akka CLI: one version for the instructions</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--red:#FF5400;--green:#72D35B;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;}
+html,body{background:var(--black);color:var(--white);margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:700;margin:10px 0 14px}
+h2{font-size:26px;line-height:1.2;margin:56px 0 14px;padding-top:14px;border-top:1px solid var(--medium-grey)}
+h3{font-size:19px;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px;max-width:74ch}
+a{color:var(--blue)}
+.accent{color:var(--yellow)}
+code,pre,.mono,.eyebrow,.toc ul{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.88em;color:var(--white);background:var(--medium-black);padding:1px 4px}
+pre{background:var(--medium-black);padding:14px 16px;font-size:13px;line-height:1.5;overflow-x:auto;max-width:74ch;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+pre code{background:none;padding:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft-grey);margin-top:28px}
+.lede{font-size:18px;max-width:66ch}
+.note{font-size:14px;color:var(--soft-grey)}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.toc{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:1px solid var(--medium-grey);padding:10px 0}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.toc a{color:var(--soft-grey);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);margin:12px 0 22px}
+.scroller::-webkit-scrollbar,pre::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track,pre::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover,pre::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table.thin{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+table.thin th,table.thin td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--medium-grey)}
+table.thin th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-grey);font-weight:500}
+table.thin td.lbl{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+table.thin td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+figure{margin:18px 0 26px}
+figure svg{width:100%;max-width:760px;height:auto;display:block}
+figcaption{font-size:13px;color:var(--soft-grey);margin-top:6px;max-width:66ch}
+.bx{fill:none;stroke:#A6A6A6;stroke-width:1}.bxy{fill:none;stroke:#FFCE4A;stroke-width:1}.ar{stroke:#A6A6A6;stroke-width:1;fill:none}
+.lb{fill:#F1F1F1;font-family:"JetBrains Mono",monospace;font-size:12px}.sb{fill:#A6A6A6;font-family:"Instrument Sans",sans-serif;font-size:11px}
+footer{margin:60px 0 40px;font-size:13px;color:var(--soft-grey);border-top:1px solid var(--medium-grey);padding-top:14px}
+@media (max-width:600px){h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Internal study · 2026-12-07 · akka/ai-marketplace at 4956b79 (v2.10.0) · akka/cli at 401a48b (main)</p>
+<h1>The Akka plugin and the Akka CLI: <span class="accent">one version for the instructions</span></h1>
+<p class="lede">The Akka plugin's station instructions name 73 MCP tools and dozens of <code>akka</code> subcommands, flags, JSON fields and file paths that the Akka CLI defines. The two ship from separate repositories on separate schedules. This study recommends moving the station instructions into the CLI binary and keeping a thin plugin in the marketplace for each AI harness to install.</p>
+
+<nav class="toc" aria-label="Contents"><ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#mismatch">The mismatch</a></li>
+<li><a href="#holdings">What the marketplace holds</a></li>
+<li><a href="#install">What installs need</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#design">Recommended design</a></li>
+<li><a href="#harness">Per harness</a></li>
+<li><a href="#costs">Costs and risks</a></li>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#found">Defects found</a></li>
+<li><a href="#questions">Open questions</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></nav>
+
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>The mismatch is in the release today.</strong> Marketplace v2.10.0 became <code>stable</code> on 2026-12-07. Its instructions tell agents to run <code>akka specify idea gate</code>, <code>idea mock</code> and <code>idea send-back</code> in ten places. The released CLI, 3.0.86, has none of the three.</li>
+<li><strong>A release gate fixes only half of the problem.</strong> PR #55 checks that <code>stable</code> names only commands in the newest released CLI. A user's installed CLI can still be older than their plugin, because the plugin and the CLI update through different channels. The plugin text works around that with version thresholds and <code>--help</code> probes in at least eleven places.</li>
+<li><strong>The coupled content is the station instructions.</strong> The 24 command bodies (506 KB) and 24 templates (179 KB) carry the CLI references. The manifests, command names, descriptions, hand-off lists and MCP registration that each harness needs do not depend on the CLI version.</li>
+<li><strong>Recommendation:</strong> embed the station instructions and templates in the CLI. Each plugin command becomes a stub of about 15 lines. The stub asks the installed CLI for its own instructions, then follows them. The text an agent follows then always matches the binary that runs it.</li>
+<li><strong>The install paths stay.</strong> Claude Code, Codex and Antigravity still install the plugin from the marketplace. <code>/akka:setup</code> stays complete in the plugin, because it installs the CLI. Cursor, VS Code Copilot and the other CLI-installed harnesses get their files from the binary instead of a <code>git clone</code>, which also makes <code>akka specify init</code> work without access to github.com.</li>
+<li><strong>Cost:</strong> about 0.7 MB of text in a 138 MB binary, and instruction changes ship with CLI releases. The CLI released 28 times between 2026-04-10 and 2026-11-27, about once every 8 days.</li>
+</ul>
+
+<h2 id="mismatch">The mismatch, measured</h2>
+<p>Two kinds of skew exist between the plugin and the CLI.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Skew</th><th>What happens</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td class="lbl">Release skew</td><td><code>stable</code> names a command that no released CLI has.</td><td>v2.10.0 at 4956b79 names <code>idea gate</code>, <code>idea mock</code> and <code>idea send-back</code>. They are in <code>discover.md</code>, <code>implement.md</code>, <code>plan.md</code>, <code>review.md</code> and <code>plan-template.md</code>, and only on CLI main.</td></tr>
+<tr><td class="lbl">Install skew</td><td>A user's installed plugin and installed CLI are different ages.</td><td>The Claude Code plugin updates from the marketplace; auto-update is off by default for non-Anthropic marketplaces. The CLI updates through Homebrew, winget, Cloudsmith or a download. Antigravity installs from <code>main</code> with no pin, so its users get unreleased text on every install.</td></tr>
+</tbody></table></div>
+<p>Change history shows how often the two have to move together. 43 commits touched the command or template sources in the 120 days to 2026-12-07. Twelve of them cite a CLI feature, a CLI version or an akka/cli pull request. The squash commit for #52 names akka/cli #315, #325, #337 and #339, plus five CLI branches that had no pull request yet. One of its messages says "Release order: the akka CLI with #339 first, then this plugin."</p>
+<p>The plugin text handles install skew by testing the CLI at run time:</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Check in the plugin text</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><code>akka specify mode</code> needs CLI 3.0.70</td><td><code>mode.md:96-99</code></td></tr>
+<tr><td>Skip the mode check on a CLI older than 3.0.74</td><td><code>build.md:51</code>, <code>clarify.md:111</code>, <code>conform.md:107</code>, <code>implement.md:117</code>, <code>plan.md:113</code>, <code>setup.md:29</code>, <code>tasks.md:107</code></td></tr>
+<tr><td>Stop unless <code>akka specify probes --help</code> lists <code>findings</code></td><td><code>discover.md:23</code>, <code>conform.md:22</code>, <code>specify.md:25</code></td></tr>
+<tr><td>Pass <code>--idea</code> only when <code>--help</code> lists it</td><td><code>conform.md:192</code>, <code>ship.md:134</code>, <code>ship.md:213</code></td></tr>
+<tr><td>Read <code>--station</code> from <code>run start --help</code>, because an older CLI exits 0 on an unknown subcommand</td><td>every station command, commit <code>cda78ae</code></td></tr>
+</tbody></table></div>
+<p>Every one of these checks costs the agent a tool call and a branch in its instructions. Each one also has to be kept until no supported user runs the older CLI.</p>
+
+<h2 id="holdings">What the marketplace holds, by dependence on the CLI version</h2>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Content</th><th>Size</th><th>Names CLI commands, tools, fields or paths</th><th>Read by</th><th>Can live in the CLI</th></tr></thead>
+<tbody>
+<tr><td>Command bodies, <code>plugins/akka/commands/*.md</code></td><td class="num">24 files, 506 KB</td><td class="bad">178 lines name an <code>akka</code> subcommand; 508 lines name an <code>akka_*</code> tool (73 distinct)</td><td>Claude Code plugin; the generator; <code>akka specify init</code></td><td class="good">Yes, the body below the frontmatter</td></tr>
+<tr><td>Templates, <code>plugins/akka/templates/*</code></td><td class="num">24 files, 179 KB</td><td>Few names; the CLI copies them into <code>.akka/templates/</code></td><td>CLI init; Claude plugin; <code>visualize</code> fetches them from raw GitHub at <code>stable</code></td><td class="good">Yes</td></tr>
+<tr><td>Harness asset <code>diagram_check.py</code></td><td class="num">1 file, 15 KB</td><td>No</td><td><code>/akka:harnesses</code> copies it into the project</td><td class="good">Yes</td></tr>
+<tr><td>Generated Gemini TOML and Codex/Antigravity SKILL.md</td><td class="num">48 files, 1 MB</td><td>Copies of the command bodies</td><td>Gemini, Codex, Antigravity</td><td>They become generated stubs</td></tr>
+<tr><td>Frontmatter: <code>description</code>, <code>handoffs</code>, <code>tools</code>, <code>$ARGUMENTS</code></td><td class="num">in all 24 sources</td><td>No</td><td>Harness slash menus and argument passing</td><td class="bad">No: each harness reads it from the installed package</td></tr>
+<tr><td>Manifests: marketplace.json, plugin.json (Claude, Codex, root), gemini-extension.json, mcp.json, mcp_config.json, .mcp.json</td><td class="num">11 files, under 1 KB each</td><td>Only <code>akka mcp serve</code></td><td>Each harness installer</td><td class="bad">No</td></tr>
+<tr><td>Hand-written skills, <code>plugins/akka/skills</code></td><td class="num">18 files, 28 KB</td><td>2 CLI lines, 18 tool lines</td><td>Claude plugin, Codex plugin directory</td><td>The descriptions stay in the plugin; long references could move</td></tr>
+<tr><td><code>/akka:setup</code></td><td class="num">18 KB</td><td>Yes</td><td>All harnesses</td><td class="bad">No: it installs the CLI, so it has to run without one</td></tr>
+<tr><td>Deprecated <code>akka-specify</code> plugin</td><td class="num">18 files, 179 KB</td><td>69 CLI lines, 182 tool lines</td><td>Claude Code only</td><td>Out of scope; see open questions</td></tr>
+</tbody></table></div>
+<p>The CLI-dependent content and the harness-dependent content are separable along one line in each command file: the frontmatter and the argument block belong to the harness, and the body belongs to the CLI.</p>
+
+<h2 id="install">What the AI-driven install paths need</h2>
+<p>Each harness installs a package and reads command names, descriptions and the MCP registration from it before any command runs. The package has to exist outside the CLI for three reasons:</p>
+<ul>
+<li>Claude Code, Codex and Antigravity install from a git repository or a marketplace. None of them can ask an external binary for its command list at install time.</li>
+<li>No harness reviewed offers a manifest field that declares an external binary or its minimum version. Claude Code's <code>engines</code> field covers only the Claude Code version.</li>
+<li>An agent that installs Akka for a user starts with <code>/akka:setup</code> before the CLI exists.</li>
+</ul>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Harness</th><th>Install today</th><th>Ref</th><th>What the installed package must carry</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td><code>/plugin marketplace add akka/ai-marketplace@stable</code>, <code>/plugin install akka@ai-marketplace</code></td><td><code>stable</code></td><td>Command names, descriptions, <code>handoffs</code>, skills' descriptions, <code>.mcp.json</code>, <code>setup.md</code></td></tr>
+<tr><td>Codex CLI</td><td><code>codex plugin marketplace add akka/ai-marketplace@stable</code>, <code>codex plugin add akka@akka-ai-marketplace</code></td><td><code>stable</code></td><td>Skills (name, description), inline MCP server</td></tr>
+<tr><td>Antigravity CLI</td><td><code>agy plugin install https://github.com/akka/ai-marketplace</code></td><td><code>main</code>, no pin</td><td>Skills, <code>mcp_config.json</code></td></tr>
+<tr><td>Gemini CLI</td><td>Not documented in the repository</td><td>Not documented</td><td>TOML commands, <code>gemini-extension.json</code></td></tr>
+<tr><td>Cursor, VS Code Copilot, Visual Studio Copilot, Roo, Trae</td><td><code>akka specify init --agent &lt;name&gt;</code></td><td>CLI channel; <code>git clone</code> at <code>stable</code> or <code>main</code>, no cache</td><td>Nothing from the marketplace beyond what the CLI writes</td></tr>
+<tr><td>Claude Code without the plugin</td><td><code>akka specify init --agent claude-code</code></td><td>CLI channel</td><td><code>.claude/commands/akka.*.md</code> written by the CLI</td></tr>
+</tbody></table></div>
+<p>Stripe CLI is the closest precedent found. <code>stripe agent setup</code> detects installed harnesses and calls each harness's own plugin installer. The Stripe plugin states a minimum Stripe CLI version (1.43.3) and then updates itself. Nx writes agent files into the workspace from its CLI. Angular runs its MCP server from the npm package, so the server's version follows the package.</p>
+
+<h2 id="options">Options</h2>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Option</th><th>Release skew</th><th>Install skew</th><th>Install paths</th><th>Work</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Release gate only.</strong> PR #55: <code>cli-version</code>, the compatibility check, releases cut from <code>release/&lt;x.y&gt;</code> branches.</td><td class="good">Removed</td><td class="bad">Stays; feature probes stay in the text</td><td>Unchanged</td><td>Done; needs review and one fix</td></tr>
+<tr><td><strong>B. One source, published by the CLI release.</strong> The plugin source moves to akka/cli; the CLI release workflow regenerates the marketplace and moves <code>stable</code>.</td><td class="good">Removed</td><td class="bad">Stays</td><td>Unchanged</td><td>Medium: a cross-repo publish job and new ownership</td></tr>
+<tr><td><strong>C. Instructions served by the CLI.</strong> The bodies and templates are embedded in the binary; plugin commands become stubs that ask the installed CLI for its instructions.</td><td class="good">Removed for the bodies</td><td class="good">Removed for the bodies; one version check replaces the probes</td><td>Kept; CLI-installed harnesses no longer clone</td><td>Medium: one CLI command and tool, an embed, a generator change</td></tr>
+<tr><td><strong>D. MCP prompts.</strong> <code>akka mcp serve</code> serves each station as an MCP prompt.</td><td class="good">Removed</td><td class="good">Removed</td><td class="bad">Only Claude Code and Gemini document MCP prompts as commands. Codex, Antigravity and Cursor do not. Claude Code lists them as <code>/akka:plan (MCP)</code> beside the plugin's own <code>/akka:plan</code>.</td><td>Medium, with partial coverage</td></tr>
+</tbody></table></div>
+<p>Option C includes Option B for the part that is coupled: the bodies are written and reviewed in akka/cli with the code they describe. Option A stays useful under C, because the stubs and manifests still release from the marketplace and the stubs name one CLI command.</p>
+
+<h2 id="design">Recommended design: a thin plugin and instructions in the binary</h2>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="The marketplace ships manifests, stubs and setup. The CLI binary embeds station instructions and templates and writes them for the agent.">
+<rect class="bx" x="10" y="20" width="230" height="250"/>
+<text class="lb" x="24" y="44">akka/ai-marketplace</text>
+<text class="sb" x="24" y="64">installed by each harness</text>
+<text class="sb" x="24" y="96">manifests per harness</text>
+<text class="sb" x="24" y="116">MCP registration: akka mcp serve</text>
+<text class="sb" x="24" y="136">24 command stubs: name,</text>
+<text class="sb" x="24" y="152">description, handoffs, $ARGUMENTS</text>
+<text class="sb" x="24" y="172">skill descriptions</text>
+<text class="sb" x="24" y="192">/akka:setup, complete</text>
+<text class="sb" x="24" y="212">minimum CLI version</text>
+<rect class="bxy" x="300" y="20" width="200" height="250"/>
+<text class="lb" x="314" y="44">akka binary</text>
+<text class="sb" x="314" y="64">one version for code and text</text>
+<text class="sb" x="314" y="96">embedded station instructions</text>
+<text class="sb" x="314" y="116">embedded templates</text>
+<text class="sb" x="314" y="136">akka specify instructions</text>
+<text class="sb" x="314" y="156">akka_sdd_instructions tool</text>
+<text class="sb" x="314" y="176">init writes per-harness files</text>
+<text class="sb" x="314" y="196">from the embed, no git clone</text>
+<rect class="bx" x="560" y="20" width="190" height="250"/>
+<text class="lb" x="574" y="44">the project</text>
+<text class="sb" x="574" y="96">.akka/instructions/plan.md</text>
+<text class="sb" x="574" y="112">header: written by akka 3.0.N</text>
+<text class="sb" x="574" y="140">.akka/commands/plan.md</text>
+<text class="sb" x="574" y="156">company override, read first</text>
+<text class="sb" x="574" y="184">.akka/templates/</text>
+<path class="ar" d="M240 150 H300"/><path class="ar" d="M292 145 L300 150 L292 155"/>
+<text class="sb" x="246" y="142">stub calls</text>
+<path class="ar" d="M500 150 H560"/><path class="ar" d="M552 145 L560 150 L552 155"/>
+<text class="sb" x="508" y="142">writes</text>
+</svg>
+<figcaption>The stub in the plugin asks the installed CLI for the station's instructions. The CLI writes its own embedded copy, or the company's override, into the project and returns the path.</figcaption>
+</figure>
+
+<h3>The CLI side</h3>
+<ul>
+<li><strong>Embed.</strong> A copy of the command bodies and templates sits under <code>internal/sdd/</code> with a <code>//go:embed</code> directive. <code>internal/sdd/embed.go</code> already holds the package's embed placeholder.</li>
+<li><strong><code>akka specify instructions &lt;station&gt;</code></strong> writes <code>.akka/instructions/&lt;station&gt;.md</code> and prints the path. The file opens with the CLI version that wrote it. A company override at <code>.akka/commands/&lt;station&gt;.md</code> wins, as it does today in <code>marketplace.go:418-461</code>.</li>
+<li><strong><code>akka_sdd_instructions</code></strong> is the MCP form of the same call. It returns the path and the CLI version, not the text. <code>discover.md</code> is 96 KB, an estimated 24,000 tokens, and Claude Code's default limit for one MCP tool result is 25,000 tokens. The agent reads the file with its own file tool.</li>
+<li><strong><code>akka specify init</code></strong> writes the per-harness command files for Cursor, Copilot, Antigravity, Roo and Trae from the embed. The <code>git clone</code> of the marketplace, and its need for github.com, go away. The hard-coded list of 13 commands in <code>agents.go:197</code> widens to all 24.</li>
+<li><strong><code>akka_refresh</code></strong> rewrites those files after a CLI upgrade, using the version recorded in <code>.akka/download-metadata.json</code>.</li>
+</ul>
+
+<h3>The plugin side</h3>
+<p>Each command keeps its frontmatter and argument block. The body is replaced by a stub that the generator writes for every harness:</p>
+<pre><code>---
+description: Execute the implementation planning workflow ...
+handoffs: [ ...unchanged... ]
+---
+User input: $ARGUMENTS
+
+1. Run `akka specify instructions plan`. It writes the plan station's
+   instructions for the installed Akka CLI and prints the file's path.
+2. If `akka` is not on PATH, or its output is not the path of a file,
+   the CLI is missing or older than 3.0.N. (An older CLI prints the
+   `akka specify` help and exits 0.) Stop and tell the user to run
+   /akka:setup, which installs or upgrades it.
+3. Read the file at that path and follow it, with the user input above.</code></pre>
+<p>Step 2 replaces every version threshold and <code>--help</code> probe in the current text with one check. <code>plugins/akka/cli-version</code> from PR #55 becomes the minimum CLI the stubs need, and the compatibility check verifies that one command. The stubs change only when a station is added or renamed, so marketplace releases become rare.</p>
+
+<h3>What stays the same</h3>
+<ul>
+<li>Every install command in the README and <code>HARNESSES.md</code>.</li>
+<li>Slash names: <code>/akka:plan</code> in Claude Code and Gemini, <code>$akka:plan</code> in Codex, skills in Antigravity.</li>
+<li><code>/akka:setup</code> in full, so an agent can install Akka from nothing.</li>
+<li>The MCP toolset and how each harness registers it.</li>
+<li>Company customisation through <code>.akka/commands/</code> and <code>.akka/templates/</code>.</li>
+</ul>
+
+<h2 id="harness">What changes for each harness</h2>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Harness</th><th>Installs from</th><th>Instructions come from</th><th>Change for the user</th></tr></thead>
+<tbody>
+<tr><td>Claude Code plugin</td><td>Marketplace, <code>stable</code></td><td>The installed CLI, through the stub</td><td>None. A CLI older than the stubs' minimum produces one message that points to <code>/akka:setup</code>.</td></tr>
+<tr><td>Codex</td><td>Marketplace, <code>stable</code></td><td>The installed CLI, through the generated skill stub</td><td>None</td></tr>
+<tr><td>Antigravity</td><td>Marketplace, <code>main</code></td><td>The installed CLI</td><td>Unreleased text no longer reaches these users, because <code>main</code> carries only stubs</td></tr>
+<tr><td>Gemini</td><td>Marketplace, method undocumented</td><td>The installed CLI</td><td>None</td></tr>
+<tr><td>Cursor, VS Code and Visual Studio Copilot, Roo, Trae</td><td><code>akka specify init</code></td><td>The CLI's embed, written at init and on refresh</td><td>Init works without github.com; all 24 commands are installed instead of 13</td></tr>
+<tr><td>Claude Code without the plugin</td><td><code>akka specify init --agent claude-code</code></td><td>The CLI's embed</td><td>Same as above</td></tr>
+</tbody></table></div>
+
+<h2 id="costs">Costs and risks</h2>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Cost or risk</th><th>Size of it</th><th>Handling</th></tr></thead>
+<tbody>
+<tr><td class="lbl">Binary size</td><td>506 KB of bodies plus 179 KB of templates against a 144,263,168-byte binary (the 2026-12-04 integration build): about 0.5%</td><td>None needed</td></tr>
+<tr><td class="lbl">Instruction fixes wait for a CLI release</td><td>The CLI released about every 8 days from April to November. The marketplace released v2.9.5 on 2026-11-09 and v2.10.0 on 2026-12-07.</td><td>A text-only fix is a CLI patch release. A company that cannot wait uses the <code>.akka/commands/</code> override.</td></tr>
+<tr><td class="lbl">One more tool call per station</td><td>One <code>akka specify instructions</code> call and one file read</td><td>Replaces the version and <code>--help</code> probes the text makes today</td></tr>
+<tr><td class="lbl">Ownership moves</td><td>The station text would be reviewed in akka/cli (Magnus) rather than the marketplace (Enno)</td><td>A decision for Tyler; see open questions</td></tr>
+<tr><td class="lbl">Edge channel</td><td><code>edge</code> today means marketplace <code>main</code>. With the text in the binary, edge text comes from a CLI snapshot build.</td><td>Plugin authors run a local CLI build. An <code>AKKA_INSTRUCTIONS_DIR</code> variable can point the CLI at a working copy.</td></tr>
+<tr><td class="lbl">Generated files in the project</td><td><code>.akka/instructions/</code> is rewritten on every station call</td><td>The CLI adds it to <code>.gitignore</code> at init, or the files carry a generated header and stay tracked. Open question.</td></tr>
+<tr><td class="lbl">Harness syntax inside bodies</td><td><code>$ARGUMENTS</code> appears in every source; <code>visualize.md</code> uses <code>${CLAUDE_PLUGIN_ROOT}/templates</code></td><td><code>$ARGUMENTS</code> stays in the stub. Template references in bodies become <code>akka_sdd_get_template</code> calls.</td></tr>
+</tbody></table></div>
+
+<h2 id="steps">Steps</h2>
+<ol>
+<li><strong>Now, in the marketplace.</strong> Merge PR #55 after its <code>main</code> run reports without a red check, and cut the next release from a <code>release/&lt;x.y&gt;</code> branch. This closes release skew while the rest is built.</li>
+<li><strong>CLI, one pull request.</strong> Add the embed, <code>akka specify instructions</code>, <code>akka_sdd_instructions</code>, init and refresh from the embed, and widen the command list. Its build copies the bodies from a pinned marketplace commit, so the marketplace stays the source during the change.</li>
+<li><strong>Marketplace, one station.</strong> Turn <code>status</code> (4 KB) into a stub behind the minimum-CLI check. Run it in each harness.</li>
+<li><strong>Marketplace, all stations.</strong> The generator emits stubs for all 24 commands. The bodies' source moves to akka/cli. The CLI's copy step is removed.</li>
+<li><strong>Clean up.</strong> Remove the version thresholds and <code>--help</code> probes from the bodies, now that each body ships with the CLI it describes.</li>
+</ol>
+
+<h2 id="found">Defects found during the study</h2>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Defect</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><code>stable</code> names three <code>idea</code> subcommands that CLI 3.0.86 lacks</td><td>ai-marketplace v2.10.0, ten lines across five files</td></tr>
+<tr><td><code>akka specify init</code> installs 13 of the 24 commands, so Cursor and Copilot users have no <code>conform</code>, <code>ship</code>, <code>status</code>, <code>docs</code>, <code>harnesses</code>, <code>inspect</code>, <code>setup</code>, <code>converge</code>, <code>mode</code>, <code>constitution</code> or <code>reliability</code></td><td>akka/cli <code>internal/sdd/agents.go:197-211</code></td></tr>
+<tr><td>Antigravity installs from <code>main</code>, so its users receive unreleased text</td><td>ai-marketplace <code>README.md:18-24</code></td></tr>
+<tr><td>The Claude plugin runs <code>akka mcp serve --disable-prompt</code>; the generated manifests for the other harnesses omit the flag</td><td><code>plugins/akka/.mcp.json:5</code>, <code>bin/generate-harnesses.py:33</code></td></tr>
+<tr><td><code>visualize</code> fetches templates from raw GitHub at <code>stable</code> at run time</td><td><code>plugins/akka/commands/visualize.md:67</code></td></tr>
+<tr><td>The constitution download message refers to an embedded fallback that was removed</td><td>akka/cli <code>cmd/akka/sdd.go:1346</code>, <code>internal/sdd/embed.go:3-6</code></td></tr>
+<tr><td>Nothing reads the marketplace version recorded at init, or the <code>writtenBy</code> CLI version added in #359</td><td><code>internal/sdd/marketplace.go:124-141</code>, <code>internal/record/idea.go:150</code></td></tr>
+<tr><td>Gemini has no install command in the README and no <code>--agent</code> profile in the CLI. Its documentation says Antigravity CLI replaced it on 2026-06-18 for unpaid-tier and Google One users.</td><td>ai-marketplace <code>README.md</code>; akka/cli <code>agents.go:185-189</code></td></tr>
+<tr><td>Two Codex manifests point the MCP server at different files</td><td><code>plugins/akka/.codex-plugin/plugin.json:9</code>, root <code>.codex-plugin/plugin.json</code></td></tr>
+</tbody></table></div>
+
+<h2 id="questions">Open questions for Tyler</h2>
+<ol>
+<li>Who owns the station text once it lives in akka/cli: Magnus as the CLI reviewer, Enno, or both through CODEOWNERS on the embedded directory?</li>
+<li>Is <code>.akka/instructions/</code> ignored by git or tracked with a generated header?</li>
+<li>Should the deprecated <code>akka-specify</code> plugin be retired rather than converted?</li>
+<li>Does Gemini stay a supported harness, given that Antigravity replaced it for part of its users?</li>
+<li>Is MCP prompt support worth adding later for Claude Code and Gemini, as a second path to the same embedded text?</li>
+</ol>
+
+<h2 id="sources">Sources</h2>
+<p>Research files in <code>_internal/cli-marketplace-2026-12/research/</code>:</p>
+<ul>
+<li><code>1-marketplace-inventory.md</code>: akka/ai-marketplace at 4956b79, file classes, coupling counts, change history, release mechanics. Counts of CLI references are regex line counts.</li>
+<li><code>2-cli-side.md</code>: akka/cli at 401a48b, init, MCP server, embeds, version records, release pipeline, extension points.</li>
+<li><code>3-harnesses-and-precedent.md</code>: harness install, pinning, MCP prompts, skills, updates, and CLI precedent, each fact marked read, search-only or unverified. Cursor facts are search-only.</li>
+</ul>
+<p>External pages read: code.claude.com/docs/en/plugin-marketplaces, plugins-reference, mcp (including the 25,000-token tool output limit), skills, plugins/loading, plugins/dependencies, hooks; developers.openai.com/codex/plugins/build; geminicli.com/docs/extensions and tools/mcp-server; antigravity.google/docs/plugins; code.visualstudio.com/docs/agent-customization/agent-skills; docs.stripe.com/agents/plugin and cli/agent/setup; nx.dev/docs/getting-started/ai-setup; angular.dev/ai/mcp.</p>
+<p class="note">The token estimate for <code>discover.md</code> divides its 96,146 bytes by four. The binary size is from a build dated 2026-12-04; the release build was not measured.</p>
+
+<footer>Internal. Prepared 2026-12-07 from akka/ai-marketplace 4956b79 and akka/cli 401a48b.</footer>
+</div>
+</body>
+</html>

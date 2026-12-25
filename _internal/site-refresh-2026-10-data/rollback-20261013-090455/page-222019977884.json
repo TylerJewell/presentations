@@ -1,0 +1,41 @@
+{
+ "archivedAt": "1970-01-01T00:00:00Z",
+ "archivedInDashboard": false,
+ "attachedStylesheets": [],
+ "authorName": "Tyler Jewell",
+ "categoryId": 1,
+ "contentTypeCategory": 4,
+ "createdAt": "2026-09-16T10:48:43.709Z",
+ "createdById": "71039199",
+ "currentState": "PUBLISHED",
+ "domain": "",
+ "featuredImage": "",
+ "featuredImageAltText": "",
+ "htmlTitle": "Install Akka",
+ "id": "222019977884",
+ "layoutSections": {},
+ "metaDescription": "Install Akka into any AI harness: paste “Install Akka from akka.ai” and your harness handles the rest.",
+ "name": "Install Akka",
+ "pageRedirected": false,
+ "publicAccessRules": [],
+ "publicAccessRulesEnabled": false,
+ "publishDate": "2026-09-16T10:50:51Z",
+ "published": true,
+ "slug": "install",
+ "state": "PUBLISHED_OR_SCHEDULED",
+ "subcategory": "site_page",
+ "templatePath": "custom-templates/akka-blog-technical-wrapper-lean.html",
+ "translations": {},
+ "updatedAt": "2026-09-16T11:27:51.496Z",
+ "updatedById": "71039199",
+ "url": "https://akka.io/install",
+ "useFeaturedImage": false,
+ "widgetContainers": {},
+ "widgets": {
+  "rich_text": {
+   "body": {
+    "html": "<style>\n  html,body{margin:0;padding:0;background:#000}\n  .install-hero{background:#000;padding:120px 24px 140px;display:flex;align-items:center;justify-content:center}\n  .install-inner{max-width:574px;width:100%;text-align:center;color:#DCDCD6;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}\n  .terminal{background:#0B0B0C;border:1px solid rgba(255,255,255,0.14);border-radius:10px;text-align:left;box-shadow:0 12px 44px rgba(0,0,0,0.55);overflow:hidden}\n  .terminal-chrome{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.08);background:#141416}\n  .terminal-chrome .dot{width:12px;height:12px;border-radius:50%;display:block}\n  .terminal-chrome .title{margin-left:auto;color:#7C7C79;font-family:'Instrument Sans',-apple-system,sans-serif;font-size:12.5px;letter-spacing:0.02em}\n  .terminal-chrome .dot.r{background:#FF5F57}\n  .terminal-chrome .dot.y{background:#FEBC2E}\n  .terminal-chrome .dot.g{background:#28C840}\n  .terminal-body{padding:22px 28px 24px;font-family:'Roboto Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:19px}\n  .terminal-body .cmt{color:#7C7C79;font-size:15px;margin:0 0 10px}\n  .terminal-body .cmt::before{content:'# ';color:#4E4E4C}\n  .terminal-body .row{display:flex;align-items:center;gap:16px}\n  .terminal-body .cmd{color:#DCDCD6;flex:1;user-select:all}\n  .terminal-body .cmd::before{content:'$ ';color:#7C7C79;margin-right:8px}\n  .copy-btn{background:transparent;border:1px solid rgba(0,219,221,0.35);color:#00DBDD;border-radius:6px;padding:9px 14px;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:13px;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap}\n  .copy-btn:hover{border-color:rgba(0,219,221,0.7)}\n  .copy-btn.copied{color:#7FD9A0;border-color:rgba(127,217,160,0.5)}\n  .copy-btn i{font-size:14px}\n  .callout{margin-top:28px}\n  .callout p{margin:0;color:#B8B8B3;font-size:15px;line-height:1.7;text-align:justify;hyphens:auto}\n  .callout a{color:inherit;text-decoration:none;transition:.15s}\n  .callout a:hover{color:#00DBDD;text-decoration:underline;text-underline-offset:4px}\n  .install-alts{margin-top:56px;font-family:'Instrument Sans',sans-serif;text-align:center}\n  .install-alts .alts-label{font-size:11.5px;text-transform:uppercase;letter-spacing:0.22em;color:#7C7C79;margin:0 0 16px;font-weight:600}\n  .install-alts .items{font-size:15px;line-height:2;color:#7C7C79}\n  .install-alts .items span{white-space:nowrap}\n  .install-alts .items .dot{color:#4E4E4C;margin:0 10px}\n  .install-alts a{color:#B8B8B3;text-decoration:none;transition:.15s}\n  .install-alts a:hover{color:#00DBDD;text-decoration:underline;text-underline-offset:4px}\n  @media (max-width: 620px){\n    .terminal-body{font-size:17px;padding:18px 20px 20px}\n    .terminal-body .cmt{font-size:13.5px}\n    .terminal-body .row{flex-direction:column;align-items:stretch}\n    .copy-btn{align-self:flex-end}\n    .install-alts{flex-direction:column;gap:18px}\n  }\n</style>\n<section class=\"install-hero\">\n  <div class=\"install-inner\">\n    <div class=\"terminal\">\n      <div class=\"terminal-chrome\">\n        <span class=\"dot r\"></span><span class=\"dot y\"></span><span class=\"dot g\"></span>\n        <span class=\"title\">Your AI Harness</span>\n      </div>\n      <div class=\"terminal-body\">\n        <div class=\"row\">\n          <code class=\"cmd\" id=\"install-cmd\">install Akka from akka.ai</code>\n          <button class=\"copy-btn\" type=\"button\" aria-label=\"Copy install command\">\n            <i class=\"fa-regular fa-copy\" aria-hidden=\"true\"></i>\n            <span class=\"label\">Copy</span>\n          </button>\n        </div>\n      </div>\n    </div>\n    <div class=\"callout\">\n      <p>Your harness reads instructions from <a href=\"https://akka.ai/\">akka.ai</a> and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent. Tested with <a href=\"https://aider.chat/\">Aider</a>, <a href=\"https://antigravity.google/\">Antigravity</a>, <a href=\"https://claude.com/claude-code\">Claude Code</a>, <a href=\"https://claude.com/tag\">Claude Tag</a>, <a href=\"https://claude.ai/\">Claude.ai</a>, <a href=\"https://github.com/openai/codex\">Codex CLI</a>, <a href=\"https://sourcegraph.com/cody\">Cody</a>, <a href=\"https://cursor.com/\">Cursor</a>, <a href=\"https://github.com/google-gemini/gemini-cli\">Gemini CLI</a>, <a href=\"https://github.com/features/copilot\">GitHub Copilot in VS Code</a>, <a href=\"https://kiro.dev/\">Kiro</a>, <a href=\"https://windsurf.com/\">Windsurf</a>, and <a href=\"https://zed.dev/\">Zed</a>.</p>\n    </div>\n    <div class=\"install-alts\">\n      <div class=\"alts-label\">Or install manually</div>\n      <div class=\"items\">\n        <span><a href=\"https://doc.akka.io/operations/cli/installation.html\">Install the Akka CLI</a></span><span class=\"dot\">·</span>\n        <span><a href=\"https://doc.akka.io/getting-started/set-up-dev-env.html\">Set up the Akka dev environment in a container</a></span>\n      </div>\n    </div>\n  </div>\n</section>\n<script>\n(function(){\n  var btn = document.querySelector('.copy-btn');\n  var cmd = document.getElementById('install-cmd');\n  if (!btn || !cmd) return;\n  btn.addEventListener('click', function(){\n    var text = cmd.textContent.trim();\n    var done = function(){\n      btn.classList.add('copied');\n      btn.querySelector('.label').textContent = 'Copied';\n      setTimeout(function(){ btn.classList.remove('copied'); btn.querySelector('.label').textContent = 'Copy'; }, 1800);\n    };\n    if (navigator.clipboard && navigator.clipboard.writeText){\n      navigator.clipboard.writeText(text).then(done);\n    } else {\n      var r = document.createRange(); r.selectNode(cmd);\n      window.getSelection().removeAllRanges(); window.getSelection().addRange(r);\n      try { document.execCommand('copy'); done(); } catch(e){}\n      window.getSelection().removeAllRanges();\n    }\n  });\n})();\n</script>\n"
+   }
+  }
+ }
+}

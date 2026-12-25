@@ -1,0 +1,255 @@
+/* Styles for the migration mock fragments, on top of the console's own CSS.
+   Colours and fonts come from the console's variables. */
+.mx{font-family:var(--font);font-size:13px;line-height:1.45;color:var(--foreground);display:flex;flex-direction:column;gap:16px;min-width:0}
+.mx p{margin:0}
+.mx b{font-weight:600}
+.mx .muted{color:var(--muted)}
+.mx .xs{font-size:12px}
+.mx .mono{font-family:var(--font-mono);font-size:12px;letter-spacing:-.01em}
+.mx .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mx .row.sp{justify-content:space-between}
+.mx .grow{flex:1 1 auto;min-width:0}
+.mx .nowrap{white-space:nowrap}
+
+/* The top of a screen: one status sentence, one number. */
+.mx .mx-top{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.mx .mx-lead{font-size:17px;font-weight:500;letter-spacing:-.005em;max-width:760px}
+.mx .mx-num{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.mx .mx-num b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.mx .mx-num span{color:var(--muted);font-size:13px}
+
+/* Sections and panels. */
+.mx .sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mx .sec-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-height:24px}
+.mx .sec-h .r{margin-left:auto;font-weight:400;display:flex;gap:8px;align-items:center}
+.mx .panel{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mx .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* Source of a signal: one muted line. */
+.mx .src{color:var(--muted);font-size:12px}
+.mx .src b{font-weight:500;color:color-mix(in oklab,var(--foreground) 70%,transparent)}
+.mx .src-none b{color:var(--muted)}
+.mx .src-agent{font-style:italic}
+
+/* DataGrid look: compact 26px rows, hairlines, the surface behind every cell. */
+.mx .mx-gridwrap{background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;min-width:0}
+.mx table.mxg{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mx table.mxg th{height:28px;text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:0 8px;border-bottom:1px solid var(--rule);white-space:nowrap;background:color-mix(in oklab,var(--surface) 95%,var(--foreground))}
+.mx table.mxg td{height:26px;padding:3px 8px;border-bottom:1px solid var(--rule);white-space:normal;vertical-align:middle}
+.mx table.mxg tr:last-child td{border-bottom:0}
+.mx table.mxg td.w{white-space:normal;min-width:150px}
+.mx table.mxg td .src{white-space:normal}
+.mx table.mxg td:has(> .src){min-width:170px}
+.mx table.mxg .n{text-align:right}
+.mx table.mxg td.c{width:1%;padding-right:8px}
+.mx table.mxg td.c > span{display:inline-flex;gap:6px;align-items:center}
+.mx table.mxg tr.sel td{background:var(--surface-secondary)}
+.mx table.mxg tr.dim td{color:var(--muted)}
+.mx table.mxg tr.mx-after td{padding:8px 14px 12px 34px;background:color-mix(in oklab,var(--surface) 97%,var(--foreground));white-space:normal}
+.mx table.mxg .lead{font-weight:500}
+.mx table.narrow .o{display:none}
+
+/* Row commands: always visible, 22px. */
+.mx .mx-cmd{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;color:color-mix(in oklab,var(--foreground) 75%,transparent);box-shadow:inset 0 0 0 1px var(--rule);background:var(--surface)}
+.mx .mx-cmdlink{color:var(--accent-text, #0e7490);font-size:12px;white-space:nowrap;cursor:pointer}
+.mx .mx-btn[disabled]{opacity:.45}
+
+/* Stage marks. */
+.mx .mx-marks{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-right:8px}
+.mx .mx-marks s{display:inline-block;width:14px;height:6px;border-radius:3px;background:color-mix(in oklab,var(--foreground) 12%,transparent);text-decoration:none}
+.mx .mx-marks s.p{background:color-mix(in oklab,var(--foreground) 45%,transparent)}
+.mx .mx-marks s.c{background:var(--foreground)}
+
+/* Label and value pairs. */
+.mx .mx-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;row-gap:6px;margin:0}
+.mx .mx-kv dt{color:var(--muted);font-size:12px;padding-top:1px}
+.mx .mx-kv dd{margin:0;min-width:0}
+
+/* Plain list with hairlines. */
+.mx ul.mx-list{list-style:none;margin:0;padding:0}
+.mx ul.mx-list > li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.mx ul.mx-list > li:last-child{border-bottom:0}
+
+/* Needs-you items. */
+.mx .mx-items{display:flex;flex-direction:column;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-item{display:grid;grid-template-columns:200px 96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--rule)}
+.mx .mx-item:last-child{border-bottom:0}
+.mx .mx-item .t{font-weight:500}
+.mx .mx-item .d{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mx .mx-calm{display:flex;flex-direction:column;gap:4px;background:var(--surface);border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* Migration step: a rail of parts beside the chosen part. */
+.mx .mx-step{display:grid;grid-template-columns:284px minmax(0,1fr);gap:18px;align-items:start}
+.mx .mx-rail{display:flex;flex-direction:column;background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);padding:6px}
+.mx .mx-rail a{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:9px;color:var(--foreground)}
+.mx .mx-rail a .n{font-weight:500}
+.mx .mx-rail a.on{background:var(--surface-secondary);box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-rail .mx-resume{font-size:11px;color:var(--muted)}
+.mx .mx-part{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mx .mx-parthead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mx .mx-parthead h3{font-size:18px;font-weight:500;margin:0}
+.mx .mx-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Options compared side by side. */
+.mx .mx-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mx .mx-opt{background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);padding:11px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.mx .mx-opt.on{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--foreground) 55%,transparent)}
+.mx .mx-opt.out{opacity:.62}
+.mx .mx-opt h4{font-size:13px;font-weight:600;margin:0}
+.mx .mx-opt .k{font-size:11px;color:var(--muted);text-transform:none;margin-top:2px}
+
+/* Agent text and proposals beside approved text. */
+.mx .mx-agent{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.mx .mx-beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-beside > div{padding:10px 12px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.mx .mx-beside > div + div{border-left:1px solid var(--rule);background:color-mix(in oklab,var(--surface) 96%,var(--foreground))}
+.mx del{color:var(--muted)}
+.mx ins{text-decoration:none;background:color-mix(in oklab,var(--foreground) 8%,transparent);border-radius:3px;padding:0 2px}
+
+/* Dialog drawn in the page. */
+.mx .mx-dialog{width:460px;background:var(--surface);border-radius:16px;box-shadow:0 20px 50px rgb(0 0 0 / .22),inset 0 0 0 1px var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.mx .mx-dialog h4{font-size:16px;font-weight:500;margin:0}
+.mx .mx-scrim{position:absolute;inset:0;background:rgb(0 0 0 / .16);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;z-index:5}
+
+/* Terminal output. */
+.mx .mx-term{margin:0;padding:12px 14px;border-radius:12px;background:#16161c;color:#e6e6ea;font:12.5px/1.55 var(--font-mono);white-space:pre-wrap;overflow:hidden}
+.mx .mx-term i{font-style:normal;color:#8b8b98}
+.mx .mx-term em{font-style:normal;color:#f3c969}
+.mx .mx-term u{text-decoration:none;color:#7fd4a8}
+
+/* Tray, pushed beside the page as the console's inspector tray is. */
+.mx-tray-aside{position:absolute;top:48px;right:0;min-height:calc(100% - 48px);box-sizing:border-box;z-index:50;box-shadow:0 0 40px rgb(0 0 0 / .14);background:var(--background);border-left:1px solid var(--separator, var(--rule));padding:20px;gap:18px!important}
+.mx-tray-h{display:flex;align-items:flex-start;gap:12px}
+.mx-tray-t{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
+.mx-tray-id{font-size:12px;color:var(--muted)}
+.mx-tray-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mx-tray-about{font-size:13px;color:var(--muted)}
+.mx-tray-nav{display:flex;gap:6px}
+
+/* Charts. */
+.mx .mx-chart{background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);padding:12px 14px}
+.mx .mx-chart svg text{font-family:var(--font);font-size:11px;fill:var(--muted)}
+.mx .mx-legend{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.mx .mx-legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--foreground);vertical-align:middle;margin-right:6px}
+.mx .mx-legend i.d{border-top-style:dashed;border-top-color:var(--muted)}
+
+/* Counts by stage. */
+.mx .mx-counts{display:flex;gap:0;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-counts > div{flex:1 1 0;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.mx .mx-counts > div + div{border-left:1px solid var(--rule)}
+.mx .mx-counts b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.mx .mx-counts span{font-size:12px;color:var(--muted)}
+
+/* Environment path. */
+.mx .mx-envs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mx .mx-env{background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mx .mx-env h4{font-size:14px;font-weight:600;margin:0;display:flex;gap:8px;align-items:center}
+
+/* Loading: rows that say what is being read. */
+.mx .mx-spin svg{animation:none}
+.mx .mx-bar{height:6px;border-radius:3px;background:color-mix(in oklab,var(--foreground) 10%,transparent);overflow:hidden}
+.mx .mx-bar > i{display:block;height:100%;background:color-mix(in oklab,var(--foreground) 55%,transparent)}
+
+/* Empty state: title, one sentence, buttons. */
+.mx .mx-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:34px 30px;background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-empty h3{font-size:18px;font-weight:500;margin:0}
+
+/* Error band. */
+.mx .mx-err{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in oklab,#ef4444 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in oklab,#ef4444 30%,transparent)}
+
+@media (max-width:700px){
+  .mx .cols2,.mx .cols3,.mx .mx-envs,.mx .mx-opts{grid-template-columns:minmax(0,1fr)}
+  .mx .mx-item{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .mx .mx-item .d{grid-column:1 / -1}
+  .mx .mx-lead{font-size:16px}
+  .mx .mx-step{grid-template-columns:minmax(0,1fr)}
+  .mx .mx-counts{flex-wrap:wrap}
+  .mx .mx-counts > div{flex:1 1 30%}
+}
+
+/* A field drawn as text. */
+.mx .mx-input{height:30px;display:flex;align-items:center;padding:0 10px;border-radius:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ix-rule-strong, var(--rule));font-size:13px}
+
+/* A terminal window drawn over the page, outside the console. */
+.mx-termwin{position:absolute;left:250px;bottom:60px;width:760px;z-index:60;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgb(0 0 0 / .35);gap:0!important;background:#16161c}
+.mx-termwin .mx-termbar{height:28px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#b8b8c4;background:#24242c}
+.mx-termwin .mx-term{border-radius:0}
+
+/* With the tray open, the station's content keeps clear of it. */
+.mx-trayopen [data-testid="station-panel"] .mx:not(.mx-tray-aside){max-width:640px}
+.mx .panel.row{flex-wrap:nowrap;align-items:flex-start}
+.mx .mx-kv ul.mx-list > li{padding:1px 0;border:0}
+.mx .mx-opt > .mx-chip{align-self:flex-start}
+.mx table.mxg td .mx-marks + *{white-space:nowrap}
+.mx table.mxg td .lead{white-space:nowrap}
+/* Tray tables keep to the tray's width; cells wrap. */
+.mx-tray-aside table{table-layout:fixed;width:100%}
+.mx-tray-aside td,.mx-tray-aside th{overflow-wrap:anywhere}
+.mx-tray-aside td:has(> .src){min-width:0}
+.mx-tray-aside td:last-child:has(.mx-chip),.mx-tray-aside th:last-child{width:112px}
+.mx-tray-aside th:last-child:empty{width:44px}
+.mx .nw{white-space:nowrap}
+.mx-tray-aside th{white-space:normal}
+
+/* Guided migration plan: one question per screen beside a rail of the eight steps. */
+.mx .mx-wrail{display:flex;flex-direction:column;background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);padding:6px}
+.mx .mx-wrail a{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;row-gap:4px;padding:9px 10px;border-radius:9px;color:var(--foreground)}
+.mx .mx-wrail a .k{grid-row:1 / span 2;width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:600;background:color-mix(in oklab,var(--foreground) 8%,transparent);color:color-mix(in oklab,var(--foreground) 75%,transparent)}
+.mx .mx-wrail a .q{font-weight:500;line-height:1.35}
+.mx .mx-wrail a .s{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mx .mx-wrail a.on{background:var(--surface-secondary);box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-wrail a.on .k{background:var(--foreground);color:var(--background)}
+.mx .mx-stop{font-size:11px;font-weight:500;color:var(--foreground);border-radius:5px;padding:1px 6px;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--foreground) 35%,transparent)}
+.mx .mx-wiz{display:flex;flex-direction:column;gap:16px;min-width:0;max-width:980px}
+.mx .mx-q{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.25}
+.mx .mx-q2{font-size:16px;font-weight:500;margin:6px 0 0}
+.mx .mx-why{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:color-mix(in oklab,var(--foreground) 78%,transparent)}
+.mx .mx-why b{font-weight:600;color:var(--foreground);white-space:nowrap}
+.mx .mx-wcmds{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px}
+.mx .mx-wcmds .grow{flex:1 1 auto}
+.mx .mx-term-u{text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+.mx .mx-popwrap{position:relative;display:inline-block}
+.mx .mx-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:340px;white-space:normal;font-weight:400;font-size:13px;color:var(--foreground);text-align:left;background:var(--surface-secondary);border:1px solid var(--separator, var(--rule));border-radius:8px;padding:10px 12px;box-shadow:0 10px 30px rgb(0 0 0 / .14);display:flex;flex-direction:column;gap:6px;line-height:1.45}
+.mx .mx-pop .h{display:block;font-size:13px;font-weight:600}
+.mx .mx-select{display:inline-flex;align-items:center;gap:8px;justify-content:space-between;min-height:28px;padding:3px 8px 3px 10px;border-radius:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ix-rule-strong, var(--rule));font-size:13px;white-space:nowrap}
+.mx .mx-grip{display:inline-flex;color:var(--muted);cursor:grab}
+.mx .mx-sent{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-sent > li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--rule)}
+.mx .mx-sent > li:last-child{border-bottom:0}
+.mx .mx-sent .h{font-size:12px;color:var(--muted)}
+.mx .mx-sent p{font-size:14px;line-height:1.5}
+.mx .mx-sys{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:0}
+.mx .mx-sys > .arrow{display:grid;place-items:center;color:var(--muted)}
+.mx .mx-sys .panel{display:flex;flex-direction:column;gap:8px}
+.mx .mx-sys h4{font-size:16px;font-weight:600;margin:0}
+.mx .mx-bucket{display:flex;flex-direction:column;gap:6px}
+.mx .mx-bucket .mx-num b{font-size:20px}
+.mx .mx-loading{display:flex;flex-direction:column;gap:10px}
+.mx .mx-pcompact{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .mx .mx-q{font-size:20px}
+  .mx .mx-sys{grid-template-columns:minmax(0,1fr)}
+  .mx .mx-sys > .arrow{transform:rotate(90deg);height:26px}
+  .mx .mx-sent > li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .mx .mx-wcmds .grow{display:none}
+}
+.mx .mx-cards{display:flex;flex-direction:column;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-cards > div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.mx .mx-cards > div:last-child{border-bottom:0}
+
+/* Step 3's order: a list whose rows are dragged to a new place. Every row,
+   header and lifted row included, uses the same columns. */
+.mx .mx-olist{display:flex;flex-direction:column;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.mx .mx-orow{display:grid;grid-template-columns:30px 26px 220px minmax(0,1fr) 32px;align-items:center;column-gap:8px;min-height:40px;padding:0 8px;border-bottom:1px solid var(--rule);box-sizing:border-box;background:var(--surface)}
+.mx .mx-orow:last-child{border-bottom:0}
+.mx .mx-ohead{min-height:30px;font-size:12px;font-weight:500;color:var(--muted);background:color-mix(in oklab,var(--surface) 95%,var(--foreground));border-radius:12px 12px 0 0}
+.mx .mx-orow .mx-grip{display:grid;place-items:center;width:26px;height:28px;border-radius:6px;color:color-mix(in oklab,var(--foreground) 60%,transparent);cursor:grab}
+.mx .mx-orow .mx-grip:hover{background:color-mix(in oklab,var(--foreground) 7%,transparent)}
+.mx .mx-oslot{position:relative;height:54px;margin:4px 6px;border-radius:9px;border:1.5px dashed color-mix(in oklab,var(--foreground) 45%,transparent);box-sizing:border-box;background:color-mix(in oklab,var(--foreground) 4%,transparent)}
+.mx .mx-oslot > .mx-orow.lift{position:absolute;left:-7.5px;right:-7.5px;top:-16px;border-radius:9px;border-bottom:0;box-shadow:0 12px 28px rgb(0 0 0 / .2),0 0 0 1px var(--rule);z-index:4}
+.mx .mx-orow.lift .mx-grip{cursor:grabbing;background:color-mix(in oklab,var(--foreground) 9%,transparent)}
+.mx table.mxg td .mx-select{display:flex;width:100%;box-sizing:border-box}
+.mx .mx-dec{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+@media (max-width:700px){.mx .mx-orow{grid-template-columns:30px 22px minmax(0,1fr) 32px}.mx .mx-orow > :nth-child(4){display:none}}
+.mx table.mxg td.c{text-align:right}

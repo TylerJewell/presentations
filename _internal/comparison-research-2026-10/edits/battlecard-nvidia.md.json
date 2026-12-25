@@ -1,0 +1,170 @@
+{
+ "file": "battlecards/battlecard-nvidia.md",
+ "edits": [
+  {
+   "old": "**A comparison for teams building agentic AI**\n**June 2026**",
+   "new": "**A comparison for teams building agentic AI**\n**October 2026**",
+   "why": "date stamp",
+   "sources": []
+  },
+  {
+   "old": "NIM, NeMo, the NeMo Agent toolkit, AI Enterprise, and Blueprints are an inference-and-microservice layer tied to NVIDIA GPUs and CUDA — software you self-host, assemble, and operate.",
+   "new": "NIM, NeMo, the NeMo Agent toolkit, the NVIDIA Agent Toolkit with its OpenShell sandbox runtime, AI Enterprise, and Blueprints are an inference, microservice, and agent-sandbox layer — software you self-host, assemble, and operate, with the serving layer tied to NVIDIA GPUs and CUDA.",
+   "why": "claims #1, #2",
+   "sources": [
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell"
+   ]
+  },
+  {
+   "old": "model customization, and an open-source agent library, packaged as self-hosted software |",
+   "new": "model customization, an open-source agent library, and the OpenShell policy runtime, packaged as self-hosted software |",
+   "why": "claims #1",
+   "sources": [
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell"
+   ]
+  },
+  {
+   "old": "| **Agent toolkit maturity** | NeMo Agent toolkit: open-source library first released March 2025 (renamed from AIQ / Agent Intelligence toolkit), ~15 months old; framework-agnostic glue for LangChain/LlamaIndex/CrewAI — not a hosted runtime |",
+   "new": "| **Agent toolkit maturity** | NeMo Agent toolkit: open-source library first released March 2025 (renamed from AIQ / Agent Intelligence toolkit), v1.9.0 in Sep 2026, framework-agnostic over LangChain/LlamaIndex/CrewAI; OpenShell runtime released in early preview March 2026; both self-hosted, no availability SLA |",
+   "why": "claims #1, #11",
+   "sources": [
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases",
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://www.nvidia.com/en-us/agreements/enterprise-services/nvidia-enterprise-support-policy/"
+   ]
+  },
+  {
+   "old": "| **Governance / EU AI Act** | NeMo Guardrails provides content/topic rails; no inline runtime enforcement, immutable audit ledger, pre-deployment classification, or sealed posture |",
+   "new": "| **Governance / EU AI Act** | NeMo Guardrails input, output, and tool-execution rails; OpenShell enforces policy on agent file, network, and process actions with an allow/deny audit trail; no pre-deployment classification or named-regulation mapping |",
+   "why": "claims #5, #6, #7, #10",
+   "sources": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://developer.nvidia.com/blog/safeguard-agentic-ai-systems-with-the-nvidia-safety-recipe/"
+   ]
+  },
+  {
+   "old": "NVIDIA's agentic stack is five pieces of software the customer assembles and operates: **NIM** containers serve models, **NeMo** customizes them, the **NeMo Agent toolkit** wires agents together in code, **Blueprints** are reference samples to copy, and **NVIDIA AI Enterprise** is the licensed, security-maintained bundle that ships them.",
+   "new": "NVIDIA's agentic stack is software the customer assembles and operates: **NIM** containers serve models, **NeMo** customizes them, the **NeMo Agent toolkit** wires agents together in code, **OpenShell** from the NVIDIA Agent Toolkit sandboxes agents under policy, **Blueprints** are reference samples to copy, and **NVIDIA AI Enterprise** is the licensed, security-maintained bundle that ships the serving software.",
+   "why": "claims #1, #6",
+   "sources": [
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell"
+   ]
+  },
+  {
+   "old": "| Native agent runtime with durable execution | NeMo Agent toolkit is a library you host and operate |",
+   "new": "| Native agent runtime with durable execution | OpenShell (sandbox runtime) and the NeMo Agent toolkit (library), both self-hosted |",
+   "why": "claims #1, #6",
+   "sources": [
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases"
+   ]
+  },
+  {
+   "old": "| Inline governance / policy enforcement | Content rails (NeMo Guardrails) only |",
+   "new": "| Inline governance / policy enforcement | NeMo Guardrails rails plus OpenShell policy on file, network, and process actions |",
+   "why": "claims #5, #6",
+   "sources": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell"
+   ]
+  },
+  {
+   "old": "| Pre-production governance | None |",
+   "new": "| Pre-production governance | garak red-team scans and NeMo evaluations; no regulatory classification |",
+   "why": "claims #10",
+   "sources": [
+    "https://docs.nvidia.com/nemo-platform/documentation/vulnerability-scanning",
+    "https://docs.nvidia.com/nemo-helix/documentation/reference/release-notes/release-0-4-0/",
+    "https://developer.nvidia.com/blog/safeguard-agentic-ai-systems-with-the-nvidia-safety-recipe/"
+   ]
+  },
+  {
+   "old": "NeMo Guardrails provides programmable content and topic rails — keeping a model on-topic, filtering unsafe outputs. That is useful, and it is content moderation, not governance enforcement. The NVIDIA stack publishes no inline runtime policy enforcement, no decision explainability, no human pause/override of a running process witnessed as it happens, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact.",
+   "new": "NeMo Guardrails runs input, retrieval, dialog, execution, and output rails, which filter unsafe content and validate tool inputs and outputs. OpenShell, released in early preview in March 2026, enforces policy on each agent file, network, and process action at the infrastructure layer and keeps an audit trail of every allow and deny decision; NVIDIA Sentry on BlueField-4 DPUs stops an agent that leaves its boundary. The NeMo Agent toolkit adds human-in-the-loop approval over HTTP. These controls cover agents that run inside OpenShell or call NeMo Guardrails. NVIDIA publishes no pre-deployment classification and no control mapping to a named regulation; its safety recipe refers to external regulations without naming one.",
+   "why": "claims #5, #6, #7, #8, #9, #10",
+   "sources": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://nvidianews.nvidia.com/news/openshell-reference-architecture",
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases",
+    "https://developer.nvidia.com/blog/safeguard-agentic-ai-systems-with-the-nvidia-safety-recipe/"
+   ]
+  },
+  {
+   "old": "Governance the NVIDIA stack leaves to the customer, Akka enforces inline.",
+   "new": "Regulatory classification, which the NVIDIA stack leaves to the customer, Akka performs before a system ships.",
+   "why": "claims #10",
+   "sources": [
+    "https://developer.nvidia.com/blog/safeguard-agentic-ai-systems-with-the-nvidia-safety-recipe/"
+   ]
+  },
+  {
+   "old": "Building on the NVIDIA stack means engineers wiring NIM endpoints, NeMo jobs, and toolkit code; there is no path for a product manager, domain expert, or risk officer to contribute, and no built-in governance lifecycle.",
+   "new": "Building on the NVIDIA stack means engineers wiring NIM endpoints, NeMo jobs, toolkit code, and OpenShell policies; NeMo Helix registers, evaluates, and hardens the agents those engineers have written.",
+   "why": "claims #1 (unverified negatives removed)",
+   "sources": [
+    "https://docs.nvidia.com/nemo-helix/latest/documentation/agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell"
+   ]
+  },
+  {
+   "old": "| **Agent-platform maturity** | NeMo Agent toolkit first released March 2025 (renamed from AIQ / Agent Intelligence toolkit), ~15 months old; a framework-agnostic glue layer over LangChain, LlamaIndex, and CrewAI — code-level instrumentation, not a hosted runtime |",
+   "new": "| **Agent-platform maturity** | NeMo Agent toolkit first released March 2025 (renamed from AIQ / Agent Intelligence toolkit), v1.9.0 in Sep 2026; OpenShell released in early preview March 2026; NeMo Helix docs at v0.9; all self-hosted, none with an availability SLA |",
+   "why": "claims #1, #11",
+   "sources": [
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases",
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://docs.nvidia.com/nemo-helix/latest/documentation/agents",
+    "https://www.nvidia.com/en-us/agreements/enterprise-services/nvidia-enterprise-support-policy/"
+   ]
+  },
+  {
+   "old": "The NeMo Agent toolkit is an open-source library first released in March 2025 (renamed from the Agent Intelligence toolkit / AIQ) for connecting, profiling, and optimizing teams of agents across frameworks like LangChain, LlamaIndex, and CrewAI. It is code-level instrumentation you host and operate, not a hosted runtime with an availability SLA, durable state, HA/DR, or governance enforcement.",
+   "new": "NVIDIA now markets the NVIDIA Agent Toolkit: the OpenShell sandbox runtime (released in early preview, March 2026), the AI-Q and NemoClaw blueprints, and Nemotron models. The NeMo Agent toolkit, first released in March 2025 (renamed from the Agent Intelligence toolkit / AIQ), is the open-source library for connecting and optimizing agents across LangChain, LlamaIndex, and CrewAI. You host and operate all of it, and none of it carries an availability SLA, managed durable state, or HA/DR.",
+   "why": "claims #1, #6, #11 (FAQ)",
+   "sources": [
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases",
+    "https://www.nvidia.com/en-us/agreements/enterprise-services/nvidia-enterprise-support-policy/"
+   ]
+  },
+  {
+   "old": "NeMo Guardrails gives you content and topic rails. The EU AI Act expects more: enforcement inline to the runtime, immutable records witnessed as they happen, human override on running processes, pre-deployment classification, and a sealed audit artifact.",
+   "new": "NeMo Guardrails runs content and tool-execution rails, and OpenShell enforces sandbox policy with an audit trail of every allow and deny decision. The EU AI Act also expects pre-deployment classification against the regulations that apply, and NVIDIA publishes none.",
+   "why": "claims #5, #6, #7, #10 (FAQ)",
+   "sources": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://developer.nvidia.com/blog/safeguard-agentic-ai-systems-with-the-nvidia-safety-recipe/"
+   ]
+  },
+  {
+   "old": "- Akka platform, governance, trust, and performance —",
+   "new": "- NVIDIA Agent Toolkit, OpenShell, Guardrails (checked 2026-10-26) — nvidianews.nvidia.com/news/ai-agents (Agent Toolkit, OpenShell, AI-Q; Mar 16 2026); blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell (policy engine, allow/deny audit trail, early preview); nvidianews.nvidia.com/news/openshell-reference-architecture (Sentry; Oct 21 2026); docs.nvidia.com/nemo/guardrails/latest (input, retrieval, dialog, execution, output rails); github.com/NVIDIA/NeMo-Agent-Toolkit/releases (v1.9.0; HTTP human-in-the-loop; Guardrails middleware); docs.nvidia.com/nemo-helix/latest/documentation/agents; nvidia.com/en-us/agreements/enterprise-services/nvidia-enterprise-support-policy (no availability commitment; modified Aug 12 2026); docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html ($4,500/GPU/year; updated Sep 2 2026)\n- Akka platform, governance, trust, and performance —",
+   "why": "sources",
+   "sources": [
+    "https://nvidianews.nvidia.com/news/ai-agents",
+    "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell",
+    "https://nvidianews.nvidia.com/news/openshell-reference-architecture",
+    "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+    "https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases",
+    "https://docs.nvidia.com/nemo-helix/latest/documentation/agents",
+    "https://www.nvidia.com/en-us/agreements/enterprise-services/nvidia-enterprise-support-policy/",
+    "https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html"
+   ]
+  },
+  {
+   "old": "Akka is the governed runtime; the toolkit can sit inside an application Akka runs.",
+   "new": "The Akka Agentic AI Platform is the governed runtime for the agentic application, and it calls NIM endpoints for inference.",
+   "why": "house rule",
+   "sources": []
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "221792602225",
+ "createdAt": "2026-09-13T08:52:37.013Z",
+ "updatedAt": "2026-09-13T08:52:37.013Z",
+ "routePrefix": "http://akka.ai/setup",
+ "destination": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/akka-ai/setup.html",
+ "redirectStyle": 301,
+ "isOnlyAfterNotFound": false,
+ "isMatchFullUrl": true,
+ "isMatchQueryString": false,
+ "isPattern": false,
+ "isTrailingSlashOptional": true,
+ "isProtocolAgnostic": true,
+ "precedence": 100
+}

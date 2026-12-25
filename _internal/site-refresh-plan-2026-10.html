@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>akka.io refresh plan — positioning, llms files, akka.ai install path</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1;
+  --yellow:#FFCE4A; --blue:#00DBDD; --red:#FF5400; --green:#72D35B;
+  --soft-grey:#A6A6A6; --medium-grey:#4E4E4E;
+  --hair:rgba(241,241,241,.12); --hair-hi:rgba(241,241,241,.22);
+  --measure:940px;
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font:400 16px/1.62 var(--sans)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.wrap{max-width:calc(var(--measure) + 64px);margin:0 auto;padding:0 32px}
+
+/* masthead */
+.mast{padding:84px 0 44px;border-bottom:1px solid var(--hair)}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+h1{font-weight:600;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.022em;margin:22px 0 22px;text-wrap:balance}
+.standfirst{font-size:19px;line-height:1.55;color:var(--soft-grey);margin:0;max-width:var(--measure)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font:500 11.5px/1.4 var(--mono);color:var(--soft-grey);letter-spacing:.04em}
+.meta b{color:var(--white);font-weight:600}
+
+/* contents */
+nav.toc{padding:28px 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+nav.toc li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--hair);font-size:15px}
+nav.toc li span{font:600 11px var(--mono);color:var(--yellow);display:inline-block;width:34px}
+nav.toc a{color:var(--white)}
+nav.toc a:hover{color:var(--blue);text-decoration:none}
+
+/* sections */
+section{padding-top:18px}
+h2{font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:84px 0 6px;padding-top:26px;border-top:1px solid var(--hair-hi)}
+h2 .n{display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--yellow);margin-bottom:14px}
+h3{font-weight:600;font-size:19px;line-height:1.3;margin:46px 0 10px}
+h4{font:600 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft-grey);margin:28px 0 10px}
+p{margin:0 0 14px}
+.lede{font-size:17.5px;color:var(--white)}
+.sub{color:var(--soft-grey)}
+ul.plain,ol.plain{margin:0 0 16px;padding-left:20px}
+ul.plain li,ol.plain li{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.86em;background:var(--medium-black);padding:1px 5px;color:var(--white)}
+.q{color:var(--soft-grey)}
+.q::before{content:'\201C'}.q::after{content:'\201D'}
+strong{font-weight:600}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--hair-hi);color:var(--soft-grey);white-space:nowrap}
+.tag.y{color:var(--yellow);border-color:rgba(255,206,74,.45)}
+.tag.r{color:var(--red);border-color:rgba(255,84,0,.5)}
+.tag.g{color:var(--green);border-color:rgba(114,211,91,.45)}
+.tag.b{color:var(--blue);border-color:rgba(0,219,221,.45)}
+
+/* thin tables */
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);margin:14px 0 22px}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.t th{font:600 10.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--soft-grey);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--hair-hi);vertical-align:bottom}
+.t td{padding:12px 14px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.t td.k{font:600 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);white-space:nowrap;padding-right:18px}
+.t td.k.w{white-space:normal;min-width:110px}
+.t td.s{color:var(--soft-grey);font-size:13px}
+.t tr.grp td{padding-top:22px;font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--white);border-bottom:1px solid var(--hair-hi)}
+.t .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* findings list */
+ol.find{list-style:none;counter-reset:f;margin:18px 0 0;padding:0}
+ol.find li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--hair);font-size:16px}
+ol.find li::before{content:counter(f,decimal-leading-zero);font:600 11px/1.9 var(--mono);color:var(--yellow)}
+
+/* ---------- install line component ---------- */
+.ia{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:500 14px/1 var(--mono);color:var(--white);white-space:nowrap}
+.ia .g{color:var(--yellow);font-weight:600}
+.ia .cp{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft-grey);transition:color .15s}
+.ia:hover .cp,.ia:focus-visible .cp{color:var(--blue)}
+.ia:focus-visible{outline:1px solid var(--blue);outline-offset:6px}
+.ia.copied .cp{color:var(--green)}
+.ia.chip{padding:12px 14px;background:var(--medium-black);border:1px solid var(--hair-hi);transition:border-color .15s}
+.ia.chip:hover,.ia.chip:focus-visible{border-color:var(--blue);outline:none}
+.ia.quiet{color:var(--soft-grey);font-size:13px}
+.ia.quiet .g{color:var(--soft-grey)}
+.ia.quiet:hover{color:var(--white)}
+.ia.quiet:hover .g{color:var(--yellow)}
+.ia.panel{display:flex;width:100%;justify-content:space-between;padding:22px 24px;background:var(--medium-black);border:1px solid var(--hair-hi);font-size:18px}
+.ia.panel .cp{border:1px solid var(--hair-hi);padding:8px 10px}
+.ia.panel:hover .cp{border-color:var(--blue)}
+
+/* mocks */
+.mock{margin:16px 0 8px;border:1px solid var(--hair-hi);position:relative;overflow:hidden}
+.mock-cap{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft-grey);padding:10px 14px;border-bottom:1px solid var(--hair);background:#0a0a0a;display:flex;justify-content:space-between}
+.mock-cap em{font-style:normal;color:var(--medium-grey)}
+.slot{display:inline-block;border:1px dashed var(--medium-grey);color:var(--soft-grey);font:500 12px/1.3 var(--mono);padding:6px 8px}
+.slot.big{font-size:15px;padding:10px 12px}
+.ex{color:var(--medium-grey);font-style:normal}
+
+.m-hero{height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(120% 140% at 30% 10%,#1d4a6e 0%,#152a5c 40%,#110f3a 75%,#0b0a26 100%)}
+.m-hero .h{font:500 64px/1 var(--sans);letter-spacing:-.025em;color:#eef1f6}
+.m-hero .e{font:600 13px/1 var(--sans);letter-spacing:.22em;color:#e9edf3;margin:20px 0 34px}
+
+.m-close{padding:46px 40px 40px;background:#0A0A0A}
+.m-close .row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:24px}
+.m-close .talk{font:500 15px var(--sans);color:var(--blue)}
+
+.m-menu{display:grid;grid-template-columns:1fr 1fr;background:#0d0f12}
+.m-menu .col{padding:16px 22px 22px;border-right:1px solid #181b1f}
+.m-menu .col:last-child{border-right:0}
+.m-menu .hd{font:700 11px/1 var(--sans);letter-spacing:.05em;color:var(--yellow);margin-bottom:18px}
+.m-menu .lk{font:400 19px/1.25 var(--sans);color:#fff;margin:0 0 13px}
+.m-menu .lk.new{color:var(--blue)}
+.m-menu .under{margin:-4px 0 18px}
+
+.m-foot{background:#06090d;padding:22px 28px 26px}
+.m-foot .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid #181b1f;margin-bottom:18px}
+.m-foot .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;font-size:12.5px;color:#cfd3d7}
+.m-foot .cols b{display:block;font:700 10.5px/1 var(--sans);letter-spacing:.05em;color:var(--yellow);margin-bottom:10px;text-transform:uppercase}
+.m-foot .cols span{display:block;margin-bottom:6px;color:#8c9196}
+
+.m-install{padding:56px 40px 48px;background:var(--black)}
+.m-install .inner{max-width:600px;margin:0 auto}
+.m-install p{color:var(--soft-grey);font-size:15px;line-height:1.6;text-align:left;margin:16px 0 0}
+.m-install .after{margin-top:26px;border-top:1px solid var(--hair);padding-top:16px}
+.m-install .cmds{font:500 12.5px/1.9 var(--mono);color:var(--white);columns:3}
+
+.m-ai{padding:34px 40px;background:#141414}
+.m-ai .ban{border-top:1px solid var(--hair-hi);border-bottom:1px solid var(--hair-hi);padding:18px 0}
+.m-ai .ban .eb{font:700 11px/1 var(--sans);letter-spacing:.16em;color:var(--yellow);margin-bottom:12px}
+.m-ai .ban p{color:#dcdcd6;font-size:15px;margin:0 0 14px}
+
+.spec{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--hair);margin:10px 0 18px}
+.spec>div{padding:10px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.spec>div:nth-child(odd){font:600 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey);padding-top:12px}
+
+.demo-row{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;padding:26px 24px;border:1px solid var(--hair);margin:14px 0 8px;background:#050505}
+
+footer.end{margin:110px 0 70px;padding-top:22px;border-top:1px solid var(--hair);font:500 11.5px/1.6 var(--mono);color:var(--soft-grey)}
+
+@media (max-width:480px){
+  .ia .cp{display:none}
+  .ia.copied .g{color:var(--green)}
+  .ia.panel{font-size:15px;padding:18px 16px}
+  .m-foot .bar{flex-wrap:wrap}
+  .m-close,.m-install,.m-ai{padding-left:18px;padding-right:18px}
+}
+@media (max-width:760px){
+  nav.toc ol{columns:1}
+  .m-hero .h{font-size:40px}
+  .m-menu{grid-template-columns:1fr}
+  .m-foot .cols{grid-template-columns:repeat(2,1fr)}
+  .m-install .cmds{columns:2}
+  .spec{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Internal · For review · 2026-10-13</div>
+  <h1>akka.io refresh plan: positioning, llms files and the akka.ai install path</h1>
+  <p class="standfirst">The live akka.io site, its llms files and akka.ai were audited on 2026-10-13 against <code>llms/llms-master.txt</code>, the console tour, the ai-console release notes and the akka.ai install playbook. Nothing has been edited, published or deleted.</p>
+  <div class="meta">
+    <span><b>Scope</b> 24 core pages, the long-tail sitemap, llms files on akka.io, akka.ai and doc.akka.io</span>
+    <span><b>Location</b> _internal/ (git-ignored, private)</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><span>01</span><a href="#findings">Audit findings</a></li>
+    <li><span>02</span><a href="#decisions">Decisions made on 2026-10-13</a></li>
+    <li><span>03</span><a href="#positioning">Positioning on the live site</a></li>
+    <li><span>04</span><a href="#llms">llms.txt and llms-full.txt</a></li>
+    <li><span>05</span><a href="#install">Install placements for akka.ai</a></li>
+    <li><span>06</span><a href="#pages">Pages to update, in waves</a></li>
+    <li><span>07</span><a href="#verify">Verification after each wave</a></li>
+    <li><span>08</span><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ 01 -->
+<section id="findings">
+<h2><span class="n">01</span>Audit findings</h2>
+<ol class="find">
+  <li><div><strong>The live llms files carry the old banner.</strong> akka.io/llms.txt and llms-full.txt open with <span class="q">Reliable AI for Every Industry.</span> The home page has read <span class="q">Scale AI, Efficiently</span> since August. The repo files with the new banner, approved 2026-08-11, have not been published. The live files were last modified 2026-08-06.</div></li>
+  <li><div><strong>The install block in akka.io/llms.txt fails.</strong> It names <code>akka/claude-marketplace</code> and <code>akka@claude-marketplace</code>. That GitHub repository returns 404. Every other install source uses <code>akka/ai-marketplace</code>.</div></li>
+  <li><div><strong>No akka.io page sends a developer to akka.ai.</strong> No page links to <code>/install</code> or akka.ai. <code>/install</code> carries <code>noindex,nofollow</code>. The home page's <span class="q">Start Building</span> button opens <code>/get-started/build</code>, which teaches <code>akka code init</code>, a Qodo extension and Windsurf.</div></li>
+  <li><div><strong>Each solution has several definitions.</strong> Akka Optimize alone appears as <span class="q">Own Your Intelligence.</span>, <span class="q">AI token management</span>, an open-weight routing sentence, and <span class="q">cost per verified task</span>. Only <code>/efficiency</code> states the cost each solution removes and the customer that measured it.</div></li>
+  <li><div><strong>The same figures differ from page to page.</strong> Live pages give the regulation corpus as 186, 190, 193 and 190/1,230. A recount on 2026-10-13 gives 227 entries, 1,354 controls and 830 penalty-bearing controls. The 227 include non-AI frameworks such as ISO 27001, SOC 2 and WCAG 2.1. Company age appears as 2007, 15, 18 and 20 years.</div></li>
+  <li><div><strong>The console tour shows unreleased software.</strong> Its screens come from the <code>unified-console</code> branch running in demo mode, and demo mode does not mark data as simulated. Under D7 positioning treats it as shipping, so the install line can follow the tour.</div></li>
+  <li><div><strong>An unused screenshot shows a personal email address.</strong> HubSpot's public file CDN serves <code>website/platform-tour/trace-exchange-1280.webp</code>, which shows <code>tyler.jewell@lightbend.com</code> in the console header. The tour does not use it. <code>port_tour.py</code> uploads every image in <code>website/console-tour/img/</code> as <code>PUBLIC_INDEXABLE</code>, so 23 other unused screen ids are public too. <span class="tag g">Done 2026-10-13</span> 54 files (27 screens at two sizes) were deleted from the folder; the two email shots used GDPR delete. Both return 404 on the file CDN and on akka.io, and all 110 images the live tour uses still serve.</div></li>
+  <li><div><strong>The long tail carries retired framing and prices.</strong> 12 customer stories describe <span class="q">The Never Fail guarantee</span>. 13 <code>/get-started/build</code> copies teach Qodo and <code>akka code init</code>; 12 of them are byte-identical duplicates titled <code>null</code>. <code>/blog/langchain-alternatives</code> and <code>/blog/agentic-ai-tools</code>, the two highest-intent commercial pages in the 2026-08-05 SEO audit, quote <span class="q">Serverless plans start at $0.25 per hour</span> and <span class="q">BYOC at $750/month</span>. None of the 193 long-tail pages links to <code>/install</code> or akka.ai.</div></li>
+  <li><div><strong>Several surfaces that need changes have no source in any repo.</strong> The home CTA strip, the header, the footer, <code>/install</code>, <code>/get-started</code> and <code>/get-started/build</code> are edited only in HubSpot. The publish scripts for guides, capabilities and the header and footer modules exist only in the git-ignored <code>scratchpad/</code>.</div></li>
+</ol>
+</section>
+
+<!-- ============================================================ 02 -->
+<section id="decisions">
+<h2><span class="n">02</span>Decisions made on 2026-10-13</h2>
+<p class="lede">Every decision below was answered on 2026-10-13. Each row keeps the live text it was decided against.</p>
+
+<div class="scroller"><table class="t">
+<thead><tr><th>Id</th><th>Decision</th><th>Live today</th><th>Recommendation or decision</th></tr></thead>
+<tbody>
+<tr><td class="k">D1</td><td><strong>One definition per solution</strong></td>
+<td>Three to six one-line definitions per solution across the solution pages, the two versions of the <span class="q">integrated platform</span> explorer block, the tour labels and llms-master (§03).</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Each solution has exactly one definition, and each definition ties the solution's value to the platform. Your framing: <span class="q">all of our solutions are only valuable because they are all part of the platform, which uses smart shared abstractions to make every AI system as efficient as possible.</span> Your follow-up the same day: <span class="q">The platform and the solutions are one and the same.</span> No solution is presented as usable on its own or as running on the platform. The tour labels and page H1s stay. The four sentences are yours to approve, and Specify's needs new wording under D2.</td></tr>
+<tr><td class="k">D2</td><td><strong>Akka Specify scope</strong></td>
+<td><code>/platform/specify</code> meta: <span class="q">delivered in weeks, not months and without an expensive FDE model</span>. <code>/platform/capabilities</code>: <span class="q">Fixed price. One number, build plus run plus govern.</span> Explorer block A: <span class="q">tooling for developers and non-developers</span>. Battlecards since 2026-07-07: tooling only. llms-master: <span class="q">the delivered path</span>.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Akka Specify is spec-driven tooling, not a delivery engagement. Delivery language leaves llms-master (<span class="q">the delivered path</span>, <span class="q">spec-driven development and delivery</span>), the <code>/platform/specify</code> meta description, the <code>/platform/capabilities</code> <span class="q">Fixed price</span> and <span class="q">Delivered and operated</span> entries, and the <code>/platform/sdk</code> component tab (<span class="q">Akka generates, governs, and runs the system for you</span>). The home band label <span class="q">Spec-driven AI delivery</span> is your copy; it is listed for your rewording.</td></tr>
+<tr><td class="k">D3</td><td><strong>Product vocabulary</strong></td>
+<td>The console and tour say <span class="q">signed bundles</span>, <span class="q">verdicts</span> and five control mechanisms (guardrail, sanitizer, human, eval, gate). llms-master says <span class="q">signed Eval Matrix</span>, <span class="q">Governance Posture Package</span> and seven binding classes G/H/W/P/E/B/K. Four names cover the gateway: AI Gateway, AI gateway router, Akka AI Gateway, Rulesets.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>The console's terms win: signed bundles, verdicts, the five control mechanisms (guardrail, sanitizer, human, eval, gate), Traces, Human, and Routing with Rulesets and Classifiers. They replace <span class="q">signed Eval Matrix</span>, <span class="q">Governance Posture Package</span> and the seven binding classes in llms-master and on the solution pages. Your tour and band titles differ from the console in three places, and each is listed for your rewording: <span class="q">AI explorer</span> where the console says Ask, <span class="q">Red team results</span> and <span class="q">Red Teaming</span> where it says Adversarial, and <span class="q">HITL</span> where it says Human.</td></tr>
+<tr><td class="k">D4</td><td><strong>Regulation corpus figure</strong></td>
+<td>186/704, 190, 193, 190/1,230, 49/227 (FS subset) on live pages; 190/1,040/671 in 27 battlecards. Recount: 227 entries / 1,354 controls / 830 penalty-bearing.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Every published figure is counted from the explainability repo at publish time, with the rules in <code>_build/corpus_counts.py</code>, and no page carries a hand-typed count. The count keeps ISO 27001, PCI DSS 4, SOC 2, NIST SP 800-53, MITRE ATT&amp;CK, ITIL, COBIT and WCAG 2.1. The label is <span class="q">regulations and frameworks</span>.</td></tr>
+<tr><td class="k">D5</td><td><strong>Company age</strong></td>
+<td><span class="q">since 2007</span>, <span class="q">Est. 2007 — 18 years</span>, <span class="q">20 years</span>, <span class="q">more than 15 years</span>.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br><span class="q">since 2007</span> everywhere.</td></tr>
+<tr><td class="k">D6</td><td><strong>Prices on public pages</strong></td>
+<td><span class="q">Enterprise deployments start at $5K/year.</span> and <span class="q">$10/month</span> on <code>/get-started</code>, which links <code>/old-pricing</code>. <span class="q">$50,000 annual minimum</span> on <code>/calculator</code>. <span class="q">$100,000 a year</span> on <code>/sovereign</code>. <span class="q">Fixed price</span> on <code>/platform/capabilities</code>.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>No pricing anywhere in positioning. The <code>/get-started</code> prices, the <code>/sovereign</code> figure, the <code>/platform/capabilities</code> <span class="q">Fixed price</span>, and the serverless and BYOC rates in two blog posts all come out. Still open: whether the calculator's <span class="q">$50,000 annual minimum</span> counts as pricing.</td></tr>
+<tr><td class="k">D7</td><td><strong>Unreleased capabilities</strong></td>
+<td>The tour shows branch-only, demo-mode screens. llms-master describes the kill switch (<code>HaltExercised</code>), legal hold and retention as existing. The governance primitives ship only in SDK 3.7.0-M1, a prerelease.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Unreleased capabilities are treated as shipping features. llms-master keeps the kill switch, legal hold and retention, and adds the unified console and the Verify and Optimize console flows. The tour install line (P9) goes ahead.</td></tr>
+<tr><td class="k">D8</td><td><strong>Supported harnesses and install identifiers</strong></td>
+<td><code>/install</code> lists Windsurf and Kiro as tested; the playbook marks Windsurf unsupported and omits Kiro. The playbook lists Gemini CLI; doc.akka.io says agy replaced it. <code>codex plugin add akka@akka</code> conflicts with the manifest name <code>ai-marketplace</code>. Only the playbook pins <code>@stable</code>.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>akka.ai is the formal list of supported harnesses. <code>/install</code> drops Windsurf and Kiro unless the playbook adds them; doc.akka.io and the ai-marketplace README align to the playbook. The support team has tested the install from akka.ai in the supported harnesses.</td></tr>
+<tr><td class="k">D9</td><td><strong>Retiring old entry pages</strong></td>
+<td><code>/get-started</code>, <code>/get-started/build</code> plus ten <code>/get-started/build/{id}</code> URLs, and <code>/platform-intro</code>, which three home cards link to.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Redirect <code>/get-started</code>, <code>/get-started/build</code> and its 12 copies to <code>/install</code>, and <code>/platform-intro</code> to <code>/platform/overview</code>, all as 301s.</td></tr>
+<tr><td class="k">D11</td><td><strong>Product names in the house rules</strong></td>
+<td><code>feedback_public_comparison_language</code> requires <span class="q">Akka Platform</span> on comparison pages; 12 compare pages say it, as do 15 get-started pages and <code>/sovereign</code>. The canon product name is the Akka Agentic AI Platform. The <code>house-voice</code> skill says <span class="q">Four offerings on it</span>; the canon says four solutions.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>The full product name, the Akka Agentic AI Platform, replaces <span class="q">Akka Platform</span> on every surface, comparison pages included. The <code>house-voice</code> skill now says one offering with four solutions and rules out <span class="q">Akka Platform</span>; <code>_internal/compare-page-authoring-guide.md</code> matches.</td></tr>
+<tr><td class="k">D10</td><td><strong>llms-all.txt</strong></td>
+<td>akka.io serves <code>llms.txt</code> and <code>llms-full.txt</code>. <code>/llms-all.txt</code> returns 404.</td>
+<td><span class="tag g">Decided 2026-10-13</span><br>Redirect <code>/llms-all.txt</code> to <code>/llms-full.txt</code> (301).</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section id="positioning">
+<h2><span class="n">03</span>Positioning on the live site</h2>
+
+<h3>The canon in llms-master.txt</h3>
+<p>Every page in Wave 3 is checked against this table. The text comes from <code>llms-master.txt</code> (revised 2026-08-11), the live home page and the live tour band.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Element</th><th>Canonical text</th><th>Cost removed</th><th>Proof</th><th>Tour label</th><th>Page H1</th></tr></thead>
+<tbody>
+<tr><td class="k">Banner</td><td colspan="5">Scale AI, Efficiently.</td></tr>
+<tr><td class="k">Category</td><td colspan="5">The Agentic Systems Platform.</td></tr>
+<tr><td class="k">Offering</td><td colspan="3">The Akka Agentic AI Platform, which guarantees resilience and scalability. <span class="q">The platform and the solutions are one and the same.</span> The solution names describe its major capabilities, and their value comes from being uniformly integrated within the platform. <span class="tag r">Corrected 2026-10-13</span> llms-master says the solutions <span class="q">run on it</span> and that <span class="q">any one of them can be used on its own</span>; both statements are untrue.</td><td>A shared AI runtime</td><td><span class="q">Akka</span> (/platform/overview)</td></tr>
+<tr><td class="k">SDK</td><td>The component model and runtime for building agentic systems.</td><td>Infrastructure</td><td>Fox: 150,000 → 22,000 cores</td><td class="s">none in the band</td><td>One programming model for agentic systems.</td></tr>
+<tr><td class="k">Specify</td><td>Spec-driven development and delivery of governed systems. <span class="tag r">Needs rewording, D2</span></td><td>Rework</td><td>Dojo</td><td>Spec-driven AI delivery</td><td>Software that stays free of technical and knowledge debt.</td></tr>
+<tr><td class="k">Verify</td><td>Runtime-native evaluation, enforcement, evidence and governance for agents built on Akka or elsewhere.</td><td>Governance effort</td><td>Manulife</td><td>AI governance</td><td>AI, under control.</td></tr>
+<tr><td class="k">Optimize</td><td>Routes traffic to the best open-weight model and trains smaller ones on your data.</td><td>Token spend</td><td>Swiggy: 144 ms → 71 ms, 22% fewer tokens</td><td>AI token management</td><td>Own Your Intelligence.</td></tr>
+</tbody></table></div>
+
+<h3>Solution definitions by page</h3>
+<p>Two versions of the <span class="q">An integrated platform</span> explorer block are live. Version A runs on <code>/platform/overview</code>, <code>/platform/sdk</code> and <code>/platform/optimize</code>. Version B runs on <code>/platform/specify</code> and <code>/platform/verify</code>.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Solution</th><th>Surface</th><th>Live text</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Platform</td></tr>
+<tr><td class="k"></td><td>/platform/overview</td><td class="q">A platform designed to scale AI efficiently across diverse dev teams, projects, and geographies while lowering token costs and enforcing policies.</td></tr>
+<tr><td class="k"></td><td>Explorer block</td><td class="q">A platform that builds and modernizes software, runs it, keeps it honest, and holds its cost down.</td></tr>
+<tr><td class="k"></td><td>/platform-intro</td><td class="q">The runtime making the world's most complex systems reliable.</td></tr>
+<tr><td class="k"></td><td>/about-us</td><td class="q">To make it simple to build, run, and evaluate agentic systems.</td></tr>
+<tr class="grp"><td colspan="3">Akka SDK</td></tr>
+<tr><td class="k"></td><td>Explorer A</td><td class="q">Akka SDK is the component model and runtime for agentic systems, and where resilience and scalability are guaranteed.</td></tr>
+<tr><td class="k"></td><td>Explorer B</td><td class="q">Akka's components are composable to create entire agentic systems…</td></tr>
+<tr><td class="k"></td><td>/platform/sdk</td><td>H1 <span class="q">One programming model for agentic systems.</span> The 90% figure appears only in the meta description. Fox is absent.</td></tr>
+<tr class="grp"><td colspan="3">Akka Specify</td></tr>
+<tr><td class="k"></td><td>Explorer A</td><td class="q">Akka Specify is spec-driven delivery: tooling for developers and non-developers to build and test agentic systems.</td></tr>
+<tr><td class="k"></td><td>Explorer B</td><td class="q">Your specifications become checks the system must pass. Akka Specify generates the software, audits it against your exit conditions, and blocks any change that drifts.</td></tr>
+<tr><td class="k"></td><td>/platform/sdk component tab</td><td class="q">Akka Specify builds any kind of AI system from requirements you already have. You describe the outcome, and Akka generates, governs, and runs the system for you.</td></tr>
+<tr><td class="k"></td><td>/platform/specify</td><td class="q">Akka Specify builds and modernizes software, and guarantees it stays free of technical and knowledge debt.</td></tr>
+<tr><td class="k"></td><td>akka.ai</td><td class="q">Akka is an Agentic AI Platform. It defines each system's intended behaviors, verifies them continuously, and enforces guardrails that stop any change from drifting away from that intent.</td></tr>
+<tr class="grp"><td colspan="3">Akka Verify</td></tr>
+<tr><td class="k"></td><td>Explorer A</td><td class="q">Akka Verify governs agents at runtime: it decides what an agent may do and records what it did.</td></tr>
+<tr><td class="k"></td><td>Explorer B</td><td class="q">A working agent is not a production agent. Verify evaluates behaviour, enforces policy, and records what happened — inline, and never sampled.</td></tr>
+<tr><td class="k"></td><td>/platform/verify</td><td>H2 <span class="q">Akka Verify is continuous evaluation and governance for agentic AI.</span> Manulife is absent.</td></tr>
+<tr class="grp"><td colspan="3">Akka Optimize</td></tr>
+<tr><td class="k"></td><td>Explorer A</td><td class="q">Akka Optimize is how you own your intelligence: it routes traffic to the best open-weight model and trains smaller ones on your data.</td></tr>
+<tr><td class="k"></td><td>Explorer B</td><td class="q">Frontier model spend rises with every call. Optimize uses evaluated production traffic to find the work a smaller model can do just as well…</td></tr>
+<tr><td class="k"></td><td>/platform/optimize</td><td class="q">Your AI runs in your own environment and keeps getting smarter on your own data.</td></tr>
+<tr><td class="k"></td><td>Home tour band</td><td class="q">AI token management</td></tr>
+</tbody></table></div>
+
+<h3>Figures that differ between pages</h3>
+<div class="scroller"><table class="t">
+<thead><tr><th>Figure</th><th>Values and where they appear</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td class="k w">Regulation corpus</td><td>186 regulations / 704 controls (/platform-intro). 190 (/platform/overview, /platform/verify). 193 (/platform/optimize explorer copy). 190 / 1,230 (/efficiency). 49 / 227, the FS subset (/platform/capabilities). 190 / 1,040 / 671 (27 battlecard files). 227 / 1,354 / 830 (recount, <code>origin/main</code> b2784675).</td><td><span class="tag y">D4</span></td></tr>
+<tr><td class="k w">Company age</td><td>since 2007 (/platform/overview). Est. 2007, 18 years (/platform-intro). 20 years (/platform/sdk). More than 15 years (/about-us meta).</td><td><span class="tag y">D5</span></td></tr>
+<tr><td class="k w">Infrastructure saving</td><td>Up to 90% (/efficiency, SDK meta). 70–90% lower infra TCO (/platform-intro).</td><td>Up to 90%</td></tr>
+<tr><td class="k w">Token saving</td><td>Up to 80% fewer tokens (llms-master, guides). The figure is arithmetic from a 40/60 input/output split. Swiggy's 22% is measured and customer-reported. <span class="q">79% of avoidable token spend</span> on /platform/verify has no source.</td><td>Label 80% as calculated; cite or cut 79%</td></tr>
+<tr><td class="k w">Capability count</td><td>"400 capabilities" in the /calculator link. 361 entries on /platform/capabilities.</td><td>Use the counted figure</td></tr>
+<tr><td class="k w">FS customers</td><td>"52 Banks running in production" (/platform/overview counter). "52 FS orgs in production" (/industries).</td><td>One noun</td></tr>
+<tr><td class="k w">Prices</td><td>$5K/year and $10/month (/get-started). $50,000 annual minimum (/calculator). $100,000 a year (/sovereign). "Fixed price" (/platform/capabilities).</td><td><span class="tag y">D6</span></td></tr>
+<tr><td class="k w">Specify speed</td><td>"Ship it in hours." and "Production slice in 4-6 weeks" (/platform-intro). "Delivered in weeks." (/platform/specify).</td><td><span class="tag y">D2</span> <span class="tag y">D9</span></td></tr>
+<tr><td class="k w">Tour length</td><td>Home band counter fallback reads "57" (<code>home-band.html:123</code>). <code>tour.js</code> holds 55 screens.</td><td>Read the count from tour.js</td></tr>
+</tbody></table></div>
+
+<h3>Copy written before the efficiency positioning</h3>
+<p>These lines are live and predate the August positioning or break the house voice. Wave 3 replaces them; the replacement words are yours.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Page</th><th>Live text</th></tr></thead>
+<tbody>
+<tr><td class="k">/platform-intro</td><td><span class="q">The runtime making the world's most complex systems reliable.</span> <span class="q">Akka vs. The Other Guys</span> <span class="q">Two lifecycles. One platform.</span> <span class="q">They produce reports — not proof.</span></td></tr>
+<tr><td class="k">/platform/overview</td><td><span class="q">Agentic AI that never goes down.</span> <span class="q">Create enterprise AI software factories from flywheels that learn.</span> <span class="q">Someone is always watching</span></td></tr>
+<tr><td class="k">/platform/specify</td><td><span class="q">Specifications and systems that never drift.</span> A leftover presenter block contains <code>&lt;a href="mailto:"&gt;</code>.</td></tr>
+<tr><td class="k">/platform/optimize</td><td><span class="q">your AI gets better every time it turns</span>. The page carries two identical H1s.</td></tr>
+<tr><td class="k">/platform/sdk</td><td>The terminal mock prints <span class="q">governance floor</span>.</td></tr>
+<tr><td class="k">/get-started</td><td><span class="q">Since you're smarter than most, you know Day 2 concerns need to be thought about during design.</span> <span class="q">You know the AI hype is in overdrive, and you know seeing is believing.</span> <span class="q">Development with Akka is ALWAYS free.</span></td></tr>
+<tr><td class="k">/get-started/learn</td><td><span class="q">21+ tools to consider in 2025</span>, <span class="q">35+ Agentic AI tools to watch in 2025</span>.</td></tr>
+<tr><td class="k">/get-started/build</td><td>Qodo, Windsurf, <code>akka code init</code>, <code>akka code check</code>, <span class="q">serverless operating environment</span>, <span class="q">fine-grained control over currency</span>.</td></tr>
+<tr><td class="k">/about-us</td><td><span class="q">Distributed systems that feel local.</span> <span class="q">Our people are smart.</span> A quoted review: <span class="q">Akka is a toolkit for building highly concurrent, distributed message driven apps.</span></td></tr>
+<tr><td class="k">/partners</td><td>Meta: <span class="q">unleash the power of the cloud and quickly implement any digitally transformative business strategy</span>. Body: <span class="q">Akka serverless and VPC environments</span>, <span class="q">Lagom migration services</span>.</td></tr>
+<tr><td class="k">/contact-us</td><td>Meta: <span class="q">Find contact information for Lightbend offices…</span> Body: <span class="q">a Akka subscriber</span>.</td></tr>
+<tr><td class="k">/request-a-demo, /get-started/contact</td><td><span class="q">We will respond almost as fast as your app will.</span> <span class="q">LLMs may be random, but your partner should be reliable.</span></td></tr>
+<tr><td class="k">/customers</td><td>H1 <span class="q">Global. AI-driven. Growing.</span></td></tr>
+<tr><td class="k">/sovereign</td><td>Internal notes are on the public page: <span class="q">these rates are the flat-rate era and should be re-checked</span>, <span class="q">stored in audit/rates.json</span>, <span class="q">Akka's shipped semantic-router embedder is the natural substrate</span>.</td></tr>
+<tr><td class="k">/calculator</td><td><span class="q">decaying toward a $15,000 floor</span>.</td></tr>
+<tr><td class="k">/efficiency</td><td>FAQ answers open with fragments: <span class="q">Up to 90%.</span> <span class="q">You do.</span></td></tr>
+<tr><td class="k">Home</td><td>The band list includes <span class="q">Factories</span>, a term the site never defines. The Tubi card reads <span class="q">Hyper-Personalized User Experiences Increases Ad Revenue</span>; /efficiency credits the same story to Fox.</td></tr>
+<tr><td class="k">/platform/capabilities</td><td><span class="q">OpenAI. GPT-4 family and o-series.</span> <span class="q">IDE integration. IntelliJ and VSCode plugins.</span> Meta description says <span class="q">offering</span>.</td></tr>
+</tbody></table></div>
+
+<h3>Text that crawlers and models read</h3>
+<ul class="plain">
+  <li>Animated counters ship <span class="q">0</span> in the static HTML on <code>/platform/overview</code> (100K+, 2B+, 52), <code>/platform/verify</code> (190, 122, 7%, 79%) and <code>/platform-intro</code>. A crawler reads <span class="q">0 Banks running in production</span>.</li>
+  <li><code>/platform/tour</code> renders all content from JavaScript. Its static H1 is empty and its meta description is the band's word list.</li>
+  <li>The home meta description is <span class="q">Akka is trusted by innovative, regulated, and global enterprises that lead their industries in the adoption and scale of agentic AI.</span> It carries neither the banner nor the category.</li>
+  <li>The <code>/platform/overview</code> H1 is the word <span class="q">Akka</span>. <code>/platform/sdk</code> and <code>/platform/verify</code> put an H2 ahead of the H1. <code>/platform/optimize</code>, <code>/guides</code>, <code>/partners</code> and <code>/platform-intro</code> carry two H1s. <code>/install</code> and <code>/platform/capabilities</code> carry none.</li>
+  <li>The header logo on every page links <code>/old</code>, which 301s to <code>/</code>. The 2026-08-05 SEO audit reported this and it is still live.</li>
+  <li>Both robots.txt files are HubSpot defaults with no <code>Sitemap:</code> line. The akka.ai sitemap is an empty <code>&lt;urlset/&gt;</code>.</li>
+  <li>akka.io's Cloudflare layer answered this audit's automated fetches on 2026-10-13 with HTTP 429 and <code>Cf-Mitigated: challenge</code>, and served a headless browser a <span class="q">Verifying you are human</span> page. The block cleared after about ten minutes. The support team has tested the install from akka.ai in the supported harnesses. What an AI harness receives when it fetches akka.io/llms.txt has not been tested.</li>
+</ul>
+
+<h3>Released work the site and llms files do not describe</h3>
+<p>The release column comes from <code>ai-console/docs/handoff/shipped/refresh-2026-10-10.md</code> and the plugin manifest. Under D7, positioning describes both columns as shipping features.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Area</th><th>Released</th><th>Not in a release</th></tr></thead>
+<tbody>
+<tr><td class="k">Runtime</td><td>Governance ledger with SPIFFE, trace and span ids (runtime 1.7.0/1.7.1). Guardrail SPI and tool guardrails. Evaluator component with <code>control-id</code>. Classifiers and scoped sanitizers. Agent identity headers on model calls. Prompt-cache token counts.</td><td>SDK eval kit (3.7.0-M1 prerelease). Human-oversight records, scoped halt, retention and legal hold.</td></tr>
+<tr><td class="k">Specify</td><td>Plugin 2.9.3 with 22 commands, including <code>/akka:conform</code>, <code>/akka:ship</code>, <code>/akka:status</code>, <code>/akka:harnesses</code>, <code>/akka:converge</code>, <code>/akka:reliability</code>, <code>/akka:inspect</code> and <code>/akka:docs</code>. Exit conditions with Enforced and À la carte modes.</td><td><code>/akka:port</code> (branch <code>feat/specification-conditions</code>).</td></tr>
+<tr><td class="k">Verify</td><td>Runtime guardrails, evaluators and sanitizers listed above.</td><td>Console flow: risk survey, corpus pinned per project, controls draft, signed bundles, verdicts, evidence packs, Human page, Conversations. All on the unified-console branch; several are demo-only.</td></tr>
+<tr><td class="k">Optimize</td><td><code>akka optimize</code> in the Akka CLI (cli-3.0.77). Trainer with SFT and RL (0.5–0.7). Gateway router with rulesets, classifiers, use-case discovery and capture. Model lifecycle: promote, deprecate, retire, sign off. Artifact registry. <code>akka models</code> vLLM serving. The 90-day assessment.</td><td>Console Cost views: spend, efficiency, changes, budgets, frontier, prices, self-hosted break-even. The local Optimize sandbox, pending a licence review.</td></tr>
+<tr><td class="k">Console</td><td><code>akka local console</code> at <code>localhost:9889</code>, the current shell.</td><td>The unified console the tour shows: Now, System, Build, Controls, Activity, Human, Evidence, Cost; the Ask canvas; Playground; Replay.</td></tr>
+<tr><td class="k">Docs</td><td>doc.akka.io added Inference, Evaluation and Testing sections. The fresh doc llms-full has 132 pages.</td><td>—</td></tr>
+</tbody></table></div>
+<p class="sub">llms-master line 110 lists <span class="q">model-serving marketplace</span> under what Akka is not. <code>akka models</code> and the doc Inference section now serve models, so that line needs your rewording in Wave 3.</p>
+</section>
+
+<!-- ============================================================ 04 -->
+<section id="llms">
+<h2><span class="n">04</span>llms.txt and llms-full.txt</h2>
+
+<h3>Live and repo state</h3>
+<div class="scroller"><table class="t">
+<thead><tr><th>URL</th><th>Serves</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td class="k">akka.io/llms.txt</td><td>The 2026-08-05 four-solutions version, last modified 2026-08-06.</td><td>Old banner. The install block names a repository that returns 404. No link to akka.ai or <code>/install</code>. No mention of the console or the tour.</td></tr>
+<tr><td class="k">akka.io/llms-full.txt</td><td>301 to <code>/hubfs/AI-1st%20llms-full.txt</code>. Corporate text from 2026-08-05 plus a doc.akka.io snapshot from 2026-07-13.</td><td>Old banner. The doc part has 102 pages; doc.akka.io now has 132. Inference, Evaluation and Testing are missing. The file carries three plugin ids: <code>akka@claude-marketplace</code>, <code>akka@ai-marketplace</code>, <code>akka@akka-ai-marketplace</code>.</td></tr>
+<tr><td class="k">akka.io/llms-all.txt</td><td>404 page.</td><td><span class="tag y">D10</span></td></tr>
+<tr><td class="k">akka.ai/ and /llms.txt</td><td>The install playbook; matches <code>akka-ai/llms.txt</code>.</td><td>Off-canon <span class="q">What Akka is</span> paragraph. Maintainer text shown to people: the <span class="q">This is the content that ships at akka.ai/</span> preamble, the <code>RELEASING.md</code> and <code>--channel edge</code> notes, and the Agent Plugins 1.0 note. Names a tool, <code>akka_sdd_specify</code>, that the MCP server does not expose.</td></tr>
+<tr><td class="k">akka.ai/setup</td><td>Served as <code>text/plain</code>.</td><td>A browser shows raw HTML source.</td></tr>
+<tr><td class="k">akka.ai/llms-full.txt</td><td>301 to doc.akka.io/llms-full.txt.</td><td>That file opens with <span class="q">Reliability, Risk Control, and Repeatability</span> and the Production Gap / Liability / Specialist Trap framing.</td></tr>
+<tr><td class="k">doc.akka.io/llms.txt</td><td>Docs index.</td><td>Same older positioning blurb. Owned by the docs team.</td></tr>
+</tbody></table></div>
+
+<h3>Changes to llms-master.txt</h3>
+<p>Every change lands in <code>llms-master.txt</code> first and propagates to <code>llms.txt</code> and <code>llms-full.txt</code>, following the method in <code>llms/README.md</code>.</p>
+<ol class="plain">
+  <li>Publish the 2026-08-11 banner. The repo already carries it.</li>
+  <li>Replace the install block with the playbook's identifiers under D8: <code>akka/ai-marketplace</code>, <code>akka@ai-marketplace</code>, the pin decision, and the instruction <code>install Akka from akka.ai</code> with links to <code>https://akka.ai/</code> and <code>https://akka.io/install</code>. Remove <span class="q">Akka supports 30 different AI assist tools</span> unless the count is traced to a list.</li>
+  <li>Answer <span class="q">How do you get Akka?</span> with the install path as well as the build and delivery paths.</li>
+  <li>Add the released capabilities from §03 under the solution each belongs to, using the D3 vocabulary.</li>
+  <li>Add the unified console the tour shows, as shipping (D7).</li>
+  <li>Keep the kill switch, legal hold and retention as shipping features (D7), named in the console's terms.</li>
+  <li>Reword the <span class="q">model-serving marketplace</span> line in <span class="q">What Akka is not</span>.</li>
+  <li>Set the corpus figure from D4, counted at publish time and labelled <span class="q">regulations and frameworks</span>.</li>
+  <li>Remove <span class="q">the delivered path</span> and every other delivery framing of Akka Specify (D2).</li>
+  <li>Remove the lines that place the solutions on the platform or make them standalone (D1): <span class="q">The solutions that run on it</span>, <span class="q">A customer can use any one of them on its own</span>, <span class="q">all are delivered through the platform</span> (llms-master lines 26 and 47, and the same lines in llms.txt and llms-full.txt). The replacement wording is yours.</li>
+  <li>Mark <span class="q">up to 80% fewer tokens</span> as calculated, next to Swiggy's measured 22%. <code>llms/README.md</code> already flags this pair.</li>
+  <li>Close the drift between llms-master and llms-full at character 2933, which <code>llms/README.md</code> records as predating the August changes.</li>
+</ol>
+
+<h3>Build, publish and fetch</h3>
+<ul class="plain">
+  <li>Add a 301 from <code>/llms-all.txt</code> to <code>/llms-full.txt</code> (D10).</li>
+  <li>Rebuild <code>llms-full.txt</code> as <code>llms-master.txt</code> plus a fresh <code>doc.akka.io/llms-full.txt</code> (1,877,186 bytes on 2026-10-13).</li>
+  <li>Write the publish path for akka.io/llms.txt and llms-full.txt into <code>tools/auditors/hubspot-ready/PUBLISHING.md</code>. Neither PUBLISHING.md nor <code>tools/</code> documents it today.</li>
+  <li>akka.ai: replace <span class="q">What Akka is</span> with the opening paragraph of llms-master, transcribed. Move the maintainer notes out of the public page. Serve <code>/setup</code> as <code>text/html</code>. Decide whether <code>akka.ai/llms-full.txt</code> points at akka.io or at doc.akka.io.</li>
+  <li>Send the canonical paragraph to the docs team for doc.akka.io/llms.txt and llms-full.txt.</li>
+  <li>Add a <code>Sitemap:</code> line to both robots.txt files and state the AI-crawler policy explicitly. Give akka.ai a sitemap with its three URLs.</li>
+  <li>After publishing, fetch akka.io/llms.txt from Claude Code, Codex CLI, Cursor and agy, and record what each receives.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 05 -->
+<section id="install">
+<h2><span class="n">05</span>Install placements for akka.ai</h2>
+<p class="lede">The site gets one instruction, set the same way everywhere and placed only where a page already ends or already offers a next step. Nothing interrupts reading: no modal, sticky bar, banner or animation.</p>
+
+<h3>The instruction</h3>
+<p>The string is <code>install Akka from akka.ai</code>, lowercase as a developer types it into a harness. <code>/install</code>, the akka.ai reader banner and doc.akka.io already use it. The <code>/install</code> meta description capitalises it; Wave 1 aligns that. The copy action writes exactly these 25 characters to the clipboard.</p>
+<p>The string is short enough to be its own label. Most placements below add no other words, which keeps new copy to the few slots marked for you.</p>
+
+<h3>The install line component</h3>
+<p>One component in three sizes. The prompt glyph is <code>›</code>. <code>/install</code> uses <code>$</code> today, which tells a reader to paste into a shell, where <code>install</code> fails.</p>
+<div class="demo-row">
+  <button class="ia quiet" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+  <button class="ia" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+  <button class="ia chip" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+</div>
+<p class="sub">Inline quiet, inline, and chip. Click any of them; each copies the instruction and shows the copied state.</p>
+<div class="spec">
+  <div>Type</div><div>JetBrains Mono 500. 14 px inline and chip, 13 px quiet, 18 px panel. At 14 px the string measures 210 px (JetBrains Mono advances 0.6 em per character). The chip with its Copy label measures about 320 px, so below 480 px the label hides, the whole element stays the button, and the glyph turns Electric Green when copied. The string never wraps.</div>
+  <div>Colour</div><div>Glyph Spark Yellow, string White, Copy label Soft Grey. River Blue on hover and focus, the system's sign that an element responds. Electric Green for the copied state.</div>
+  <div>Chip</div><div>Medium Black fill, 1 px hairline. The border turns River Blue on hover. No radius, matching the header's Contact button.</div>
+  <div>Copy</div><div>The whole element is one <code>&lt;button&gt;</code>. Clicking copies the string and switches the label to <span class="q">Copied</span> for 1.6 s through an <code>aria-live</code> region. <span class="q">Copy</span> and <span class="q">Copied</span> are the labels <code>/install</code> and <code>/get-started/build</code> use today.</div>
+  <div>Link</div><div>Where a page needs a link as well, the adjacent text link goes to <code>/install</code>, so a reader who does not use an AI harness reaches the manual path.</div>
+  <div>Source</div><div>One HubSpot module, <code>Install Line</code>, with a <code>size</code> field. Repo-built pages include the same markup from one partial in <code>tools/hubspot/</code>.</div>
+  <div>Machine-readable</div><div>JSON-LD <code>SoftwareApplication</code> on the home page and <code>/install</code> with <code>installUrl: https://akka.ai/</code>, and an <code>## Install</code> section in llms.txt.</div>
+</div>
+
+<h3>Placements in order of reach</h3>
+<p>Each placement names the file or HubSpot module that changes. Dashed boxes mark text that only you can write; nothing else in the mocks is new copy.</p>
+
+<h4>P1 · Home closing strip</h4>
+<p>The <span class="q">Start Building</span> button target changes from <code>/get-started/build</code> to <code>/install</code>. This is one field in the HubSpot <span class="q">Home links</span> module (widget <code>widget_1775720891298</code>, page 210655290656). Label and design stay.</p>
+
+<h4>P2 · /install page</h4>
+<p>Remove <code>noindex,nofollow</code>. Replace the <code>$</code> with the glyph. Add an H1. Generate the harness list from the playbook table (D8). Set the paragraph ragged-right; the live paragraph is justified and opens rivers at this measure. List what the install adds, from the plugin manifest. Link the playbook for readers who want to see what their assistant will do. On the live page the cookie banner falls back to a serif face; that gets fixed too. The page is HubSpot-native today and moves into the repo as <code>website/install.html</code> with a port script.</p>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · akka.io/install</span><em>1536 wide, scaled</em></div>
+  <div class="m-install"><div class="inner">
+    <div style="margin-bottom:22px"><span class="slot big">H1: Tyler</span></div>
+    <button class="ia panel" type="button" aria-label="Copy install instruction"><span><span class="g">›</span>&nbsp;&nbsp;<span class="s">install Akka from akka.ai</span></span><span class="cp" aria-live="polite">Copy</span></button>
+    <p>Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent. <span class="ex">[Tested-with list generated from the playbook table, D8.]</span></p>
+    <div class="after">
+      <div style="margin-bottom:12px"><span class="slot">list heading: Tyler</span></div>
+      <div class="cmds">/akka:setup<br>/akka:specify<br>/akka:clarify<br>/akka:plan<br>/akka:tasks<br>/akka:implement<br>/akka:build<br>/akka:review<br>/akka:conform<br>/akka:ship<br>/akka:status<br>/akka:deploy<br>/akka:docs<br>/akka:inspect<br>/akka:reliability<br>/akka:harnesses<br>/akka:converge<br>/akka:analyze<br>/akka:checklist<br>/akka:constitution<br>/akka:issues<br>/akka:mode</div>
+    </div>
+    <p style="margin-top:22px"><a href="https://akka.ai/">akka.ai</a> &nbsp;<span class="slot">link text: Tyler</span> &nbsp;·&nbsp; Install the Akka CLI &nbsp;·&nbsp; Set up the Akka dev environment in a container</p>
+  </div></div>
+</div>
+
+<h4>P3 · Header mega-menu</h4>
+<p>The DEVELOPERS column gains <span class="q">Install Akka</span> as its first item, linked to <code>/install</code>. <span class="q">Install Akka</span> is the live <code>/install</code> page title. The quiet line sits under it so the instruction can be copied without leaving the page. The header module (id 216876187969) is not in git; a copy goes into the repo before this edit.</p>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · header mega-menu, DEVELOPERS and COMPANY</span><em>column 3 of 4</em></div>
+  <div class="m-menu">
+    <div class="col">
+      <div class="hd">DEVELOPERS</div>
+      <div class="lk new">Install Akka</div>
+      <div class="under"><button class="ia quiet" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button></div>
+      <div class="lk">Documentation</div>
+      <div class="lk">Spec-Driven Development</div>
+      <div class="lk">AI Samples</div>
+      <div class="lk">Release Notes</div>
+    </div>
+    <div class="col">
+      <div class="hd">COMPANY</div>
+      <div class="lk">About</div>
+      <div class="lk">Customer Stories</div>
+      <div class="lk">Blog</div>
+      <div class="lk">Trust Center</div>
+    </div>
+  </div>
+</div>
+<p class="sub">The live module sets its headings in <code>#f1be2e</code> and its accent in <code>#28d7e5</code>. Brand values are <code>#FFCE4A</code> and <code>#00DBDD</code>; the mock uses brand values, and the Wave 1 header edit aligns the module.</p>
+
+<h4>P4 · Footer, on every akka.io page</h4>
+<p>The footer partial <code>AKKA-2024/templates/partials/footer.html</code> is the only markup every akka.io template renders, including every shell built from this repo. A hairline row above the columns carries the chip. It is the widest placement and the quietest one, because it sits where a reader has already finished the page.</p>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · footer</span><em>site-wide</em></div>
+  <div class="m-foot">
+    <div class="bar">
+      <button class="ia chip" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+      <span style="font:500 12px var(--mono);color:var(--soft-grey)">Platform Login &nbsp;·&nbsp; Contact</span>
+    </div>
+    <div class="cols">
+      <div><b>Platform</b><span>Overview</span><span>Specify</span><span>Verify</span><span>Optimize</span><span>SDK</span></div>
+      <div><b>Industries</b><span>Financial Services</span><span>Telecommunications</span><span>Retail &amp; E-commerce</span></div>
+      <div><b>Customers</b><span>Manulife</span><span>John Deere</span><span>Swiggy</span></div>
+      <div><b>Akka SDK</b><span>Getting Started</span><span>Agents</span><span>Workflows</span></div>
+      <div><b>Resources</b><span>Calculator</span><span>Guides</span><span>Trust Center</span></div>
+    </div>
+  </div>
+</div>
+<p class="sub">The right side of the row reuses two existing footer links; the mock invents no label. Caveats: the footer is not in git, a module change does not reliably re-render pages until each is patched and pushed, and akka.ai does not use this footer.</p>
+
+<h4>P5 · Solution page closings</h4>
+<p>Each solution page ends in one section with one button, and three of those buttons go nowhere useful. The chip joins the existing closing block and the dead button is retargeted or removed.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Page</th><th>Closing source</th><th>Live CTA</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td class="k">/platform/sdk</td><td><code>akka-sdk/index.html:876-883</code> (#s6)</td><td><span class="q">Get started →</span> to <code>#s0</code>, the top of the same page</td><td>Add the chip and point <span class="q">Get started →</span> at <code>/install</code>. Put the quiet line under the <code>/akka:setup</code> terminal mock in the hero.</td></tr>
+<tr><td class="k">/platform/verify</td><td><code>akka-verify/index.html:742-749</code> (#s8)</td><td><span class="q">Get started →</span> to <code>#s0</code></td><td>Add the chip. Point the CTA at <code>/install</code> or at contact; you choose.</td></tr>
+<tr><td class="k">/platform/specify</td><td><code>sales-presentation/slides/spd-08-close/slide.html:18</code></td><td><span class="q">Get started →</span> to akka.io</td><td>Add the chip and point the CTA at <code>/install</code>. Change the install commands the page already prints to the playbook's identifiers.</td></tr>
+<tr><td class="k">/platform/optimize</td><td><code>sales-presentation/slides/opt-08-close/slide.html:43</code></td><td><span class="q">Start the assessment →</span> to <code>/calculator</code></td><td>The label promises an assessment and the link opens the calculator. Retarget to contact. The chip is optional here: the assessment is a sales motion.</td></tr>
+<tr><td class="k">/platform/overview</td><td><code>akka-overview/index.html:1550-1556</code> (#contact)</td><td><span class="q">Talk to Akka →</span></td><td>Add the chip beside the existing CTA. The line <span class="q">Local sandboxes for development and testing are free.</span> gains a link to <code>/install</code>.</td></tr>
+</tbody></table></div>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · solution page closing section</span><em>deck closing slide</em></div>
+  <div class="m-close">
+    <div class="eyebrow" style="color:var(--soft-grey)">Existing eyebrow</div>
+    <div style="font:600 34px/1.15 var(--sans);letter-spacing:-.015em;margin-top:14px;color:var(--medium-grey)">Existing closing headline stays as it is</div>
+    <div class="row">
+      <button class="ia chip" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+      <span class="talk">Talk to Akka →</span>
+    </div>
+  </div>
+</div>
+
+<h4>P6 · Home hero</h4>
+<p>The hero has no action today: a video, <span class="q">Scale AI, Efficiently</span>, and the category eyebrow. The quiet line sits under the eyebrow, at the eyebrow's colour, so the hero's hierarchy does not change. This is the most visible placement. Decline it if the hero should carry no action. Source: the HubSpot <span class="q">Home Banner Video</span> widget.</p>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · home hero</span><em>scaled from 1536 × 768</em></div>
+  <div class="m-hero">
+    <div class="h">Scale AI,<br>Efficiently</div>
+    <div class="e">THE AGENTIC SYSTEMS PLATFORM</div>
+    <button class="ia quiet" type="button" aria-label="Copy install instruction" style="color:#c9cfd8"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+  </div>
+</div>
+
+<h4>P7 · Guides</h4>
+<p>Each of the 44 guides closes with an FAQ, a one-line <span class="q">On Akka.</span> paragraph that links the relevant solution page or the SDK docs, and a <span class="q">Keep reading / Related</span> section. The quiet line sits directly under the <span class="q">On Akka.</span> paragraph, the one place in a guide that already points at the product. It is added through the shared FOOT block in <code>port_guides.py</code>, which covers every guide in one edit. Guides answer engineering questions, so the reader is the developer the instruction is for. <code>port_guides.py</code> lives in <code>scratchpad/</code> and moves to <code>tools/</code> first.</p>
+
+<h4>P8 · akka.ai</h4>
+<p>akka.ai is the destination of every placement and is written for the assistant. People still land on it. The reader banner gains a copy button on the instruction it already quotes. The colophon gains links back to akka.io and <code>/install</code>. The maintainer notes leave the page (§04). Source: <code>akka-ai/build.py:261-270</code>.</p>
+<div class="mock">
+  <div class="mock-cap"><span>Mock · akka.ai reader banner</span><em>existing banner text, copy button added</em></div>
+  <div class="m-ai"><div class="ban">
+    <div class="eb">WRITTEN FOR YOUR AI</div>
+    <p>This page is instructions for an AI coding assistant. Paste <code>install Akka from akka.ai</code> into your assistant and it will read this page and walk you through the install with a consent prompt at every step.</p>
+    <button class="ia chip" type="button" aria-label="Copy install instruction"><span class="g">›</span><span class="s">install Akka from akka.ai</span><span class="cp" aria-live="polite">Copy</span></button>
+  </div></div>
+</div>
+
+<h4>P9 · Tour page and home tour band</h4>
+<p>The tour shows the console a developer would use after installing, so the end of the tour is the natural place for the instruction. D7 treats the unified console as shipping, so this placement goes in Wave 1. The line follows the last Optimize screen on <code>/platform/tour</code> and sits under the stage on the home band. Sources: <code>website/console-tour/index.html</code> and <code>home-band.html</code>, published by <code>port_tour.py --push</code>.</p>
+
+<h4>P10 · Technical blog posts</h4>
+<p>The live blog template (<code>AKKA-2024/templates/blog-post.html</code>) is HubSpot-native. The quiet line goes after the post body on posts tagged technical. Lowest priority, after the template is in the repo.</p>
+
+<h3>Surfaces that stay without the line</h3>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">Industry pages</td><td>Your standing rule: no CTAs on industry pages.</td></tr>
+<tr><td class="k">Customer stories</td><td>They close on <span class="q">Talk to Akka →</span> for buyers; the footer line covers developers.</td></tr>
+<tr><td class="k">Comparisons</td><td>They are declarative pages read during evaluation. The footer line covers them. Add the chip to their CLOSE section only if you want a developer path there.</td></tr>
+<tr><td class="k">Calculator, sovereign</td><td>Buyer tools with a stepper; a second action competes with Continue.</td></tr>
+<tr><td class="k">doc.akka.io</td><td>Getting started already ends with the instruction.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section id="pages">
+<h2><span class="n">06</span>Pages to update, in waves</h2>
+<p class="lede">The install placements go first, as Wave 1. The fixes that need no decision, the positioning edits and the long tail follow as Waves 2, 3 and 4. Every decision was answered on 2026-10-13, so each wave needs your go-ahead and the copy slots marked for you.</p>
+
+<h3>Tooling for Wave 1</h3>
+<ul class="plain">
+  <li>Re-pull the HubSpot-native header module, footer partial and footer module, and commit them into the repo. Snapshots exist in <code>scratchpad/hs-out/</code>.</li>
+  <li>Move <code>port_guides.py</code>, <code>push_modules.py</code> and <code>home-page/publish.py</code> from the git-ignored <code>scratchpad/</code> into <code>tools/hubspot/</code>, reading the token from the same <code>.hs_env</code>.</li>
+  <li>Add the patch-and-push-live step to <code>port_deck.py</code>, which does not re-render a page today. Fix <code>port_deck.py:502</code>, which lists <code>#s-close</code>, an id the overview deck no longer has.</li>
+  <li>Find and document the path that publishes akka.io/llms.txt and llms-full.txt in <code>tools/auditors/hubspot-ready/PUBLISHING.md</code>. No file in the repo records it.</li>
+  <li>Add a stale-string auditor under <code>tools/auditors/</code> that fetches a page list and reports every string in §07. It runs after each wave.</li>
+</ul>
+
+<h3>Wave 1: install placements</h3>
+<p>Steps run in this order. Steps 1 to 3 finish the destination pages before step 4 and the later steps send traffic to them.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Step</th><th>Change</th><th>Source and publish</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td class="k">1 · Component</td><td>Build the install line once: the Install Line module with its three sizes, the copy behaviour and the narrow-viewport rule from §05, plus the same markup as a partial for repo-built shells.</td><td>HubSpot module; <code>tools/hubspot/</code> partial</td><td>—</td></tr>
+<tr><td class="k">2 · akka.ai (P8)</td><td>Add a copy button to the reader banner. Link the colophon to akka.io and <code>/install</code>. Move the maintainer notes out of the page. Serve <code>/setup</code> as <code>text/html</code>. Correct the <code>akka_sdd_specify</code> tool name. The <span class="q">What Akka is</span> paragraph waits for Wave 3.</td><td><code>akka-ai/llms.txt</code>, <code>build.py</code>; manual upload</td><td>—</td></tr>
+<tr><td class="k">3 · /install (P2)</td><td>Remove <code>noindex,nofollow</code>. Replace <code>$</code> with the glyph. Take the harness list from the playbook. Windsurf, at end of life since 1 July 2026, and Kiro come off. The nine harnesses the playbook names and the page omits go on: Visual Studio with Copilot, Roo Code, Trae, Factory, Devin, Junie, the GitHub Copilot coding agent, Jules and Warp. Add the H1, the plugin command list and the akka.ai link. Set the paragraph ragged-right. Fix the cookie banner face. Add JSON-LD with <code>installUrl</code>.</td><td>New <code>website/install.html</code> and a port script</td><td>Your H1, link text and list heading</td></tr>
+<tr><td class="k">4 · Redirects</td><td>301 <code>/get-started</code>, <code>/get-started/build</code> and its 12 numbered copies to <code>/install</code>.</td><td>HubSpot URL redirects</td><td>—</td></tr>
+<tr><td class="k">5 · Start Building (P1)</td><td>Point the home closing-strip button at <code>/install</code>.</td><td>Home links module</td><td>—</td></tr>
+<tr><td class="k">6 · Mega-menu (P3)</td><td>Add <span class="q">Install Akka</span> as the first DEVELOPERS item, with the quiet line under it.</td><td>Header 2026 Mega module, committed to git first</td><td>—</td></tr>
+<tr><td class="k">7 · Footer (P4)</td><td>Add the chip row above the footer columns. Patch and push each page so the footer re-renders.</td><td>Footer partial and module, committed to git first</td><td>—</td></tr>
+<tr><td class="k">8 · Solution closings (P5)</td><td>Add the chip to the SDK, Verify, Specify and Overview closing sections. Fix the SDK and Verify buttons that point at <code>#s0</code> and the Specify button that points at akka.io. Retarget Optimize's <span class="q">Start the assessment →</span>. Change the install commands the Specify page prints to the playbook's identifiers.</td><td>Deck sources; <code>port_deck.py</code> with patch-and-push</td><td>Verify button: <code>/install</code> or contact</td></tr>
+<tr><td class="k">9 · Home hero (P6)</td><td>No line in the hero. You declined it on 2026-10-13 because the bare line does not say where it goes.</td><td>—</td><td><span class="tag g">Decided 2026-10-13</span></td></tr>
+<tr><td class="k">10 · Guides (P7)</td><td>Add the quiet line under the <span class="q">On Akka.</span> paragraph on all 44 guides.</td><td><code>port_guides.py</code> FOOT block, moved to <code>tools/</code> first</td><td>—</td></tr>
+<tr><td class="k">11 · Tour (P9)</td><td>Add the line after the last Optimize screen on <code>/platform/tour</code> and under the stage on the home band.</td><td><code>website/console-tour/</code>; <code>port_tour.py --push</code></td><td>—</td></tr>
+<tr><td class="k">12 · llms install block</td><td>Patch only the install block of the live akka.io llms.txt and llms-full.txt: <code>akka/ai-marketplace</code>, <code>akka@ai-marketplace</code>, the instruction, and links to akka.ai and <code>/install</code>, plus an <code>## Install</code> section. The full rewrite follows in Wave 3. Publishing the repo files now would also publish the run-on-it sentence D1 retired.</td><td>Live files; the publish path documented first</td><td>—</td></tr>
+<tr><td class="k">13 · Blog install text (P10)</td><td>Replace the install commands in <code>/blog/introducing-akka-specify</code> (<code>akka-specify@ai-marketplace</code>, <code>/akka-specify:setup</code>), and the <code>akka code init</code>, Qodo and Windsurf lines in <code>/blog/announcing-akkas-agentic-ai-release</code> and <code>/blog/introducing-akkas-new-agent-component</code>, with the instruction and a link to <code>/install</code>. Add the quiet line after technical posts once the blog template is in the repo.</td><td>HubSpot blog; <code>tools/blog-technical/migrate.py</code></td><td>—</td></tr>
+<tr><td class="k">14 · Comparisons</td><td>Add the chip to the CLOSE section of the 14 comparison pages.</td><td><code>comparisons/compare-*.html</code></td><td>Your yes or no</td></tr>
+<tr><td class="k">15 · Docs and plugin</td><td>doc.akka.io set-up-dev-env and the ai-marketplace README follow the playbook: Kiro, Gemini CLI, the Cursor Marketplace plugin, Windsurf and the Java version.</td><td>Docs team; plugin team</td><td>External owners</td></tr>
+</tbody></table></div>
+
+<h3>Wave 2: fixes that need no decision</h3>
+<div class="scroller"><table class="t">
+<thead><tr><th>Item</th><th>Change</th><th>Where it is edited</th></tr></thead>
+<tbody>
+<tr><td class="k">Tour images</td><td><span class="tag g">Done 2026-10-13</span> 54 unused files deleted from <code>/website/platform-tour/</code>; <code>upload_images()</code> now uploads only the 110 images tour.js names. Still open: retake <code>trace</code> without the status bar's local path and branch name.</td><td><code>tools/hubspot/port_tour.py:274-290</code>; HubSpot File Manager</td></tr>
+<tr><td class="k">Header logo</td><td>Point the logo at <code>/</code> instead of <code>/old</code>. Set the module's headings and accent to brand values. This can ship with the Wave 1 header edit.</td><td>Header 2026 Mega module</td></tr>
+<tr><td class="k">Dead links</td><td>Remove the Specify <code>mailto:</code> leftover. Point the <code>/customers</code> <span class="q">Talk to Akka →</span> link at <code>/contact-us</code> instead of <code>/contact</code>, a redirect. The SDK, Verify and Specify closing buttons are fixed in Wave 1 (P5).</td><td>Deck closing slides; HubSpot</td></tr>
+<tr><td class="k">/sovereign</td><td>Remove the internal notes from the public page.</td><td><code>~/calculator/build/sovereign-template.html</code>, <code>port_calculator.py sovereign --push</code></td></tr>
+<tr><td class="k">Counters</td><td>Write the final values into the markup so a crawler reads them. The animation still runs in a browser.</td><td><code>akka-overview</code>, <code>akka-verify</code></td></tr>
+<tr><td class="k">Tour counter</td><td>Make the fallback read the count from tour.js (55).</td><td><code>home-band.html:123</code></td></tr>
+<tr><td class="k">Footer</td><td><span class="q">SOC 2 Report</span> links <code>trust.akka.io/soc3</code>; label and target must agree. This can ship with the Wave 1 footer edit.</td><td>Footer 2026 Mega module</td></tr>
+<tr><td class="k">Broken links</td><td><code>/guides/reconstruct-what-an-agent-knew</code> links <code>/guides/what-an-auditor-asks-for</code>, a 404; the live slug is <code>what-evidence-an-auditor-asks-for</code>. <code>/contact</code> (301) is linked from 12 compare pages and 36 customer stories. <code>/hub/agentic-ai-samples</code> (301) is linked from 14 pages.</td><td><code>website/guides-reconstruct-what-an-agent-knew.html</code>; compare and case-study sources; HubSpot</td></tr>
+<tr><td class="k">Benchmarks</td><td>Unpublish the 19 <code>/akka-performance-benchmark</code> URLs (meta description <span class="q">Demo Benchmark Post</span>, lastmod 2024-11), as the 2026-07-07 handoff instructed.</td><td>HubSpot blog</td></tr>
+<tr><td class="k">Staging and demos</td><td>Unpublish <code>/akka-blog-staging</code> and its 7 posts, which the sitemap lists despite <code>noindex</code>; four duplicate live posts. Retire <code>/blog/tag/demo</code> and its 8 posts per the handoff.</td><td>HubSpot blog</td></tr>
+<tr><td class="k">Sitemap</td><td><code>/customer-stories</code> (301 to <code>/customers</code>) and the menu link to it; <code>/platform</code> returns 404 while five children exist.</td><td>HubSpot</td></tr>
+</tbody></table></div>
+
+<h3>Tooling before Wave 3</h3>
+<ul class="plain">
+  <li>Move <code>port_capabilities.py</code> and <code>port_compare_cost.py</code> into <code>tools/hubspot/</code>, and give <code>port_capabilities.py</code> the patch-and-push-live step.</li>
+  <li>Correct PUBLISHING.md: the Specify page builds from <code>generated/specify-draft</code>, and Orkes and Vercel do have comparison templates.</li>
+  <li>Script the <code>/efficiency</code> publish, which today has no tracked tool.</li>
+</ul>
+
+<h3>Wave 3: positioning</h3>
+<div class="scroller"><table class="t">
+<thead><tr><th>Page</th><th>Changes</th><th>Source and publish</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td class="k">llms files</td><td>§04 change list; rebuild llms-full with the current docs</td><td><code>llms/llms-master.txt</code> → <code>llms.txt</code>, <code>llms-full.txt</code>; publish path to be documented</td><td>D1–D4, D7, D8</td></tr>
+<tr><td class="k">akka.ai</td><td>Canonical <span class="q">What Akka is</span>; maintainer notes out; <code>/setup</code> as HTML; tool name fix</td><td><code>akka-ai/llms.txt</code>, <code>build.py</code>; manual upload</td><td>D1, D2</td></tr>
+<tr><td class="k">Explorer block</td><td>One version, on all five platform pages, with D1 definitions and the D4 corpus figure</td><td><code>slides/family-platform/</code> and the <code>#family</code> sections in <code>akka-sdk</code>, <code>akka-verify</code>, <code>akka-overview</code></td><td>D1, D3, D4</td></tr>
+<tr><td class="k">/platform/sdk</td><td>Cost and Fox proof from /efficiency; one Specify definition; <span class="q">20 years</span>; <span class="q">governance floor</span>; H2-before-H1</td><td><code>akka-sdk/index.html</code>; <code>port_deck.py sdk</code></td><td>D1, D5</td></tr>
+<tr><td class="k">/platform/specify</td><td>Scope per D2; cost and Dojo proof; meta description; <span class="q">never drift</span></td><td><code>specify-draft-registry.json</code>; <code>port_deck.py specify</code></td><td>D1, D2</td></tr>
+<tr><td class="k">/platform/verify</td><td>Cost and Manulife proof; D3 vocabulary; corpus counter; <span class="q">79%</span> source; H2-before-H1</td><td><code>akka-verify/index.html</code>; <code>port_deck.py verify</code></td><td>D1, D3, D4</td></tr>
+<tr><td class="k">/platform/optimize</td><td>Cost and Swiggy proof; released capability names; 193 → D4; duplicate H1; <span class="q">every time it turns</span></td><td><code>optimize-registry.json</code>; <code>port_deck.py optimize</code></td><td>D1, D3, D4, D7</td></tr>
+<tr><td class="k">/platform/overview</td><td>H1; meta; off-voice lines; <span class="q">since 2007</span>; corpus figure</td><td><code>akka-overview/index.html</code>; <code>port_deck.py overview</code></td><td>D1, D4, D5</td></tr>
+<tr><td class="k">Home</td><td>Meta description from banner and category; value cards retargeted off <code>/platform-intro</code>; <span class="q">Factories</span>; Tubi and Fox attribution; Swiggy button target</td><td>HubSpot modules</td><td>D9</td></tr>
+<tr><td class="k">/platform/capabilities</td><td>Meta <span class="q">offering</span>; GPT-4 family; IDE line; Specify fixed price; capability count used by the calculator link</td><td><code>capabilities/index.html</code>; <code>port_capabilities.py</code></td><td>D2, D6</td></tr>
+<tr><td class="k">/efficiency</td><td>Lede at <code>efficiency.html:362</code> says the solutions run on the platform and can be used on their own (D1); FAQ fragments; corpus figure</td><td><code>website/efficiency.html</code>; publish path to be scripted</td><td>D4</td></tr>
+<tr><td class="k">/calculator, /sovereign</td><td><span class="q">floor</span> wording; remove the sovereign price (D6); the calculator minimum pending</td><td><code>~/calculator</code>; <code>port_calculator.py</code></td><td>D6</td></tr>
+<tr><td class="k">Company pages</td><td>/about-us, /partners, /contact-us, /request-a-demo, /get-started/contact: metas and the lines in §03</td><td>HubSpot-native</td><td>D5</td></tr>
+<tr><td class="k">/platform-intro</td><td>301 to <code>/platform/overview</code></td><td>HubSpot URL redirects</td><td>D9</td></tr>
+<tr><td class="k">Battlecards</td><td>190 / 1,040 / 671 in 27 files → D4 figure; <code>battlecard-google-gemini-enterprise.md:30</code> carries the run-on-it, on-its-own sentence (D1)</td><td><code>battlecards/</code></td><td>D4</td></tr>
+</tbody></table></div>
+
+<h3 id="wave3">Wave 4: guides, comparisons, stories and blog</h3>
+<p>The crawl covered 193 sitemap URLs: 45 guide pages, 14 comparisons, 7 industry pages, 36 customer stories, 16 get-started pages, 19 benchmark URLs, 8 staging URLs, the 40 newest blog posts with <code>/blog</code>, and 7 others. Per-page records are in <code>_internal/site-refresh-2026-10-data/longtail-pages.tsv</code>.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Area</th><th>Live finding</th><th>Change</th><th>Source and publish</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td class="k">Customer stories</td><td>12 stories: <span class="q">The Never Fail guarantee means Akka handles clustering, resilience, durable in-memory state, and traffic steering…</span> (verizon, norwegian-cruise-line, doctolib, esdiac, john-deere, tubi, yields, cern, swiggy, eero, deductive-ai, capital-one). <code>mcm-spa</code>: <span class="q">The Akka Platform architecture maps naturally to manufacturing</span>.</td><td>Replace the Never Fail sentence with wording you approve; one sentence serves all 12. <code>/contact</code> → <code>/contact-us</code>.</td><td>17 sources in <code>case-studies/</code>; 18 stories exist only in HubSpot. Untracked <code>fix_case_studies*.py</code></td><td>D11; your sentence</td></tr>
+<tr><td class="k">Comparisons</td><td>12 pages end on <span class="q">Talk to Akka →</span> to <code>/contact</code>. Vercel and Orkes use an older template with no CTA and say <span class="q">agentic systems platform</span>. 12 pages carry <span class="q">Akka Platform builds, runs, and governs agentic systems under a contractual SLA.</span></td><td>Fix the link. Bring Vercel and Orkes onto the current template. Settle <span class="q">contractual SLA</span> against the deck's <span class="q">Akka guarantees resilience</span>, the snag recorded for the v2 battlecard pass.</td><td><code>comparisons/compare-*.html</code>; manual splice per PUBLISHING.md</td><td>D11</td></tr>
+<tr><td class="k">Guides</td><td>No developer path on 35 of 45 pages; the other 10 link <code>doc.akka.io/sdk/index.html</code>. Corpus counts in guide copy follow llms-master.</td><td>P7 line under <span class="q">On Akka.</span>; corpus figure; the broken link in Wave 2.</td><td><code>website/guides-*.html</code>; <code>port_guides.py</code></td><td>D4</td></tr>
+<tr><td class="k">Blog, high-intent</td><td><code>/blog/langchain-alternatives</code>: <span class="q">Serverless plans start at $0.25 per hour.</span> <code>/blog/agentic-ai-tools</code>: <span class="q">Serverless at $0.25 hourly… BYOC at $750/month plus $0.15/hour</span>.</td><td>Remove or replace the prices.</td><td>HubSpot blog; <code>tools/blog-technical/migrate.py</code> patches post bodies</td><td>D6</td></tr>
+<tr><td class="k">Blog, naming</td><td><code>/blog/lowering-the-cost-of-ai</code> Table 2 column header: <span class="q">Akka offering</span>, with cells Akka Optimize, Akka SDK, Akka Verify. <code>/blog/agentic-ai-frameworks</code>: <span class="q">Four solutions run on it… Any one of them can be used on its own</span> (D1).</td><td>Change the header to <span class="q">Akka solution</span>. This applies a house rule to your text.</td><td><code>blog-technical/lowering-the-cost-of-ai.*</code></td><td>—</td></tr>
+<tr><td class="k">Legal pages</td><td><code>/bsl/license</code> and <code>/bsl-license-faq</code> name Lightbend as licensor.</td><td>No change without legal review; the licensor's legal name may be required.</td><td>HubSpot</td><td>Legal</td></tr>
+<tr><td class="k">Industries</td><td>No CTA by rule. Vertical governance ledes cite the whole-corpus figure.</td><td>Update the corpus figure.</td><td><code>website/industry-*.html</code>; no port tool</td><td>D4</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section id="verify">
+<h2><span class="n">07</span>Verification after each wave</h2>
+<ul class="plain">
+  <li><strong>Stale strings.</strong> Re-fetch every touched page and its <code>/hubfs</code> source. Zero hits are required for: <span class="q">Reliable AI for Every Industry</span>, <code>claude-marketplace</code>, <code>akka-ai-marketplace</code>, <code>akka-specify@</code>, <code>akka code init</code>, Qodo, Windsurf, <span class="q">four offerings</span>, <span class="q">Akka Platform</span>, <span class="q">AI regulations</span>, <span class="q">Fixed price</span>, any <span class="q">N years</span> company-age claim, <span class="q">run on it</span>, <span class="q">on its own</span> about a solution, <span class="q">delivered through the platform</span>, any price figure, <span class="q">Lightbend offices</span>, <code>/old</code>, <code>/old-pricing</code>, <code>href="#s0"</code>, <code>mailto:"</code>, and any corpus figure other than D4's.</li>
+  <li><strong>Links.</strong> No internal link in the header or footer resolves through a 3xx. No closing CTA points at its own page.</li>
+  <li><strong>Metadata.</strong> Title, meta description, H1 count and og tags snapshotted before and after, diffed per page.</li>
+  <li><strong>Placements.</strong> Screenshot each placement at 1536 × 960 and 390 × 844, in the default and copied states, with keyboard focus. Check the measure rule: no block wider than the subtitle above it.</li>
+  <li><strong>Install.</strong> Paste the instruction into Claude Code, Codex CLI, Cursor and agy on a clean container and record each result. The results settle D8's harness list.</li>
+  <li><strong>llms answers.</strong> Give a model only akka.io/llms.txt and ask how to install Akka, what Akka's solutions are, and what each removes. The answers must match the canon table and the playbook's identifiers.</li>
+  <li><strong>Fetch.</strong> Confirm that each harness fetch of akka.io/llms.txt returns the file and not a bot challenge.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 08 -->
+<section id="sources">
+<h2><span class="n">08</span>Sources</h2>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">Live pages</td><td>24 akka.io pages, akka.ai, akka.ai/setup, both llms files, sitemap.xml and robots.txt, fetched 2026-10-13; copies in <code>_internal/site-refresh-2026-10-data/live/</code>.</td></tr>
+<tr><td class="k">Canon</td><td><code>llms/llms-master.txt</code>, <code>llms/README.md</code>, <code>website/efficiency.html</code>, <code>website/console-tour/tour.js</code>, <code>home-band.html</code>.</td></tr>
+<tr><td class="k">Install</td><td><code>akka-ai/llms.txt</code>, <code>akka-ai/build.py</code>, <code>akka/ai-marketplace</code> at <code>stable</code> (v2.9.3), doc.akka.io getting started and set-up-dev-env.</td></tr>
+<tr><td class="k">Release state</td><td><code>ai-console/docs/handoff/shipped/refresh-2026-10-10.md</code>, <code>console.md</code>, <code>kalix-console/apps/local-console/src/features/mode/viability.ts</code>, <code>nav.ts</code>.</td></tr>
+<tr><td class="k">Corpus</td><td><code>explainability/framework/regulations</code> at <code>origin/main</code> b2784675, counted with the rules in <code>_build/corpus_counts.py</code>.</td></tr>
+<tr><td class="k">Publishing</td><td><code>tools/auditors/hubspot-ready/PUBLISHING.md</code>, <code>tools/hubspot/*.py</code>, HubSpot page and module ids from <code>scratchpad/*.json</code> snapshots.</td></tr>
+<tr><td class="k">Prior audits</td><td><code>_internal/seo-audit-2026-08.md</code>, <code>llms/positioning-audit-2026-08.md</code>, <code>website/marketing-handoff.md</code>.</td></tr>
+</tbody></table></div>
+</section>
+
+<footer class="end">akka.io refresh plan · prepared 2026-10-13 · internal, not for publication</footer>
+
+</div>
+
+<script>
+(function(){
+  var TEXT = "install Akka from akka.ai";
+  function copy(t){
+    if (navigator.clipboard && window.isSecureContext !== false) return navigator.clipboard.writeText(t).catch(fallback);
+    fallback(); return Promise.resolve();
+    function fallback(){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); }
+  }
+  document.querySelectorAll(".ia").forEach(function(b){
+    b.addEventListener("click", function(){
+      var cp = b.querySelector(".cp");
+      copy(TEXT);
+      b.classList.add("copied"); cp.textContent = "Copied";
+      clearTimeout(b._t);
+      b._t = setTimeout(function(){ b.classList.remove("copied"); cp.textContent = "Copy"; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>

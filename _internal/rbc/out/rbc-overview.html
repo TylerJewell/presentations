@@ -1,0 +1,56 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: false
+    label: RBC overview
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RBC overview | Akka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page is shared by link only: search engines are told not to index it or follow it. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="RBC overview | Akka">
+<meta property="og:image" content="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/rbc-overview/rbc-overview-poster.jpeg">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=optional" rel="stylesheet">
+{{ standard_header_includes }}
+<style>
+ html,body{margin:0;height:100%;background:#000000}
+ .rbc-film{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000000}
+ /* The film starts muted. Until the first click or tap, a transparent layer over the whole film takes it,
+    with a prompt at its centre. */
+ .rbc-sound{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  margin:0;padding:0;border:0;background:none;cursor:pointer}
+ .rbc-sound[hidden]{display:none}
+ .rbc-sound span{display:flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid rgba(241,241,241,.4);
+  border-radius:999px;background:rgba(0,0,0,.72);color:#F1F1F1;
+  font:600 18px/1 'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:border-color .15s,color .15s}
+ .rbc-sound:hover span,.rbc-sound:focus-visible span{border-color:#00DBDD;color:#00DBDD}
+ .rbc-sound:focus-visible{outline:none}
+ .rbc-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<video class="rbc-film" id="rbc-film" src="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/rbc-overview/rbc-overview.mp4?v=1793358109" poster="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/rbc-overview/rbc-overview-poster.jpeg" muted autoplay playsinline controls preload="auto"></video>
+<button type="button" class="rbc-sound" id="rbc-sound">
+ <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Click for sound</span>
+</button>
+<script>
+(function () {
+  var v = document.getElementById('rbc-film'), sound = document.getElementById('rbc-sound');
+  // The first click or tap turns sound on and starts the film again from the beginning.
+  sound.addEventListener('click', function () {
+    sound.hidden = true;
+    v.muted = false;
+    v.currentTime = 0;
+    v.play().catch(function () {});
+  });
+})();
+</script>
+{{ standard_footer_includes }}
+</body>
+</html>

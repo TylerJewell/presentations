@@ -1,0 +1,307 @@
+{
+  "file": "battlecards/battlecard-orkes.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI — June 2026**",
+      "new": "**A comparison for teams building agentic AI — October 2026**",
+      "why": "brief: date stamp",
+      "sources": []
+    },
+    {
+      "old": "It coordinates steps and tools well, but you bring the agents, the durable memory, the real-time streaming, the runtime governance, and the application platform around it.",
+      "new": "It runs agents as durable workflows, with guardrails and human approvals as steps. You bring the long-term memory, the real-time streaming, and the application platform around it.",
+      "why": "claims #7, #10, #12",
+      "sources": [
+        "https://orkes.io/blog/conductor-now-runs-agents-alongside-your-workflows",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/content/developer-guides/ai-orchestration"
+      ]
+    },
+    {
+      "old": "| Orchestration core; agents, durable memory, streaming, and AI governance are sourced, integrated, and operated by the customer |",
+      "new": "| Orchestration core with agents, guardrails, and human approvals; long-term memory and streaming are sourced, integrated, and operated by the customer |",
+      "why": "claims #7, #8, #10",
+      "sources": [
+        "https://orkes.io/blog/conductor-now-runs-agents-alongside-your-workflows",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/content/developer-guides/ai-orchestration"
+      ]
+    },
+    {
+      "old": "| Availability SLA | Up to 99.99% (multi-region clusters); 99.9% on managed clusters |",
+      "new": "| Availability SLA | Up to 99.99% advertised for Enterprise; published SLA terms list 99.9% and 99.0% plans, service credits as sole remedy |",
+      "why": "claims #3, #4",
+      "sources": [
+        "https://orkes.io/pricing",
+        "https://orkes.io/cloud-service-level-agreement"
+      ]
+    },
+    {
+      "old": "| Agents implemented as durable workflows; Agentspan OSS agent runtime, MCP/API Gateway, multi-LLM orchestration |",
+      "new": "| Agents compiled into durable workflows by the Conductor agent runtime (now including Agentspan); AGENT task; MCP/API Gateway; multi-LLM orchestration |",
+      "why": "claims #8",
+      "sources": [
+        "https://orkes.io/agentspan",
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://orkes.io/blog/",
+        "https://orkes.io/content/developer-guides/mcp-api-gateway"
+      ]
+    },
+    {
+      "old": "| None native — integrates external vector databases |",
+      "new": "| Agent session state persisted in workflow variables; long-term memory via external vector databases (Pinecone, pgvector, MongoDB Atlas) |",
+      "why": "claims #7",
+      "sources": [
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://orkes.io/content/developer-guides/ai-orchestration"
+      ]
+    },
+    {
+      "old": "| External datastores (Redis default + Elasticsearch; pluggable Postgres/MySQL/Cassandra), customer-operated |",
+      "new": "| External datastores: PostgreSQL recommended for production, Redis + Elasticsearch/OpenSearch for throughput, MySQL and Cassandra supported; customer-operated when self-hosted |",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/running/deploy.html",
+        "https://github.com/conductor-oss/conductor",
+        "https://orkes.io/cloud"
+      ]
+    },
+    {
+      "old": "| RBAC, audit logs, secrets — security/ops controls; no AI-policy enforcement, explainability, classification, or sealed audit artifact |",
+      "new": "| RBAC, configuration audit logs, secrets; inline agent and PII guardrails with human approval, on Conductor workloads only; no regulation mapping or pre-deployment classification |",
+      "why": "claims #9, #10, #11, #14",
+      "sources": [
+        "https://orkes.io/changelog",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://docs.conductor-oss.org/devguide/ai/agent-evals.html"
+      ]
+    },
+    {
+      "old": "| Certifications | SOC 2 Type II; HIPAA via isolated deployment |",
+      "new": "| Certifications | SOC 2 Type II |",
+      "why": "claims #15",
+      "sources": [
+        "https://orkes.io/security",
+        "https://docs.orkes.io/security"
+      ]
+    },
+    {
+      "old": "| Managed clusters / consumption; customer provisions and operates the surrounding stack |",
+      "new": "| Custom Enterprise pricing (unpublished); free Developer Edition has no SLA; customer provisions the surrounding memory and streaming stack |",
+      "why": "claims #16",
+      "sources": [
+        "https://orkes.io/pricing"
+      ]
+    },
+    {
+      "old": "In Conductor, an AI agent is implemented as a workflow that calls an LLM to decide its next step; the agents, the durable memory, the streaming tier, and the AI-governance stack are integrated and operated around the orchestration core, and you own every failure across those seams.",
+      "new": "In Conductor, an AI agent is a workflow that calls an LLM to decide its next step, and guardrails and human approvals run as steps in that workflow. The long-term memory and the streaming tier are integrated and operated around the orchestration core, and you own every failure between them.",
+      "why": "claims #7, #10, #12",
+      "sources": [
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/content/developer-guides/ai-orchestration"
+      ]
+    },
+    {
+      "old": "| Agents are workflows; Agentspan runtime + MCP Gateway |",
+      "new": "| Agents are workflows; Conductor agent runtime (now including Agentspan) + MCP Gateway |",
+      "why": "claims #8",
+      "sources": [
+        "https://orkes.io/agentspan",
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://orkes.io/content/developer-guides/mcp-api-gateway"
+      ]
+    },
+    {
+      "old": "| None native — external vector DB integration |",
+      "new": "| Session state in the workflow; long-term memory via external vector DB |",
+      "why": "claims #7",
+      "sources": [
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://orkes.io/content/developer-guides/ai-orchestration"
+      ]
+    },
+    {
+      "old": "| RBAC, audit logs — no AI-policy enforcement |",
+      "new": "| Inline agent and PII guardrails, human approval; Conductor workloads only |",
+      "why": "claims #10",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/changelog"
+      ]
+    },
+    {
+      "old": "| Pre-production governance | None |",
+      "new": "| Pre-production governance | Agent Evals before promotion; no classification or sign-offs |",
+      "why": "claims #14",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/ai/agent-evals.html"
+      ]
+    },
+    {
+      "old": "Orkes Cloud publishes an availability SLA of up to 99.99% on multi-region clusters (99.9% on managed clusters), with service credits on confirmed breaches.",
+      "new": "Orkes Cloud advertises an availability SLA of up to 99.99% for Enterprise. Its published SLA terms list a 99.9% plan and a 99.0% plan, with service credits as the sole remedy.",
+      "why": "claims #3, #4",
+      "sources": [
+        "https://orkes.io/pricing",
+        "https://orkes.io/cloud",
+        "https://orkes.io/cloud-service-level-agreement"
+      ]
+    },
+    {
+      "old": "State lives in external datastores (Redis by default, Elasticsearch for indexing, pluggable Postgres/MySQL/Cassandra) that the customer provisions and operates, each under its own availability terms.",
+      "new": "Self-hosted Conductor keeps state in external datastores that the customer provisions and operates, each under its own availability terms. The Conductor docs recommend PostgreSQL for production.",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/running/deploy.html",
+        "https://orkes.io/cloud"
+      ]
+    },
+    {
+      "old": "| Up to 99.99% (multi-region); 99.9% managed clusters |",
+      "new": "| Up to 99.99% advertised; published terms 99.9% / 99.0% |",
+      "why": "claims #3, #4",
+      "sources": [
+        "https://orkes.io/pricing",
+        "https://orkes.io/cloud-service-level-agreement"
+      ]
+    },
+    {
+      "old": "With Orkes you run the orchestration engine plus the separate datastores, brokers, memory layer, and governance tooling around it, and you provision and operate each.",
+      "new": "With Orkes you run the orchestration engine plus the vector store and message brokers around it, and you provision and operate each. Self-hosted Conductor adds the datastores to that list.",
+      "why": "claims #6, #10, #16",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/running/deploy.html",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/pricing"
+      ]
+    },
+    {
+      "old": "Orkes provides SOC 2 Type II and HIPAA (via isolated-cloud deployment), plus role-based access control, secret management, and audit logs — infrastructure-security and operational controls. It publishes no AI-governance capability: no real-time AI-policy enforcement, no decision explainability, no human pause/override of a running agent as a platform primitive, no immutable interaction ledger, no pre-deployment classification against regulations, and no sealed audit artifact.",
+      "new": "Orkes provides SOC 2 Type II, role-based access control, secret management, and configuration audit logs. Agent guardrails run inline on input, output, and tool arguments and can block a step, retry it, or pause it for human approval. Conductor records each guardrail verdict in the execution history and does not describe that history as tamper-evident. Orkes guardrails act only on Conductor workloads, and Orkes publishes no regulation mapping or pre-deployment classification.",
+      "why": "claims #9, #10, #11, #12, #13, #15",
+      "sources": [
+        "https://orkes.io/security",
+        "https://docs.orkes.io/security",
+        "https://orkes.io/changelog",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/agentspan"
+      ]
+    },
+    {
+      "old": "Governance Orkes would have to bolt on, Akka enforces inline.",
+      "new": "Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #10; BRIEF.md item 3 Verify line",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html"
+      ]
+    },
+    {
+      "old": "has 13,000+ GitHub stars",
+      "new": "has 32.4k GitHub stars on the conductor-oss repository",
+      "why": "claims #19",
+      "sources": [
+        "https://github.com/conductor-oss/conductor"
+      ]
+    },
+    {
+      "old": "| Certifications & audits | SOC 2 Type II; HIPAA via isolated deployment |",
+      "new": "| Certifications & audits | SOC 2 Type II |",
+      "why": "claims #15",
+      "sources": [
+        "https://orkes.io/security",
+        "https://docs.orkes.io/security"
+      ]
+    },
+    {
+      "old": "| Consumption / managed-cluster pricing plus the surrounding stack you operate |",
+      "new": "| Custom Enterprise pricing plus the surrounding stack you operate |",
+      "why": "claims #16",
+      "sources": [
+        "https://orkes.io/pricing"
+      ]
+    },
+    {
+      "old": "you also need native agents, durable memory, real-time streaming, and runtime governance, which Orkes leaves you to source and operate.",
+      "new": "you also need long-term memory, real-time streaming, and governance for AI systems outside Conductor, which Orkes leaves you to source and operate.",
+      "why": "claims #7, #10, #12",
+      "sources": [
+        "https://orkes.io/blog/conductor-now-runs-agents-alongside-your-workflows",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/agentspan"
+      ]
+    },
+    {
+      "old": "**Orkes added agents, Agentspan, and an MCP gateway. Doesn't that make it an agentic platform?**",
+      "new": "**Orkes added an agent runtime, guardrails, and an MCP gateway. Doesn't that make it an agentic platform?**",
+      "why": "claims #8, #10",
+      "sources": [
+        "https://orkes.io/agentspan",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html"
+      ]
+    },
+    {
+      "old": "Those are real additions, but in Orkes an agent is a durable workflow that calls an LLM, with tools exposed through the gateway. The durable memory, streaming, governance, and application runtime around it are still yours to assemble.",
+      "new": "Those are real additions. In Orkes an agent is a durable workflow that calls an LLM, with guardrails and approvals as workflow steps and tools exposed through the gateway. Long-term memory, streaming, and the application runtime around it are still yours to assemble.",
+      "why": "claims #7, #10",
+      "sources": [
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/content/developer-guides/mcp-api-gateway"
+      ]
+    },
+    {
+      "old": "You can add log-analysis and access controls, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, and authorization captured at execution time. RBAC and audit logs do not gate a deployment or classify a system before it ships. Akka embeds all of this and covers pre-deployment governance.",
+      "new": "Orkes includes inline guardrails and human approval steps for agents and workflows that run on Conductor. Those guardrails cover no AI system outside Conductor and map to no named regulation. Orkes offers no pre-deployment classification. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.",
+      "why": "claims #10, #12, #14",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/agentspan",
+        "https://docs.conductor-oss.org/devguide/ai/agent-evals.html"
+      ]
+    },
+    {
+      "old": "Up to 99.99% (multi-region clusters); 99.9% on managed clusters; service credits on confirmed breach — orkes.io/cloud-service-level-agreement; orkes.io/cloud; orkes.io/pricing",
+      "new": "Up to 99.99% advertised for Enterprise (orkes.io/pricing; orkes.io/cloud); published SLA terms list Plan A 99.9% and Plan B 99.0%, service credits as sole remedy — orkes.io/cloud-service-level-agreement",
+      "why": "claims #3, #4; sources",
+      "sources": [
+        "https://orkes.io/pricing",
+        "https://orkes.io/cloud",
+        "https://orkes.io/cloud-service-level-agreement"
+      ]
+    },
+    {
+      "old": "AI orchestration, agentic workflows, Agentspan durable agent runtime, MCP/API Gateway, multi-LLM, vector DB integration, HITL approvals — orkes.io/content/ai-orchestration; orkes.io/content/developer-guides/mcp-api-gateway; playground.orkes.io/agentspan",
+      "new": "AI orchestration, Conductor agent runtime and AGENT task (Aug–Sep 2026; Agentspan now part of Conductor), agent and PII guardrails (Aug 2026), Agent Evals, MCP/API Gateway, multi-LLM, vector DB integration, HITL approvals — orkes.io/content/developer-guides/ai-orchestration; orkes.io/agentspan; orkes.io/blog/agents-on-conductor-architecture-for-production-ai; docs.conductor-oss.org/devguide/ai/agent-guardrails.html; orkes.io/changelog; orkes.io/content/developer-guides/mcp-api-gateway",
+      "why": "claims #8, #10; sources",
+      "sources": [
+        "https://orkes.io/content/developer-guides/ai-orchestration",
+        "https://orkes.io/agentspan",
+        "https://orkes.io/blog/agents-on-conductor-architecture-for-production-ai",
+        "https://docs.conductor-oss.org/devguide/ai/agent-guardrails.html",
+        "https://orkes.io/changelog",
+        "https://orkes.io/content/developer-guides/mcp-api-gateway"
+      ]
+    },
+    {
+      "old": "Redis default + Elasticsearch indexing, pluggable Postgres/MySQL/Cassandra;",
+      "new": "PostgreSQL recommended for production, Redis + Elasticsearch/OpenSearch for throughput, MySQL/Cassandra supported (docs.conductor-oss.org/devguide/running/deploy.html; github.com/conductor-oss/conductor, 32.4k stars);",
+      "why": "claims #6, #19; sources",
+      "sources": [
+        "https://docs.conductor-oss.org/devguide/running/deploy.html",
+        "https://github.com/conductor-oss/conductor"
+      ]
+    },
+    {
+      "old": "SOC 2 Type II; HIPAA via isolated deployment; RBAC, audit logs, secrets — orkes.io/blog/orkes-is-now-soc-2-type-2-compliant; orkes.io/security",
+      "new": "SOC 2 Type II; no HIPAA statement on orkes.io/security or docs.orkes.io/security (checked 2026-10-26); RBAC, configuration audit logs (Aug 2026), secrets — orkes.io/blog/orkes-is-now-soc-2-type-2-compliant; orkes.io/security; orkes.io/changelog",
+      "why": "claims #9, #15; sources",
+      "sources": [
+        "https://orkes.io/security",
+        "https://docs.orkes.io/security",
+        "https://orkes.io/changelog"
+      ]
+    }
+  ]
+}

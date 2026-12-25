@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka corporate positioning, version 3</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;--rule:#262626}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+html,body{margin:0;background:var(--black);color:var(--white)}
+body{font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:2;background:var(--black);border-bottom:1px solid var(--rule)}
+nav div{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}
+nav b{font-weight:600;margin-right:auto}
+nav a{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+a{color:var(--blue)}
+a:hover{text-decoration:underline}
+main{max-width:1120px;margin:0 auto;padding:24px 28px 96px}
+article+article{margin-top:96px;padding-top:40px;border-top:1px solid var(--medium-grey)}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:40px 0 24px;text-wrap:balance}
+h2{font-size:29px;line-height:1.15;letter-spacing:-.015em;font-weight:700;margin:72px 0 18px;color:var(--yellow)}
+p{margin:14px 0;max-width:860px}
+ul,ol{padding-left:24px;max-width:860px}
+li{margin:8px 0}
+h1+ul{list-style:none;padding:0;color:var(--soft-grey);font-size:15.5px}
+h1+ul strong{color:var(--white)}
+strong{font-weight:600}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;color:var(--soft-grey);overflow-wrap:anywhere}
+.scroller{overflow-x:auto;margin:20px 0 30px;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;line-height:1.5;background:var(--medium-black)}
+th{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-grey);text-align:left;padding:12px 14px;border-bottom:1px solid var(--medium-grey)}
+td{padding:12px 14px;border-top:1px solid var(--rule);vertical-align:top}
+#positioning td:first-child{white-space:nowrap;color:var(--soft-grey)}
+#map+.scroller td:first-child{width:1%;color:var(--soft-grey);font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  body{font-size:16px}
+  nav div{padding:12px 18px}
+  main{padding:8px 18px 72px}
+  h1{font-size:33px}
+  h2{font-size:24px;margin-top:56px}
+}
+</style>
+</head>
+<body>
+<nav><div><b>Akka corporate positioning, version 3</b><a href="#positioning">Positioning</a><a href="#decisions">Decisions</a><a href="#map">The 17 from v2</a><a href="overview.html">Overview draft</a></div></nav>
+<main>
+<article id="positioning">
+<h1>Akka corporate positioning</h1>
+<ul>
+<li><strong>Version 3, 2026-12-12.</strong> Internal, in the gitignored <code>_internal/positioning/2026-12-corporate-positioning/v3/</code>.</li>
+<li><strong>Marks.</strong> A line in quotation marks is Tyler's: a settled line, an approved definition, or words on a slide of "Your roadmap, accelerated". Every other sentence is a draft for Tyler to reword.</li>
+</ul>
+<h2>Audience</h2>
+<p>The CIO owns IT solutions delivery and the legacy estate, and the CIO is the buyer. The chief AI officer is responsible for the efficiency the company gets from AI, and the chief AI officer champions the approach. The CFO owns the budget stage. The risk and security officers own the review stage. The CEO and the board measure the result as the ideas and systems that reach production each year.</p>
+<h2>The problem in the buyer's terms</h2>
+<p>IT solutions delivery is the work of taking a system from an idea to production. A company plans a system, budgets for it, allocates people to it, builds it, tests it, reviews it and releases it, in that order. Each stage is work that a team does, and each stage starts when the stage before it has finished. Funding cycles, scarce experts, hand-offs and gated reviews keep the stages in series. AI coding tools made code faster to write. Writing and testing code takes about 25% to 35% of the time from an idea to a product launch (Bain, 2025).</p>
+<h2>The Akka Agentic AI Platform</h2>
+<p>"We provide a platform for scaling AI, efficiently." The Akka Agentic AI Platform is one Platform, four Solutions.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akka Specify</td>
+<td>"Builds production systems with AI."</td>
+</tr>
+<tr>
+<td>Akka SDK</td>
+<td>"Akka SDK is the component model for building agentic systems."</td>
+</tr>
+<tr>
+<td>Akka Verify</td>
+<td>"Applies AI controls to any system."</td>
+</tr>
+<tr>
+<td>Akka Optimize</td>
+<td>"Oversees and lowers token spend."</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four solutions share one definition of AI, one record of evidence and one governance model. Every system runs on the Akka runtime, inside the customer's own environment.</p>
+<h2>The change to IT solutions delivery</h2>
+<p>"AI with Akka transforms IT solutions delivery." "IT can be freed from funding cycles, scarce experts, hand-offs and gated reviews." "Akka automates every stage of IT solutions delivery."</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>What Akka does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funding cycles</td>
+<td>"A token budget per idea"</td>
+</tr>
+<tr>
+<td>Scarce experts</td>
+<td>"AI captures how systems work"</td>
+</tr>
+<tr>
+<td>Hand-offs</td>
+<td>"One pass through every stage"</td>
+</tr>
+<tr>
+<td>Gated reviews</td>
+<td>"Built to your policies"</td>
+</tr>
+</tbody>
+</table></div>
+<p>The article and the platform overview carry the four constraints and the four lines. The Akka Specify, Akka SDK, Akka Verify and Akka Optimize pages name no constraint.</p>
+<p>Every stage shortens, and the stages run side by side. An idea or an existing system becomes a built and tested system in days or hours, inside a token budget the company sets. People still choose which ideas to build and how much to spend. Data migration and cutover still take calendar time.</p>
+<h2>The reasons a buyer chooses Akka</h2>
+<ul>
+<li>"Because the target runtime is known before any code is generated, AI writes less and reviewers need to review less."</li>
+<li>"Every system Akka builds is durable, resilient and kept current." "We've been building distributed systems since 2009."</li>
+<li>One platform builds each system, tests it, runs it, applies its controls and shows what it costs. Every rival lifecycle claim read on 2026-12-12 starts at requirements and ends at deployment.</li>
+<li>"Rebuilding costs less than patching." "Akka gets cheaper with every system."</li>
+</ul>
+<h2>Customer results and measurements</h2>
+<ul>
+<li>An Akka customer project took 2 years to reach production in 2018. Akka customer projects in 2026 became built and tested systems in 12 hours to 12 weeks.</li>
+<li>Coupang rebuilt a 20-year-old .NET application and had it in production at 9 months. The system handles more than 1 million transactions a second.</li>
+<li>Dojo had its merchant onboarding system in production in 3 months. College graduates and product managers built it.</li>
+<li>A Fortune Global 500 insurer rebuilt its underwriting calculator in 4 days. The rebuilt calculator gave the same answer as the original on 2,000 of 2,000 test cases.</li>
+<li>Akka rebuilt 65 open-source projects with AI and published the results.</li>
+<li>Re-platforming an enterprise system costs "&lt;$10K in tokens, on average".</li>
+</ul>
+<p>The measurements cover the build and test stages. The capabilities for the budget and review stages are built, and no customer has replaced project funding or changed a review board's procedure yet. Each figure is traced to a primary source before it is public; the open checks are in <code>../v2/plan.md</code> section 9.</p>
+<h2>Message hierarchy</h2>
+<p>Each line is used word for word on every surface.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Line</th>
+<th>Surface that owns it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What Akka is</td>
+<td>"We provide a platform for scaling AI, efficiently."</td>
+<td>Home hero, llms files, battlecards</td>
+</tr>
+<tr>
+<td>The promise</td>
+<td>"Your roadmap, accelerated."</td>
+<td>Platform overview hero, sales decks</td>
+</tr>
+<tr>
+<td>The change</td>
+<td>"AI with Akka transforms IT solutions delivery."</td>
+<td>The article, the overview</td>
+</tr>
+<tr>
+<td>The answer</td>
+<td>"Akka automates every stage of IT solutions delivery."</td>
+<td>The overview, the article</td>
+</tr>
+<tr>
+<td>The reason</td>
+<td>"AI writes less, and reviewers review less."</td>
+<td>Akka SDK</td>
+</tr>
+<tr>
+<td>The economics of one system</td>
+<td>"Rebuilding costs less than patching."</td>
+<td>/modernize</td>
+</tr>
+<tr>
+<td>The economics of every system</td>
+<td>"Akka gets cheaper with every system."</td>
+<td>/efficiency</td>
+</tr>
+<tr>
+<td>The offer</td>
+<td>"We can help you modernize any legacy system in under a week."</td>
+<td>The close of every page and deck</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<article id="decisions">
+<h1>Decisions for Tyler</h1>
+<ul>
+<li><strong>Version 3, 2026-12-12.</strong> Internal. The five decisions below replace the 17 open decisions in <code>../v2/plan.md</code> section 8.</li>
+<li><strong>Decided 2026-12-12.</strong> Tyler chose 1A, 2C, 3A, 4A and 5A. <code>overview.html</code> follows the five choices.</li>
+</ul>
+<h2>1. The deck's words replace earlier approved lines</h2>
+<p><strong>Question.</strong> A slide of "Your roadmap, accelerated" and an earlier approved line say the same thing in different words. Which wording goes on the site?</p>
+<p><strong>Options.</strong></p>
+<ul>
+<li>A. The slide's words replace the earlier line on every surface.</li>
+<li>B. The slide's words go on new sections, and each earlier approved line stays where it is live.</li>
+<li>C. Tyler rules on each line, as v2 asked.</li>
+</ul>
+<p><strong>Recommendation.</strong> A. The deck is the most recent wording Tyler approved. A standing rule still overrides a slide that breaks it.</p>
+<p><strong>Decided 2026-12-12.</strong> A, taken whole. "Apply AI controls to any system." replaces "Apply any control to any AI system."</p>
+<p><strong>Settles.</strong></p>
+<ul>
+<li><strong>v2 1, the Akka Verify line.</strong> "Apply AI controls to any system." and "Your system reaches production only when every decision can be observed, understood and controlled." replace "Apply any control to any AI system." and its subtitle. The change covers the Akka Verify page, the overview, the 14 comparison pages and the llms files.</li>
+<li><strong>v2 4, "Your roadmap, accelerated." in public.</strong> The line is slide 1. The overview hero and every sales deck open on it, with the home line under it.</li>
+<li><strong>v2 9, "Akka gets cheaper with every system."</strong> The line is slide 17. The overview and /efficiency carry it. The rule that the Akka SDK carries no cost claim keeps it off the Akka SDK page.</li>
+<li><strong>v2 13, solution definitions.</strong> Slide 4's lines define Akka Specify, Akka Verify and Akka Optimize on every surface, the llms files included. Slide 4 gives the Akka SDK no line, so its approved definition stays.</li>
+<li><strong>v2 14, the hosted option.</strong> Slide 4 says "Your environment" and draws seven environments. The overview shows those seven, and "Deploy into any cloud." leaves the page with its list of the Akka cloud.</li>
+<li><strong>v2 16, the home shelf.</strong> Slide 20 shows the economics article where the live shelf has the guides tile. The shelf follows the slide. The new article reaches the home page through the blog band.</li>
+<li><strong>v2 17, lines carried from v1.</strong> "If it compiles, it's production-ready.", "including off Akka" and "guaranteed to be enforced" are on no slide, and they leave the site. The Optimize commercial takes slide 13's headline in place of "Every AI dollar". Slide 12 draws a vendor's fraud model under Akka Verify, so product confirms that case before the Akka Verify page is public.</li>
+</ul>
+<h2>2. Solution pages name no constraint</h2>
+<p><strong>Question.</strong> Slide 15 prints one line under each constraint and brackets "Akka Specify" under every stage. Which solution does a page name beside each constraint?</p>
+<p><strong>Options.</strong></p>
+<ul>
+<li>A. Akka Optimize answers funding cycles. Akka Specify answers scarce experts and hand-offs. Akka Specify, the Akka runtime and Akka Verify answer gated reviews.</li>
+<li>B. Akka Specify answers all four constraints, and the other three solutions are described with no constraint beside them.</li>
+<li>C. Product pages name no constraint, and the article alone carries the four lines.</li>
+</ul>
+<p><strong>Recommendation.</strong> A.</p>
+<p><strong>Decided 2026-12-12.</strong> C. The Akka Specify, Akka SDK, Akka Verify and Akka Optimize pages name no constraint. The article carries the four lines. The overview mirrors the deck. It keeps slide 3's subtitle and slide 15's four lines as the deck has them, and it names no solution beside a constraint.</p>
+<p><strong>Settles.</strong></p>
+<ul>
+<li><strong>v2 6, stages and stations.</strong> The seven stages from plan to release appear in the article and on the overview. The nine stations from Discover to Ship appear on the Akka Specify page and in the overview's Akka Specify section. No page draws the stations under the stages, so no sentence has to relate them.</li>
+<li><strong>v2 6, gated reviews on the Akka SDK and Akka Verify pages.</strong> Neither page gets a section that answers gated reviews. The Akka SDK page carries slide 9, and the Akka Verify page carries slide 12. The v2 drafts "Your review committees check the runtime once." and "Oversight covers AI while it builds software and while it runs in production." leave the page plans.</li>
+<li><strong>v2 8, comparison pages and battlecards.</strong> The 14 public comparison pages name no constraint and keep their rows. They change where decision 1 changes a line. Battlecards are internal and follow the deck, so a battlecard shows the rival against plan, budget, allocate, build, test, review and release, by what the rival's own page claims.</li>
+</ul>
+<h2>3. The overview carries customer results under the article's names</h2>
+<p><strong>Question.</strong> Which customer results and cost figures appear on public pages, and under which names?</p>
+<p><strong>Options.</strong></p>
+<ul>
+<li>A. The overview carries the time-to-production line, as the one exception to the rule that product pages carry no customer story. Coupang and Dojo are named. Every other customer is described by rank and industry. Each time says what it ends at. The 7x and &lt;$10K figures appear with a source line.</li>
+<li>B. Product pages carry no customer result and no cost figure. The article and the sales decks carry every one.</li>
+<li>C. The overview shows slide 2 as drawn, with the logo of every cleared customer.</li>
+</ul>
+<p><strong>Recommendation.</strong> A. Tyler named the customer times as the end-to-end proof on 2026-12-12, and the article draft already states them this way.</p>
+<p><strong>Decided 2026-12-12.</strong> A.</p>
+<p><strong>Settles.</strong></p>
+<ul>
+<li><strong>v2 10, public cost figures.</strong> "7x" and "&lt;$10K" go public once the checks in <code>../v2/plan.md</code> section 9 are done. The &lt;$10K line says that it covers tokens and leaves out people's hours, data migration and cutover.</li>
+<li><strong>v2 11, customer names.</strong> The public year line follows the article. CCS Medical appears on no public surface. The bank appears under one description, "a top-5 North American bank", and "the eighth-largest global bank" stays in meetings. Swiggy is "a food delivery company". Slide 17's Manulife card stays in the deck.</li>
+<li><strong>v2 12, what a 2026 time ends at.</strong> Projects from 2018 to 2025 are measured to production. Projects in 2026 are measured to a built and tested system. "In under a week" in the offer has the same end point.</li>
+</ul>
+<h2>4. The offer leads to /modernize</h2>
+<p><strong>Question.</strong> Where does "We can help you modernize any legacy system in under a week." send a reader?</p>
+<p><strong>Options.</strong></p>
+<ul>
+<li>A. /modernize. The page opens on slide 5's definition of modernization, keeps the film, adds slides 8, 10 and 16, and closes on akka.io/contact-us.</li>
+<li>B. akka.io/contact-us. /modernize stays a film page.</li>
+<li>C. No destination. The offer sits beside the install line, as it does on slide 20.</li>
+</ul>
+<p><strong>Recommendation.</strong> A. The offer is a modernization, and /modernize is the page that shows one from start to finish.</p>
+<p><strong>Decided 2026-12-12.</strong> A.</p>
+<p><strong>Settles.</strong></p>
+<ul>
+<li><strong>v2 5, /modernize.</strong> The page is rebuilt with the Akka Specify page, from slides 5, 8, 10 and 16.</li>
+<li><strong>The close of every page.</strong> The offer and the install line close all five product pages. "Scale AI, efficiently.", "AI, under control.", "Own Your Intelligence." and the 90-day Optimization Assessment leave.</li>
+</ul>
+<h2>5. The article is published first, then the overview</h2>
+<p><strong>Question.</strong> What is built and published first?</p>
+<p><strong>Options.</strong></p>
+<ul>
+<li>A. The article, then the overview, then Akka Specify with /modernize, then Akka Optimize, Akka SDK and Akka Verify. Comparison pages, battlecards and analyst briefings follow the five product pages.</li>
+<li>B. The overview alone, and Tyler reviews the live page before any other page changes.</li>
+<li>C. The five product pages in one release, and the article after them.</li>
+</ul>
+<p><strong>Recommendation.</strong> A. The article states the evidence the product pages leave out, and the overview's IT solutions delivery section links to it.</p>
+<p><strong>Decided 2026-12-12.</strong> A.</p>
+<p><strong>Settles.</strong></p>
+<ul>
+<li><strong>v2 8, the order for comparisons.</strong> Battlecards change before comparison pages. Tyler reads one public comparison page before the other 13 change.</li>
+<li><strong>v2 15, the economics article.</strong> The new article links to it, so its "answer key" heading and its "waits" passages are corrected at the article step.</li>
+<li><strong>v2 17, analyst briefings.</strong> The briefings with IDC and Gartner follow the overview, and the live overview is the briefing document.</li>
+</ul>
+<h2>Inferences from decision 2 that Tyler has not confirmed</h2>
+<ul>
+<li>Slide 15 brackets "Akka Specify" under the seven stages. The overview draft does not draw the bracket.</li>
+<li>The Akka Specify page shows the nine stations and not the seven stages. v2 gave the page slide 15 as its second section, in place of "Every behaviour checked, every review passed." That section has no slide now.</li>
+<li>Public comparison pages keep their rows, and battlecards show each rival against the seven stages.</li>
+</ul>
+<h2 id="map">Where each v2 decision is settled</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>v2</th>
+<th>Subject</th>
+<th>Settled by</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The Akka Verify line</td>
+<td>Decision 1</td>
+<td>The deck's headline and subtitle replace the live pair.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"No idea waits, and no system grows old."</td>
+<td>Rule: copy never says "waiting" (2026-12-12)</td>
+<td>The line stays off the site, and slide 19 is reworded in the deck.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The home page</td>
+<td>Rule: the home layout and band order are fixed (2026-12-12)</td>
+<td>No band is added, removed or moved.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Your roadmap, accelerated." in public</td>
+<td>Decision 1</td>
+<td>The overview hero and every sales deck, with no percentage and no year.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>/modernize</td>
+<td>Decision 4</td>
+<td>The page the offer leads to.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Stages and stations</td>
+<td>Decision 2</td>
+<td>The stages are in the article and on the overview. The stations are on the Akka Specify page. The Akka SDK and Akka Verify pages get no gated-reviews section.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The chief AI officer</td>
+<td>Rule: one article for the CIO and the chief AI officer, and the chief AI officer champions the approach (2026-12-12)</td>
+<td>No separate page. The "highest-impact, lowest-cost" claim stays in the article.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Comparison pages and battlecards</td>
+<td>Decisions 2 and 5</td>
+<td>Comparison pages name no constraint. Battlecards show rivals against the seven stages, and they change first.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Akka gets cheaper with every system."</td>
+<td>Decision 1, and the rule that the Akka SDK carries no cost claim</td>
+<td>The overview and /efficiency carry the line.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Public cost figures</td>
+<td>Decision 3</td>
+<td>Both figures go public with a source line.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Customer names</td>
+<td>Decision 3, and the rules on CCS Medical and the bank</td>
+<td>Coupang and Dojo are named. Every other customer is described by rank and industry.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>What a 2026 time ends at</td>
+<td>Decision 3</td>
+<td>A built and tested system.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Solution definitions</td>
+<td>Decision 1, and the rule that an approval is never a claim</td>
+<td>Slide 4's lines. The Akka SDK keeps its approved definition.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>The hosted option</td>
+<td>Decision 1</td>
+<td>"Your environment", with slide 4's seven environments.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>The economics article</td>
+<td>Rules: never "answer key", never "waiting". Decision 5 sets the date.</td>
+<td>Both are corrected at the article step.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>The home shelf</td>
+<td>Decision 1, and the rule that the home layout is fixed</td>
+<td>The economics tile replaces the guides tile.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Lines carried from v1</td>
+<td>Decisions 1 and 5</td>
+<td>"If it compiles, it's production-ready.", "including off Akka", "guaranteed to be enforced" and "Every AI dollar" leave. Analyst briefings follow the overview.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</main>
+</body>
+</html>

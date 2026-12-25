@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Exposure slide, sketch 4: keeping and rebuilding compared</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="sketch.css">
+<style>
+  /* The current slide's two columns, continued downward as a table: the first row holds the two figures, and each
+     row under it sets one property of the legacy system beside the same property of the rebuilt one. The token table
+     stands at the right, past a vertical hairline. */
+  .cmp { grid-template-columns: 196px 384px 1fr; grid-template-rows: 172px repeat(4, 73px); align-items: stretch; }
+  .cmp > div { align-items: center; padding-right: 28px; }
+  .cmp .old { font: 500 24px/1.25 var(--sans); color: var(--soft-grey); }
+  .cmp .new { font: 500 24px/1.25 var(--sans); color: var(--ink); }
+  .cmp .f { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
+  .cmp .f .fig { font-size: 92px; }
+  .cmp .f p:last-child { font: 500 22px/1.25 var(--sans); color: var(--ink-2); }
+  .costs { grid-template-columns: minmax(0, 1fr) auto; grid-auto-rows: 77px; }
+  .costs .n { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; white-space: nowrap; }
+  .costs .n b { font: 500 26px/1.1 var(--sans); color: var(--ink); }
+  .costs .n i { font: 500 20px/1.1 var(--sans); font-style: normal; color: var(--soft-grey); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <!-- settled: the headline of the current slide 16 -->
+  <div class="top"><h1 class="tk-h"><span>Rebuilding costs</span><span class="y">less than patching.</span></h1></div>
+
+  <!-- settled: the two column labels are the current slide's -->
+  <div class="a lab" style="left:346px;top:346px">Keeping a legacy system</div>
+  <div class="a lab" style="left:730px;top:346px">Rebuilding it</div>
+
+  <div class="tt cmp end" style="left:150px;top:386px;width:1010px">
+    <!-- settled: both figures and the first sentence under each are the current slide's. (draft) the row label -->
+    <div class="l">Cost</div>
+    <div class="f"><p class="fig">7x</p><p>as many vulnerabilities published in 2026 as in 2020.</p></div>
+    <div class="f"><p class="fig y">&lt;$10K</p><p>in tokens, on average, to re&#8209;platform an enterprise system.</p></div>
+    <!-- (draft) every row label and statement below -->
+    <div class="l">Patching</div><div class="old">A team finds, tests and releases each patch.</div><div class="new">AI patches each service from its specification.</div>
+    <div class="l">Integration</div><div class="old">Each connection to another system is built by hand.</div><div class="new">Other systems subscribe to each service's events and APIs.</div>
+    <div class="l">Reuse</div><div class="old">Every capability is tied inside one codebase.</div><div class="new">The next system reuses services already built.</div>
+    <div class="l">Change</div><div class="old">A change to one capability is a change to all.</div><div class="new">A new feature is one more service.</div>
+  </div>
+
+  <div class="vrule" style="left:1208px;top:346px;height:504px"></div>
+
+  <!-- the token table -->
+  <!-- (draft) the table label and every row name. Figures: about $18,000 (Tyler, 2026-12; memory
+       project_customer_proof_points); $167 = the median full rebuild, 1.19B tokens at $0.14 per million (economics
+       article, model-usage table); $94.84 = the recorded loan-servicing rebuild, 168.2M tokens, 15 runs (economics
+       article, note 2); 9.4B tokens and 99% cache reads across the 65 ports (economics article).
+       Pending: no token figure is on file for Manulife's calculator, the airline's application, or the 65 ports in total. -->
+  <div class="a lab" style="left:1256px;top:346px">Token cost to pre-production</div>
+  <div class="tt costs end" style="left:1256px;top:386px;width:514px">
+    <div class="n"><b>John Hancock</b><i>Three mainframe systems</i></div><div class="c">about $18,000</div>
+    <div class="n"><b>Manulife</b><i>Underwriting calculator</i></div><div class="c"><span class="pend">Figure pending</span></div>
+    <div class="n"><b>Global airline</b><i>RAG chat application</i></div><div class="c"><span class="pend">Figure pending</span></div>
+    <div class="n"><b>65 open-source projects</b><i>9.4B tokens, 99% cache reads</i></div><div class="c"><span class="pend">Figure pending</span></div>
+    <div class="n"><b>Median full rebuild</b><i>1.19B tokens</i></div><div class="c">$167</div>
+    <div class="n"><b>Loan-servicing rebuild</b><i>168.2M tokens, 15 runs</i></div><div class="c">$94.84</div>
+  </div>
+
+  <div class="limit"></div>
+  <div class="note"><b>Sketch 4, keeping and rebuilding compared.</b> The current slide's two columns continue downward as a table, so the gains read as the rebuilt half of each row. The rows build one per beat and the token table comes last. 140 words are visible against a budget of 70, the most of any sketch. Sketch 5 is the same content split across two slides.</div>
+</div>
+</body>
+</html>

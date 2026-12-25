@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positioning Refresh Review</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;
+  --red:#FF5400;--green:#72D35B;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white);font:16px/1.6 'Instrument Sans',sans-serif}
+main{max-width:980px;margin:0 auto;padding:64px 16px 112px}
+h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:26px;line-height:1.2;margin:72px 0 10px}
+.accent{color:var(--yellow)}
+.sub{color:var(--soft-grey);font-size:18px;margin:0 0 8px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.thin{width:100%;border-collapse:collapse;margin-top:20px}
+.thin td{padding:16px 16px 16px 0;border-bottom:1px solid #222;vertical-align:top;font-size:15.5px}
+.thin tr:first-child td{border-top:1px solid #222}
+.thin td.k{font:600 11px/1.9 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);width:1%;white-space:nowrap;padding-right:28px}
+.thin .links{font:500 13px/1.8 'JetBrains Mono',monospace}
+.thin .links a{margin-right:14px;white-space:nowrap}
+.note{color:var(--soft-grey);font-size:14px}
+@media(max-width:700px){h1{font-size:32px}.thin td.k{white-space:normal;width:30%}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The positioning refresh, <span class="accent">built locally for review.</span></h1>
+<p class="sub">Every change below is in the working tree of the competition repo. Nothing is committed and nothing is published to akka.io.</p>
+<p class="sub">Product pages open with the review layer on, so each changed block carries a tag. A tag that reads "new" names the source of the text and the live text it replaced.</p>
+
+<h2>Decisions applied</h2>
+<table class="thin">
+  <tr><td class="k">Akka Specify</td><td>Akka Specify runs a software factory for each project, which turns an idea or an existing system into a production-ready system, with every behaviour checked, against the original when there is one, and every enterprise review already passed.</td></tr>
+  <tr><td class="k">Film only</td><td>The ROI film's customer figures without a public source, "innovation engine" and the roadmap collapsing into 2027 appear on no page and in no llms file.</td></tr>
+  <tr><td class="k">Cost</td><td>Pages name the fully loaded cost areas (infrastructure, licences, integration and people) and model spend, with the mechanism behind each. No page states a ratio. The unsourced "up to 90%" is removed everywhere it appeared.</td></tr>
+  <tr><td class="k">Corpus</td><td>Recounted on explainability origin/main 345514de: 241 regulations and frameworks, 1,751 controls, 718 that carry a penalty, and 91 regulations with a penalty. The financial-services subset is 48 regulations, 334 controls and 99 that carry a penalty.</td></tr>
+  <tr><td class="k">Proof audit</td><td>Figures the 2026-10-26 proof audit found unsupported or contradicted are removed from the llms files, the capabilities page and the guides: 100,000 deployments, 2 billion people, 52 financial institutions, a third of the Fortune 500, sub-1-minute RTO, zero-byte RPO, sub-10ms memory, 4KB and 200M actors, 1M-node clusters, and the Dojo result.</td></tr>
+</table>
+
+<h2>Pages to review</h2>
+<table class="thin">
+  <tr><td class="k">Specify</td><td>New title, definition, the factory's stations, a modernization section, a components section and a Scale row. The live headlines "Software, delivered." and "Delivered in weeks." are replaced.<div class="links"><a href="../../website/product-pages/specify.html?review">/platform/specify</a></div></td></tr>
+  <tr><td class="k">Overview</td><td>The Specify definition and section, and a new fully loaded cost section that links the cost film.<div class="links"><a href="../../website/product-pages/overview.html?review#specify">Specify section</a><a href="../../website/product-pages/overview.html?review#cost">Cost section</a></div></td></tr>
+  <tr><td class="k">SDK, Verify, Optimize</td><td>The Specify definition in the platform table, and the corpus count on Verify.<div class="links"><a href="../../website/product-pages/sdk.html?review#platform">SDK</a><a href="../../website/product-pages/verify.html?review">Verify</a><a href="../../website/product-pages/optimize.html?review#platform">Optimize</a></div></td></tr>
+  <tr><td class="k">Efficiency</td><td>A fully loaded cost section, the platform name, and the 90% claim removed from the prose and the questions.<div class="links"><a href="../../website/efficiency.html">/efficiency</a></div></td></tr>
+  <tr><td class="k">Capabilities</td><td>The Akka Specify list gains discovery, findings, probes, the answer key and the Design and Changes views. The actor figures the proof audit rejected are removed.<div class="links"><a href="../../capabilities/index.html">/platform/capabilities</a></div></td></tr>
+  <tr><td class="k">Comparisons</td><td>Every page carries the new Specify definition, a "Fully loaded cost" row without the 90% figure, and the recounted corpus.<div class="links"><a href="../../comparisons/compare-aws-bedrock.html">AWS Bedrock</a><a href="../../comparisons/compare-azure-ai-foundry.html">Azure AI Foundry</a><a href="../../comparisons/compare-google-gemini-enterprise.html">Gemini Enterprise</a><a href="../../comparisons/compare-salesforce-agentforce.html">Agentforce</a><a href="../../comparisons/compare-databricks.html">Databricks</a><a href="../../comparisons/compare-nvidia.html">NVIDIA</a><a href="../../comparisons/compare-langchain.html">LangChain</a><a href="../../comparisons/compare-llamaindex.html">LlamaIndex</a><a href="../../comparisons/compare-crewai.html">CrewAI</a><a href="../../comparisons/compare-pydantic-ai.html">Pydantic AI</a><a href="../../comparisons/compare-vercel-ai-sdk.html">Vercel AI SDK</a><a href="../../comparisons/compare-temporal.html">Temporal</a><a href="../../comparisons/compare-orkes.html">Orkes</a><a href="../../comparisons/compare-n8n.html">n8n</a></div></td></tr>
+  <tr><td class="k">New guides</td><td>Two guides on modernization, listed under Rollout and delivery.<div class="links"><a href="guides/guides-what-discovery-finds.html">What discovery finds</a><a href="guides/guides-prove-a-rebuild-matches-the-original.html">Prove a rebuild matches</a><a href="guides/guides.html">Guides index</a></div></td></tr>
+  <tr><td class="k">Edited guides</td><td>The Dojo result, the 90% claim and the sub-10ms figures are removed, and four guides carry the recounted corpus.<div class="links"><a href="guides/guides-non-developers-build-agents.html">Non-developers</a><a href="guides/guides-developer-without-distributed-systems.html">No distributed-systems background</a><a href="guides/guides-many-developers-one-way.html">Many developers</a><a href="guides/guides-agent-costs-outrun-traffic.html">Agent costs</a><a href="guides/guides-real-time-data-into-context.html">Real-time data</a><a href="guides/guides-which-regulations-apply.html">Which regulations apply</a></div></td></tr>
+  <tr><td class="k">Financial services</td><td>The financial-services control counts.<div class="links"><a href="../../website/industry-financial-services.html">/industries/financial-services</a></div></td></tr>
+  <tr><td class="k">llms files</td><td>The Specify definition and section, the console's Specify views, the cost section rebuilt around the fully loaded cost areas, the rejected figures removed, and the corpus recount. llms-full.txt is the new master followed by the unchanged documentation.<div class="links"><a href="../../llms/llms-master.txt">llms-master.txt</a><a href="../../llms/llms.txt">llms.txt</a><a href="../../llms/llms-full.txt">llms-full.txt</a></div></td></tr>
+  <tr><td class="k">Footer</td><td>A "Cost Film" link to /roi under Resources, in the live footer source. The footer renders only on akka.io.</td></tr>
+  <tr><td class="k">Battlecards</td><td>The Gemini battlecard carries the new Specify definition, and all fourteen carry the corpus recount in Markdown and HTML. The PDFs are not rebuilt.</td></tr>
+  <tr><td class="k">Blog post</td><td>The agentic-ai-frameworks post source carries the new Specify definition and corpus count. The live post is unchanged.</td></tr>
+</table>
+<p class="note" style="margin-top:20px"><a href="changes.html">Every changed sentence, old beside new &rarr;</a></p>
+
+<h2>Removed</h2>
+<table class="thin">
+  <tr><td class="k">Maintenance guide</td><td>"Who maintains the system after it is delivered?" is deleted, along with its entry in the guides index and the guide inventory. The related card that linked it now links the discovery guide, and tools/hubspot/redirects.py sends /guides/who-maintains-the-system to /guides.<div class="links"><a href="guides/guides.html">Guides index</a><a href="guides/guides-spec-driven-in-existing-tools.html">Card that linked it</a></div></td></tr>
+  <tr><td class="k">Publishing</td><td>The publish command for each page is in website/README.md. The live guide stays on akka.io until its page is unpublished and the redirect is pushed.</td></tr>
+</table>
+
+</main>
+</body>
+</html>

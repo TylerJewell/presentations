@@ -1,0 +1,32 @@
+.mx{font-family:var(--font);font-size:13px;line-height:1.45;color:var(--foreground);padding:6px 0 18px}
+.mx .mx-status{font-size:15px;font-weight:600;margin:0 0 4px}
+.mx .mx-line{color:var(--muted);margin:0;font-size:13px}
+.mx .mx-num{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}
+.mx .mx-block{margin-top:12px}
+.mx .mx-h{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.mx .mx-k{font-size:12px;color:var(--muted);margin:0 0 4px}
+.mx table{width:100%;border-collapse:collapse;font-size:13px}
+.mx th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:bottom;white-space:nowrap}
+.mx td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.mx td.mx-n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx table.mx-cap td:first-child{white-space:nowrap}
+.mx .mx-plain{color:var(--muted);font-size:12px}
+.mx .mx-ttl{font-weight:500}
+.mx .mx-path{white-space:nowrap;font-size:12px;color:var(--muted)}
+.mx .mx-marks{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-right:8px}
+.mx .mx-marks s{display:inline-block;width:16px;height:6px;border-radius:3px;background:var(--rule);text-decoration:none}
+.mx .mx-marks s.p{background:var(--success)}
+.mx .mx-marks s.c{background:var(--foreground)}
+.mx .mx-tray{margin-top:12px;padding:16px 16px 6px}
+.mx .mx-tray h4{font-size:15px;font-weight:600;margin:0 0 4px}
+.mx .mx-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mx ul.mx-list{list-style:none;margin:0;padding:0}
+.mx ul.mx-list li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.mx ul.mx-list li:last-child{border-bottom:0}
+.mx .ix-tabs-note{margin:0 0 8px}
+@media (max-width:900px){.mx .mx-grid{grid-template-columns:1fr}}
+.mx .mx-tray .ix-card{box-shadow:none;background:transparent;padding:0;border-top:1px solid var(--rule);border-radius:0}
+
+.mx .mx-split{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:16px;align-items:start}
+.mx .mx-dim{opacity:.4;pointer-events:none;filter:grayscale(.3)}
+.mx .mx-tray{margin-top:0}

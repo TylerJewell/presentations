@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave 1 install placements, rendered locally</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1; --yellow:#FFCE4A; --blue:#00DBDD;
+  --red:#FF5400; --green:#72D35B; --soft-grey:#A6A6A6; --medium-grey:#4E4E4E;
+  --hair:rgba(241,241,241,.12); --hair-hi:rgba(241,241,241,.22);
+  --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white)}
+body{font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:920px;margin:0 auto;padding:72px 24px 120px}
+a{color:var(--white);text-decoration:none;border-bottom:1px solid var(--hair-hi)}
+a:hover,a:focus-visible{color:var(--blue);border-color:var(--blue)}
+code{font:500 .86em/1.4 var(--mono);color:var(--white);background:var(--medium-black);padding:1px 5px}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+h1{font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px}
+.lede{color:var(--soft-grey);font-size:18px;line-height:1.6;margin:0}
+h2{font-weight:600;font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 8px;padding-top:24px;border-top:1px solid var(--hair-hi)}
+h2 .n{font:600 12px/1 var(--mono);color:var(--yellow);letter-spacing:.12em;margin-right:14px;vertical-align:middle}
+h3{font-weight:600;font-size:19px;margin:44px 0 10px}
+p{margin:12px 0}
+.sub{color:var(--soft-grey);font-size:15px}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;margin:14px 0}
+.t th{font:600 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey);text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--hair-hi)}
+.t td{vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--hair)}
+.t td.k{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap;padding-top:14px}
+.t td.c{font:500 12.5px/1.5 var(--mono);color:var(--white)}
+.q{color:var(--white)}
+.q::before{content:"\201C"}.q::after{content:"\201D"}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--hair-hi);color:var(--soft-grey);white-space:nowrap}
+.tag.y{color:var(--yellow);border-color:rgba(255,206,74,.45)}
+ol.steps{margin:14px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--hair)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font:600 11px/1.5 var(--mono);color:var(--yellow);letter-spacing:.08em}
+ul.plain{margin:12px 0;padding-left:18px}
+ul.plain li{margin:6px 0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;margin:22px 0}
+.gallery figure{margin:0}
+.gallery a{border:0;display:block}
+.gallery img{display:block;width:100%;height:auto;border:1px solid var(--hair-hi)}
+.gallery a:hover img{border-color:var(--blue)}
+.gallery figcaption{font:600 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft-grey);margin-top:8px}
+footer.end{margin-top:90px;padding-top:18px;border-top:1px solid var(--hair);font:500 11px/1.4 var(--mono);color:var(--soft-grey);letter-spacing:.06em}
+@media (max-width:700px){
+  .page{padding:48px 18px 90px}
+  h1{font-size:32px}
+  h2{font-size:23px;margin-top:60px}
+  .gallery{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="eyebrow">akka.io refresh · Wave 1</div>
+<h1>Wave 1 install placements, rendered locally</h1>
+<p class="lede">Every Wave 1 change is in the working tree and renders from disk. Nothing is published to HubSpot or akka.ai, and nothing is committed. Every publish command below refuses to run while a page still carries a copy slot.</p>
+
+<!-- ============================================================ 01 -->
+<h2><span class="n">01</span>Copy and decisions needed before publishing</h2>
+<p>Four copy slots are open, all in blog posts. The slots render as dashed boxes in the previews. Every install chip except the footer's now reads <span class="q">In your AI harness:</span> before the instruction.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Item</th><th>Where</th><th>What is there now</th></tr></thead>
+<tbody>
+<tr><td class="k">/install H1</td><td><code>website/install.html</code></td><td>Decided 2026-10-13: <span class="q">Install Akka</span>.</td></tr>
+<tr><td class="k">Command list</td><td><code>website/install.html</code></td><td>Decided 2026-10-13: the list and its heading are dropped.</td></tr>
+<tr><td class="k">Specify post</td><td><code>blog-technical/posts/introducing-akka-specify.html</code></td><td>Slot for the sentence before the install line. The original reads <span class="q">This will install the Akka plugin for Claude Code :</span></td></tr>
+<tr><td class="k">Release and agent posts</td><td><code>announcing-akkas-agentic-ai-release.html</code>, <code>introducing-akkas-new-agent-component.html</code></td><td>One slot in each post for the sentence before the install line. The original reads <span class="q">Install the Akka CLI and run any of the examples with akka code init</span></td></tr>
+<tr><td class="k">Release post DevEx row</td><td><code>announcing-akkas-agentic-ai-release.html</code></td><td>Slot. The original reads <span class="q">Support for Qodo, Windsurf, and Cursor.</span></td></tr>
+<tr><td class="k">Home hero line</td><td>P6</td><td>Declined on 2026-10-13. The hero carries no install line, and <code>port_home.py</code> no longer changes the hero module.</td></tr>
+<tr><td class="k">Comparison chip</td><td>Step 14, your yes or no</td><td>On all 14 source pages. <code>tools/hubspot/compare_install_chip.py --remove</code> takes it out again.</td></tr>
+<tr><td class="k">Verify button</td><td><code>akka-verify/index.html</code> #s8</td><td><span class="q">Get started →</span> points at /install. Contact is the alternative.</td></tr>
+<tr><td class="k">Tested with</td><td>/install paragraph</td><td>The list now names the 20 harnesses the akka.ai playbook supports. The sentence still says <span class="q">Tested with</span>, so the support team's testing has to cover all 20, or the sentence needs your words.</td></tr>
+<tr><td class="k">Header Copy label</td><td>Mega-menu, DEVELOPERS</td><td>The Copy label shows only when the menu is wider than about 1,520 px. With the label, the column grew and squeezed CUSTOMERS. Without it, the line still copies, and the glyph turns green.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ 02 -->
+<h2><span class="n">02</span>Choices made during the build</h2>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">/install frame</td><td>The window frame with red, yellow and green dots is gone, because the palette keeps Fire Red and Electric Green for outcomes. <span class="q">Your AI Harness</span> stays as the label above the panel.</td></tr>
+<tr><td class="k">/install link</td><td>The page has no separate akka.ai link slot. The paragraph already links akka.ai, which is the playbook.</td></tr>
+<tr><td class="k">/install template</td><td>/install moves to its own template. It used the blog-preview wrapper, which carries <code>noindex,nofollow</code> and loads no theme CSS. That wrapper also caused the serif cookie banner.</td></tr>
+<tr><td class="k">/install lists</td><td><code>port_install.py</code> generates the harness list from the playbook table and the command list from the marketplace README at <code>stable</code>. A harness added to the playbook stops the build until it has a link.</td></tr>
+<tr><td class="k">Footer</td><td>The component's CSS and JS ship in the footer module, which HubSpot loads in <code>&lt;head&gt;</code>, so every akka.io page has them before first paint. The install row has no hairline of its own, because the column headings' rules already separate it.</td></tr>
+<tr><td class="k">Header colours</td><td>The header and footer headings and accent now use Spark Yellow and River Blue instead of <code>#f1be2e</code> and <code>#28d7e5</code>.</td></tr>
+<tr><td class="k">Tour</td><td>On /platform/tour the line fades in on the last Optimize screen, in a row reserved under the image so the image never moves. On the home band the quiet line stays under the stage.</td></tr>
+<tr><td class="k">SDK page</td><td>The <code>/akka:setup</code> terminal sits in the first Akka Specify tab of #s2, not in the hero, so the quiet line is there. The page hides that terminal below 640 px, and the line goes with it.</td></tr>
+<tr><td class="k">Overview closing</td><td>The <code>port_deck.py</code> fix from <code>#s-close</code> to <code>#contact</code> centres the overview's closing slide on akka.io like the other decks' closings.</td></tr>
+<tr><td class="k">Comparisons</td><td>The chip sits after <span class="q">Talk to Akka →</span>, so the buyer action stays first. It drops below the button on phones.</td></tr>
+<tr><td class="k">Blog</td><td>No tag marks a post as technical, so the end-of-post line keys to the Developer tag. Deploying the template adds it to 36 posts.</td></tr>
+<tr><td class="k">akka.ai</td><td>The maintainer notes moved word for word to <code>akka-ai/MAINTAINERS.md</code>, which the build does not publish. The tool name is now <code>akka_sdd_create_spec</code>. Two live mobile bugs are fixed: text flush against the left edge, and long inline code scrolling the page sideways at 390 px.</td></tr>
+<tr><td class="k">llms install block</td><td>Only the install block of the live files changes. The <span class="q">30 different AI assist tools</span> line is removed because no list behind the 30 exists.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ 03 -->
+<h2><span class="n">03</span>Rendered surfaces</h2>
+<p class="sub">Links open the local renders. Screenshots are in <code>shots/</code>, at 1440 and 390 px wide.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Step</th><th>Surface</th><th>Open</th><th>Publish with</th></tr></thead>
+<tbody>
+<tr><td class="k">1</td><td>Install line component</td><td><a href="component.html">component.html</a></td><td class="c">install_line.py --push</td></tr>
+<tr><td class="k">2</td><td>akka.ai (P8)</td><td><a href="../../akka-ai/index.html">index.html</a>, <a href="../../akka-ai/setup.html">setup.html</a></td><td>PUBLISHING.md, akka.ai</td></tr>
+<tr><td class="k">3</td><td>/install (P2)</td><td><a href="install.html">in the site template</a>, <a href="../../website/install.html">source</a></td><td class="c">port_install.py --push</td></tr>
+<tr><td class="k">4</td><td>Redirects</td><td class="c">py -3 tools/hubspot/redirects.py</td><td class="c">redirects.py --push</td></tr>
+<tr><td class="k">5</td><td>Start Building (P1)</td><td><a href="home.html">home.html</a>, closing strip</td><td class="c">port_home.py --push</td></tr>
+<tr><td class="k">6</td><td>Mega-menu (P3)</td><td><a href="home.html">home.html</a>, open the menu; <a href="../../website/mega-menu.html">mega-menu.html</a></td><td class="c">port_chrome.py --push</td></tr>
+<tr><td class="k">7</td><td>Footer (P4)</td><td><a href="home.html">home.html</a>, page end; <a href="../../website/mega-footer.html">mega-footer.html</a></td><td class="c">port_chrome.py --push</td></tr>
+<tr><td class="k">8</td><td>Solution closings (P5)</td><td><a href="../../akka-sdk/index.html">SDK</a>, <a href="../../akka-verify/index.html">Verify</a>, <a href="../../akka-overview/index.html">Overview</a>, <a href="../../sales-presentation/generated/specify-draft/index.html">Specify</a>, <a href="../../sales-presentation/generated/optimize/index.html">Optimize</a></td><td class="c">port_deck.py DECK --push-live</td></tr>
+<tr><td class="k">9</td><td>Home hero (P6)</td><td>Declined</td><td>—</td></tr>
+<tr><td class="k">10</td><td>Guides (P7)</td><td><a href="guides/guides-promoting-a-smaller-model.html">smaller model</a>, <a href="guides/guides-code-drifting-from-spec.html">code drifting</a></td><td class="c">port_guides.py --push</td></tr>
+<tr><td class="k">11</td><td>Tour (P9)</td><td><a href="../../website/console-tour/index.html#training">last screen</a>, <a href="../../website/console-tour/home-preview.html">home band</a></td><td class="c">port_tour.py --push</td></tr>
+<tr><td class="k">12</td><td>llms install block</td><td><a href="llms/llms.diff">llms.diff</a>, <a href="llms/llms.txt">llms.txt</a></td><td>PUBLISHING.md, llms files</td></tr>
+<tr><td class="k">13</td><td>Blog (P10)</td><td><a href="blog/preview/introducing-akka-specify.html">Specify</a>, <a href="blog/preview/announcing-akkas-agentic-ai-release.html">release</a>, <a href="blog/preview/introducing-akkas-new-agent-component.html">agent</a></td><td class="c">migrate.py SLUG; deploy_template.py</td></tr>
+<tr><td class="k">14</td><td>Comparisons</td><td><a href="../../comparisons/compare-langchain.html">LangChain</a>, <a href="../../comparisons/compare-aws-bedrock.html">AWS Bedrock</a></td><td>PUBLISHING.md, by hand</td></tr>
+<tr><td class="k">15</td><td>Docs and plugin</td><td>External owners</td><td>Docs team; plugin team</td></tr>
+</tbody></table></div>
+
+<div class="gallery">
+  <figure><a href="shots/install-1440.png"><img src="shots/install-1440.png" alt="" loading="lazy"></a><figcaption>/install in the site template</figcaption></figure>
+  <figure><a href="shots/home-menu-1440.png"><img src="shots/home-menu-1440.png" alt="" loading="lazy"></a><figcaption>Mega-menu, DEVELOPERS</figcaption></figure>
+  <figure><a href="shots/home-footer-1440.png"><img src="shots/home-footer-1440.png" alt="" loading="lazy"></a><figcaption>Footer install row</figcaption></figure>
+  <figure><a href="shots/p5-sdk-close-1440.png"><img src="shots/p5-sdk-close-1440.png" alt="" loading="lazy"></a><figcaption>SDK closing</figcaption></figure>
+  <figure><a href="shots/p5-overview-close-1440.png"><img src="shots/p5-overview-close-1440.png" alt="" loading="lazy"></a><figcaption>Overview closing</figcaption></figure>
+  <figure><a href="shots/tour-last-1440.png"><img src="shots/tour-last-1440.png" alt="" loading="lazy"></a><figcaption>Tour, last Optimize screen</figcaption></figure>
+  <figure><a href="shots/tour-band-home-1440.png"><img src="shots/tour-band-home-1440.png" alt="" loading="lazy"></a><figcaption>Home tour band</figcaption></figure>
+  <figure><a href="shots/guide-promoting-a-smaller-model-1440.png"><img src="shots/guide-promoting-a-smaller-model-1440.png" alt="" loading="lazy"></a><figcaption>Guide, under On Akka.</figcaption></figure>
+  <figure><a href="shots/akka-ai-1440.png"><img src="shots/akka-ai-1440.png" alt="" loading="lazy"></a><figcaption>akka.ai reader banner</figcaption></figure>
+  <figure><a href="shots/compare-langchain-close-1440.png"><img src="shots/compare-langchain-close-1440.png" alt="" loading="lazy"></a><figcaption>Comparison closing</figcaption></figure>
+  <figure><a href="shots/blog-postend-line-1440.png"><img src="shots/blog-postend-line-1440.png" alt="" loading="lazy"></a><figcaption>Developer post, end of article</figcaption></figure>
+</div>
+
+<!-- ============================================================ 04 -->
+<h2><span class="n">04</span>Test plan</h2>
+
+<h3>Local checks, before publishing</h3>
+<p>Each check runs from disk. Do each placement at 1440 px wide and again at 390 px, in Edge.</p>
+<div class="scroller"><table class="t">
+<thead><tr><th>Check</th><th>Action</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td class="k">Copy</td><td>Click any install line, then paste into a text editor.</td><td>The paste is exactly <code>install Akka from akka.ai</code>, 25 characters. The label reads Copied for 1.6 s and returns to Copy.</td></tr>
+<tr><td class="k">Keyboard</td><td>Tab to an install line and press Enter.</td><td>A River Blue outline marks focus, and Enter copies.</td></tr>
+<tr><td class="k">Phone width</td><td>Click an install line at 390 px.</td><td>No Copy label shows. The <code>›</code> turns Electric Green when copied. No page scrolls sideways.</td></tr>
+<tr><td class="k">/install</td><td>Open <a href="install.html">install.html</a>.</td><td>Two dashed slots, the panel line, 20 linked harnesses, 22 commands in three columns, and the two manual-install links. The cookie banner is in the site's sans face.</td></tr>
+<tr><td class="k">Home</td><td>Open <a href="home.html">home.html</a>.</td><td>The hero carries no install line. Start Building opens akka.io/install.</td></tr>
+<tr><td class="k">Menu</td><td>Open the menu on home.html.</td><td>DEVELOPERS starts with Install Akka, with the quiet line under it. Escape closes the menu.</td></tr>
+<tr><td class="k">Footer</td><td>Scroll to the end of home.html.</td><td>The chip sits left above the columns, with Platform Login and Contact on the right.</td></tr>
+<tr><td class="k">Closings</td><td>Open each deck in the table above and go to its last slide.</td><td>SDK, Verify and Specify: chip beside <span class="q">Get started →</span>, which opens /install. Overview: chip beside <span class="q">Talk to Akka →</span>, and the sandboxes sentence links to /install. Optimize: <span class="q">Start the assessment →</span> opens /contact-us, with no chip.</td></tr>
+<tr><td class="k">Tour</td><td>Open the tour at <code>#models</code>, press → to Training, then ←.</td><td>The line appears only on Training, and the image does not move.</td></tr>
+<tr><td class="k">Guides</td><td>Open a guide and scroll to <span class="q">On Akka.</span></td><td>The quiet line sits directly under that paragraph.</td></tr>
+<tr><td class="k">akka.ai</td><td>Open <a href="../../akka-ai/index.html">akka-ai/index.html</a> and search it for <span class="q">ships at</span>, <span class="q">RELEASING</span> and <code>akka_sdd_specify</code>.</td><td>The banner chip copies, the colophon links open akka.io and /install, and the searches find nothing.</td></tr>
+<tr><td class="k">llms</td><td>Read <a href="llms/llms.diff">llms.diff</a>.</td><td>Only the install sections change.</td></tr>
+<tr><td class="k">Dry runs</td><td><code>py -3 tools/hubspot/redirects.py</code><br><code>py -3 tools/hubspot/port_home.py</code><br><code>py -3 tools/hubspot/install_line.py --check</code><br><code>py -3 tools/hubspot/port_install.py --check</code></td><td>The redirect list shows 15 routes and creates none. The home dry run prints two planned changes. Both checks exit 0. Each makes GET requests only.</td></tr>
+</tbody></table></div>
+
+<h3>Publish order</h3>
+<p>The order puts each destination live before anything links to it. Run each command from the repo root with <code>py -3</code>, and do the check after it before going on.</p>
+<ol class="steps">
+  <li><code>tools/hubspot/port_chrome.py --pull</code> saves the live header and footer to <code>scratchpad/hs-out/chrome-live/</code> for rollback and lists any edit made in HubSpot since the pull.</li>
+  <li><code>tools/hubspot/install_line.py --push</code> publishes the Install Line module for drag-and-drop pages. No page uses it yet.</li>
+  <li><code>tools/hubspot/port_chrome.py --push</code>. Check the home page, /platform/tour and one blog post for the menu item and the footer row. A page still showing the old footer needs a patch and push-live to re-render.</li>
+  <li><code>tools/hubspot/port_install.py --push</code>. Check that akka.io/install has no robots meta tag and carries the JSON-LD.</li>
+  <li>akka.ai, following the akka.ai section of <code>tools/auditors/hubspot-ready/PUBLISHING.md</code>, including the /setup landing page.</li>
+  <li><code>tools/hubspot/redirects.py --push</code>, only once /install is live.</li>
+  <li><code>tools/hubspot/port_home.py --push</code>.</li>
+  <li><code>tools/hubspot/port_deck.py sdk --push-live</code>, then <code>verify</code>, <code>overview</code>, <code>specify</code> and <code>optimize</code>.</li>
+  <li><code>tools/hubspot/port_guides.py --push</code>.</li>
+  <li><code>tools/hubspot/port_tour.py --push</code>.</li>
+  <li>The two patched llms files from <code>llms/</code>, following the llms section of PUBLISHING.md.</li>
+  <li><code>tools/blog-technical/migrate.py SLUG</code> for each of the three posts once their slots are filled, then <code>tools/blog-technical/deploy_template.py</code>.</li>
+  <li>Comparisons by hand, following PUBLISHING.md, if the chip is a yes.</li>
+  <li>The docs team aligns doc.akka.io set-up-dev-env to the playbook. The plugin team aligns the ai-marketplace README: Kiro, Gemini CLI, the Cursor Marketplace plugin, Windsurf and the Java version.</li>
+</ol>
+
+<h3>Live checks, after publishing</h3>
+<div class="scroller"><table class="t">
+<thead><tr><th>Check</th><th>Action</th><th>Expected</th></tr></thead>
+<tbody>
+<tr><td class="k">Stale strings</td><td><code>py -3 tools/auditors/stale-strings/audit.py</code></td><td>Exit 0 on the 14 Wave 1 pages. A CHALLENGED line means Cloudflare blocked the fetch; rerun after ten minutes.</td></tr>
+<tr><td class="k">Redirects</td><td><code>curl -sI https://akka.io/get-started/build</code>, and the same for the other 13 routes</td><td>301 with <code>location: https://akka.io/install</code>. <code>/get-started/contact</code> and <code>/get-started/learn</code> still return 200.</td></tr>
+<tr><td class="k">llms-all</td><td><code>curl -sI https://akka.io/llms-all.txt</code></td><td>301 to <code>/llms-full.txt</code>.</td></tr>
+<tr><td class="k">Indexing</td><td>View the source of akka.io/install and akka.io. Run both through Google's Rich Results Test.</td><td>No <code>noindex</code>. One <code>SoftwareApplication</code> with <code>installUrl</code> <code>https://akka.ai/</code> on each.</td></tr>
+<tr><td class="k">Search Console</td><td>Inspect akka.io/install and request indexing.</td><td>The URL is indexable.</td></tr>
+<tr><td class="k">Live copy</td><td>Repeat the local copy, keyboard and phone checks on akka.io.</td><td>The same results over HTTPS.</td></tr>
+<tr><td class="k">Header CSS</td><td>Open the minified header module CSS that akka.io loads.</td><td>It still contains the <code>@container</code> rule that hides the menu's Copy label.</td></tr>
+<tr><td class="k">akka.ai/setup</td><td><code>curl -sI https://akka.ai/setup</code></td><td><code>content-type: text/html</code>.</td></tr>
+<tr><td class="k">llms.txt</td><td>Fetch akka.io/llms.txt, and fetch it from Claude Code, Codex CLI, Cursor and agy.</td><td>The new install block, a new Last-Modified, and no bot challenge.</td></tr>
+</tbody></table></div>
+
+<h3>Rollback</h3>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">Header, footer</td><td>Copy the files from <code>scratchpad/hs-out/chrome-live/</code> over <code>tools/hubspot/chrome/</code> and run <code>port_chrome.py --push</code>.</td></tr>
+<tr><td class="k">/install</td><td>PATCH the page's <code>templatePath</code> back to <code>custom-templates/akka-blog-technical-wrapper-lean.html</code> and push it live. The old rich-text body is still on the page.</td></tr>
+<tr><td class="k">Home</td><td><code>port_home.py --push</code> saves the page draft to <code>scratchpad/hs-out/home-page-*.json</code> first; PATCH it back and push live.</td></tr>
+<tr><td class="k">Redirects</td><td>Delete them by the ids <code>redirects.py --push</code> prints.</td></tr>
+<tr><td class="k">Decks, guides, tour</td><td>Restore the sources from git and run the same push again.</td></tr>
+<tr><td class="k">Blog posts</td><td><code>migrate.py SLUG --revert</code> restores the snapshot it took.</td></tr>
+<tr><td class="k">Comparisons</td><td><code>compare_install_chip.py --remove</code>, then republish.</td></tr>
+<tr><td class="k">akka.ai, llms</td><td>Re-upload the live copies in <code>_internal/site-refresh-2026-10-data/live/</code>.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ 05 -->
+<h2><span class="n">05</span>Found outside Wave 1</h2>
+<ul class="plain">
+  <li>Two published tour screenshots show local details. The Training status bar shows the repo path, and the System screen's Folder field shows <code>C:\Users\tyler\ai-console\…</code>. The trace screenshot was already flagged.</li>
+  <li>The akka.ai landing page record's <code>htmlTitle</code> reads <span class="q">Akka AI - Reliable AI for Every Industry</span>. The template overrides it on the page.</li>
+  <li>roocode.com redirects to roomote.dev, and GitHub's Copilot <span class="q">coding agent</span> page now redirects to <span class="q">cloud agent</span>. The playbook names may need the plugin team.</li>
+  <li>The live Orkes and Vercel AI SDK comparison templates differ from the repo files, so the comparison chip does not reach them.</li>
+  <li>The comparison ledes say <span class="q">Akka Platform</span> and <span class="q">contractual SLA</span>, and the release post says <span class="q">four offerings</span>. Wave 3 covers all three.</li>
+  <li><code>website/mega-menu.html</code> and <code>mega-footer.html</code> drifted from the live header and footer before this work. Only the Wave 1 edits were applied to them.</li>
+  <li><code>akka-ai/MAINTAINERS.md</code> is tracked, so it becomes public on commit. Its text was already public in <code>akka-ai/llms.txt</code>.</li>
+  <li><code>akka-ai/build.py</code> reads the setup skill from the stable plugin copy under <code>~/.claude/plugins/</code>, which exists on this machine only.</li>
+  <li><code>llms/README.md</code> says another system owns the llms deploy. PUBLISHING.md now documents the deploy.</li>
+  <li>The Specify page's <code>#sdlc-sticky</code> slide is 675 px wide on a 390 px phone.</li>
+  <li>The SDK and Overview pages show JetBrains Mono text in a fallback face on a first visit, because the font loads with <code>display=optional</code>. The install line behaves the same way as the rest of each page.</li>
+</ul>
+
+<!-- ============================================================ 06 -->
+<h2><span class="n">06</span>Files</h2>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">New tools</td><td><code>tools/hubspot/install_line.py</code> and <code>install-line/</code>, <code>port_install.py</code>, <code>port_home.py</code>, <code>port_chrome.py</code> and <code>chrome/</code>, <code>port_guides.py</code>, <code>redirects.py</code>, <code>compare_install_chip.py</code>, <code>tools/auditors/stale-strings/audit.py</code></td></tr>
+<tr><td class="k">New pages</td><td><code>website/install.html</code>, <code>akka-ai/MAINTAINERS.md</code></td></tr>
+<tr><td class="k">Changed tools</td><td><code>tools/hubspot/port_deck.py</code>, <code>tools/blog-technical/port.py</code>, <code>migrate.py</code>, <code>deploy_template.py</code>, <code>akka-ai/build.py</code>, <code>tools/auditors/hubspot-ready/PUBLISHING.md</code></td></tr>
+<tr><td class="k">Changed pages</td><td><code>akka-ai/</code>, <code>akka-sdk/</code>, <code>akka-verify/</code>, <code>akka-overview/</code>, four slides and the generated Optimize deck in <code>sales-presentation/</code>, three posts and the technical post template in <code>blog-technical/</code>, 14 comparisons and their HubSpot copies, <code>website/console-tour/</code>, <code>website/mega-menu.html</code>, <code>website/mega-footer.html</code></td></tr>
+<tr><td class="k">Earlier change</td><td><code>tools/hubspot/port_tour.py</code> carries only the uncommitted image-upload change from the tour cleanup.</td></tr>
+</tbody></table></div>
+
+<footer class="end">Wave 1 local build · 2026-10-13 · internal, not for publication</footer>
+</div>
+</body>
+</html>

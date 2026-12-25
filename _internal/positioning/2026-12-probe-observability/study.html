@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe observability and management: research and what to build</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--red:#FF5400;--green:#72D35B;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;}
+html,body{background:var(--black);color:var(--white);margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:700;margin:10px 0 14px}
+h2{font-size:26px;line-height:1.2;margin:56px 0 14px;padding-top:14px;border-top:1px solid var(--medium-grey)}
+h3{font-size:19px;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px;max-width:74ch}
+a{color:var(--blue)}
+.accent{color:var(--yellow)}
+.eyebrow,.toc ul,td.id,th{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft-grey);margin-top:28px}
+.lede{font-size:18px;max-width:66ch}
+.note{font-size:14px;color:var(--soft-grey)}
+.toc{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:1px solid var(--medium-grey);padding:10px 0}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.toc a{color:var(--soft-grey);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);margin:12px 0 22px}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--medium-grey)}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-grey);font-weight:500}
+td.id{font-size:12px;white-space:nowrap;color:var(--soft-grey)}
+td.sz{white-space:nowrap}
+.hi{color:var(--green)}
+code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--white);background:var(--medium-black);padding:1px 4px}
+footer{margin:60px 0 40px;font-size:13px;color:var(--soft-grey);border-top:1px solid var(--medium-grey);padding-top:14px}
+@media (max-width:600px){h2{font-size:22px}}
+</style>
+</head>
+<body>
+<nav class="toc"><div class="wrap"><ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#first">Build first</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#answers">Answers</a></li>
+<li><a href="#time">Over time</a></li>
+<li><a href="#ai">Built by AI</a></li>
+<li><a href="#catalogue">Catalogue</a></li>
+<li><a href="#plan">Plan changes</a></li>
+<li><a href="#decisions">Decisions</a></li>
+<li><a href="#prs">Where it lands</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></div></nav>
+<main class="wrap">
+
+<p class="eyebrow">Akka Specify · Discover · research, 2026-12-07</p>
+<h1>Probe observability and management: <span class="accent">what to build after the plan</span></h1>
+<p class="lede">This study surveys how 36 products and three standards observe and manage checks, monitors, test suites and agent runs. It lists the capabilities Akka Specify's Discover station could add beyond the accepted discovery-probes plan, and ranks them.</p>
+<p class="note">The plan it builds on is <code>docs/plans/discovery-probes/concepts.md</code> and <code>build-plan.md</code> in ai-console, commit 59bdd59. Nothing the plan already covers is proposed again. The three research notes behind this page are in <code>research/</code> beside it. Every product claim there carries its URL and the date it was read.</p>
+
+<h2 id="summary">Summary</h2>
+<p>The plan covers watching a run: progress bars, counters, live signals, an event log, a waterfall, stopping a probe, a cache for passive probes and a confirmed plan before a run. The research found five areas the plan does not reach.</p>
+<ul>
+<li><strong>Limits that stop a run.</strong> The plan estimates requests, tokens and time, and nothing stops a probe that exceeds them. AWS Fault Injection Service, Gremlin, LitmusChaos and k6 stop a run on a declared condition. Nuclei caps requests per second to a target by default.</li>
+<li><strong>Answers a person can check.</strong> The plan's answer is answered, partly answered or not answered, with no rule written down for how it is decided. dbt, k6 and LitmusChaos declare the pass rule with the check. dbt stores the failing rows. Ragas scores an answer by the share of its claims that the cited text supports.</li>
+<li><strong>Change over time.</strong> The plan replays one run. LangSmith and Phoenix compare two runs item by item. Dagster marks data stale after a window. Crayon watches competitor pages for change. Outward results need a cache key the plan does not have, because web pages are not in the source tree.</li>
+<li><strong>Trusting probes built by AI.</strong> Datadog Bits Testing shows a sample run before a person starts a generated suite. Diffblue discards generated tests that fail. Semgrep tests a generated rule against a good and a bad example. Checkly repairs checks with AI and documents no approval step, which the plan's exact-bytes rule forbids.</li>
+<li><strong>Safety of outward probes.</strong> An outward probe reads untrusted pages by design. Willison's "lethal trifecta" holds that such an agent must not also hold private data or a tool that writes outside the run. None of the products surveyed shows a source-support check, a single-source count or a freshness rule on research findings.</li>
+</ul>
+<p>The ten capabilities ranked first are each sized S or M. In the loan demo, a traffic probe sent 226 requests, got 226 answers of 404, and was reported as Ran. A declared pass rule (A1) turns that run into "not answered" without a person reading the signal.</p>
+
+<h2 id="first">The ten to build first</h2>
+<p>Ranked by value to a person running discovery, then by size. Size is S (days), M (one or two weeks) or L (more). The IDs refer to the sections below.</p>
+<div class="scroller"><table>
+<thead><tr><th>Rank</th><th>Capability</th><th>Inward</th><th>Outward</th><th>Size</th><th>Precedent</th></tr></thead>
+<tbody>
+<tr><td class="id">1 · L1</td><td>Budgets that stop a probe at a request, token or time cap, with the cap shown in the plan</td><td>yes</td><td>yes</td><td class="sz">S</td><td>k6 <code>abortOnFail</code>, Temporal timeouts</td></tr>
+<tr><td class="id">2 · A1</td><td>Pass and fail rule declared in the probe program, so the answer is computed from the counts</td><td>yes</td><td>yes</td><td class="sz">S</td><td>dbt <code>error_if</code>, k6 thresholds, LitmusChaos</td></tr>
+<tr><td class="id">3 · L2</td><td>Request rate and concurrency caps for each target, and one sampled target by default for live probes</td><td>yes</td><td>per host</td><td class="sz">S</td><td>Nuclei <code>-rate-limit</code>, AWS FIS selection modes</td></tr>
+<tr><td class="id">4 · L3</td><td>Heartbeat and a Stuck state; a stop the CLI cannot confirm is recorded as unconfirmed</td><td>yes</td><td>yes</td><td class="sz">S</td><td>Temporal heartbeat timeout</td></tr>
+<tr><td class="id">5 · O1</td><td>Outward containment: a declared domain list, only the fetch and event-write tools, robots.txt and a fetch cap for each host</td><td>—</td><td>yes</td><td class="sz">S</td><td>Datadog domain restriction, RFC 9309, Willison</td></tr>
+<tr><td class="id">6 · A2</td><td>Failing evidence stored with the probe, bounded and redacted</td><td>yes</td><td>quotes</td><td class="sz">S–M</td><td>dbt <code>store_failures</code></td></tr>
+<tr><td class="id">7 · A3</td><td>Quote-backed outward findings, and a cited URL that was never fetched flagged</td><td>—</td><td>yes</td><td class="sz">S</td><td>Claude Citations, Ragas faithfulness</td></tr>
+<tr><td class="id">8 · B1</td><td>Trial gate for AI-built probes: a positive case, a negative case and a not-answered case; a failing trial is discarded; the approver sees the trial</td><td>yes</td><td>yes</td><td class="sz">S</td><td>Datadog Bits Testing, Diffblue, Semgrep</td></tr>
+<tr><td class="id">9 · T1</td><td>Freshness and a Stale state for outward findings, with an outward cache keyed by URL and content hash</td><td>—</td><td>yes</td><td class="sz">S + M</td><td>Dagster freshness policies</td></tr>
+<tr><td class="id">10 · T2</td><td>Comparing two runs: which answers changed, and which inputs differed</td><td>yes</td><td>yes</td><td class="sz">M</td><td>LangSmith compare, Develocity build comparison</td></tr>
+</tbody></table></div>
+<p>For the 404 run, A1 computes "not answered" from the status counts, and A2 keeps the 226 responses for a person to read. L4, ranked lower because it is size M, would have halted the probe on its error rate after the first requests. The plan's all-same-error signal flags the same run but leaves the answer as the probe wrote it.</p>
+
+<h2 id="limits">Limits that stop a run</h2>
+<p>Every item in this group turns an estimate or a signal into a rule that ends a probe. Each stop writes the plan's <code>stopped</code> event with a reason.</p>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">L1</td><td>Budget caps</td><td>The plan's estimate becomes a default cap at 1.5 times the estimate. The probe checks the cap before each unit. A breach raises a <code>budget</code> signal and ends the probe with reason <code>budget</code>. Caps count requests, tokens and time, never dollars.</td><td>k6 <code>abortOnFail</code> with <code>delayAbortEval</code>; Temporal start-to-close timeouts</td><td class="sz">S</td></tr>
+<tr><td class="id">L2</td><td>Caps for each target, and a sampled target</td><td>A cap on requests per second and parallel requests to one host, applied across the run. A live probe selects all, a count or a percentage of matching targets, and records which it chose. The default is one instance.</td><td>Nuclei <code>-rate-limit</code> (default 150/s), <code>-bulk-size</code>, <code>-concurrency</code>; AWS FIS <code>ALL</code>, <code>COUNT(n)</code>, <code>PERCENT(n)</code></td><td class="sz">S</td></tr>
+<tr><td class="id">L3</td><td>Heartbeat and Stuck</td><td>Each probe writes a heartbeat on a timer. A probe silent past its window shows as Stuck. A stop whose process the CLI cannot confirm ended is recorded as unconfirmed.</td><td>Temporal heartbeat timeout; Temporal notes timed-out work can keep running</td><td class="sz">S</td></tr>
+<tr><td class="id">L4</td><td>Halt on target health</td><td>A live probe declares a health condition on its target (error rate, latency). It is checked before, during and after the run, and a breach halts the probe. A halted run cannot be resumed.</td><td>AWS FIS stop conditions; Gremlin health checks; LitmusChaos <code>stopOnFailure</code></td><td class="sz">M</td></tr>
+<tr><td class="id">L5</td><td>Signal modes</td><td>Each signal rule has a mode: Monitor shows it, Block sets the answer to not answered and stops the probe. A rule in several places takes the strictest mode.</td><td>Semgrep policy modes Monitor, Comment, Block</td><td class="sz">S</td></tr>
+<tr><td class="id">L6</td><td>Consecutive-failure flag</td><td>A probe with a set number of failed units in a row is flagged with its last error, and the flag clears on success. It differs from all-same-error, which needs every answer to match.</td><td>Temporal Task Failures view (five in a row)</td><td class="sz">S</td></tr>
+</tbody></table></div>
+
+<h3 id="outward-safety">Outward probes</h3>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">O1</td><td>Containment</td><td>An outward probe holds a fetch tool and a tool that writes run events, and nothing else. It never holds the idea's private notes or company records while it fetches. The CLI, not the fetching agent, composes the answer. Each probe declares the domains it may fetch; a fetch outside the list is refused and raises a signal.</td><td>Willison, "The lethal trifecta" (June 2025); Datadog "Restrict Discovery to the start URL domain", on by default</td><td class="sz">S</td></tr>
+<tr><td class="id">O2</td><td>Robots and fetches for each host</td><td>robots.txt is read for each host and cached for at most 24 hours. A 5xx on robots.txt stops fetches to that host for the run. The plan's estimate shows fetches by host, and a fetch cap stops the probe.</td><td>RFC 9309 (2022)</td><td class="sz">S</td></tr>
+<tr><td class="id">O3</td><td>Page text is data</td><td>Fetched text is stored as data and never fed back to a probe as instructions. Injected text that reaches a finding is caught by the quote check (A3).</td><td>Willison; the plan's exact-bytes approval</td><td class="sz">S</td></tr>
+</tbody></table></div>
+
+<h2 id="answers">Answers a person can check</h2>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">A1</td><td>Declared pass and fail rule</td><td>The probe program states what answered means, as data: for a live probe, "a 2xx on at least 90 percent of requests"; for an outward probe, a number of sources read and cited. The answer is computed from that rule and the counts. The rule is part of the bytes the person approves.</td><td>dbt <code>severity</code>, <code>error_if</code>, <code>warn_if</code>; k6 thresholds such as <code>p(95) &lt; 200</code>; LitmusChaos <code>probeSuccessPercentage</code></td><td class="sz">S</td></tr>
+<tr><td class="id">A2</td><td>Stored failing evidence</td><td>The units that failed the rule are saved to a bounded file the probe card links to: request and response pairs with credentials removed, or the passages an outward finding depends on. Each run replaces the last run's file.</td><td>dbt <code>store_failures</code></td><td class="sz">S–M</td></tr>
+<tr><td class="id">A3</td><td>Quote-backed findings</td><td>Each outward finding stores the passage that supports it. A finding with no passage shows as unverified. The probe records the URLs it fetched apart from the URLs it cites, and a cited URL it never fetched is flagged.</td><td>Claude Citations API returns supporting passages; Elicit sentence-level citations</td><td class="sz">S</td></tr>
+<tr><td class="id">A4</td><td>Claim support score</td><td>Claims are extracted from an outward answer and checked against the cited text. The score is the share of claims the text supports. It measures consistency with the source, not truth.</td><td>Ragas faithfulness</td><td class="sz">M</td></tr>
+<tr><td class="id">A5</td><td>Calibrated answer judge</td><td>A judge decides an outward probe's answer. It is calibrated on a small set of answers a person labelled, and a judgment with low confidence goes to a person.</td><td>Braintrust LLM-as-a-judge guidance and Decisions API confidence</td><td class="sz">M</td></tr>
+<tr><td class="id">A6</td><td>"Passed with nothing checked" signal</td><td>A probe whose assertions ran on zero items, or never ran, raises a signal. The plan's nothing-read signal covers inputs and misses checks that ran on nothing.</td><td>Checkly's Playwright agent guidance on passing tests that hide a defect</td><td class="sz">S</td></tr>
+<tr><td class="id">A7</td><td>Versions in the answer</td><td>Each answer records the probe version and the parser, pack, model and search tool versions it ran with. A newer version never changes an old answer.</td><td>CodeQL pack version pinning</td><td class="sz">S</td></tr>
+<tr><td class="id">A8</td><td>Single source and disagreement</td><td>A risk that rests on one source is marked single-sourced on the board. Sources that disagree are shown as a finding marked "sources disagree", not resolved. No product surveyed does either.</td><td>None found</td><td class="sz">S / M</td></tr>
+</tbody></table></div>
+
+<h2 id="time">Change over time</h2>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">T1</td><td>Freshness and Stale</td><td>Each outward finding carries its read date and a window set by source type: a pricing page goes stale sooner than a regulation. Past the window it shows "stale, read &lt;date&gt;" and is offered for refresh.</td><td>Dagster freshness policies with warn and fail windows</td><td class="sz">S</td></tr>
+<tr><td class="id">T1b</td><td>Outward cache</td><td>Keyed by canonical URL, a hash of the extracted text and the probe version, and expired by source type. It shows "read earlier" with the original date, which is a different label from the passive probes' "cached". It can be shared across an organisation's ideas if it stores only the page and its extraction, never the idea's question.</td><td>No product found; competitive-intelligence tools keep tracked pages across users</td><td class="sz">M</td></tr>
+<tr><td class="id">T2</td><td>Comparing two runs</td><td>Two runs of the same probes are set side by side. The inputs that differ are listed first: source hash, probe version, model, target, plan settings. Then each answer is shown old and new, with counts of answers that changed. The first version compares text and status only, because the plan scores nothing.</td><td>LangSmith experiment comparison; Phoenix; Develocity build comparison</td><td class="sz">M</td></tr>
+<tr><td class="id">T3</td><td>Competitor page watch</td><td>Each competitor page a finding cites keeps its hash and extracted facts (price, feature, date). A change to a named fact marks the finding stale and lists the fact. Changes elsewhere on the page are ignored.</td><td>Crayon, Klue (vendor claims and third-party comparisons only)</td><td class="sz">M</td></tr>
+<tr><td class="id">T4</td><td>Stability and flakes</td><td>A sample of probes runs twice on the same input. Different answers raise an <code>unstable</code> signal. A probe whose answer changes on an unchanged source hash is marked flaky, or its source is marked non-deterministic.</td><td>Buildkite Test Engine flaky detection and quarantine</td><td class="sz">S</td></tr>
+<tr><td class="id">T5</td><td>Duration range</td><td>The estimate uses the last N durations on the same source hash and shows the median and 90th percentile, or "no prior run".</td><td>Airflow duration history</td><td class="sz">S</td></tr>
+<tr><td class="id">T6</td><td>Scheduled re-probing</td><td>Outward probes re-read their cited sources on a schedule and report drift with both read dates. This needs a runner off the developer's machine.</td><td>Checkly and Grafana synthetic monitoring</td><td class="sz">M–L</td></tr>
+<tr><td class="id">T7</td><td>Re-run from CI on source change</td><td>A pipeline step runs the passive probes whose source hash changed.</td><td>Datadog Synthetics CI trigger; Checkly test sessions</td><td class="sz">M</td></tr>
+<tr><td class="id">T8</td><td>Checkpoint and resume</td><td>A live probe's heartbeat carries its last finished unit, and a resumed run starts there. Only requests that are safe to repeat may resume.</td><td>Temporal heartbeat details</td><td class="sz">M</td></tr>
+</tbody></table></div>
+
+<h2 id="ai">Trusting probes built by AI</h2>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">B1</td><td>Trial gate</td><td>The person asking supplies, or approves, one case the probe should find and one it should not. The trial adds a case whose correct answer is not answered. A probe that fails any case is discarded and never offered. The approver sees the trial's result, not only the program.</td><td>Datadog Bits Testing free sample run, then Ignore or Start Testing; Diffblue discards tests that fail the build; Semgrep tests generated rules against good and bad examples</td><td class="sz">S</td></tr>
+<tr><td class="id">B2</td><td>Digest checked before a run</td><td>The approval records a hash of the program's exact bytes, and the runner checks it before running. Signing with a key holder comes later, because keyless signing needs a network call and an identity provider.</td><td>Nuclei template signing; Sigstore cosign; SLSA levels</td><td class="sz">S–M</td></tr>
+<tr><td class="id">B3</td><td>No repair without approval</td><td>An AI change to a failing probe is a new program and goes through the trial and approval again.</td><td>Checkly Automatic Check Repair documents no approval step</td><td class="sz">S</td></tr>
+<tr><td class="id">B4</td><td>Known-answer fixtures</td><td>Each inward probe family has a fixture with planted defects and known answers, run when the probe or its version changes. A fixture answering 200 on the planted endpoint would have caught the 404 run.</td><td>Braintrust and LangSmith datasets</td><td class="sz">M</td></tr>
+<tr><td class="id">B5</td><td>Generation cap</td><td>Each person has a daily cap on probes generated.</td><td>Nuclei <code>-ai</code>, 100 a day</td><td class="sz">S</td></tr>
+</tbody></table></div>
+
+<h2 id="catalogue">Managing the catalogue</h2>
+<div class="scroller"><table>
+<thead><tr><th>ID</th><th>Capability</th><th>How it works</th><th>Precedent</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td class="id">M1</td><td>Owner and lifecycle</td><td>Each probe carries an owner and a lifecycle (experimental, production, deprecated). The owner of a probe that touches a system comes from the second approval, not from a text field. A deprecated probe is not selected by default.</td><td>Backstage <code>spec.owner</code> and <code>spec.lifecycle</code></td><td class="sz">S</td></tr>
+<tr><td class="id">M2</td><td>Probe health across ideas</td><td>Each probe's findings are counted by what people did with them: accepted, dismissed or ignored with a reason. A probe whose findings are mostly dismissed is flagged as noisy. This needs a record that outlives one topic.</td><td>Semgrep per-rule fix rate and ignore rate</td><td class="sz">M</td></tr>
+<tr><td class="id">M3</td><td>Scoped memories from triage</td><td>A person's judgment, such as "a vendor's marketing page is not analyst evidence", becomes a rule scoped to one probe and one source class. A second person activates it.</td><td>Semgrep Assistant memories, activated by an admin</td><td class="sz">M</td></tr>
+<tr><td class="id">M4</td><td>OpenTelemetry export</td><td>A run is a trace, a probe a span, and each unit a child span. Outward agent calls use the GenAI <code>invoke_agent</code> and <code>execute_tool</code> spans. Export is off by default and never carries prompt or response bodies unless the person turns that on. The GenAI conventions are in Development status.</td><td>Langfuse and Phoenix OTLP ingestion; OpenTelemetry GenAI conventions</td><td class="sz">M</td></tr>
+<tr><td class="id">M5</td><td>Probe selection from history</td><td>Probes that answered similar questions in past runs rank first in the plan. It needs many runs first.</td><td>Develocity Predictive Test Selection</td><td class="sz">L</td></tr>
+</tbody></table></div>
+
+<h2 id="plan">Changes to the accepted plan</h2>
+<p>Each item below changes a decision in <code>build-plan.md</code>. The research supports each one, and none is made without Tyler's agreement.</p>
+<ol>
+<li><strong>Run events (C4).</strong> Add a <code>heartbeat</code> event. Add <code>confirmed</code> to <code>stopped</code>. Add the run's inputs to <code>start</code>: source hash, probe, parser, pack, model and tool versions, and target. Add signal rules <code>budget</code>, <code>stuck</code>, <code>consecutive-failures</code>, <code>nothing-checked</code> and <code>unstable</code>. Split read counts into fetched and cited for outward probes.</li>
+<li><strong>Cache (C6).</strong> The source-tree hash does not fit outward results. Add a second key, the URL plus a hash of the extracted text, with expiry by source type, and a "read earlier" label separate from "cached".</li>
+<li><strong>Signals.</strong> The plan's signals only advise. L1, L4 and L5 let a declared rule stop a probe. The stop is written to the probe card as the reason for its answer.</li>
+<li><strong>Estimates (C5).</strong> Show a range from past runs (T5), the caps that will stop each probe (L1), and fetches by host for outward probes (O2).</li>
+<li><strong>Outward "passive".</strong> An outward probe fetches from the network, so its effect tag needs a definition: it reads, never changes anything, and holds no private data.</li>
+<li><strong>Outward answers (C7).</strong> The plan does not say how an outward probe's answer is decided. Use the declared rule (A1) with stored quotes (A3), and a calibrated judge (A5) when the rule needs judgment.</li>
+<li><strong>Approval of read-only probes (C8).</strong> The plan lets the person who asked approve a probe that reads files only. Keep that, and require that the trial's result is shown at approval (B1).</li>
+<li><strong>Editing the plan.</strong> OpenAI and Gemini Deep Research let a person edit the plan and limit sources before starting. An edit to the Discovery plan is confirmed again before the run.</li>
+<li><strong>Replay stays read-only.</strong> Phoenix's span replay re-runs a model call with new inputs. In Specify, that would be a new run, under the rules for new runs.</li>
+</ol>
+
+<h2 id="decisions">Decisions (Tyler, 2026-12-07)</h2>
+<ol>
+<li><strong>A runner off the developer's machine: left out.</strong> Scheduled re-probing (T6), CI re-runs (T7) and the competitor page watch (T3) are not built. Probes run only on the person's machine.</li>
+<li><strong>Automatic stops: yes.</strong> A declared rule stops a probe without a person: budgets (L1), target health (L4), and a signal in Block mode (L5) when the probe's program declares it.</li>
+<li><strong>A shared outward cache: yes, refreshed only when a person asks.</strong> Outward reads are reused across an organisation's ideas, storing only the public page and its extraction, never the idea's question (T1b). A finding past its freshness window shows as stale with its read date (T1). Nothing re-reads it until a person asks for a refresh.</li>
+<li><strong>Telemetry export: later.</strong> OpenTelemetry export (M4) is not in the first release.</li>
+</ol>
+
+<h2 id="prs">Where each item lands in the build plan</h2>
+<div class="scroller"><table>
+<thead><tr><th>Build-plan PR</th><th>Adds</th></tr></thead>
+<tbody>
+<tr><td class="id">C1 design</td><td>The event and cache changes above, the declared pass rule, caps, containment for outward probes, and the trial gate.</td></tr>
+<tr><td class="id">C4 run events</td><td>L1 budgets, L2 caps for each target, L3 heartbeat and unconfirmed stops, L6, A6, A2 stored evidence as its own bounded file.</td></tr>
+<tr><td class="id">C5 plan</td><td>Caps and ranges in the estimate (T5), fetches by host, the sampled target choice, re-confirmation after an edit.</td></tr>
+<tr><td class="id">C6 cache</td><td>A7 versions in the key; T1b outward cache as a second key.</td></tr>
+<tr><td class="id">C7 outward probes</td><td>O1 to O3 containment, A3 quotes with fetched and cited, T1 freshness.</td></tr>
+<tr><td class="id">C8 built by AI</td><td>B1 trial gate, B2 digest, B3 re-approval of repairs, B5 cap.</td></tr>
+<tr><td class="id">K3 run view</td><td>The Stuck state, budget and cap stops on the lanes, the unconfirmed stop.</td></tr>
+<tr><td class="id">K4 concluded</td><td>Stored evidence on the probe card, quotes and the Stale state on the board.</td></tr>
+<tr><td class="id">New, after K4</td><td>T2 run comparison (CLI route and console view), L4 halt on target health, A4 and A5 for outward answers, M1 and M2 in Design › Probes.</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and limits</h2>
+<ul>
+<li><a href="research/1-run-observability.md">1. Run observability</a>: Temporal, Dagster, Airflow, Prefect, Buildkite, Develocity, GitHub Actions, LangSmith, Langfuse, Phoenix, Weave, the OpenTelemetry GenAI conventions, and the OpenAI, Gemini and Claude research products.</li>
+<li><a href="research/2-probe-management.md">2. Probe management</a>: Checkly, Datadog Synthetics, Grafana synthetic monitoring, dbt, Nuclei, Semgrep, CodeQL, Backstage, AWS Fault Injection Service, Gremlin, LitmusChaos, k6, Sigstore, SLSA.</li>
+<li><a href="research/3-ai-probes-and-outward.md">3. Probes built by AI and outward research</a>: Datadog Bits Testing, Diffblue, Semgrep Assistant, Checkly AI, Nuclei AI, Copilot Autofix, Braintrust, Ragas, Claude Citations, Elicit, Consensus, Crayon, Klue, RFC 9309, Willison.</li>
+</ul>
+<p>All pages were read on 2026-12-07. These sources could not be read and are not relied on: Soda, Great Expectations, Monte Carlo, Port, OpsLevel, Cortex, Steadybit, Braintrust scorers, Nx Cloud and CircleCI. Claims about Develocity, Prefect, Perplexity, Crayon, Klue, Elicit and Consensus rest on search snippets, vendor pages or third-party comparisons, and the notes mark them so. The OpenTelemetry GenAI attribute names must be checked against the conventions repository before any build.</p>
+</main>
+<footer><div class="wrap">Internal research for Akka Specify. Written 2026-12-07. The plan it extends: ai-console <code>docs/plans/discovery-probes/</code>, commit 59bdd59.</div></footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 03: unit staircase</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A; --green: #72D35B; --cyan: #00DBDD;
+    --line: rgba(241, 241, 241, .28); --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+  .team { position: absolute; left: 1150px; top: 112px; width: 620px; margin: 0; font: 500 24px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+  .key { position: absolute; left: 1150px; top: 232px; display: flex; gap: 30px; font: 600 19px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--green); flex: none; }
+  .dot.live { background: var(--cyan); }
+  .sq { display: inline-block; width: 13px; height: 13px; background: var(--yellow); }
+  .key i { margin-right: 10px; }
+
+  /* One band per unit of time. Each band starts further right than the one above, so the unit words step down
+     to Instant. A system that took a year or more sits in Years; every other system sits in the band of the unit
+     its time to production is quoted in. */
+  .band { position: absolute; height: 120px; border-top: 1.5px solid var(--line); }
+  .band.z { border-top: 2px solid var(--yellow); }
+  .unit { position: absolute; left: 0; top: 19px; font: 700 72px/1 var(--sans); letter-spacing: -.04em; white-space: nowrap; }
+  .band.z .unit { color: var(--yellow); }
+  .ents { position: absolute; top: 0; right: 0; height: 120px; display: flex; }
+  .ent { padding: 14px 12px 0 0; white-space: nowrap; overflow: hidden; }
+  .ent .l1 { height: 46px; display: flex; align-items: center; gap: 20px; }
+  .lg { display: block; flex: none; }
+  .bank { font: 600 20px/1.08 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+  .fig { display: flex; align-items: center; gap: 11px; font: 700 28px/1 var(--sans); letter-spacing: -.02em; }
+  .fig.y { color: var(--yellow); }
+  .fig em { font: 700 14px/1 var(--sans); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); margin-left: 2px; }
+  .fig em.live { color: var(--cyan); }
+  .ent b { display: block; margin-top: 7px; font: 600 18.5px/1.1 var(--sans); color: var(--ink); }
+  .ent b i { font-style: normal; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+  .ent span.f { display: block; margin-top: 4px; font: 500 17px/1.15 var(--sans); color: var(--ink-3); }
+  .ph { border: 1.5px dashed var(--ink-3); padding: 0 8px; color: var(--ink-2); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <p class="team">Senior engineers built the Verizon, Swiggy and Coupang systems. College graduates and product managers built the Dojo and John Hancock systems.</p>
+  <div class="key"><span><i class="dot"></i>In production</span><span><i class="dot live"></i>Going live now</span><span><i class="sq"></i>The last 12 months</span></div>
+  <div id="bands"></div>
+</div>
+<script>
+const S = {
+  verizon: { logo: 'verizon', sys: 'Commerce platform', yr: 2018, fig: '24 months', fact: '12,000 orders a minute, up from 1,600' },
+  swiggy: { logo: 'swiggy', sys: '<span class="ph">[System name]</span>', yr: 2021, fig: '14 months', fact: 'P99 latency 71 ms, down from 144 ms' },
+  coupang: { logo: 'coupang', sys: '20-year-old .NET application', yr: 2024, fig: '9 months', fact: 'Over 1 million transactions a second' },
+  agents: { logo: 'manulife', sys: 'AI agents', yr: 2025, fig: '4 months', fact: 'Agents 30 to 50% faster than in Python' },
+  dojo: { logo: 'dojo', sys: 'Merchant onboarding', yr: 2025, fig: '12 weeks', fact: 'Built by college graduates with no prior enterprise experience' },
+  ccs: { logo: 'ccsmedical', sys: 'Models and model training', yr: 2026, fig: '2 months', fact: 'Migrated from AdaptiveML to Akka Optimize' },
+  bank: { logo: 'bank', sys: 'Cheque-deposit system', yr: 2026, fig: 'A few weeks', st: 'live', fact: 'Prototype rebuilt in one working day at 99.4% parity' },
+  air: { logo: 'aircanada', sys: 'RAG chat application', yr: 2026, fig: '72 hours', st: 'rewrite', fact: '210,000 lines of code became 9,000; evals rose from 60% to 99%' },
+  uw: { logo: 'manulife', sys: 'Underwriting calculator', yr: 2026, fig: 'Under a week', fact: 'From spreadsheets and Pega; 2,000 of 2,000 test cases pass' },
+  jh3: { logo: 'johnhancock', sys: 'Three mainframe systems', yr: 2026, fig: 'Under a week', fact: 'About $18,000 in tokens for all three' },
+  jhlc: { logo: 'johnhancock', sys: 'Licensing and compensation mainframe', yr: 2026, fig: '96 hours', st: 'pre', fact: '895 COBOL programs, 1,109 copybooks, 309 batch jobs' },
+};
+const BANDS = [
+  ['Years', ['verizon', 'swiggy']],
+  ['Months', ['coupang', 'agents', 'ccs']],
+  ['Weeks', ['dojo', 'bank']],
+  ['Days', ['uw', 'jh3']],
+  ['Hours', ['air', 'jhlc']],
+  ['Instant', []],
+];
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .78, swiggy: 1.0, coupang: .86, manulife: .74, johnhancock: 1.2, dojo: .66, ccsmedical: .80, aircanada: .62 };
+const H = 44, TOP = 298, BH = 120, STEP = 54, ENT_X = 700;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const mark = { live: '<em class="live">Going live now</em>', rewrite: '<em>Rewrite</em>', pre: '<em>Pre-production</em>' };
+document.getElementById('bands').innerHTML = BANDS.map(([unit, ids], k) => {
+  const x = 150 + k * STEP, w = (1770 - ENT_X) / (ids.length || 1);
+  const ents = ids.map(id => {
+    const d = S[id], last = d.yr === 2026;
+    return `<div class="ent" style="width:${w}px">
+      <div class="l1">${logo(d)}<div class="fig${last ? ' y' : ''}">${d.fig}${mark[d.st] || '<i class="dot"></i>'}</div></div>
+      <b>${d.sys}<i>${d.yr}</i></b><span class="f">${d.fact}</span></div>`;
+  }).join('');
+  return `<div class="band${ids.length ? '' : ' z'}" style="left:${x}px;top:${TOP + k * BH}px;width:${1770 - x}px">
+    <div class="unit">${unit}</div><div class="ents" style="width:${1770 - ENT_X}px">${ents}</div></div>`;
+}).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

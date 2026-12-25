@@ -1,0 +1,143 @@
+{
+  "page": "n8n",
+  "edits": [
+    {
+      "old": "n8n connects apps and APIs on a visual canvas, with AI Agent nodes added on top. A production agentic system needs durable execution, agentic scale, memory, streaming, and runtime governance — with n8n you provision and operate those yourself.",
+      "new": "n8n connects apps and APIs on a visual canvas, with AI Agent nodes and, in preview, standalone n8n Agents. A production agentic system needs durable execution, agentic scale, streaming, and governance across every AI system — with n8n you provision and operate those yourself.",
+      "why": "claims #5, #8 (hero)",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://community.n8n.io/t/introducing-n8n-agents-a-new-way-to-build-agents-you-set-up-once-and-use-anywhere/306323",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "connects 400+ apps and APIs on a node-based canvas",
+      "new": "connects 2,000+ apps and APIs on a node-based canvas",
+      "why": "claims #1",
+      "sources": [
+        "https://n8n.io/integrations/"
+      ]
+    },
+    {
+      "old": "Durable execution, agentic scale, memory, streaming, and AI governance fall outside that scope, and you provision and operate them.",
+      "new": "Durable execution, agentic scale, and streaming fall outside that scope, and you provision and operate them. n8n Agents do not yet run in queue mode.",
+      "why": "claims #5, #8",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "Visual workflow automation and integrations across 400+ apps, with AI Agent nodes on top. Durable execution, agentic scale, memory, streaming, and governance are layers you provision and operate.",
+      "new": "Visual workflow automation and integrations across 2,000+ apps, with AI Agent nodes and n8n Agents (Preview). Durable execution, agentic scale, and streaming are layers you provision and operate.",
+      "why": "claims #1, #5, #8",
+      "sources": [
+        "https://n8n.io/integrations/",
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "No native memory. Memory is added through bolt-on sub-nodes backed by an external store you provision.",
+      "new": "n8n Agents (Preview) keep session memory by default and can add episodic memory across sessions with an OpenAI credential. The AI Agent node takes memory from sub-nodes, and in queue mode it needs an external store you provision.",
+      "why": "claims #5",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/"
+      ]
+    },
+    {
+      "old": "Execution state is persisted to PostgreSQL. When a worker dies mid-execution, in-flight runs can be marked \"crashed,\" and recovery is the operator's responsibility.",
+      "new": "Execution state is persisted to PostgreSQL, and Redis hands each run to a worker. A stopping worker gets 30 seconds by default to finish its jobs.",
+      "why": "claims #6 (UNVERIFIABLE negative reworded to the documented behaviour)",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "Audit logs and log streaming on Enterprise. No inline policy enforcement, decision explainability, pre-deployment classification, or sealed audit artifact; any AI governance reads logs after the fact.",
+      "new": "The Guardrails node blocks or redacts text that fails a check. An AI Agent can pause a tool call for human approval. Instance and project policies refuse a save, publish, or manual run that uses a blocked node or credential type. Enterprise adds audit logs and log streaming.",
+      "why": "claims #7, #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/",
+        "https://n8n.io/pricing/"
+      ]
+    },
+    {
+      "old": "<b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.",
+      "new": "<b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement on every action — HITL, HOTL, guardrails, evaluations — with every call recorded in tamper-evident storage.",
+      "why": "brief §3: head-to-head Governance row, Akka cell lead",
+      "sources": []
+    },
+    {
+      "old": "<tr>\n            <td>Infrastructure cost</td>",
+      "new": "<tr>\n            <td>Spec-driven delivery</td>\n            <td>The n8n Assistant (Preview) plans, builds, and tests a workflow or agent from a plain-language request and asks for confirmation before publishing it.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>Each node or agent names its model. n8n adds OpenRouter provider routing, monthly budgets and session spend caps for agents, and metric-based evaluations that score a workflow against a dataset drawn from production runs.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Infrastructure cost</td>",
+      "why": "new: spec row (Equivalents › Spec-driven); new: model optimization row (Equivalents › Model optimization)",
+      "sources": [
+        "https://docs.n8n.io/build/ways-of-building-workflows/ai-assistant",
+        "https://docs.n8n.io/release-notes/",
+        "https://docs.n8n.io/advanced-ai/evaluations/overview/"
+      ]
+    },
+    {
+      "old": "Per-execution metering (€24 to €800 a month by plan; Enterprise custom), and that meter covers automation only; memory, streaming, agent infrastructure, and the database are provisioned and billed separately.",
+      "new": "n8n meters executions, at €20 to €667 a month billed annually for 2,500 to 40,000 executions, with custom Enterprise pricing. Each agent turn counts as one execution. Self-hosted queue mode needs PostgreSQL and Redis, which you provision and pay for separately.",
+      "why": "claims #9, #10",
+      "sources": [
+        "https://n8n.io/pricing/",
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "<h2 class=\"rv\">Bolt on, or enforce.</h2>",
+      "new": "<h2 class=\"rv\">Controls inside n8n, or on any AI system.</h2>",
+      "why": "claims #8; brief §3 (heading said the competitor only bolts on)",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "The difference is where governance runs: inside the runtime, or in a separate service alongside it. n8n streams audit logs and leaves AI governance to tools you add on top. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "n8n builders add Guardrails nodes and human approval steps to each workflow and agent. Admins restrict which node and credential types a workflow may use. Those controls cover workflows and agents running in n8n. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #8; brief §3 intro",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">n8n — Bolt-on</div>\n          <h3>After the fact</h3>\n          <p class=\"sub\">Add it around the canvas</p>",
+      "new": "<div class=\"vlabel\">n8n — Workflow nodes</div>\n          <h3>Inside each workflow</h3>\n          <p class=\"sub\">Guard, approve &amp; log</p>",
+      "why": "claims #8; brief §3 card labels",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "n8n Enterprise provides audit logs and log streaming — operational telemetry for the automation layer. n8n publishes no AI-governance capability: no inline policy enforcement, no decision explainability, no human pause or override of a running agent, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact.",
+      "new": "The n8n Guardrails node checks text for jailbreak attempts, PII, secret keys, off-topic requests, and custom rules, then sends failing items to a Fail branch or redacts them. An AI Agent can pause a tool call until a person approves or denies it. Instance and project policies refuse a save, publish, or manual run that uses a blocked node or credential type.",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "Any AI governance is a separate tool you add and operate. Log-based tools report after the fact and cannot gate a deployment or stop an action before it happens.",
+      "new": "A builder adds each Guardrails node and approval step to the workflow that needs it. The n8n security page covers SOC 2, SOC 3, and GDPR and names no AI regulation such as the EU AI Act. n8n Enterprise adds audit logs and log streaming.",
+      "why": "claims #8, #11; brief §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://n8n.io/legal/security",
+        "https://n8n.io/pricing/"
+      ]
+    }
+  ]
+}

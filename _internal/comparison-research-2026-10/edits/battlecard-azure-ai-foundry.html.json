@@ -1,0 +1,326 @@
+{
+  "file": "battlecards/battlecard-azure-ai-foundry.html",
+  "edits": [
+    {
+      "old": "\"dateModified\":\"2026-06-19\"",
+      "new": "\"dateModified\":\"2026-10-27\"",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    },
+    {
+      "old": "content=\"Akka vs. Azure AI Foundry (Microsoft Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and its Agent Service has no availability or state-durability SLA.",
+      "new": "content=\"Akka vs. Microsoft Foundry (formerly Azure AI Foundry) for agentic AI — Foundry is 5+ Azure services to integrate, and it provides no automatic failover or disaster recovery for its Agent Service.",
+      "why": "claims #1, #3 (meta description matches body)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "and inline governance that the Foundry Agent Service does not provide on its own.\"}}",
+      "new": "and governance for AI systems beyond those built in Foundry Agent Service.\"}}",
+      "why": "claims #9 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "\"text\":\"Microsoft's current documentation, updated April to May 2026, states the Agent Service has no availability or state-durability SLA, no automatic failover, no built-in disaster recovery, and that the recovery point can be total loss.",
+      "new": "\"text\":\"Microsoft's current documentation, updated May to September 2026, states that Foundry has no automatic failover, that the Agent Service has no built-in disaster recovery, and that the recovery point can be total loss.",
+      "why": "claims #3, #4, #5 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "\"text\":\"Microsoft has real assessment tooling: Purview Compliance Manager extracts EU AI Act controls, maps improvement actions, and syncs Foundry evaluation results. That assesses and documents; it does not enforce inline.",
+      "new": "\"text\":\"Microsoft has assessment tooling and inline guardrails. Purview Compliance Manager has templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF and syncs Foundry evaluation results. Foundry guardrails block content at agent tool calls (preview), for agents built in Foundry Agent Service only.",
+      "why": "claims #8, #9 (JSON-LD FAQ matches body)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments",
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "<h1>Akka vs. Azure AI Foundry</h1>",
+      "new": "<h1>Akka vs. Microsoft Foundry (formerly Azure AI Foundry)</h1>",
+      "why": "claims #1 (first mention in the body)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<div class=\"meta\">June 2026 &middot;",
+      "new": "<div class=\"meta\">October 2026 &middot;",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    },
+    {
+      "old": "<strong>Azure AI Foundry is a collection of Azure services to integrate, not a platform &mdash; and its Agent Service has no availability or state-durability SLA.</strong> Microsoft's own documentation states the Agent Service has no SLA, no automatic failover, and that the recovery point for agent state \"can be total loss.\"",
+      "new": "<strong>Foundry is a collection of Azure services to integrate, not a platform &mdash; and Foundry provides no automatic failover or disaster recovery for its Agent Service.</strong> Microsoft's own documentation states that Foundry has no automatic failover, that the Agent Service does not replicate state, and that the recovery point for agent state \"can be total loss.\"",
+      "why": "claims #1, #3 (unverifiable SLA claim replaced with #4, #5)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "<div class=\"number\">No SLA</div><div class=\"label\">Foundry Agent Service availability</div>",
+      "new": "<div class=\"number\">No failover</div><div class=\"label\">Foundry automatic failover or DR</div>",
+      "why": "claims #3 (unverifiable), #4",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<tr><th>Dimension</th><th>Azure AI Foundry (Microsoft Foundry)</th><th>Akka</th></tr>",
+      "new": "<tr><th>Dimension</th><th>Foundry</th><th>Akka</th></tr>",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">No SLA on Agent Service availability or state durability</td>",
+      "new": "<td class=\"comp-col\">None stated in Microsoft&rsquo;s Foundry HA/DR documentation; no automatic failover</td>",
+      "why": "claims #3 (unverifiable negative reworded), #4",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Assessment &amp; mapping across Purview, Content Safety, API Management, Monitor, Entra &mdash; not inline enforcement</td>",
+      "new": "<td class=\"comp-col\">Guardrails at agent input, tool call, tool response, and output (preview) for Foundry Agent Service agents; Control Plane stop and block; Purview templates for EU AI Act, ISO/IEC 42001, ISO/IEC 23894, NIST AI RMF</td>",
+      "why": "claims #7, #8, #9, #10",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents",
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments"
+      ]
+    },
+    {
+      "old": "<p>A production agent on Azure AI Foundry is assembled",
+      "new": "<p>A production agent on Foundry is assembled",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<h2>The Agent Service Has No HA/DR Availability SLA</h2>\n  <p>This is stated in Microsoft's own current documentation (HA/DR pages last updated April&ndash;May 2026):</p>\n  <ul>\n    <li>\"Agent Service has no availability or state durability Service Level Agreement (SLA).\" (<a href=\"https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency\">HA/DR for Foundry</a>)</li>\n    <li>\"Foundry itself doesn't provide automatic failover or disaster recovery.\"</li>",
+      "new": "<h2>Foundry Provides No Automatic Failover or Disaster Recovery</h2>\n  <p>Microsoft's current documentation states this directly (HA/DR page updated September 2026; Agent Service DR page updated May 2026):</p>\n  <ul>\n    <li>\"Foundry itself doesn't provide automatic failover or disaster recovery.\" (<a href=\"https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency\">HA/DR for Foundry</a>)</li>",
+      "why": "claims #3 (quoted sentence no longer on the HA/DR page, revised 2026-09-21)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "<tr><th>Metric</th><th>Azure AI Foundry Agent Service</th><th>Akka</th></tr>",
+      "new": "<tr><th>Metric</th><th>Foundry Agent Service</th><th>Akka</th></tr>",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">No SLA (availability or state durability)</td>",
+      "new": "<td class=\"bad\">None stated in Microsoft&rsquo;s Foundry HA/DR documentation</td>",
+      "why": "claims #3 (unverifiable negative reworded)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "A regional event is not a tail risk for an agent with no availability SLA and a \"total loss\" recovery point.",
+      "new": "A regional event is not a tail risk for an agent with no automatic failover and a \"total loss\" recovery point.",
+      "why": "claims #3, #4",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "On Azure AI Foundry, cost is the sum",
+      "new": "On Foundry, cost is the sum",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "syncs Foundry evaluation results. (<a href=\"https://learn.microsoft.com/en-us/purview/ai-azure-foundry\">Purview + Foundry</a>) That assesses and documents. The line is architectural: it observes, scores, and maps across several services &mdash; it is not a single enforcement plane woven into the agent's execution.</p>",
+      "new": "syncs Foundry evaluation results. (<a href=\"https://learn.microsoft.com/en-us/purview/ai-azure-foundry\">Purview + Foundry</a>) <a href=\"https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview\">Foundry guardrails</a> check an agent's input, tool calls, tool responses, and output and block content that breaks a control, for agents built in Foundry Agent Service only; guardrails for agents are in preview. <a href=\"https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents\">Control Plane</a> lets an administrator stop a hosted agent or block requests to a registered agent.</p>",
+      "why": "claims #7, #9, #10",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Content Safety + API Management; multiple points, not a unified inline engine</td>",
+      "new": "<td class=\"bad\">Foundry guardrails at input, tool call, tool response, and output (preview); Foundry Agent Service agents only</td>",
+      "why": "claims #9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Not built in; a log reader cannot stop a running process</td>",
+      "new": "<td class=\"bad\">Control Plane stops hosted and published agents and blocks custom agents; a stop does not end runs in progress</td>",
+      "why": "claims #10",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Compliance Manager checklists, not a runtime-gating attestation engine</td>",
+      "new": "<td class=\"bad\">Compliance Manager templates and AI Red Teaming Agent scans, not a runtime-gating attestation engine</td>",
+      "why": "claims #11",
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments",
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent"
+      ]
+    },
+    {
+      "old": "<p>Building on Azure AI Foundry means developers assembling agents against Azure SDKs and portals; there is no first-class lifecycle for a risk officer to author and independently version the safeguard contract.",
+      "new": "<p>Building on Foundry means developers assembling agents against Azure SDKs and portals. Administrators can define versioned guardrail policies in Foundry Control Plane, and those guardrails apply to agents built in Foundry Agent Service.",
+      "why": "claims #1, #7",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "Azure AI Foundry has no equivalent governance authoring lifecycle",
+      "new": "Foundry has no equivalent governance authoring lifecycle",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<p>Azure AI Foundry has no built-in streaming engine;",
+      "new": "<p>Foundry has no built-in streaming engine;",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "Foundry Agent Service reached general availability at Build in May 2025, and the product is mid-rebrand",
+      "new": "The current Foundry Agent Service reached general availability in March 2026, after an earlier release at Build in May 2025, and the product is mid-rebrand",
+      "why": "new: Agent Service GA 2026-03-16",
+      "sources": [
+        "https://devblogs.microsoft.com/foundry/foundry-agent-service-ga/"
+      ]
+    },
+    {
+      "old": "It is a young, evolving agent layer assembled over a set of Azure services &mdash; and that layer ships today with no availability or state-durability SLA.</p>",
+      "new": "It is a young, evolving agent layer assembled over a set of Azure services, and Foundry provides no automatic failover or disaster recovery for it.</p>",
+      "why": "claims #3 (unverifiable negative replaced with #4)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<th>Azure AI Foundry</th><th>Akka</th></tr>",
+      "new": "<th>Foundry</th><th>Akka</th></tr>",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">GA May 2025; active rebrand",
+      "new": "<td class=\"bad\">GA March 2026 (first release May 2025); active rebrand",
+      "why": "new: Agent Service GA 2026-03-16",
+      "sources": [
+        "https://devblogs.microsoft.com/foundry/foundry-agent-service-ga/"
+      ]
+    },
+    {
+      "old": "Storage, gateway, OpenAI; Agent Service has no SLA</td>",
+      "new": "Storage, gateway, OpenAI; customer owns durability of stateful dependencies</td>",
+      "why": "claims #3 (unverifiable negative replaced)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">Standard Azure terms; no Agent Service availability/durability SLA</td>",
+      "new": "<td class=\"bad\">Standard Azure terms</td>",
+      "why": "claims #3 (unverifiable negative removed)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "The decision is scope and accountability: Azure AI Foundry gives you",
+      "new": "The decision is scope and accountability: Foundry gives you",
+      "why": "claims #1",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "the 99.9999% SLA, and inline governance the Foundry Agent Service does not provide on its own.</div>",
+      "new": "the 99.9999% SLA, and governance for AI systems beyond those built in Foundry Agent Service.</div>",
+      "why": "claims #9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "Microsoft's current documentation (updated Apr&ndash;May 2026) states the Agent Service has no availability or state-durability SLA, no automatic failover, no built-in DR, and that the recovery point \"can be total loss.\"",
+      "new": "Microsoft's current documentation (updated May&ndash;September 2026) states that Foundry has no automatic failover, that the Agent Service has no built-in DR, and that the recovery point \"can be total loss.\"",
+      "why": "claims #3 (unverifiable SLA claim removed), #4, #5",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">Microsoft has real assessment tooling: Purview Compliance Manager extracts EU AI Act controls, maps improvement actions, and syncs Foundry evaluation results. That assesses and documents; it does not enforce inline.",
+      "new": "<div class=\"a\">Microsoft has assessment tooling and inline guardrails. Purview Compliance Manager has templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF and syncs Foundry evaluation results. Foundry guardrails block content at agent tool calls (preview), for agents built in Foundry Agent Service only.",
+      "why": "claims #8, #9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments",
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "<strong>Foundry HA/DR (no SLA, no failover):</strong> learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency (updated 2026-04-15) &mdash; \"Agent Service has no availability or state durability SLA\"; \"Foundry itself",
+      "new": "<strong>Foundry HA/DR (no failover):</strong> learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency (updated 2026-09-21) &mdash; \"Foundry itself",
+      "why": "claims #3 (quoted sentence no longer on the page)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<strong>Foundry Agent Service GA:</strong> techcommunity.microsoft.com &mdash; GA announced at Build, May 2025<br>",
+      "new": "<strong>Foundry Agent Service GA:</strong> techcommunity.microsoft.com &mdash; GA announced at Build, May 2025; devblogs.microsoft.com/foundry/foundry-agent-service-ga &mdash; GA of the current Agent Service, March 16, 2026<br>",
+      "why": "new: Agent Service GA 2026-03-16 (source)",
+      "sources": [
+        "https://devblogs.microsoft.com/foundry/foundry-agent-service-ga/"
+      ]
+    },
+    {
+      "old": "syncs Foundry evaluations (assessment/mapping)<br>",
+      "new": "syncs Foundry evaluations (assessment/mapping); learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview &mdash; agent guardrails (preview); learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents &mdash; start, stop, block agents; learn.microsoft.com/en-us/purview/compliance-manager-assessments &mdash; AI regulation templates<br>",
+      "why": "claims #8, #9, #10 (sources)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents",
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments"
+      ]
+    },
+    {
+      "old": "<div>June 2026</div>",
+      "new": "<div>October 2026</div>",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    }
+  ]
+}

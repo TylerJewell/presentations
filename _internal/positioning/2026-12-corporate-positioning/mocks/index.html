@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product pages mock, 2026-12 positioning</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .ix{max-width:1080px;margin:0 auto;padding:120px var(--gutter) 40px}
+  .ix h1{font-size:clamp(40px,5vw,64px);margin:22px 0 18px}
+  .ix .sub{max-width:62ch}
+  .ix h2{font-size:24px;letter-spacing:-.015em;margin:64px 0 16px}
+  .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+  .pages a{display:block;padding:22px;border:1px solid var(--hair);border-radius:12px;background:var(--panel);color:var(--white);transition:border-color .2s}
+  .pages a:hover{border-color:var(--blue);text-decoration:none}
+  .pages b{display:block;font-size:19px;margin-bottom:8px}
+  .pages span{display:block;color:var(--soft-grey);font-size:14px;line-height:1.5}
+  .ix .thin td{font-size:15px}
+  @media (max-width:860px){.pages{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="index">
+<div class="ix">
+  <div class="eyebrow c" style="justify-content:flex-start">Internal · not published · 2026-12-10</div>
+  <h1>The five product pages, rebuilt on &ldquo;Your roadmap, accelerated&rdquo;</h1>
+  <p class="sub">Each page follows the deck&rsquo;s order. A new section takes its headline, subtitle and picture from a slide, and a section kept from today&rsquo;s page keeps its words and console screens. The home page does not change. Turn on Review at the bottom right to see the source of every text block.</p>
+
+  <div class="pages">
+    <a href="overview.html"><b>Overview</b><span>The deck as a page: slides 1, 2, 3, 4, 5, 8, 10, 11, 12, 14, 15, 16, 17 and 18, with the live reliability tester under slide 10. The hero is &ldquo;Your roadmap, accelerated.&rdquo; with the home line under it.</span></a>
+    <a href="specify.html"><b>Akka Specify</b><span>Slides 5 to 9, then slide 15. Slide 6 opens as four tabs, one per panel. The console&rsquo;s Integration, Evals and Adversarial screens sit under slide 9. The toolchain section and the walkthrough film stay.</span></a>
+    <a href="sdk.html"><b>Akka SDK</b><span>Slide 8 replaces &ldquo;An SDK that models entire AI systems.&rdquo; The component graph, one binary and &ldquo;since 2009&rdquo; stay. Slide 10 and slide 4&rsquo;s environments are new.</span></a>
+    <a href="verify.html"><b>Akka Verify</b><span>The approved hero stays. Slide 11 replaces &ldquo;A working agent is a long way from a production-ready one.&rdquo; Governance tiles, Controls, Human and Evidence stay.</span></a>
+    <a href="optimize.html"><b>Akka Optimize</b><span>Slide 4&rsquo;s card &ldquo;Oversees and lowers token spend.&rdquo; replaces &ldquo;Own Your Intelligence.&rdquo; Slides 12 and 13 come first, then the gateway, experiments and training.</span></a>
+  </div>
+
+  <h2>Rules every page follows</h2>
+  <table class="thin">
+    <tr><td class="k">Words</td><td>Every new line is on a slide. The deck&rsquo;s talk track is not used. Three definitions follow decision 5 of the plan and are tagged Decision for Tyler&rsquo;s wording.</td></tr>
+    <tr><td class="k">Challenges</td><td>Each solution hero lists the challenges from slide 3 that the page answers, with the slide 14 answer and a link to its section.</td></tr>
+    <tr><td class="k">Pictures</td><td>New sections use the deck&rsquo;s final frame of the slide, with the headline removed. The console screens stay where a section is kept.</td></tr>
+    <tr><td class="k">Close</td><td>Every page closes on slide 18, &ldquo;We can help you modernize any legacy system in under a week.&rdquo;, with the install line. The overview adds slide 18&rsquo;s research tiles.</td></tr>
+    <tr><td class="k">Platform</td><td>&ldquo;An integrated platform.&rdquo; uses slide 4&rsquo;s solution cards and its shared layer: one definition of AI, one record of evidence, one governance model.</td></tr>
+    <tr><td class="k">Customers</td><td>CCS Medical appears as &ldquo;Major healthcare provider&rdquo; in the slide 2 and slide 13 pictures. The bank appears once, as &ldquo;Top-5 North American bank&rdquo;, in the slide 2 and slide 9 pictures.</td></tr>
+  </table>
+
+  <h2>Removed from today&rsquo;s pages</h2>
+  <table class="thin">
+    <tr><td class="k">Overview</td><td>The four-solution grid, the component model, the spec section, one binary and the gateway (each stays on its solution page). &ldquo;Efficiency decides which enterprises scale AI.&rdquo;, the fully loaded bill and &ldquo;Deploy into any cloud.&rdquo;</td></tr>
+    <tr><td class="k">Akka Specify</td><td>&ldquo;Every behaviour checked, every review passed.&rdquo;, the five-stage diagram ending at a release candidate, &ldquo;checked case for case&rdquo;, &ldquo;Specifications and systems that never drift.&rdquo;, &ldquo;Compose any enterprise system from Akka components.&rdquo; and &ldquo;Your software factory, modernized.&rdquo;</td></tr>
+    <tr><td class="k">Akka SDK</td><td>&ldquo;An SDK that models entire AI systems.&rdquo; and &ldquo;If it compiles, it&rsquo;s production-ready.&rdquo;</td></tr>
+    <tr><td class="k">Akka Verify</td><td>&ldquo;A working agent is a long way from a production-ready one.&rdquo;, &ldquo;Evaluation runs where the agent runs.&rdquo; with its third-party-agents-from-logs row, and the close &ldquo;AI, under control.&rdquo;</td></tr>
+    <tr><td class="k">Akka Optimize</td><td>&ldquo;Own Your Intelligence.&rdquo;, the Adaptive ML charts, &ldquo;One loop that keeps making your AI better.&rdquo;, &ldquo;Quality stays protected&rdquo;, the quality gate in the training picture, and the 90-day Optimization Assessment.</td></tr>
+  </table>
+
+  <h2>Open before anything is built for akka.io</h2>
+  <table class="thin">
+    <tr><td class="k">Airline</td><td>Slide 2 says 36 hours. Slide 8&rsquo;s picture, used on three pages, says &ldquo;lines of code in 72 hours&rdquo;.</td></tr>
+    <tr><td class="k">Throughput</td><td>&ldquo;5M+ transactions a second&rdquo; appears on slides 4 and 10 and needs a source.</td></tr>
+    <tr><td class="k">Rebuild cost</td><td>&ldquo;&lt;$10K in tokens, on average&rdquo; on slide 15 needs its derivation.</td></tr>
+    <tr><td class="k">Research tiles</td><td>Five of slide 18&rsquo;s eight tiles have no URL yet: the two blog posts on human-in-the-loop patterns and AI cost, the guide and the two videos.</td></tr>
+    <tr><td class="k">Corpus counts</td><td>The Verify page keeps 241 regulations and the Specify page keeps 1,210 exit conditions. Both are recounted at publish.</td></tr>
+    <tr><td class="k">Pictures</td><td>The deck frames are still images at 1920 pixels. A published page draws them in HTML and SVG, as the deck does, so they scale and animate.</td></tr>
+  </table>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

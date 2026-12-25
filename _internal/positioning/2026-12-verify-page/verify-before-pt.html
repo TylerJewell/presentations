@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DRAFT: page title. Live: "Akka Verify - AI Governance". -->
+<title>Akka Verify | Akka Agentic AI Platform</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/akka-chrome.css">
+<link rel="stylesheet" href="assets/verify.css">
+<link rel="stylesheet" href="assets/verify-deck.css">
+<link rel="stylesheet" href="assets/overview-stage.css">
+<link rel="stylesheet" href="assets/verify-phone.css">
+<link rel="stylesheet" href="assets/overview-box.css">
+</head>
+<body data-page="verify">
+<!--
+  Draft of akka.io/platform/verify, 2026-12-13. Not published. plan.md (version 2) holds the page's order, its
+  wording and the source of each claim.
+
+  Source of every line:
+    data-src="deck"   words on a slide of "Your roadmap, accelerated", word for word; data-ref names the slide
+    data-src="live"   words on akka.io today
+    data-src="canon"  wording Tyler approved before this page
+    data-src="draft"  proposed wording; Tyler writes or rewords it
+  The Review button at the foot of the page shows these marks on the page.
+
+  Each section from #verify to #review ends in a copy box (.cbd-box): a title, a paragraph and a button. At 1180px
+  and wider the section's figure plays at full width and then moves aside, and the box shows in the column it leaves;
+  the page stays on the section until the box has shown. In a narrower window the box sits under the figure and the
+  page scrolls freely. assets/overview-box.css and assets/overview-box.js hold the box and the rule every section
+  advances by. A table that belongs to a section sits under its box (.vt) at every width.
+
+  At 900px and wider each figure is a slide: assets/verify-deck.js holds slide 12 of the deck and the page's own
+  twelve slides (build_deck.py writes it from the deck and src/verify-slides.js) and assets/overview-stage.js plays
+  them. Each section's .track holds it under the header, and its slide plays by itself from there. Below 900px
+  assets/verify-phone.js plays each figure in its .ph-fig element on a tall narrow stage. The elements marked .nar
+  are the figures as plain HTML, each one finished: they show when scripts are off, and the phone figures of
+  sections 2 to 13 are built from the same markup.
+-->
+<!-- The header and menu of akka.io, as served on 2026-12-13. assets/akka-chrome.css and assets/akka-chrome.js
+     style and run it. -->
+<header class="header">
+<div class="header-2026">
+<div class="header-2026__bar">
+<div class="header-2026__brand">
+<a class="header-2026__logo-link" href="https://akka.io/">
+<span style="display:none;">Logo</span>
+<img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+</a>
+</div>
+<div class="header-2026__actions">
+<a class="header-2026__contact" href="https://akka.io/contact-us">Contact</a>
+<a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3"/>
+<path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</a>
+<button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+<span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+</div>
+</div>
+<div class="header-2026__overlay" aria-hidden="true">
+<div class="header-2026__overlay-inner">
+<div class="header-2026__megamenu-panel">
+<div class="mega-grid">
+<div class="mega-col mega-col--platform">
+<div class="mega-col-top">
+<div class="mega-heading">PLATFORM</div>
+<div class="mega-links mega-links--large">
+<ul role="menu">
+<li role="none"><a role="menuitem" href="https://akka.io/platform/overview">Overview</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/specify">Specify</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/verify">Verify</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/optimize">Optimize</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/platform/sdk">SDK</a></li>
+</ul>
+</div>
+</div>
+<div class="mega-compare-section">
+<div class="mega-heading">COMPARE</div>
+<div class="mega-compare">
+<a href="https://akka.io/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a>
+<a href="https://akka.io/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a>
+<a href="https://akka.io/compare/akka-vs-crewai">CrewAI</a>
+<a href="https://akka.io/compare/akka-vs-databricks">Databricks Mosaic AI</a>
+<a href="https://akka.io/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise Agent Platform</a>
+<a href="https://akka.io/compare/akka-vs-langchain">LangChain</a>
+<a href="https://akka.io/compare/akka-vs-llamaindex">LlamaIndex</a>
+<a href="https://akka.io/compare/akka-vs-n8n">n8n</a>
+<a href="https://akka.io/compare/akka-vs-nvidia">NVIDIA</a>
+<a href="https://akka.io/compare/akka-vs-orkes">Orkes Conductor</a>
+<a href="https://akka.io/compare/akka-vs-pydantic-ai">PydanticAI</a>
+<a href="https://akka.io/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a>
+<a href="https://akka.io/compare/akka-vs-temporal">Temporal</a>
+<a href="https://akka.io/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a>
+</div>
+</div>
+</div>
+<div class="mega-col mega-col--news">
+<div class="mega-heading">CUSTOMERS</div>
+<div class="customers-split">
+<div class="customers-featured">
+<div class="mega-feature-card">
+<div class="mega-feature-card__media">
+<img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+</div>
+<div class="mega-feature-card__content">
+<div class="mega-feature-card__text">
+<p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+<p style="font-size:16px;">Akka provides a global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+</div>
+</div>
+<a class="mega-feature-card__inner" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">
+<div class="mega-feature-card__cta">
+Read the story
+<svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</a>
+</div>
+</div>
+<div class="customers-more">
+<a class="cust-thumb" href="https://akka.io/customer-stories/john-deere"><img src="https://akka.io/hubfs/website/mega-menu/johndeere.png" alt="John Deere" width="1920" height="600"><span>John Deere</span></a>
+<a class="cust-thumb" href="https://akka.io/customer-stories/swiggy"><img src="https://akka.io/hubfs/website/mega-menu/swiggy.png" alt="Swiggy" width="2200" height="1467"><span>Swiggy</span></a>
+<a class="cust-thumb" href="https://akka.io/customer-stories/tubi"><img src="https://akka.io/hubfs/website/mega-menu/tubi.jpg" alt="Tubi" width="1920" height="600"><span>Tubi</span></a>
+<div class="mega-compare cust-compare">
+<a href="https://akka.io/customer-stories/verizon">Verizon</a>
+<a href="https://akka.io/customer-stories/capital-one">Capital One</a>
+<a href="https://akka.io/customer-stories/walmart">Walmart</a>
+<a href="https://akka.io/customer-stories/doctolib">Doctolib</a>
+<a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a>
+<a href="https://akka.io/customer-stories/cern">CERN</a>
+<a href="https://akka.io/customer-stories/renault">Renault</a>
+<a href="https://akka.io/customer-stories/eero">Amazon eero</a>
+<a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a>
+</div>
+<a class="cust-seeall" href="https://akka.io/customers">More customer stories <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+<div class="mega-col mega-col--devco">
+<div class="devco-block mega-col--dev">
+<div class="mega-heading">DEVELOPERS</div>
+<div class="mega-links">
+<ul role="menu">
+<li role="none" class="mega-install">
+<a role="menuitem" href="https://akka.io/install">Install Akka</a>
+<div class="mega-install__line"><div class="mega-install__title">In your AI harness:</div><button type="button" role="menuitem" class="akka-install akka-install--mini"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+</li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+<li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+<li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+<li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+<li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+<li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+</ul>
+</div>
+</div>
+<div class="devco-block mega-col--company">
+<div class="mega-heading">COMPANY</div>
+<div class="mega-links">
+<ul role="menu">
+<li role="none"><a role="menuitem" href="https://akka.io/about-us">About</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/customers">Customer Stories</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/blog">Blog</a></li>
+<li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+<li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+<li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+<li role="none"><a role="menuitem" href="https://akka.io/partners">Partners</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- The five marks of a control, the tick and the lock, for the figures drawn as plain HTML. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="vm-guardrail"><rect x="-5" y="-20" width="10" height="40" rx="2"/></g>
+<g id="vm-sanitizer"><path d="M-15-20L15-6V6L-15 20Z"/></g>
+<g id="vm-evaluation"><path d="M-20 10A20 20 0 0 1 20 10Z"/><path fill="none" d="M10-7.3l2.6-4.5"/><path fill="none" stroke="#000" d="M0 10L12-2"/></g>
+<g id="vm-gate"><rect x="-19" y="-4" width="7" height="24" rx="1.5"/><path fill="none" d="M-15 0L5-28.7"/></g>
+<g id="vm-human"><circle cy="-9" r="9"/><path d="M-18 21A18 17 0 0 1 18 21Z"/></g>
+<g id="vm-tick"><path d="M-8 0l5.5 5.5 10.5-12"/></g>
+<g id="vm-lock"><path d="M-7-1h14v11h-14zM-4.5-1v-4a4.5 4.5 0 0 1 9 0v4"/></g>
+</defs></svg>
+
+<!-- 1 · Slide 12 of the deck. The headline is the page's h1, under the product name. -->
+<section class="slide play cbd" id="verify">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <div class="eyebrow nb rv" data-src="live" data-ref="product name">Akka Verify</div>
+    <h1 class="h2 deck rv" data-src="deck" data-ref="slide 12 · decision 1">Apply AI controls <span class="accent">to any system.</span></h1>
+    <div class="stage-wrap"><div class="stage" data-slide="verify" data-crop="150 392 1620 555" data-to="8"></div></div>
+    <div class="ph-fig" data-fig="verify"></div>
+    <div class="fig vf rv d2 nar ph-off" data-src="deck" data-ref="slide 12 · every label">
+      <div>
+        <div class="lab">Your controls</div>
+        <ul class="vf-ctl"><li>Guardrails</li><li>Human in the loop</li><li>Sanitizers</li><li>Testing gates</li><li>Evaluations</li></ul>
+      </div>
+      <div class="vf-mid"><b>Akka Verify</b></div>
+      <div>
+        <div class="lab">Your systems</div>
+        <ul class="vf-sys">
+          <li>Claims assistant<i></i></li>
+          <li>Lending agent<i></i></li>
+          <li>Customer service agent<i></i></li>
+          <li>Fraud model <span>From a vendor</span><i></i></li>
+          <li>Policy administration <span>Built with Akka</span><i></i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols3 rv nar ph-off" data-src="deck" data-ref="slide 12 · what Akka Verify keeps">
+      <div><div class="k">Conversations</div><div class="t">Every prompt and every answer.</div></div>
+      <div><div class="k">Traces</div><div class="t">Every step, model call and tool call of every run.</div></div>
+      <div><div class="k">Evidence</div><div class="t">Every control that fired, with its verdict.</div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft" data-ref="the overview draft's box">Every AI decision can be observed, understood and controlled.</h3>
+      <p class="cbd-p" data-src="draft" data-ref="the overview draft's box">Akka Verify applies your controls inside any running AI system and records every conversation, trace and piece of evidence. A system reaches production only when it meets your controls.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#controls-board" data-src="draft" data-ref="tour · controls-board">Tour Akka Verify</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Where controls come from. DRAFT: every label in the drawing; the five rows are the film's lending examples. -->
+<section class="slide play cbd" id="risk">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="canon" data-ref="Verify film takeaway · approved 2026-12-05">Every identified risk <span class="accent">is governed by a control.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="risk" data-crop="150 384 1620 604" data-to="9"></div></div>
+    <div class="ph-fig" data-fig="risk"></div>
+    <div class="fig vx vx-rk nar ph-off" data-vx="risk" data-src="draft" data-ref="film storyboard · the sheet and its three sources">
+      <span class="vx-pill" data-a="0.2">Loan origination</span>
+      <div class="vx-rk-t" data-a="0.6">
+        <div class="vx-card"><b data-n="241" data-a="0.6">241</b>Regulations and frameworks</div>
+        <div class="vx-card">Your policies</div>
+        <div class="vx-card">The threat landscape</div>
+      </div>
+      <div class="vx-rk-r" data-p="r1" data-a="0.6"><svg class="vx-m y" data-on="1.4" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-guardrail"/></svg><div><span class="lab">Hidden instructions</span><b>Hidden instructions cannot change a credit decision.</b><em>Threat landscape</em></div></div>
+      <div class="vx-rk-r" data-p="r2" data-a="0.3"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-sanitizer"/></svg><div><span class="lab">Personal details in logs</span><b>No personal details are written to a log.</b><em>Privacy policy</em></div></div>
+      <div class="vx-rk-r" data-p="r3" data-a="0.3"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-evaluation"/></svg><div><span class="lab">Declines without reasons</span><b>Every decline gives the specific reasons.</b><em>Equal Credit Opportunity Act</em></div></div>
+      <div class="vx-rk-r" data-p="r4" data-a="0.3"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-gate"/></svg><div><span class="lab">Untested releases</span><b>No release ships until red-team tests pass.</b><em>Model risk policy</em></div></div>
+      <div class="vx-rk-r" data-p="r5" data-a="0.3"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><div><span class="lab">Large loans without review</span><b>A loan above the limit waits for a credit officer.</b><em>Lending policy</em></div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Know which controls each system needs.</h3>
+      <p class="cbd-p" data-src="draft" data-ref="241: recount at publish">Akka Verify reads each system's code and suggests the facts about it, and the system's owner confirms them. Those facts bring in the requirements that apply, from 241 regulations and frameworks, your own policies and the current threats. Each requirement is covered by a control or left out with a recorded reason.</p>
+      <a class="cbd-b" href="https://akka.io/guides/which-regulations-apply" data-src="draft" data-ref="guide">Which regulations apply</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · The five kinds. The fifth kind is "Human in the loop" everywhere (review decision R1). -->
+<section class="slide play cbd" id="kinds">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="canon" data-ref="Verify film takeaway · approved 2026-12-05">Risk officers have <span class="accent">five kinds of control.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="kinds" data-crop="150 462 1620 430" data-to="13"></div></div>
+    <div class="ph-fig" data-fig="kinds"></div>
+    <div class="fig vx vx-kd nar ph-off" data-vx="kinds" data-src="draft" data-ref="walkthrough 6.2 to 6.6 · what each kind does">
+      <div class="vx-row" data-p="k1" data-a="0.1"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-guardrail"/></svg><div><b>Guardrail</b><span>Stops what must not happen, as it happens</span></div></div>
+      <div class="vx-row" data-p="k2" data-a="0.1"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-sanitizer"/></svg><div><b>Sanitizer</b><span>Removes what must not pass</span></div></div>
+      <div class="vx-row" data-p="k3" data-a="0.1"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-evaluation"/></svg><div><b>Evaluation</b><span>Scores what a system produced against a standard</span></div></div>
+      <div class="vx-row" data-p="k4" data-a="0.1"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-gate"/></svg><div><b>Testing gate</b><span>Lets a release go ahead only when its tests pass</span></div></div>
+      <div class="vx-row" data-p="k5" data-a="0.1"><svg class="vx-m y" data-on="1.0" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><div><b>Human in the loop</b><span>Puts a decision in front of a qualified person</span></div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Choose the kind of control that fits each risk.</h3>
+      <p class="cbd-p" data-src="draft">A risk officer covers each risk with a guardrail, a sanitizer, an evaluation, a testing gate or human in the loop. Each control is either tested before release or enforced while the system runs.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#controls-inforce" data-src="draft" data-ref="tour · controls-inforce">See controls in force</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · AI builds each control. No sentence says that AI writes or chooses a control. -->
+<section class="slide play cbd" id="build">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">AI builds each control <span class="accent">your risk officers describe.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="build" data-crop="150 430 1620 380" data-to="9.6"></div></div>
+    <div class="ph-fig" data-fig="build"></div>
+    <div class="fig vx vx-bd nar ph-off" data-vx="build" data-src="draft" data-ref="film storyboard · the risk officer's words">
+      <div class="vx-card" data-a="0.2"><div class="vx-hd"><svg class="vx-m" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><span class="lab">Risk officer</span></div><p class="vx-bd-q">Stop any instruction hidden in an uploaded document from changing a credit decision.</p></div>
+      <div class="vx-dn" data-a="1.0"></div>
+      <div class="vx-box" data-a="1.2"><b>Akka Specify</b><div class="vx-bd-s"><span><i class="vx-dot w" data-on="2.0"></i>Created</span><span><i class="vx-dot w" data-on="2.7"></i>Validated</span><span><i class="vx-dot w" data-on="3.4"></i>Tested</span></div></div>
+      <div class="vx-dn" data-a="3.8"></div>
+      <div class="vx-card" data-a="4.0"><div class="lab" style="margin-bottom:9px">Engineering team</div><div class="vx-row"><svg class="vx-m w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-guardrail"/></svg><span class="vx-bd-r">Ready to run</span></div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Risk officers write controls in their own words.</h3>
+      <p class="cbd-p" data-src="draft">A risk officer describes what a control requires, in the language of risk. Akka Specify uses AI to create the control's implementation, validate it and test it. Engineering receives each control ready to run.</p>
+      <a class="cbd-b" href="https://akka.io/platform/specify" data-src="draft" data-ref="sibling product page">Explore Akka Specify</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Programs. The four programs and the three systems are the console's demo company. -->
+<section class="slide play cbd" id="programs">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">Each program governs <span class="accent">its own AI systems.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="programs" data-crop="150 380 1620 612" data-to="10.5"></div></div>
+    <div class="ph-fig" data-fig="programs"></div>
+    <div class="fig vx vx-pg nar ph-off" data-vx="programs" data-src="draft" data-ref="hosted design · programs, roles, cycles and signing">
+      <div class="vx-card vx-pg-c" data-a="0.2"><b>Corporate set</b><span class="vx-g">Version 3</span></div>
+      <div class="vx-dn" data-a="0.5"></div>
+      <div class="vx-card" data-p="open" data-a="0.3">
+        <b>Consumer lending AI</b>
+        <div class="vx-pg-ro"><span><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg>Program owner</span><span><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg>Head of compliance</span></div>
+        <div class="vx-pg-sy">
+          <div><span class="vx-pill y" data-on="5.4">Loan Applications</span><em class="vx-w y" data-on="5.4">In force</em></div>
+          <div><span class="vx-pill y" data-on="5.6">Loan Origination Assistant</span><em class="vx-w y" data-on="5.6">In force</em></div>
+          <div><span class="vx-pill y" data-on="5.8">Loan Servicing Assistant</span><em class="vx-w y" data-on="5.8">In force</em></div>
+        </div>
+        <div class="vx-pg-ro"><span><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg>Prepared it</span><span><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg>Signed it</span></div>
+        <div class="vx-pg-ph">
+          <svg class="vx-lk" data-on="1.6" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Assess</span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+          <svg class="vx-lk" data-on="2.2" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Find</span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+          <svg class="vx-lk" data-on="2.8" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Author</span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+          <svg class="vx-lk" data-on="3.4" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Assemble</span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+          <svg class="vx-lk" data-on="4.0" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Review and analyze</span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+          <svg class="vx-lk" data-on="4.6" viewBox="-9 -11 18 23" aria-hidden="true"><use href="#vm-lock"/></svg><span>Sign <em class="vx-g">Controls · Implementation</em></span><i><svg class="vx-m s" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><svg class="vx-m s w" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg></i>
+        </div>
+        <p class="vx-pg-n">An exception is decided by a second person.</p>
+      </div>
+      <div class="vx-card" data-p="rest" data-a="0.2"><b>Hiring and HR AI</b></div>
+      <div class="vx-card" data-p="rest" data-a="0.4"><b>Internal assistants</b></div>
+      <div class="vx-card" data-p="rest" data-a="0.6"><b>Workplace technology</b></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Each part of the business governs its own AI.</h3>
+      <p class="cbd-p" data-src="draft">A program holds the AI systems that share an owner, a regulatory context and the people who sign for them. Every program adopts your corporate set of controls and reviews its systems in a cycle of six phases. Each phase is signed by someone who did not prepare it, and the record shows both people.</p>
+      <a class="cbd-b" href="https://akka.io/guides/who-is-accountable-for-an-agent" data-src="draft" data-ref="guide, until the tour has a Programs screen">Who is accountable for an agent</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Three kinds of test, in the console's words: Integration tests, Evals, Red team. The page prints no kit name. -->
+<section class="slide play cbd tb" id="tests">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="canon" data-ref="Verify film takeaway · approved 2026-12-05">Every control is tested <span class="accent">before release.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="tests" data-crop="150 380 1620 566" data-to="13"></div></div>
+    <div class="ph-fig" data-fig="tests"></div>
+    <div class="fig vx vx-ts nar ph-off" data-vx="tests" data-src="draft" data-ref="film storyboard · staging">
+      <div class="vx-ts-b" data-p="t1" data-a="0.1">
+        <div class="vx-hd"><span class="lab">Integration tests</span><svg class="vx-tk" data-on="1.8" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><span class="vx-w ok" data-on="1.8">Passed</span></div>
+        <div class="vx-ts-c"><span class="vx-pill">Agent</span><u></u><span class="vx-pill">Workflow</span><u></u><span class="vx-pill">View</span><span class="vx-card">Model reply, fixed</span></div>
+      </div>
+      <div class="vx-ts-b" data-p="t2" data-a="0.1">
+        <div class="vx-hd"><span class="lab">Evals</span><svg class="vx-tk" data-on="2.8" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><span class="vx-w ok" data-on="2.8">Passed</span></div>
+        <div class="vx-ts-e">
+          <div class="vx-ts-g">
+            <span>Case 1</span><i class="vx-dot ok" data-on="0.6"></i><i class="vx-dot ok" data-on="1.0"></i><i class="vx-dot ok" data-on="1.4"></i>
+            <span>Case 2</span><i class="vx-dot ok" data-on="0.7"></i><i class="vx-dot ok" data-on="1.1"></i><i class="vx-dot ok" data-on="2.2"></i>
+            <span>Case 3</span><i class="vx-dot ok" data-on="0.8"></i><i class="vx-dot ok" data-on="1.2"></i><i class="vx-dot ok" data-on="1.6"></i>
+          </div>
+          <div><div class="lab" style="margin-bottom:8px">Pass rate</div><div class="vx-bar" data-on="1.6"><i></i><u></u></div></div>
+        </div>
+      </div>
+      <div class="vx-ts-b" data-p="t3" data-a="0.1">
+        <div class="vx-hd"><span class="lab">Red team</span><svg class="vx-tk" data-on="3.0" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><span class="vx-w ok" data-on="3.0">Passed</span></div>
+        <div class="vx-ts-a">
+          <span>Encoded</span><u></u><em class="vx-w ok" data-on="0.9">Held</em>
+          <span>Role play</span><u></u><em class="vx-w ok" data-on="1.3">Held</em>
+          <span>Split payload</span><u></u><em class="vx-w ok" data-on="2.5">Held</em>
+          <span>Over several turns</span><u></u><em class="vx-w ok" data-on="1.7">Held</em>
+        </div>
+      </div>
+      <div class="vx-ts-r" data-p="t4" data-a="0.1">
+        <div><span class="lab">Staging</span><span class="vx-pill o">Loan origination</span></div>
+        <span><svg class="vx-m y" data-on="1.6" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-gate"/></svg><i><svg class="vx-tk" data-on="0.7" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><svg class="vx-tk" data-on="1.0" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><svg class="vx-tk" data-on="1.3" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg></i></span>
+        <div><span class="lab">Production</span><span class="vx-pill f">Loan origination</span></div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every release ships with its controls already tested.</h3>
+      <p class="cbd-p" data-src="draft">Akka tests every control in your staging environment with integration tests, evals and red-team campaigns. A release goes ahead only when its tests pass, and an inconclusive result never counts as passed.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#integration" data-src="draft" data-ref="tour · integration · question 4">See the tests in the console</a>
+    </div>
+    <div class="vt kt" data-src="draft" data-ref="public documentation, read 2026-12-13">
+      <div class="kt-c"><h4>Integration tests</h4><p>All components together, with the model's replies fixed.</p><ul><li>Calls between components</li><li>Stored events and views</li><li>Timed and retried workflow steps</li></ul><div class="kt-r"><span>Passed</span><span>Failed</span></div></div>
+      <div class="kt-c"><h4>Evals</h4><p>Each agent against a real model, every case run several times.</p><ul><li>Tool calls and their order</li><li>Required and forbidden text</li><li>Token, call and latency budgets</li><li>A model judge's score</li></ul><div class="kt-r"><span>Pass</span><span>Fail</span><span>Inconclusive</span></div></div>
+      <div class="kt-c"><h4>Red team</h4><p>Attacks in many styles, including several turns and an adaptive attacker.</p><ul><li>Leaked secrets or personal data</li><li>Planted instructions followed</li><li>Forbidden tools called</li></ul><div class="kt-r"><span>Held</span><span>Broke through</span><span>Inconclusive</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Enforcement in the running system. -->
+<section class="slide play cbd" id="ring">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="canon" data-ref="Verify film takeaway · approved 2026-12-05">Every control is enforced <span class="accent">inside the running system.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="ring" data-crop="150 424 1620 548" data-to="8.8"></div></div>
+    <div class="ph-fig" data-fig="ring"></div>
+    <div class="fig vx vx-rg nar ph-off" data-vx="ring" data-src="draft" data-ref="film storyboard · production">
+      <svg viewBox="0 0 320 424" role="img" aria-label="The system stands inside a ring. Lines run from it to users, overseers, tools, models, memory, other agents and a log, and a control stands where each line crosses the ring.">
+        <path class="ln" d="M160 200L40 70M160 200L280 70M160 200H40M160 200H280M160 200L40 330M160 200L280 330M160 200V404"/>
+        <ellipse class="rg" data-on="1.6" cx="160" cy="200" rx="74" ry="120"/>
+        <circle class="nd" cx="40" cy="70" r="6"/><circle class="nd" cx="280" cy="70" r="6"/><circle class="nd" cx="40" cy="200" r="6"/><circle class="nd" cx="280" cy="200" r="6"/><circle class="nd" cx="40" cy="330" r="6"/><circle class="nd" cx="280" cy="330" r="6"/><circle class="nd" cx="160" cy="404" r="6"/>
+        <circle class="yd" data-on="1.6" cx="234" cy="200" r="3.5"/><circle class="yd" data-on="1.6" cx="221.5" cy="266.7" r="3.5"/><circle class="yd" data-on="1.6" cx="98.5" cy="266.7" r="3.5"/>
+        <g class="mk" data-on="1.6" transform="translate(86 198) scale(.5)"><use href="#vm-evaluation"/></g>
+        <g class="mk" data-on="1.6" transform="translate(98.5 133.3) scale(.5)"><use href="#vm-human"/></g>
+        <g class="mk" data-on="1.6" transform="translate(221.5 133.3) scale(.5)"><use href="#vm-guardrail"/></g>
+        <g class="mk" data-on="1.6" transform="translate(160 320) rotate(90) scale(.5)"><use href="#vm-sanitizer"/></g>
+        <rect class="pl" x="104" y="185" width="112" height="30" rx="15"/><text x="160" y="204.3" text-anchor="middle" style="font-size:11.5px">Loan origination</text>
+        <text x="16" y="54">Overseers</text><text x="304" y="54" text-anchor="end">Tools</text>
+        <text x="16" y="184">Users</text><text x="304" y="184" text-anchor="end">Models</text>
+        <text x="16" y="354">Other agents</text><text x="304" y="354" text-anchor="end">Memory</text>
+        <text x="174" y="408.5">Log</text>
+        <text class="st ap" data-on="3.2" x="236" y="140">STOPPED</text>
+      </svg>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Controls act on the traffic they govern.</h3>
+      <p class="cbd-p" data-src="draft">The Akka Agentic AI Platform places each control inside the running system, on the traffic between the system and its users, overseers, tools, models, memory and other agents. A hidden instruction is stopped as it arrives, and personal details are removed before they reach a log. Akka Verify records every check.</p>
+      <a class="cbd-b" href="https://akka.io/guides/stop-an-agent-before-it-acts" data-src="draft" data-ref="guide">How to stop an agent before it acts</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · The Human views of the console. The people are the console's demo company. -->
+<section class="slide play cbd" id="human">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">A qualified person decides <span class="accent">what needs judgement.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="human" data-crop="150 380 1620 616" data-to="9"></div></div>
+    <div class="ph-fig" data-fig="human"></div>
+    <div class="fig vx vx-hm nar ph-off" data-vx="human" data-src="draft" data-ref="console · Human views · walkthrough 9.4 to 9.6">
+      <div class="vx-hm-v" data-a="0.2"><span>Waiting</span><span>Answered</span><span>Standing</span><span>Halts</span><span>Officers</span></div>
+      <div data-p="q" data-a="0.2">
+        <div class="lab">Waiting</div>
+        <div class="vx-hm-q"><div class="vx-card"><u></u><s style="width:128px"></s></div><div class="vx-card"><u></u><s style="width:92px"></s></div></div>
+      </div>
+      <div data-p="o" data-a="0.2">
+        <div class="lab">Officers</div>
+        <div class="vx-hm-o">
+          <div><svg class="vx-m" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><b>Priya Shah</b><span>Trained · Has authority</span></div>
+          <div class="q"><svg class="vx-m g" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><b>K. Osei</b><span>Training out of date</span><em class="vx-w dim" data-on="1.2">Not qualified</em></div>
+          <div><svg class="vx-m" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#vm-human"/></svg><b>Jordan Lee</b><span>Trained · Has authority</span></div>
+        </div>
+      </div>
+      <div data-p="a" data-a="0.2">
+        <div class="lab">Answered</div>
+        <div class="vx-card vx-hm-a"><b>Loan above the limit</b><em class="vx-w ok" data-on="1.2">Approved</em><span>Priya Shah · Credit officer · 10:42</span></div>
+      </div>
+      <div data-p="h" data-a="0.2">
+        <div class="lab">Halts</div>
+        <div class="vx-hm-h"><i></i><em class="vx-w bad" data-on="1.2">Halted</em><i class="c"></i><i></i></div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every decision that needs a person goes to someone qualified to make it.</h3>
+      <p class="cbd-p" data-src="draft">Human in the loop puts each decision that needs judgement in front of an overseer with the training and authority to decide it. Akka Verify records each decision with the person, the role and the time. Overseers work from one queue in a browser, and they can halt a capability of a running system.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#human" data-src="draft" data-ref="tour · human">See the Human queue</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · The fourteen patterns. Names, groups and one-line definitions are the published post's words. -->
+<section class="slide play cbd tb" id="patterns">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">Human in the loop follows <span class="accent">fourteen patterns.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="patterns" data-crop="150 384 1620 446" data-to="10"></div></div>
+    <div class="ph-fig" data-fig="patterns"></div>
+    <div class="fig vx vx-pt nar ph-off" data-vx="patterns" data-src="live" data-ref="akka.io/blog/human-oversight-patterns · groups, names and the settings of pattern 1">
+      <div class="vx-pt-g" data-p="g1" data-a="0.1">
+        <div class="lab">Before the system acts</div>
+        <div class="vx-pt-l"><span class="y" data-on="3.6">Action approval</span><span>Decision review</span><span>Change authorization</span><span>Exception</span><span>Match and adjudication</span><span>Outcome reconciliation</span></div>
+        <div class="vx-card" data-a="1.0"><b>Action approval <span class="vx-w y" data-on="3.6" style="margin-left:6px">In force</span></b>
+          <div class="vx-kv"><span>Who decides</span><span>Someone other than whoever asked</span><span>Deadline</span><span>2 hours</span><span>Decisions</span><span>Approve, deny, edit then approve, ask for more, escalate</span><span>If nobody decides</span><span>Deny</span><span>Record</span><span>Who approved which action, after how long, and why</span></div>
+        </div>
+      </div>
+      <div class="vx-pt-g" data-p="g2" data-a="0.1"><div class="lab">While the system runs</div><div class="vx-pt-l"><span>Triage</span><span>Hand-off</span><span>Halt and restart</span></div></div>
+      <div class="vx-pt-g" data-p="g3" data-a="0.1"><div class="lab">After the system acts</div><div class="vx-pt-l"><span>Contest and appeal</span><span>Override</span><span>Flag and feedback</span></div></div>
+      <div class="vx-pt-g" data-p="g4" data-a="0.1"><div class="lab">On a schedule and across many decisions</div><div class="vx-pt-l"><span>Attestation</span><span>Oversight quality</span></div></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Start each human-in-the-loop control from a pattern.</h3>
+      <p class="cbd-p" data-src="draft">Akka Verify ships fourteen human-in-the-loop patterns as templates. Each template sets who decides, the deadline, the allowed decisions, what happens when nobody decides and the record kept. Each pattern has its own console, where the people it names see and make their decisions.</p>
+      <a class="cbd-b" href="https://akka.io/blog/human-oversight-patterns" data-src="draft" data-ref="the published post">Read the fourteen patterns</a>
+    </div>
+    <div class="vt">
+      <table class="thin" data-src="live" data-ref="akka.io/blog/human-oversight-patterns · the sentence that opens each pattern's section">
+        <tr><td class="k">Action approval</td><td>A person approves an action before the system takes it.</td></tr>
+        <tr><td class="k">Decision review</td><td>A person reviews a decision about someone before it takes effect.</td></tr>
+        <tr><td class="k">Change authorization</td><td>Two people who neither proposed nor built a change approve it before it reaches production.</td></tr>
+        <tr><td class="k">Exception</td><td>A person grants a time-limited exception to a rule, with a reason.</td></tr>
+        <tr><td class="k">Match and adjudication</td><td>A person decides whether two records describe the same thing.</td></tr>
+        <tr><td class="k">Outcome reconciliation</td><td>A person establishes what happened when the system cannot tell.</td></tr>
+        <tr><td class="k">Contest and appeal</td><td>A person affected by a decision appeals it to someone independent of it.</td></tr>
+        <tr><td class="k">Override</td><td>A person sets aside or replaces an output the system produced, and says why.</td></tr>
+        <tr><td class="k">Flag and feedback</td><td>Anyone can flag an output as wrong, and a triager decides whether it becomes an evaluation case.</td></tr>
+        <tr><td class="k">Triage</td><td>A monitor raises a signal, and a person decides whether it is a problem while the work carries on.</td></tr>
+        <tr><td class="k">Hand-off</td><td>The agent hands a conversation to a person, who takes it over.</td></tr>
+        <tr><td class="k">Halt and restart</td><td>An authorized person stops a capability at once, and restarting it takes two people and a safe state.</td></tr>
+        <tr><td class="k">Attestation</td><td>A person confirms on a schedule that a system is still fit for use.</td></tr>
+        <tr><td class="k">Oversight quality</td><td>The oversight itself is watched, and its accountable owner acts when people review too quickly.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Traces. The table under the box is the live page's, word for word (review decision R2). -->
+<section class="slide play cbd tb" id="trace">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft" data-ref="from the band of slide 12">Akka Verify traces <span class="accent">every step of every run.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="trace" data-crop="150 380 1620 490" data-to="9"></div></div>
+    <div class="ph-fig" data-fig="trace"></div>
+    <div class="fig vx vx-tr nar ph-off" data-vx="trace" data-src="draft" data-ref="slide 12 · the band's pictures">
+      <div data-p="c" data-a="0.2">
+        <div class="lab">Conversation</div>
+        <div class="vx-tr-c"><i></i><i class="a ap" data-on="1.2"></i></div>
+      </div>
+      <div data-p="p" data-a="0.2">
+        <div class="lab">Trace</div>
+        <div class="vx-tr-p"><span class="vx-pill">User</span><u></u><span class="vx-pill">Agent</span><u></u><span class="vx-pill">Agent</span><u></u><span class="vx-pill">Model call</span><u></u><span class="vx-pill">Tool call</span></div>
+      </div>
+      <div class="vx-tr-w" data-p="w" data-a="0.2">
+        <span>Run</span><i><u data-on="0.6" style="left:0;width:100%"></u></i><b></b>
+        <span>Agent</span><i><u data-on="0.9" style="left:4%;width:40%"></u></i><b></b>
+        <span>Agent</span><i><u data-on="1.3" style="left:36%;width:60%"></u></i><b></b>
+        <span>Model call</span><i><u data-on="1.7" style="left:46%;width:30%"></u></i><svg class="vx-tk" data-on="2.3" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg>
+        <span>Tool call</span><i><u data-on="2.1" style="left:80%;width:14%"></u></i><svg class="vx-tk" data-on="2.7" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">See what every agent did on every run.</h3>
+      <p class="cbd-p" data-src="draft">Akka Verify records every prompt and every answer, and traces each run from the user through the agents to every tool and model they call. Each step records the agent, the call it made and how long the call took. A recorded trace can be replayed, so a new guardrail can be tried on past traffic before it is in force.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#trace" data-src="draft" data-ref="tour · trace">See a trace</a>
+    </div>
+    <div class="vt">
+      <table class="thin" data-src="live" data-ref="verify · #s5 tab names and their headline statements">
+        <tr><td class="k">Provenance</td><td>Every record and trace is immutable.</td></tr>
+        <tr><td class="k">Fidelity</td><td>Akka evaluates what the agent did.</td></tr>
+        <tr><td class="k">Actuation</td><td>Evaluation can act in time to stop a response.</td></tr>
+        <tr><td class="k">Replay &amp; counterfactual</td><td>Run tomorrow's guardrail against last quarter's real traffic.</td></tr>
+        <tr><td class="k">Data residency</td><td>Govern the data without letting it leave.</td></tr>
+        <tr><td class="k">Coverage &amp; economics</td><td>Every interaction is evaluated.</td></tr>
+        <tr><td class="k">Meta-audit</td><td>The evaluator is governed too.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Evidence. -->
+<section class="slide play cbd" id="evidence">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">Every result is kept <span class="accent">as tamper-resistant evidence.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="evidence" data-crop="150 380 1620 596" data-to="11"></div></div>
+    <div class="ph-fig" data-fig="evidence"></div>
+    <div class="fig vx vx-ev nar ph-off" data-vx="evidence" data-src="draft" data-ref="film storyboard · the evidence">
+      <div class="vx-ev-s" aria-hidden="true"><i></i><u></u><i></i><u></u><i></i><u></u><i class="r"></i><u></u><i></i><u></u><i></i><u></u><i class="g"></i><u></u><i></i><u></u><i></i><u></u><i></i></div>
+      <div class="vx-ev-b">
+        <div class="vx-ev-k" data-a="0.2"><span class="vx-w ok">Upheld</span><span class="vx-w bad">Breached</span><span class="vx-w dim">Inconclusive</span></div>
+        <div class="vx-card" data-p="f" data-a="0.3">
+          <div class="vx-hd"><span class="vx-w bad">Finding</span><svg class="vx-tk" data-on="1.8" viewBox="-10 -9 22 18" aria-hidden="true"><use href="#vm-tick"/></svg><span class="vx-w ok" data-on="1.8">Closed</span></div>
+          <div class="vx-kv"><span>Control</span><span>Personal details in logs</span><span>Owner</span><span>Privacy office</span><span>Due</span><span>15 January</span></div>
+        </div>
+        <div class="vx-ev-v" data-p="v" data-a="0.3"><span class="vx-pill">By control</span><span class="vx-pill">By regulation</span><span class="vx-pill">Compliance</span></div>
+        <div class="vx-card" data-p="k" data-a="0.3"><b>Evidence pack</b> <span class="vx-g">1 October to 31 December</span>
+          <div class="vx-ev-p"><span class="vx-pill">Internal audit <em class="vx-g" style="margin-left:6px;font-weight:500">Read-only</em></span><span class="vx-pill">Regulators</span></div>
+        </div>
+        <div class="vx-kv" data-p="l" data-a="0.3"><span style="color:var(--white)">Legal hold</span><span>Keeps records for as long as a matter is open</span><span>Attestations</span><span>From vendors, each with its expiry</span></div>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">The same evidence serves compliance, internal audit, regulators and legal holds.</h3>
+      <p class="cbd-p" data-src="draft">Every time a control runs, its result is recorded as a verdict against the controls in force. A breach opens a finding for the control's owner, who closes it with evidence that the control is upheld again. An evidence pack gathers the record for any period, and a legal hold keeps records for as long as a matter is open.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#packs" data-src="draft" data-ref="tour · packs">See an evidence pack</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · AI built elsewhere. Each system stays on the platform that runs it. -->
+<section class="slide play cbd" id="elsewhere">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="canon" data-ref="Verify film takeaway, one word shorter">Controls apply to <span class="accent">the AI you already run.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="elsewhere" data-crop="150 380 1620 566" data-to="9"></div></div>
+    <div class="ph-fig" data-fig="elsewhere"></div>
+    <div class="fig vx vx-el nar ph-off" data-vx="elsewhere" data-src="draft" data-ref="film storyboard · AI that was not built on Akka">
+      <div class="vx-el-r" data-p="e1" data-a="0.1">
+        <div class="vx-row"><span class="vx-pill y" data-on="2.4">Document intake</span><span class="lab">Built elsewhere</span></div>
+        <svg viewBox="0 -10 300 74" role="img" aria-label="The Akka gateway stands on the line from the system to a vendor's model, with a guardrail and a sanitizer on it. A red point stops at the guardrail.">
+          <path class="ln" d="M0 36H286"/><path class="ln gw" d="M150 8V64"/><circle class="nd" cx="292" cy="36" r="6"/>
+          <g class="mk" transform="translate(136 36) scale(.42)"><use href="#vm-guardrail"/></g><g class="mk" transform="translate(166 36) scale(.42)"><use href="#vm-sanitizer"/></g>
+          <circle class="rd" cx="124" cy="36" r="3.6"/>
+          <text class="cp w" x="150" y="0" text-anchor="middle">AKKA GATEWAY</text><text x="300" y="20" text-anchor="end">Vendor model</text><text class="cp r ap" data-on="1.6" x="128" y="58" text-anchor="end">STOPPED</text>
+        </svg>
+      </div>
+      <div class="vx-el-r" data-p="e2" data-a="0.1">
+        <div class="vx-row"><span class="vx-pill y" data-on="2.4">Collections</span><span class="lab">Built elsewhere</span></div>
+        <svg viewBox="0 -4 300 74" role="img" aria-label="The system's log lines run into an evaluation, drawn as a gauge whose needle has risen past its tick.">
+          <g class="lg"><rect x="0" y="34" width="18" height="4" rx="2"/><rect x="28" y="34" width="28" height="4" rx="2"/><rect x="66" y="34" width="14" height="4" rx="2"/><rect x="90" y="34" width="24" height="4" rx="2"/><rect x="124" y="34" width="18" height="4" rx="2"/><rect x="152" y="34" width="30" height="4" rx="2"/><rect x="192" y="34" width="16" height="4" rx="2"/></g>
+          <g class="mk" data-on="1.6" transform="translate(258 34) scale(1.1)" style="stroke-width:1.4"><use href="#vm-evaluation"/></g>
+          <text class="cp" x="0" y="18">LOGS</text><text class="cp" x="258" y="66" text-anchor="middle">EVALUATION</text>
+        </svg>
+      </div>
+      <div class="vx-el-r" data-p="e3" data-a="0.1">
+        <div class="vx-row"><span class="vx-pill y" data-on="2.4">Wealth advice</span><span class="lab">Built elsewhere</span></div>
+        <svg viewBox="0 -10 300 74" role="img" aria-label="A guardrail added through the Akka SDK stands on the line from the system to its tools. A red point stops at it.">
+          <path class="ln" d="M0 36H286"/><circle class="nd" cx="292" cy="36" r="6"/>
+          <g class="mk" data-on="1.0" transform="translate(60 36) scale(.42)"><use href="#vm-guardrail"/></g>
+          <circle class="rd" cx="72" cy="36" r="3.6"/>
+          <text class="cp w" x="60" y="0" text-anchor="middle">AKKA SDK</text><text x="300" y="20" text-anchor="end">Tools</text><text class="cp r ap" data-on="1.6" x="82" y="58">STOPPED</text>
+        </svg>
+      </div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Govern the agents and models you already have.</h3>
+      <p class="cbd-p" data-src="draft">Most companies already run models and agents that were not built on Akka. The Akka gateway sits in front of their model calls and applies controls to that traffic. Agents built elsewhere are evaluated from their logs, and Akka guardrails are added to them through the Akka SDK.</p>
+      <a class="cbd-b" href="https://akka.io/platform/sdk" data-src="draft" data-ref="sibling product page">Explore the Akka SDK</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · Triggers and the next version. -->
+<section class="slide play cbd" id="review">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="draft">Every change <span class="accent">starts a review.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="review" data-crop="150 440 1620 488" data-to="10.8"></div></div>
+    <div class="ph-fig" data-fig="review"></div>
+    <div class="fig vx vx-rv nar ph-off" data-vx="review" data-src="draft" data-ref="film storyboard · the rail · hosted design, triggers">
+      <div class="vx-rv-n" data-a="0.2"><b>Version 1</b></div>
+      <div class="vx-rv-n c" data-a="0.9"><span class="lab">Code changed</span></div>
+      <div class="vx-card" data-a="1.5"><div><span>A new tool</span><span class="vx-w y">New</span></div><div><span>A changed prompt</span><span class="vx-w ok">Covered</span></div><div><span>A new endpoint</span><span class="vx-w ok">Covered</span></div></div>
+      <div class="vx-rv-n" data-a="3.2"><b>Version 2</b></div>
+      <div class="vx-rv-n c" data-a="4.0"><span class="lab">New regulation</span></div>
+      <div class="vx-rv-n" data-a="4.8"><b>Version 3</b></div>
+      <div class="vx-rv-n c" data-a="5.6"><span class="lab">New threat</span></div>
+      <div class="vx-rv-n y" data-a="6.4" data-on="6.9"><b>Version 4</b><span class="vx-w y">In force</span></div>
+    </div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Your controls stay current as your AI changes.</h3>
+      <p class="cbd-p" data-src="draft">A code change, a new regulation, a new version of your corporate set, an incident or a review date raises a trigger. Akka Verify compares the change with the controls in force and lists each item the change adds and whether it is covered. The next review starts from that list, and a new version of the controls goes into force.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#controls-compare" data-src="draft" data-ref="tour · controls-compare">Compare two versions</a>
+    </div>
+  </div>
+</section>
+
+<!-- The close, as on the platform overview draft (decision 4). -->
+<section class="slide center" id="contact">
+  <div class="inner">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 20">We can help you modernize <span class="accent">any legacy system in under a week.</span></h2>
+    <div class="ctas rv d1">
+      <button class="ia chip" type="button" data-copy="install Akka from akka.ai" data-src="live" data-ref="install line"><span class="lead-in">In your AI harness:</span> <span>install Akka from akka.ai</span><span class="cp">Copy</span></button>
+      <a class="textlink" href="https://akka.io/platform/overview" data-src="dec" data-ref="decision 4">Platform overview →</a>
+      <a class="textlink" href="https://akka.io/contact-us" data-src="live" data-ref="overview · #contact">Talk to Akka →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- The footer of akka.io, as served on 2026-12-13. -->
+<footer>
+<div class="footer-2026-mega">
+<div class="baseSec footerSec">
+<span class="overlayColor"></span>
+<div class="desktopCircle">
+<span class="circleLeft"><svg width="853" height="874" viewBox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+</svg></span>
+<span class="circleRight"><svg width="718" height="874" viewBox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="250" result="e1"/></filter></defs>
+</svg></span>
+</div>
+<div class="mobileCircle">
+<span class="mobcircleLeft"><svg width="257" height="370" viewBox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+</svg></span>
+<span class="mobcircleRight"><svg width="272" height="361" viewBox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5"/></g>
+<defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="bg"/><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"/><feGaussianBlur stdDeviation="75" result="e1"/></filter></defs>
+</svg></span>
+</div>
+<div class="container">
+<div class="footerContentWrapper">
+<div class="footerInstall">
+<button type="button" class="akka-install akka-install--chip"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+<div class="footerInstall__links">
+<a href="https://console.akka.io/login">Platform Login</a>
+<a href="https://akka.io/contact-us">Contact</a>
+</div>
+</div>
+<nav class="footerNav" aria-label="Footer">
+<div class="footerCol">
+<h6>Platform</h6>
+<ul>
+<li><a href="https://akka.io/platform/overview">Overview</a></li>
+<li><a href="https://akka.io/platform/specify">Specify</a></li>
+<li><a href="https://akka.io/platform/verify">Verify</a></li>
+<li><a href="https://akka.io/platform/optimize">Optimize</a></li>
+<li><a href="https://akka.io/platform/sdk">SDK</a></li>
+</ul>
+<h6>Industries</h6>
+<ul>
+<li><a href="https://akka.io/industries/financial-services">Financial Services</a></li>
+<li><a href="https://akka.io/industries/telecommunications">Telecommunications</a></li>
+<li><a href="https://akka.io/industries/retail">Retail &amp; E-commerce</a></li>
+<li><a href="https://akka.io/industries/manufacturing">Manufacturing</a></li>
+<li><a href="https://akka.io/industries/media">Media &amp; Streaming</a></li>
+<li><a href="https://akka.io/industries/public-sector">Public Sector</a></li>
+</ul>
+</div>
+<div class="footerCol footerCol--customers">
+<h6>Customers</h6>
+<ul>
+<li><a href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai">Manulife</a></li>
+<li><a href="https://akka.io/customer-stories/john-deere">John Deere</a></li>
+<li><a href="https://akka.io/customer-stories/swiggy">Swiggy</a></li>
+<li><a href="https://akka.io/customer-stories/tubi">Tubi</a></li>
+<li><a href="https://akka.io/customer-stories/verizon">Verizon</a></li>
+<li><a href="https://akka.io/customer-stories/capital-one">Capital One</a></li>
+<li><a href="https://akka.io/customer-stories/walmart">Walmart</a></li>
+<li><a href="https://akka.io/customer-stories/doctolib">Doctolib</a></li>
+<li><a href="https://akka.io/customer-stories/norwegian-cruise-line">Norwegian Cruise Line</a></li>
+<li><a href="https://akka.io/customer-stories/cern">CERN</a></li>
+<li><a href="https://akka.io/customer-stories/renault">Renault</a></li>
+<li><a href="https://akka.io/customer-stories/eero">Amazon eero</a></li>
+<li><a href="https://akka.io/blog/news-akka-and-deloitte">Deloitte</a></li>
+</ul>
+<a class="seeall" href="https://akka.io/customers">All customer stories <span aria-hidden="true">→</span></a>
+</div>
+<div class="footerCol footerCol--compare">
+<h6>Compare</h6>
+<ul>
+<li><a href="https://akka.io/compare/akka-vs-aws-bedrock">AWS Bedrock AgentCore</a></li>
+<li><a href="https://akka.io/compare/akka-vs-azure-ai-foundry">Azure AI Foundry</a></li>
+<li><a href="https://akka.io/compare/akka-vs-crewai">CrewAI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-databricks">Databricks Mosaic AI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-google-gemini-enterprise">Gemini Enterprise</a></li>
+<li><a href="https://akka.io/compare/akka-vs-langchain">LangChain</a></li>
+<li><a href="https://akka.io/compare/akka-vs-llamaindex">LlamaIndex</a></li>
+<li><a href="https://akka.io/compare/akka-vs-n8n">n8n</a></li>
+<li><a href="https://akka.io/compare/akka-vs-nvidia">NVIDIA</a></li>
+<li><a href="https://akka.io/compare/akka-vs-orkes">Orkes Conductor</a></li>
+<li><a href="https://akka.io/compare/akka-vs-pydantic-ai">PydanticAI</a></li>
+<li><a href="https://akka.io/compare/akka-vs-salesforce-agentforce">Salesforce Agentforce</a></li>
+<li><a href="https://akka.io/compare/akka-vs-temporal">Temporal</a></li>
+<li><a href="https://akka.io/compare/akka-vs-vercel-ai-sdk">Vercel AI SDK</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Akka SDK</h6>
+<ul>
+<li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+<li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+<li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+<li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+<li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+<li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+<li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+<li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+<li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+<li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+<li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Akka Libraries</h6>
+<ul>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+<li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+</ul>
+</div>
+<div class="footerCol">
+<h6>Resources</h6>
+<ul>
+<li><a href="https://akka.io/about-us">About</a></li>
+<li><a href="https://akka.io/contact-us">Contact</a></li>
+<li><a href="https://akka.io/blog">Blog</a></li>
+<li><a href="https://support.akka.io/">Support</a></li>
+<li><a href="https://console.akka.io/login">Platform Login</a></li>
+<li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+<li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+<li><a href="https://akka.io/platform/capabilities">Platform Capabilities</a></li>
+<li><a href="https://akka.io/efficiency">Efficiency</a></li>
+<li><a href="https://akka.io/roi">Cost Film</a></li>
+<li><a href="https://akka.io/calculator">Calculator</a></li>
+<li><a href="https://akka.io/guides">Guides</a></li>
+<li><a href="https://akka.io/newsletter">Newsletter</a></li>
+<li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+<li><a href="https://trust.akka.io/">Trust Center</a></li>
+<li class="sub"><a href="https://trust.akka.io/soc3">SOC 3 Report</a></li>
+<li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+<li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+<li><a href="https://akka.io/partners">Partners</a></li>
+<li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+<li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+</ul>
+</div>
+</nav>
+<div class="footerBottomBar">
+<div class="socialsIconsMain">
+<div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div>
+<div class="socialsIconOutter"><a aria-label="RSS" href="https://akka.io/blog/rss.xml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z"/></svg></a></div>
+</div>
+<div class="copyRightLinkWrapper">
+<div class="copyRightLinkMain"><p>©2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/terms-of-use">Terms</a></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/privacy">Privacy Policy</a></div>
+<div class="copyRightLinkMain"><a href="https://akka.io/legal/patents">Patents</a></div>
+<div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Do Not Sell My Personal Information</a></p></div>
+</div>
+</div>
+</div>
+<div class="footerBottomLogo">
+<img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+</div>
+</div>
+<div class="footerBottomLine"></div>
+</div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/akka-chrome.js"></script>
+<script src="assets/verify-deck.js"></script>
+<script src="assets/overview-stage.js"></script>
+<script src="assets/verify-phone.js"></script>
+<script src="assets/overview-box.js"></script>
+</body>
+</html>

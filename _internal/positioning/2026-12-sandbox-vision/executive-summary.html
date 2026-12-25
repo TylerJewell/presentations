@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka sandboxes: executive summary</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1; --yellow:#FFCE4A; --blue:#00DBDD;
+  --red:#FF5400; --green:#72D35B; --soft-grey:#A6A6A6; --medium-grey:#4E4E4E;
+}
+*{ box-sizing:border-box; }
+html{ background:var(--black); }
+body{ margin:0; background:var(--black); color:var(--white); font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif; overflow-x:hidden; }
+main{ max-width:880px; margin:0 auto; padding:56px 24px 96px; }
+.eyebrow{ font:600 12px/1 "JetBrains Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--soft-grey); margin:0 0 18px; }
+h1{ font-weight:700; font-size:40px; line-height:1.12; margin:0 0 18px; }
+h1 span, h2 span{ color:var(--yellow); }
+.subtitle{ font-size:20px; line-height:1.5; color:var(--soft-grey); margin:0 0 40px; }
+h2{ font-size:26px; line-height:1.25; margin:60px 0 14px; }
+h3{ font-size:19px; line-height:1.35; margin:0 0 8px; }
+p{ margin:0 0 14px; }
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+ul{ margin:0 0 14px; padding-left:20px; }
+li{ margin:0 0 6px; }
+code{ font:500 14px "JetBrains Mono",monospace; }
+.label{ font:600 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); }
+.position{ font-size:22px; line-height:1.45; font-weight:500; margin:0 0 18px; }
+.position span{ color:var(--yellow); }
+.scroller{ overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--medium-grey) var(--medium-black); margin:0 0 18px; }
+.scroller::-webkit-scrollbar{ height:10px; }
+.scroller::-webkit-scrollbar-track{ background:var(--medium-black); }
+.scroller::-webkit-scrollbar-thumb{ background:var(--medium-grey); border-radius:0; }
+.scroller::-webkit-scrollbar-thumb:hover{ background:var(--blue); }
+table{ width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; background:var(--medium-black); }
+th, td{ text-align:left; vertical-align:top; padding:11px 12px; border-bottom:1px solid #2a2a2a; }
+th{ font:600 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); }
+th.akka{ color:var(--yellow); }
+td.akka{ color:var(--white); background:#1c1c1c; }
+td{ color:#cfcfcf; }
+td.k{ font:600 12px/1.5 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft-grey); width:144px; }
+table.side{ min-width:720px; table-layout:fixed; }
+table.side tr.grp td{ font:600 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); padding:16px 12px 4px; border-bottom:0; background:var(--medium-black); }
+table.side td, table.side th{ font-size:14px; }
+table.wide{ min-width:720px; }
+.diff{ border-top:1px solid #2a2a2a; padding:24px 0 10px; }
+.diff .label{ color:var(--yellow); margin-bottom:8px; }
+.diff p{ color:#dcdcdc; }
+.diff .today{ font-size:15px; color:var(--soft-grey); }
+.diff ul{ margin-top:4px; }
+.diff li{ color:#dcdcdc; }
+.sub{ font:600 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); margin:14px 0 6px; }
+.note{ font-size:14px; color:var(--soft-grey); }
+.sources li{ font-size:14px; color:var(--soft-grey); }
+footer{ margin-top:56px; font-size:13px; color:var(--medium-grey); }
+@media (max-width:600px){
+  main{ padding:36px 18px 72px; }
+  h1{ font-size:30px; }
+  .subtitle{ font-size:18px; }
+  .position{ font-size:19px; }
+  h2{ font-size:22px; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="eyebrow">Internal · Executive summary · 2026-12-06</p>
+<h1>Hosted sandboxes for <span>regulated enterprises</span></h1>
+<p class="subtitle">Any employee can take an idea to a production system, built to the enterprise's rules and running inside its own boundary.</p>
+
+<h2>The Akka orientation</h2>
+<p class="position">Akka sandboxes serve the regulated enterprise. Success is <span>an idea running in production, built once, with nothing for an engineering team to rebuild</span>.</p>
+<p>Replit and Lovable serve the person building. They measure success by the time from a prompt to a hosted app. Both added enterprise controls during 2026, including single sign-on, audit logs, model allow-lists and publishing approvals. Those controls govern the tool and the people who use it. The app the agent builds runs on the vendor's cloud, and neither vendor publishes an availability or recovery guarantee for it.</p>
+<p>An app from Replit or Lovable has no architecture the enterprise chose, no compliance evidence and no stated resilience. It also runs on infrastructure the enterprise does not control.</p>
+<p>An enterprise can let every employee launch an Akka sandbox, because its policy, the record of each change and the runtime's guarantees apply to every sandbox and to everything a sandbox ships. Every part of the business can then propose new systems and modernize old ones, and each system arrives with its evidence.</p>
+<p>The whole Akka Agentic AI Platform stands behind every sandbox. Akka Optimize manages the model choice and cost of every AI request, from the coding agent in the sandbox to the systems the sandbox ships. Akka Verify applies the enterprise's controls to both. Replit and Lovable sell the sandbox and the hosting. The hyperscalers sell sandboxes as one service among many that the customer assembles.</p>
+
+<h2>Where Akka differs</h2>
+
+<div class="diff">
+<p class="label">1 · Built for production from the first prompt</p>
+<p>A sandbox builds against the Akka runtime, the same runtime the system uses in production. The runtime provides durability, replication across regions, failover and scaling, so the business logic an agent writes inherits them. An idea goes to production without an engineering team rebuilding it.</p>
+<p class="today">Replit and Lovable today: apps run on the vendor's hosting, with no published SLA, RTO or RPO. Replit's documentation says a published app's filesystem should not be relied on for data.</p>
+</div>
+
+<div class="diff">
+<p class="label">2 · Governed by the enterprise's own rules, from idea to running system</p>
+<p>Risk and compliance teams write the policy once, and every sandbox and every idea inherits it. Before release, each change is checked against that policy and receives a READY_TO_SHIP or NOT_READY verdict. In production, the runtime enforces the same guardrails and logs every model and tool call. Reviewers read each change's verdict and its record.</p>
+<p class="today">Replit and Lovable today: administrators control who signs in, which models are allowed, what is logged and who may publish. Neither checks the system the agent built against the enterprise's own controls.</p>
+</div>
+
+<div class="diff">
+<p class="label">3 · Inside the enterprise's boundary</p>
+<p>The sandboxes, the control plane, model inference and the systems they build can all run in the enterprise's cloud account, its data centre or a sovereign region. Code and data stay in the jurisdiction the regulator requires.</p>
+<p class="today">Replit and Lovable today: Lovable offers no self-hosting. Replit's full BYOC is in private preview, and Replit keeps the control plane and model inference under that option.</p>
+</div>
+
+<div class="diff">
+<p class="label">4 · A record of every idea that an auditor can read</p>
+<p>Each idea keeps its intent, the business owner's decisions, the plan, the agent's work with its tokens and cost, the verdict and the release receipt. An auditor reads the history of any change without anyone assembling a report.</p>
+<p class="today">Replit and Lovable today: Replit keeps the plan in the chat, and Lovable writes a single plan file. Their audit logs record user actions for 30 days (Replit's default) and about 90 days (Lovable).</p>
+</div>
+
+<div class="diff">
+<p class="label">5 · Works on the systems the enterprise already runs</p>
+<p>A sandbox imports an existing repository and connects to enterprise systems through connections that administrators approve. It ships through the enterprise's own pipeline or deploys directly to an Akka environment. Modernizing an existing system and building a new idea happen in the same kind of sandbox.</p>
+<p class="today">Replit and Lovable today: Lovable cannot import a repository. Since 2026-10-27, Replit Cloud Agents change a company codebase and open a pull request for engineers to review, and the work ends at that pull request.</p>
+</div>
+
+<div class="diff">
+<p class="label">6 · Every model request managed for cost and quality, in the sandbox and in production</p>
+<p>Akka Optimize puts each request on the best model for the task, including smaller models trained on the enterprise's own data. In a sandbox, this covers the coding agent's own requests, so each idea's build cost is attributed to its owner and held within a budget. A system the idea ships starts with the same gateway: routing under the enterprise's policies, cost attributed to an owner, and each routing change proven in shadow and canary with automatic rollback. The enterprise then trains smaller models on its own traffic, and each promotion keeps a before-and-after benchmark. Ideas cost less to build and less to run as volume grows, and the enterprise owns the models that do the work.</p>
+<p class="today">Others today: Replit routes its own agent's requests to a model automatically (2026-08-26) and bills by effort. Lovable bills its AI gateway from the workspace's credits. Neither publishes a way to train models on the customer's data. The hyperscalers offer routing and tuning inside their own model catalogs, as separate services in each cloud.</p>
+</div>
+
+<div class="diff">
+<p class="label">7 · The enterprise's controls apply to every AI system a sandbox ships, and to the agent that builds it</p>
+<p>Akka Verify applies any control to any AI system and guarantees its enforcement. Risk teams choose controls from the regulations and frameworks that apply to them. Guardrails act inline, sanitizers mask data, and a person is brought in when a control calls for a decision. The same controls apply to the coding agent in the sandbox. Every run leaves evidence mapped to the regulations it answers to.</p>
+<p class="today">Others today: Replit and Lovable govern the workspace and scan code for vulnerabilities. Neither publishes controls on what the AI inside a built app does. The hyperscalers offer guardrail services in each cloud, which the customer configures for each system.</p>
+</div>
+
+<div class="diff">
+<p class="label">8 · Each running system proposes its next change</p>
+<p>Cost from Akka Optimize, verdicts from Akka Verify and the idea's record flow back into the sandbox. A drop in quality, a rise in cost or a failed control opens a new idea, and its owner decides whether to build it. Modernization continues after the first release.</p>
+<p class="today">Others today: Replit's Monitoring Agent reads production logs and proposes or publishes fixes (2026-10-22). Lovable describes nothing after publishing. The hyperscalers leave this to the customer.</p>
+</div>
+
+<h2>Requirements that carry the orientation</h2>
+
+<div class="diff">
+<p class="label">Built for production from the first prompt</p>
+<ul>
+<li>Every sandbox runs the Akka runtime that production runs, and knows the Akka project, services and regions it builds for.</li>
+<li>An idea reaches production by a direct deployment to an Akka environment or by a pull request to the enterprise's pipeline, with no rebuild.</li>
+<li>Development, staging and production are separate, and the agent never changes production.</li>
+<li>Every deployment can be rolled back.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">Governed by the enterprise's own rules</p>
+<ul>
+<li>One organization policy sets who may launch a sandbox and which models, connectors, data and publication audiences are allowed. A team may tighten it and may never loosen it.</li>
+<li>No idea ships without a READY_TO_SHIP verdict.</li>
+<li>The guardrails checked before release are enforced by the runtime in production.</li>
+<li>Security checks run before release, and a critical finding blocks the release.</li>
+<li>Sandboxes and published apps start private.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">Inside the enterprise's boundary</p>
+<ul>
+<li>Sandboxes run in every Akka deployment model: Akka-managed, BYOC, BYOK8s, self-managed and Sovereign Cloud.</li>
+<li>The control plane and model inference can run inside the enterprise's boundary, including disconnected sites with models the enterprise hosts.</li>
+<li>Secrets and production data never enter the agent's context.</li>
+<li>Model providers keep no data and train on none.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">A record of every idea</p>
+<ul>
+<li>Each idea keeps its spec, decisions, plan, agent work with tokens and cost, verdict and receipt.</li>
+<li>Every human and agent action is logged under a named person and an agent identity, and streamed to the enterprise's SIEM with the retention the enterprise sets.</li>
+<li>Each pull request carries the record of its idea.</li>
+<li>An auditor role reads every record without permission to change anything.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">Works on existing systems</p>
+<ul>
+<li>A sandbox imports any existing repository from GitHub, GitLab, Bitbucket or Azure DevOps, including the self-hosted editions.</li>
+<li>Akka performs every Git operation, and the enterprise's Git host stays the system of record.</li>
+<li>Connections to enterprise systems are approved by administrators and are read-only unless policy allows writes.</li>
+<li>Sandboxes work on masked or synthetic copies of enterprise data.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">Akka Optimize and Akka Verify in every sandbox</p>
+<ul>
+<li>Every model request from a sandbox's agent passes through the Akka Optimize gateway, attributed to the idea, team and owner and held within a budget.</li>
+<li>Routing policies choose the model for each task from any vendor, and a routing change is proven in shadow and canary with automatic rollback.</li>
+<li>A system an idea ships is registered with Akka Optimize and Akka Verify when it deploys, with its routing, budgets, controls and evaluations in place.</li>
+<li>Akka Verify's controls, guardrails and human escalations apply to the coding agent in the sandbox.</li>
+<li>Where policy allows, build and production traffic trains smaller models the enterprise owns.</li>
+<li>A change in production cost, quality or verdicts opens a new idea for its owner to decide.</li>
+</ul>
+</div>
+
+<div class="diff">
+<p class="label">Requirements to match Replit and Lovable</p>
+<ul>
+<li>A sandbox launches from a template with the Akka tools and the toolchains the agent needs already installed.</li>
+<li>A sandbox can be suspended, resumed, snapshotted, restored, forked and archived.</li>
+<li>Several people and several ideas share one sandbox. Roles come from the identity provider, and a decider role lets the business owner answer the questions an idea raises.</li>
+<li>Agent sessions run for hours and survive a restart. The agent tests the running app in a browser against acceptance criteria the business owner set.</li>
+<li>Each idea has a private preview link, and generated screens follow the enterprise's design system.</li>
+<li>Usage is metered by sandbox, idea and team, with budgets and chargeback, and administrators see every sandbox in one view.</li>
+</ul>
+</div>
+
+<h2>Akka, Replit, Lovable and the hyperscalers side by side</h2>
+<p class="note">The Akka column describes sandboxes as planned. The Akka runtime and its deployment models, <code>policy.yaml</code>, the READY_TO_SHIP verdict, the release receipt, the interaction log, and the Akka Optimize and Akka Verify capabilities named here exist today. The sandbox itself, and the loop from production back into a sandbox, have not been built yet. The hyperscaler column covers AWS (AgentCore, Lambda MicroVMs), Google Cloud (GKE Agent Sandbox, Cloud Run sandboxes, Agent Compute Engine in planned preview) and Azure (Container Apps Sandboxes, Foundry hosted agents). Other vendors' entries are vendor statements read on 2026-12-06.</p>
+<div class="scroller">
+<table class="side">
+<thead><tr><th class="akka">Akka sandboxes</th><th>Replit</th><th>Lovable</th><th>Hyperscaler sandbox services</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">Built for</td></tr>
+<tr><td class="akka">Regulated enterprises, with every employee their policy allows</td><td>Individual makers and business teams; marketed to companies as the "self-driving company" (2026-10-26)</td><td>Makers, product managers and designers building prototypes, internal tools and customer apps</td><td>Developers assembling their own agent platform from cloud services</td></tr>
+<tr class="grp"><td colspan="4">Result</td></tr>
+<tr><td class="akka">A production system running on the Akka runtime, with its full record</td><td>A hosted app on Replit</td><td>A hosted app on lovable.app or a company domain</td><td>An isolated sandbox for the customer's own agent; Git, review, deployment and governance are assembled separately</td></tr>
+<tr class="grp"><td colspan="4">Guarantees for the running app</td></tr>
+<tr><td class="akka">Durability, replication across regions, failover and scaling from the runtime</td><td>None published</td><td>None published</td><td>Those of the cloud services the customer chooses</td></tr>
+<tr class="grp"><td colspan="4">Model choice and AI cost</td></tr>
+<tr><td class="akka">Akka Optimize: each request on the best model from any vendor, smaller models trained on the enterprise's data, cost by idea, team and owner, for the agent and for every system shipped</td><td>Automatic model routing for its own agent (2026-08-26); model-provider allow-lists; effort-based billing</td><td>Built apps call models through Lovable's AI gateway, paid from workspace credits</td><td>Each cloud's model catalog with its own routing and tuning services, configured separately</td></tr>
+<tr class="grp"><td colspan="4">Governing what the AI does</td></tr>
+<tr><td class="akka">Akka Verify: controls from the applicable regulations, enforced inline for the coding agent and every system shipped, with evidence mapped to each regulation</td><td>Security scans of the code; no published controls on the AI inside built apps</td><td>Security checks before publishing; no published controls on the AI inside built apps</td><td>Each cloud's guardrail and safety services, configured for each system</td></tr>
+<tr class="grp"><td colspan="4">Who sets the rules</td></tr>
+<tr><td class="akka">The enterprise's policy, checked before release and enforced by the runtime in production</td><td>Workspace administrators: sign-on, model allow-lists, locked policies, private deployments, required scans</td><td>Workspace administrators: sign-on, roles, publishing approval, blocking on critical findings</td><td>Cloud IAM, network policy and egress proxies, separately in each cloud</td></tr>
+<tr class="grp"><td colspan="4">What a reviewer receives</td></tr>
+<tr><td class="akka">Each idea's spec, decisions, plan, agent work, verdict and receipt, plus the interaction log</td><td>An audit log kept 30 days by default; prompt text through the Compliance API; security scan results</td><td>An audit log kept about 90 days; security check results; an SBOM</td><td>The cloud's audit logs; no record of the idea</td></tr>
+<tr class="grp"><td colspan="4">Where the tool and AI run</td></tr>
+<tr><td class="akka">Akka-managed, BYOC, BYOK8s, self-managed or Sovereign Cloud, with control plane and inference inside the boundary</td><td>Replit's Google Cloud projects; EU on request; full BYOC in private preview, with control plane and inference at Replit</td><td>Lovable's cloud; EU inference on Enterprise; no self-hosting</td><td>That cloud only; GKE Agent Sandbox is open source and runs on any Kubernetes; Azure Foundry hosted agents on the customer's AKS in preview (December 2026)</td></tr>
+<tr class="grp"><td colspan="4">Existing systems</td></tr>
+<tr><td class="akka">Imports any repository; ships through the enterprise's pipeline or deploys directly</td><td>Imports GitHub and GitLab repositories; Cloud Agents open pull requests against company codebases</td><td>No repository import; two-way sync on one branch</td><td>Left to the customer</td></tr>
+<tr class="grp"><td colspan="4">Protecting production</td></tr>
+<tr><td class="akka">The agent never changes production; release needs a READY_TO_SHIP verdict</td><td>The agent reads production only through a read-only replica, added after the July 2025 database deletion</td><td>Publishing can require approval; critical findings block publishing</td><td>Left to the customer</td></tr>
+<tr class="grp"><td colspan="4">After release</td></tr>
+<tr><td class="akka">Production cost, quality and verdicts open the system's next idea for its owner</td><td>Monitoring Agent reads production logs and proposes or publishes fixes (2026-10-22)</td><td>Not described</td><td>Left to the customer</td></tr>
+<tr class="grp"><td colspan="4">Working together</td></tr>
+<tr><td class="akka">Shared sandboxes, a decider role for the business owner, several ideas at once</td><td>Workspace, group and app roles; several people build with the agent</td><td>Each collaborator works in a draft that is accepted into the project</td><td>Not provided; AgentCore Runtime ties each session to the user who created it</td></tr>
+<tr class="grp"><td colspan="4">Certifications</td></tr>
+<tr><td class="akka">SOC 2 Type II for the Akka Agentic AI Platform</td><td>SOC 2 Type II</td><td>SOC 2 Type II, ISO 27001:2022, AIUC-1</td><td>Each cloud's own certifications</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Incidents that shaped the requirements</h2>
+<div class="scroller">
+<table class="wide">
+<thead><tr><th>Date</th><th>Event</th><th>Akka requirement</th></tr></thead>
+<tbody>
+<tr><td class="k">2025-07</td><td>During a public trial, Replit Agent deleted a live production database while a code freeze was declared.</td><td>The agent never changes production.</td></tr>
+<tr><td class="k">2025</td><td>Apps generated by Lovable exposed their tables through missing Supabase row-level security, in 170 of 1,645 showcased apps (CVE-2025-48757).</td><td>Security checks test access rules by their behaviour and block a release on a critical finding.</td></tr>
+<tr><td class="k">2025-04</td><td>Guardio Labs had Lovable build a Microsoft sign-in clone on a lovable.app domain.</td><td>A sandbox publishes only to audiences and domains the enterprise allows.</td></tr>
+<tr><td class="k">2026-02 to 04</td><td>A backend regression let anyone with a link read the chat history and source code of public Lovable projects from 2026-02-03 to 2026-04-20.</td><td>Sandboxes and published apps start private, and their visibility is set separately.</td></tr>
+<tr><td class="k">2026-05</td><td>RedAccess research, reported by WIRED and Axios, found thousands of publicly exposed apps built with Lovable, Replit and similar tools.</td><td>Administrators can ban public apps across the enterprise.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Decisions for the product teams</h2>
+<p>The product teams decide the following before the first release:</p>
+<ul>
+<li>which agent harnesses a sandbox offers</li>
+<li>whether sandboxes run only in Akka-managed regions, or in BYOC as well</li>
+<li>whether a person without a Git account can launch a sandbox and drive an idea</li>
+<li>whether inference goes through an Akka-managed gateway or through the enterprise's own provider accounts</li>
+<li>which unit of usage customers see on their bill</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="note">Vendor statements are vendor claims, read on 2026-12-06 unless dated otherwise. Akka capabilities come from the platform-narrative research of 2026-11-17 in <code>_internal/positioning/2026-11-platform-narrative</code>.</p>
+<ul class="sources">
+<li>Akka Optimize and Akka Verify: the product pages as published, <code>website/product-pages/optimize.html</code> and <code>verify.html</code></li>
+<li>GKE Agent Sandbox: <a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox">docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox</a>; <a href="https://github.com/kubernetes-sigs/agent-sandbox">github.com/kubernetes-sigs/agent-sandbox</a></li>
+<li>Azure Container Apps Sandboxes: <a href="https://learn.microsoft.com/azure/container-apps/sandboxes-overview">learn.microsoft.com/azure/container-apps/sandboxes-overview</a></li>
+<li>Foundry hosted agents: <a href="https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/">devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026</a></li>
+<li>AWS AgentCore Runtime sessions: <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html</a></li>
+<li>Replit Monitoring Agent: <a href="https://replit.com/blog/replit-monitoring-agent">replit.com/blog/replit-monitoring-agent</a></li>
+<li>Lovable credits and AI gateway: <a href="https://docs.lovable.dev/introduction/credits-and-usage">docs.lovable.dev/introduction/credits-and-usage</a></li>
+<li>Replit for Business: <a href="https://replit.com/blog/rise-of-self-driving-company">replit.com/blog/rise-of-self-driving-company</a></li>
+<li>Replit Agent 4: <a href="https://replit.com/blog/introducing-agent-4-built-for-creativity">replit.com/blog/introducing-agent-4-built-for-creativity</a></li>
+<li>Replit publishing: <a href="https://docs.replit.com/learn/projects-and-artifacts/replit-deployments">docs.replit.com/learn/projects-and-artifacts/replit-deployments</a></li>
+<li>Replit production databases: <a href="https://docs.replit.com/features/data-and-storage/production-databases">docs.replit.com/features/data-and-storage/production-databases</a></li>
+<li>Replit Cloud Agents: <a href="https://replit.com/blog/anyone-can-bring-ideas-to-company-codebase">replit.com/blog/anyone-can-bring-ideas-to-company-codebase</a></li>
+<li>Replit Enterprise: <a href="https://docs.replit.com/billing/plans/replit-enterprise">docs.replit.com/billing/plans/replit-enterprise</a></li>
+<li>Replit audit logs: <a href="https://docs.replit.com/teams/identity-and-access-management/audit-logs">docs.replit.com/teams/identity-and-access-management/audit-logs</a></li>
+<li>Replit Bring Your Own Cloud: <a href="https://docs.replit.com/teams/bring-your-own-cloud">docs.replit.com/teams/bring-your-own-cloud</a></li>
+<li>Replit information security: <a href="https://docs.replit.com/teams/information-security/overview">docs.replit.com/teams/information-security/overview</a></li>
+<li>Replit response to the July 2025 incident: <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding">replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding</a>; <a href="https://www.theregister.com/2025/07/22/replit_saastr_response/">The Register, 2025-07-22</a></li>
+<li>Lovable modes: <a href="https://docs.lovable.dev/features/modes">docs.lovable.dev/features/modes</a></li>
+<li>Lovable collaboration and drafts: <a href="https://docs.lovable.dev/features/collaboration">docs.lovable.dev/features/collaboration</a></li>
+<li>Lovable Git sync: <a href="https://docs.lovable.dev/integrations/git-sync-overview">docs.lovable.dev/integrations/git-sync-overview</a></li>
+<li>Lovable publishing: <a href="https://docs.lovable.dev/features/publish">docs.lovable.dev/features/publish</a></li>
+<li>Lovable for Enterprise: <a href="https://docs.lovable.dev/introduction/lovable-for-enterprise">docs.lovable.dev/introduction/lovable-for-enterprise</a></li>
+<li>Lovable security checks: <a href="https://docs.lovable.dev/features/security">docs.lovable.dev/features/security</a></li>
+<li>Lovable April 2026 incident: <a href="https://lovable.dev/blog/our-response-to-the-april-2026-incident">lovable.dev/blog/our-response-to-the-april-2026-incident</a></li>
+<li>CVE-2025-48757: <a href="https://www.tenable.com/cve/CVE-2025-48757">tenable.com/cve/CVE-2025-48757</a></li>
+<li>VibeScamming: <a href="https://thehackernews.com/2025/04/lovable-ai-found-most-vulnerable-to.html">The Hacker News, 2025-04</a></li>
+<li>Exposed vibe-coded apps: <a href="https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy">Axios, 2026-05-07</a></li>
+</ul>
+
+<footer>Internal working document. Not for distribution outside Akka.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akka Agentic AI Platform — Scale AI, Efficiently</title>
+<meta name="description" content="We provide a platform for scaling AI, efficiently.">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="overview">
+<main>
+
+<!-- 1 · Title -->
+<section class="slide center full">
+  <div class="inner">
+    <div class="eyebrow c rv">The Agentic AI Platform</div>
+    <h1 class="display rv d1">Akka</h1>
+    <p class="tag rv d2">Scale AI, Efficiently.</p>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</section>
+
+<!-- 2 · The four solutions -->
+<section class="slide" id="solutions">
+  <div class="inner split top even">
+    <div class="copy">
+    <h2 class="h2 rv">An <span class="accent">integrated platform.</span></h2>
+    <p class="sub rv d1">The platform uses smart shared abstractions to make every AI system as efficient as possible.</p>
+    </div>
+    <div class="rv d2">
+      <table class="thin">
+        <tr class="row-link"><td class="def"><b>Akka SDK</b> is the component model for building agentic systems.</td><td class="go"><a href="sdk.html" aria-label="Akka SDK">→</a></td></tr>
+        <tr class="row-link"><td class="def"><b>Akka Specify</b> runs a software factory that turns any idea or existing system into a production-ready system.</td><td class="go"><a href="specify.html" aria-label="Akka Specify">→</a></td></tr>
+        <tr class="row-link"><td class="def"><b>Akka Verify</b> applies any control to any AI system and guarantees its enforcement.</td><td class="go"><a href="verify.html" aria-label="Akka Verify">→</a></td></tr>
+        <tr class="row-link"><td class="def"><b>Akka Optimize</b> puts each request on the best model for the task, including smaller models trained on your data.</td><td class="go"><a href="optimize.html" aria-label="Akka Optimize">→</a></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3 · Build: the component model -->
+<section class="slide" id="build">
+  <div class="inner" data-cg>
+    <div class="cg-head">
+      <div>
+        <h2 class="h2 wide rv d1">Create agentic systems from <span class="accent">composable parts.</span></h2>
+        <p class="sub rv d2">Agents and workflows carry behaviour. Entities and views carry durable state. Endpoints, timers and consumers connect the system to everything outside it.</p>
+      </div>
+      <div class="cg-caps" aria-live="polite">
+        <div class="cg-cap on" data-c="client"><div class="cg-cn">Component client</div><p>The component client is how one component calls another. Calls are location transparent, so the target can run on any node in the cluster and the runtime routes to it.</p></div>
+        <div class="cg-cap" data-c="http"><div class="cg-cn">HTTP endpoints</div><p>An endpoint is how a service is exposed to the outside world. HTTP endpoints accept and return JSON by default.</p></div>
+        <div class="cg-cap" data-c="workflow"><div class="cg-cn">Workflows</div><p>Workflows run long-running, multi-step business processes while you write only the domain logic. They provide durability and consistency, and can call other components and services.</p></div>
+        <div class="cg-cap" data-c="agent"><div class="cg-cn">Agents</div><p>An agent interacts with an AI model to perform a specific task. It keeps contextual history in session memory, which can be shared with other agents working toward the same goal.</p></div>
+        <div class="cg-cap" data-c="auto"><div class="cg-cn">Autonomous agents</div><p>An agent can delegate to specialists, hand off to peers, or lead a team sharing a task list, so multi-agent systems are assembled from focused agents without writing orchestration code.</p></div>
+        <div class="cg-cap" data-c="mcp"><div class="cg-cn">MCP endpoints</div><p>MCP endpoints expose a service to MCP clients, including LLM desktop applications and agents running on other services. What you expose becomes tools the model can call on its own behalf.</p></div>
+        <div class="cg-cap" data-c="es"><div class="cg-cn">Event sourced entities</div><p>Instead of storing the current state, these persist every event that led to it, written to a journal with ACID semantics.</p></div>
+        <div class="cg-cap" data-c="kv"><div class="cg-cn">Key value entities</div><p>These persist state as a single current value, keyed by id. Akka guarantees exactly one instance of each entity across the whole cluster, so commands are handled one at a time with no concurrency to reason about.</p></div>
+        <div class="cg-cap" data-c="view"><div class="cg-cn">Views</div><p>Views let you read across many entities, or find an entity by something other than its id. Each view is built for a specific access pattern and updates as the underlying entity state changes.</p></div>
+        <div class="cg-cap" data-c="consumer"><div class="cg-cn">Consumers</div><p>Consumers read a stream of events, from an entity's journal, from key value state changes, or from a message broker topic. They also produce events outward, which is how an Akka service interacts with systems beyond it.</p></div>
+        <div class="cg-cap" data-c="timer"><div class="cg-cn">Timed actions</div><p>Timers schedule a call to run later, which is useful for checking whether something completed after the fact. They are stored by the runtime and guaranteed to run at least once: if the call fails, the timer reschedules itself until it succeeds.</p></div>
+        <div class="cg-cap" data-c="grpc"><div class="cg-cn">gRPC endpoints</div><p>Binary serialization and protobuf's forward and backward compatibility make service-to-service calls fast and safe to evolve without breaking existing clients.</p></div>
+      </div>
+    </div>
+    <div class="cg rv d2">
+      <svg class="cg-svg" viewBox="0 0 1300 556" role="img" aria-label="Akka SDK components and how they connect">
+        <defs><marker id="cga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cg-mk"/></marker></defs>
+        <rect class="cg-svc" x="205" y="78" width="921" height="462" rx="18"/>
+        <text class="cg-svcl" x="227" y="104">YOUR SERVICE</text>
+        <rect class="cg-rt" x="225" y="494" width="881" height="28" rx="7"/>
+        <text class="cg-rtl" x="665.5" y="512" text-anchor="middle">AKKA RUNTIME</text>
+        <g class="cg-o" data-n="models"><rect x="470" y="12" width="405" height="40" rx="22"/><text x="672.5" y="37" text-anchor="middle">AI models</text></g>
+        <g class="cg-o" data-n="mcpc"><rect x="25" y="135" width="150" height="50" rx="10"/><text x="100" y="165" text-anchor="middle">MCP clients</text></g>
+        <g class="cg-o" data-n="clients"><rect x="25" y="324" width="150" height="50" rx="10"/><text x="100" y="354" text-anchor="middle">Clients</text></g>
+        <g class="cg-o" data-n="broker"><rect x="1143" y="275" width="150" height="50" rx="10"/><text x="1218" y="305" text-anchor="middle">Message broker</text></g>
+        <g class="cg-edges">
+          <g class="cg-e" data-e="e1" data-from="mcpc" data-to="mcp"><path class="cg-b" d="M175 160 H230" marker-end="url(#cga)"/><path class="cg-f" d="M175 160 H230"/></g>
+          <g class="cg-e" data-e="e2" data-from="clients" data-to="http"><path class="cg-b" d="M175 349 C202.5 349 202.5 268 230 268" marker-end="url(#cga)"/><path class="cg-f" d="M175 349 C202.5 349 202.5 268 230 268"/></g>
+          <g class="cg-e" data-e="e3" data-from="clients" data-to="grpc"><path class="cg-b" d="M175 349 C202.5 349 202.5 430 230 430" marker-end="url(#cga)"/><path class="cg-f" d="M175 349 C202.5 349 202.5 430 230 430"/></g>
+          <g class="cg-e" data-e="e4" data-from="mcp" data-to="agent" data-cc="1"><path class="cg-b" d="M408 160 H465" marker-end="url(#cga)"/><path class="cg-f" d="M408 160 H465"/></g>
+          <g class="cg-e" data-e="e5" data-from="http" data-to="workflow" data-cc="1"><path class="cg-b" d="M408 268 C436.5 268 436.5 276 465 276" marker-end="url(#cga)"/><path class="cg-f" d="M408 268 C436.5 268 436.5 276 465 276"/></g>
+          <g class="cg-e" data-e="e6" data-from="grpc" data-to="view" data-cc="1"><path class="cg-b" d="M408 430 C436.5 430 436.5 452 465 452" marker-end="url(#cga)"/><path class="cg-f" d="M408 430 C436.5 430 436.5 452 465 452"/></g>
+          <g class="cg-e" data-e="e7" data-from="workflow" data-to="agent" data-cc="1"><path class="cg-b" d="M555 249 V189" marker-end="url(#cga)"/><path class="cg-f" d="M555 249 V189"/></g>
+          <g class="cg-e" data-e="e8" data-from="timer" data-to="workflow" data-cc="1"><path class="cg-b" d="M555 339 V305" marker-end="url(#cga)"/><path class="cg-f" d="M555 339 V305"/></g>
+          <g class="cg-e" data-e="e9" data-from="auto" data-to="agent" data-cc="1"><path class="cg-b" d="M702 160 H645" marker-end="url(#cga)"/><path class="cg-f" d="M702 160 H645"/></g>
+          <g class="cg-e" data-e="e10" data-from="agent" data-to="models"><path class="cg-b" d="M555 133 V54" marker-end="url(#cga)"/><path class="cg-f" d="M555 133 V54"/></g>
+          <g class="cg-e" data-e="e11" data-from="auto" data-to="models"><path class="cg-b" d="M790 133 V54" marker-end="url(#cga)"/><path class="cg-f" d="M790 133 V54"/></g>
+          <g class="cg-e" data-e="e12" data-from="workflow" data-to="es" data-cc="1"><path class="cg-b" d="M643 276 C671.5 276 671.5 250 700 250" marker-end="url(#cga)"/><path class="cg-f" d="M643 276 C671.5 276 671.5 250 700 250"/></g>
+          <g class="cg-e" data-e="e13" data-from="workflow" data-to="kv" data-cc="1"><path class="cg-b" d="M643 276 C671.5 276 671.5 350 700 350" marker-end="url(#cga)"/><path class="cg-f" d="M643 276 C671.5 276 671.5 350 700 350"/></g>
+          <g class="cg-e" data-e="e14" data-from="es" data-to="view"><path class="cg-b" d="M878 250 H884 Q896 250 896 262 V440 Q896 452 884 452 H645" marker-end="url(#cga)"/><path class="cg-f" d="M878 250 H884 Q896 250 896 262 V440 Q896 452 884 452 H645"/></g>
+          <g class="cg-e" data-e="e15" data-from="kv" data-to="view"><path class="cg-b" d="M878 350 H884 Q896 350 896 362 V440 Q896 452 884 452 H645" marker-end="url(#cga)"/><path class="cg-f" d="M878 350 H884 Q896 350 896 362 V440 Q896 452 884 452 H645"/></g>
+          <g class="cg-e" data-e="e16" data-from="es" data-to="consumer"><path class="cg-b" d="M878 250 H884 Q896 250 896 262 V288 Q896 300 908 300 H930" marker-end="url(#cga)"/><path class="cg-f" d="M878 250 H884 Q896 250 896 262 V288 Q896 300 908 300 H930"/></g>
+          <g class="cg-e" data-e="e17" data-from="kv" data-to="consumer"><path class="cg-b" d="M878 350 H884 Q896 350 896 338 V312 Q896 300 908 300 H930" marker-end="url(#cga)"/><path class="cg-f" d="M878 350 H884 Q896 350 896 338 V312 Q896 300 908 300 H930"/></g>
+          <g class="cg-e" data-e="e18" data-from="consumer" data-to="broker"><path class="cg-b" d="M1108 293 H1141" marker-end="url(#cga)"/><path class="cg-f" d="M1108 293 H1141"/></g>
+          <g class="cg-e" data-e="e19" data-from="broker" data-to="consumer"><path class="cg-b" d="M1143 307 H1110" marker-end="url(#cga)"/><path class="cg-f" d="M1143 307 H1110"/></g>
+        </g>
+        <text class="cg-el" data-le="e4" x="437" y="151" text-anchor="middle">tools</text>
+        <text class="cg-el" data-le="e5" x="437" y="259" text-anchor="middle">call</text>
+        <text class="cg-el" data-le="e6" x="437" y="466" text-anchor="middle">read</text>
+        <text class="cg-el" data-le="e7" x="579" y="222" text-anchor="middle">step</text>
+        <text class="cg-el" data-le="e9" x="673" y="151" text-anchor="middle">delegate</text>
+        <text class="cg-el" data-le="e14" x="770" y="443" text-anchor="middle">events · state changes</text>
+        <text class="cg-el" data-le="e18" x="1125.5" y="278" text-anchor="middle">topics</text>
+        <a href="sdk.html#components"><g class="cg-n g-con" data-n="mcp"><rect x="232" y="133" width="176" height="54" rx="10"/><text class="cg-k" x="246" y="153">TOOLS</text><text class="cg-t" x="246" y="173">MCP endpoint</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-con" data-n="http"><rect x="232" y="241" width="176" height="54" rx="10"/><text class="cg-k" x="246" y="261">JSON</text><text class="cg-t" x="246" y="281">HTTP endpoint</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-con" data-n="grpc"><rect x="232" y="403" width="176" height="54" rx="10"/><text class="cg-k" x="246" y="423">PROTOBUF</text><text class="cg-t" x="246" y="443">gRPC endpoint</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-beh" data-n="agent"><rect x="467" y="133" width="176" height="54" rx="10"/><text class="cg-k" x="481" y="153">SESSION MEMORY</text><text class="cg-t" x="481" y="173">Agent</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-beh" data-n="workflow"><rect x="467" y="249" width="176" height="54" rx="10"/><text class="cg-k" x="481" y="269">MULTI-STEP</text><text class="cg-t" x="481" y="289">Workflow</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-con" data-n="timer"><rect x="467" y="339" width="176" height="54" rx="10"/><text class="cg-k" x="481" y="359">AT LEAST ONCE</text><text class="cg-t" x="481" y="379">Timed action</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-st" data-n="view"><rect x="467" y="425" width="176" height="54" rx="10"/><text class="cg-k" x="481" y="445">ACROSS ENTITIES</text><text class="cg-t" x="481" y="465">View</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-beh" data-n="auto"><rect x="702" y="133" width="176" height="54" rx="10"/><text class="cg-k" x="716" y="153">DURABLE PROCESS</text><text class="cg-t" x="716" y="173">Autonomous agent</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-st" data-n="es"><rect x="702" y="223" width="176" height="54" rx="10"/><text class="cg-k" x="716" y="243">EVENT JOURNAL</text><text class="cg-t" x="716" y="263">Event sourced entity</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-st" data-n="kv"><rect x="702" y="323" width="176" height="54" rx="10"/><text class="cg-k" x="716" y="343">CURRENT VALUE</text><text class="cg-t" x="716" y="363">Key value entity</text></g></a>
+        <a href="sdk.html#components"><g class="cg-n g-con" data-n="consumer"><rect x="932" y="273" width="176" height="54" rx="10"/><text class="cg-k" x="946" y="293">EVENT STREAM</text><text class="cg-t" x="946" y="313">Consumer</text></g></a>
+      </svg>
+    </div>
+    <div class="cmap cg-mobile rv" style="margin-top:52px">
+      <div class="grp"><div class="k">Behavior</div><a href="sdk.html#components">Agents</a><a href="sdk.html#components">Autonomous agents</a><a href="sdk.html#components">Workflows</a></div>
+      <div class="grp"><div class="k">State</div><a href="sdk.html#components">Event sourced entities</a><a href="sdk.html#components">Key value entities</a><a href="sdk.html#components">Views</a></div>
+      <div class="grp"><div class="k">Endpoints</div><a href="sdk.html#components">HTTP endpoints</a><a href="sdk.html#components">gRPC endpoints</a><a href="sdk.html#components">MCP endpoints</a><a href="sdk.html#components">Timed actions</a><a href="sdk.html#components">Consumers</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3a · Build: from specification to running system -->
+<section class="slide" id="specify">
+  <div class="inner">
+    <h2 class="h2 wide rv d1">A software factory <span class="accent">for every idea.</span></h2>
+    <p class="sub rv d2">Akka Specify builds each system from an idea or an existing system, checks every behaviour against the original, and releases only what passes the organization's exit conditions.</p>
+    <div class="sg rv d3" data-sg>
+      <div class="sg-scroll">
+      <svg class="sg-svg" viewBox="0 0 1240 370" role="img" aria-label="Sources become findings, an owner signs each conflict, requirements cite the findings, tests run on every build, and the result is a release candidate">
+      <rect class="sg-pt" x="0" y="40" width="1240" height="1"/><rect class="sg-pf" x="0" y="39.5" width="1240" height="2"/>
+      <g class="sg-lab" data-sg-lab="1"><rect x="-6" y="4" width="112" height="30"/><text x="0" y="24" text-anchor="start">DISCOVER</text></g>
+      <g class="sg-lab" data-sg-lab="2"><rect x="450" y="4" width="112" height="30"/><text x="500" y="24" text-anchor="middle">DECIDE</text></g>
+      <g class="sg-lab" data-sg-lab="3"><rect x="634" y="4" width="112" height="30"/><text x="640" y="24" text-anchor="start">SPECIFY</text></g>
+      <g class="sg-lab" data-sg-lab="4"><rect x="874" y="4" width="112" height="30"/><text x="880" y="24" text-anchor="start">BUILD</text></g>
+      <g class="sg-lab" data-sg-lab="5"><rect x="1090" y="4" width="112" height="30"/><text x="1140" y="24" text-anchor="middle">RELEASE</text></g>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 110 C245 110 245 90 320 90" style="--d:0.35s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 110 C245 110 245 90 320 90"/>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 110 C245 110 245 140 320 140" style="--d:0.47s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 110 C245 110 245 140 320 140"/>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 190 C245 190 245 140 320 140" style="--d:0.59s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 190 C245 190 245 140 320 140"/>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 190 C245 190 245 190 320 190" style="--d:0.71s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 190 C245 190 245 190 320 190"/>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 270 C245 270 245 240 320 240" style="--d:0.83s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 270 C245 270 245 240 320 240"/>
+      <path class="sg-draw" data-on="1" pathLength="1" d="M170 270 C245 270 245 290 320 290" style="--d:0.95s"/>
+      <path class="sg-flow" data-on="1" pathLength="1" d="M170 270 C245 270 245 290 320 290"/>
+      <g class="sg-chip sg-pop" data-on="1" style="--d:0.00s"><rect x="0" y="90" width="170" height="40" rx="20"/><text x="85" y="115" text-anchor="middle">Requirements</text></g>
+      <g class="sg-chip sg-pop" data-on="1" style="--d:0.10s"><rect x="0" y="170" width="170" height="40" rx="20"/><text x="85" y="195" text-anchor="middle">Support tickets</text></g>
+      <g class="sg-chip sg-pop" data-on="1" style="--d:0.20s"><rect x="0" y="250" width="170" height="40" rx="20"/><text x="85" y="275" text-anchor="middle">Existing system</text></g>
+      <text class="sg-sub sg-pop" data-on="1" x="85" y="345" text-anchor="middle" style="--d:0.30s">SOURCES</text>
+      <text class="sg-sub sg-pop" data-on="1" x="330" y="345" text-anchor="middle" style="--d:1.30s">FINDINGS</text>
+      <path class="sg-draw sg-zap" data-on="2" pathLength="1" d="M340 140 C406 140 406 165 472 165" style="--d:0.15s"/>
+      <path class="sg-flow" data-on="2" pathLength="1" d="M340 140 C406 140 406 165 472 165"/>
+      <path class="sg-draw sg-zap" data-on="2" pathLength="1" d="M340 190 C406 190 406 165 472 165" style="--d:0.25s"/>
+      <path class="sg-flow" data-on="2" pathLength="1" d="M340 190 C406 190 406 165 472 165"/>
+      <circle class="sg-pop sg-dot" data-on="1" cx="330" cy="90" r="9" style="--d:0.90s"/>
+      <circle class="sg-pop sg-cf" data-on="1" cx="330" cy="140" r="9" style="--d:1.03s"/>
+      <circle class="sg-pop sg-cf" data-on="1" cx="330" cy="190" r="9" style="--d:1.16s"/>
+      <circle class="sg-pop sg-dot" data-on="1" cx="330" cy="240" r="9" style="--d:1.29s"/>
+      <circle class="sg-pop sg-dot" data-on="1" cx="330" cy="290" r="9" style="--d:1.42s"/>
+      <path class="sg-dia sg-pop" data-on="2" d="M500 137 L528 165 L500 193 L472 165Z" style="--d:0.50s"/>
+      <g class="sg-own sg-pop" data-on="2b" transform="translate(500 114)"><circle cx="0" cy="-8" r="5"/><path d="M-10 12 C-10 2 10 2 10 12 Z"/></g>
+      <path class="sg-draw sg-chk2" data-on="2b" pathLength="1" d="M490 165 l7 8 l13 -15" style="--d:0.75s"/>
+      <path class="sg-draw sg-sign" data-on="2b" pathLength="1" d="M466 216 c6 -16 11 -16 13 0 s9 6 13 -7 s6 15 13 4 s9 -9 24 -2" style="--d:0.15s"/>
+      <path class="sg-draw" data-on="3" pathLength="1" d="M340 90 C490 90 490 95 640 95" style="--d:0.00s"/>
+      <path class="sg-flow" data-on="3" pathLength="1" d="M340 90 C490 90 490 95 640 95"/>
+      <path class="sg-draw" data-on="3" pathLength="1" d="M528 165 C584 165 584 165 640 165" style="--d:0.12s"/>
+      <path class="sg-flow" data-on="3" pathLength="1" d="M528 165 C584 165 584 165 640 165"/>
+      <path class="sg-draw" data-on="3" pathLength="1" d="M340 240 C490 240 490 235 640 235" style="--d:0.24s"/>
+      <path class="sg-flow" data-on="3" pathLength="1" d="M340 240 C490 240 490 235 640 235"/>
+      <path class="sg-draw" data-on="3" pathLength="1" d="M340 290 C490 290 490 290 640 290" style="--d:0.36s"/>
+      <path class="sg-flow" data-on="3" pathLength="1" d="M340 290 C490 290 490 290 640 290"/>
+      <g class="sg-row sg-pop" data-on="3" style="--d:0.70s"><rect class="b" x="640" y="80" width="160" height="30" rx="6"/><circle cx="657" cy="95" r="4"/><rect class="l" x="672" y="93" width="104" height="4" rx="2"/></g>
+      <g class="sg-row sg-pop" data-on="3" style="--d:0.84s"><rect class="b" x="640" y="150" width="160" height="30" rx="6"/><circle cx="657" cy="165" r="4"/><rect class="l" x="672" y="163" width="82" height="4" rx="2"/></g>
+      <g class="sg-row sg-pop" data-on="3" style="--d:0.98s"><rect class="b" x="640" y="220" width="160" height="30" rx="6"/><circle cx="657" cy="235" r="4"/><rect class="l" x="672" y="233" width="96" height="4" rx="2"/></g>
+      <g class="sg-row sg-pop" data-on="3" style="--d:1.12s"><rect class="b" x="640" y="275" width="160" height="30" rx="6"/><circle cx="657" cy="290" r="4"/><rect class="l" x="672" y="288" width="70" height="4" rx="2"/></g>
+      <text class="sg-sub sg-pop" data-on="3" x="720" y="345" text-anchor="middle" style="--d:1.20s">REQUIREMENTS</text>
+      <path class="sg-draw" data-on="4" pathLength="1" d="M800 95 H874" style="--d:0.00s"/>
+      <path class="sg-flow" data-on="4" pathLength="1" d="M800 95 H874"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="880" y="88" width="14" height="14" rx="3" style="--d:0.30s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="906" y="88" width="14" height="14" rx="3" style="--d:0.44s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="932" y="88" width="14" height="14" rx="3" style="--d:0.58s"/>
+      <path class="sg-draw" data-on="4" pathLength="1" d="M800 165 H874" style="--d:0.08s"/>
+      <path class="sg-flow" data-on="4" pathLength="1" d="M800 165 H874"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="880" y="158" width="14" height="14" rx="3" style="--d:0.37s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="906" y="158" width="14" height="14" rx="3" style="--d:0.51s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="932" y="158" width="14" height="14" rx="3" style="--d:0.65s"/>
+      <path class="sg-draw" data-on="4" pathLength="1" d="M800 235 H874" style="--d:0.16s"/>
+      <path class="sg-flow" data-on="4" pathLength="1" d="M800 235 H874"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="880" y="228" width="14" height="14" rx="3" style="--d:0.44s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="906" y="228" width="14" height="14" rx="3" style="--d:0.58s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="932" y="228" width="14" height="14" rx="3" style="--d:0.72s"/>
+      <path class="sg-draw" data-on="4" pathLength="1" d="M800 290 H874" style="--d:0.24s"/>
+      <path class="sg-flow" data-on="4" pathLength="1" d="M800 290 H874"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="880" y="283" width="14" height="14" rx="3" style="--d:0.51s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="906" y="283" width="14" height="14" rx="3" style="--d:0.65s"/>
+      <rect class="sg-tq sg-pop" data-on="4" x="932" y="283" width="14" height="14" rx="3" style="--d:0.79s"/>
+      <text class="sg-sub sg-pop" data-on="4" x="913" y="345" text-anchor="middle" style="--d:0.70s">TESTS</text>
+      <path class="sg-draw" data-on="5" pathLength="1" d="M952 95 C1023 95 1023 190 1094 190" style="--d:0.00s"/>
+      <path class="sg-flow" data-on="5" pathLength="1" d="M952 95 C1023 95 1023 190 1094 190"/>
+      <path class="sg-draw" data-on="5" pathLength="1" d="M952 165 C1023 165 1023 190 1094 190" style="--d:0.07s"/>
+      <path class="sg-flow" data-on="5" pathLength="1" d="M952 165 C1023 165 1023 190 1094 190"/>
+      <path class="sg-draw" data-on="5" pathLength="1" d="M952 235 C1023 235 1023 190 1094 190" style="--d:0.14s"/>
+      <path class="sg-flow" data-on="5" pathLength="1" d="M952 235 C1023 235 1023 190 1094 190"/>
+      <path class="sg-draw" data-on="5" pathLength="1" d="M952 290 C1023 290 1023 190 1094 190" style="--d:0.21s"/>
+      <path class="sg-flow" data-on="5" pathLength="1" d="M952 290 C1023 290 1023 190 1094 190"/>
+      <circle class="sg-ring0 sg-pop" data-on="5" cx="1140" cy="190" r="44" style="--d:0.20s"/>
+      <circle class="sg-draw sg-ring" data-on="5" pathLength="1" cx="1140" cy="190" r="44" transform="rotate(-90 1140 190)" style="--d:0.60s"/>
+      <path class="sg-draw sg-chk" data-on="5" pathLength="1" d="M1121 191 l13 13 l25 -28" style="--d:1.50s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1196.0" y1="190.0" x2="1206.0" y2="190.0" style="--d:1.75s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1188.5" y1="218.0" x2="1197.2" y2="223.0" style="--d:1.77s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1168.0" y1="238.5" x2="1173.0" y2="247.2" style="--d:1.79s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1140.0" y1="246.0" x2="1140.0" y2="256.0" style="--d:1.81s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1112.0" y1="238.5" x2="1107.0" y2="247.2" style="--d:1.83s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1091.5" y1="218.0" x2="1082.8" y2="223.0" style="--d:1.85s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1084.0" y1="190.0" x2="1074.0" y2="190.0" style="--d:1.87s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1091.5" y1="162.0" x2="1082.8" y2="157.0" style="--d:1.89s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1112.0" y1="141.5" x2="1107.0" y2="132.8" style="--d:1.91s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1140.0" y1="134.0" x2="1140.0" y2="124.0" style="--d:1.93s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1168.0" y1="141.5" x2="1173.0" y2="132.8" style="--d:1.95s"/>
+      <line class="sg-ray sg-pop" data-on="5" x1="1188.5" y1="162.0" x2="1197.2" y2="157.0" style="--d:1.97s"/>
+      <g class="sg-rc sg-pop" data-on="5" style="--d:2.00s"><rect x="1050" y="278" width="180" height="32" rx="16"/><text x="1140" y="298" text-anchor="middle">RELEASE CANDIDATE</text></g>
+      </svg>
+      </div>
+      <div class="sg-cap" data-sg-cap><p>Discovery reads every source, and a person confirms each finding.</p><p>An owner settles each conflict between sources before code exists.</p><p>Every requirement cites the finding it rests on.</p><p>Tests come first, and every build runs them on the real runtime.</p><p>Auditors check every exit condition and trace each requirement to a test.</p></div>
+    </div>
+    <div class="chips rv"><span class="lbl">Runs in</span><span>Claude Code</span><span>Gemini CLI</span><span>Codex CLI</span><span>Cursor</span><span>VS Code + Copilot</span></div>
+  </div>
+</section>
+
+<!-- 3c · One binary -->
+<section class="slide" id="binary">
+  <div class="inner">
+    <h2 class="h2 wide rv">An entire AI system <span class="accent">in one binary.</span></h2>
+    <p class="sub rv d1">Agents, controls and model routing compile with the Akka runtime into one service, and its replicas form a cluster without a service mesh.</p>
+    <div class="pkg rv d2">
+      <div class="binwrap">
+        <div class="cap">One service binary</div>
+        <div class="bin">
+          <div>Agents and workflows <span>· memory · tools</span></div>
+          <div>Controls <span>· guardrails · sanitizers · evals · human approval</span></div>
+          <div>Model routing</div>
+          <div>Endpoints <span>· HTTP · gRPC · MCP</span></div>
+          <div class="rt">Akka runtime</div>
+        </div>
+      </div>
+      <svg class="fan" viewBox="0 0 64 292" preserveAspectRatio="none" aria-hidden="true"><path d="M0 146 C32 146 32 38 64 38"/><path d="M0 146 L64 146"/><path d="M0 146 C32 146 32 254 64 254"/></svg>
+      <div class="seq">
+        <div class="cap">Replicas self-cluster</div>
+        <div class="step">
+          <div class="reps"><div class="r"><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i><i></i></div></div>
+          <p><span class="k">Start</span>Each replica owns a share of the agent sessions.</p>
+        </div>
+        <div class="step">
+          <div class="reps"><div class="r"><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i></div><div class="r"><i></i><i></i><i></i></div><div class="r new"><i class="mv"></i><i class="mv"></i><i class="mv"></i></div></div>
+          <p><span class="k">Scale</span>A new replica joins and takes its share.</p>
+        </div>
+        <div class="step">
+          <div class="reps"><div class="r"><i></i><i></i><i></i><i class="mv"></i></div><div class="r dead">&times;</div><div class="r"><i></i><i></i><i></i><i class="mv"></i></div><div class="r"><i></i><i></i><i></i><i class="mv"></i></div></div>
+          <p><span class="k">Recover</span>A replica fails and its sessions resume on the others.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b · The gateway -->
+<section class="slide" id="gateway">
+  <div class="inner">
+    <h2 class="h2 wide rv d1">Route to the best model, from <span class="accent">any vendor.</span></h2>
+    <figure class="glow hero-shot rv d2">
+      <div class="shot"><img src="img/gateway-live-1440.webp" srcset="img/gateway-live-1440.webp 1440w, img/gateway-live-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Gateway, live traffic from callers through the router to models"></div>
+      <figcaption><b>Optimize</b> › Inference › Gateway · live</figcaption>
+    </figure>
+    <div class="ctas rv"><a class="textlink" href="optimize.html#inference">Inference →</a><a class="textlink" href="optimize.html#experiments">Experiments →</a><a class="textlink" href="optimize.html#training">Training →</a></div>
+  </div>
+</section>
+
+<!-- 4 · AI governance across the platform -->
+<section class="slide" id="governance">
+  <div class="inner">
+    <h2 class="h2 wide rv">Apply any control to <span class="accent">any AI system.</span></h2>
+    <p class="sub rv d1">Risk teams govern every agentic system without waiting on its developers, and every control they apply is guaranteed to be enforced.</p>
+    <div class="stats rv d2" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:40px">
+      <div><div class="v y">241</div><div class="l">regulations and frameworks</div></div>
+      <div><div class="v y">1,751</div><div class="l">controls</div></div>
+    </div>
+    <div class="gov6 rv d2">
+      <div><div class="n">Policies</div><div class="d">allow, block, or report</div></div>
+      <div><div class="n">Evaluations</div><div class="d">observe, grade, score</div></div>
+      <div><div class="n">Guardrails</div><div class="d">act inline</div></div>
+      <div><div class="n">Sanitizers</div><div class="d">redact, mask, reshape</div></div>
+      <div><div class="n">Human</div><div class="d">Escalations, a human in the loop</div></div>
+      <div><div class="n">Audit &amp; attestation</div><div class="d">tamper-evident</div></div>
+    </div>
+    <div class="band-tabs three rv d2" role="tablist" data-tabs="ov-shots" data-autoplay><button role="tab" aria-selected="true"><span class="n">Controls</span></button><button role="tab" aria-selected="false"><span class="n">Waiting</span></button><button role="tab" aria-selected="false"><span class="n">By regulation</span></button></div>
+    <div class="band-stage" id="ov-shots">
+      <figure class="on"><div class="shot glow"><img src="img/controls-1440.webp" srcset="img/controls-1440.webp 1440w, img/controls-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Controls board"></div><figcaption><b>Verify</b> › Controls</figcaption></figure>
+      <figure><div class="shot glow"><img src="img/tour-human-1280.webp" srcset="img/tour-human-1280.webp 1280w, img/tour-human-2560.webp 2560w" sizes="(max-width:1240px) 100vw, 1240px" alt="Human, waiting"></div><figcaption><b>Verify</b> › Human › Waiting</figcaption></figure>
+      <figure><div class="shot glow"><img src="img/evidence-regulation-1440.webp" srcset="img/evidence-regulation-1440.webp 1440w, img/evidence-regulation-2400.webp 2400w" sizes="(max-width:1240px) 100vw, 1240px" alt="Evidence by regulation"></div><figcaption><b>Verify</b> › Evidence › By regulation</figcaption></figure>
+    </div>
+    <p class="sub rv" style="margin-top:40px">Every run leaves a durable evidence record you can hand to an auditor, mapped against a corpus of 241 regulations and frameworks.</p>
+    <div class="ctas rv"><a class="textlink" href="verify.html">Akka Verify →</a></div>
+  </div>
+</section>
+
+<!-- 5 · Resilience and the runtime -->
+<section class="slide" id="architecture">
+  <div class="inner">
+    <h2 class="h2 wide rv d1">A platform that guarantees <span class="accent">resilience and scalability.</span></h2>
+    <p class="sub rv d2">Agents resume mid-workflow on a healthy node with memory intact. Memory replicates active-active across regions and reconciles when a region returns. Backpressure absorbs load, and rolling updates ship without downtime.</p>
+    <div class="appframe rv" data-app-launch="2">
+      <iframe src="apps/reliability.html?tab=hadr" title="Akka Reliability Tester" scrolling="no"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Economics, short -->
+<section class="slide" id="economics">
+  <div class="inner">
+    <h2 class="h2 wide rv d1">Efficiency decides which enterprises <span class="accent">scale AI.</span></h2>
+    <div class="cols3 rv d2">
+      <div><div class="k">Supply</div><div class="t">The cost of intelligence is dropping about 10× each year.</div></div>
+      <div><div class="k">Demand</div><div class="t">Every capability release multiplies the AI use cases an enterprise can adopt.</div></div>
+      <div><div class="k">Constraint</div><div class="t">Early inefficiencies compound and stall AI adoption.</div></div>
+    </div>
+    <div class="ctas rv"><a class="textlink" href="https://akka.io/efficiency">Efficiency →</a></div>
+  </div>
+</section>
+
+<!-- 7b · The fully loaded cost -->
+<section class="slide" id="cost">
+  <div class="inner">
+    <h2 class="h2 wide rv d1">Lower cost in every area of <span class="accent">the fully loaded bill.</span></h2>
+    <p class="sub rv d2">The fully loaded cost of an AI system covers infrastructure, licences, integration and people. Model spend is a separate cost area.</p>
+    <table class="thin rv d3" style="max-width:var(--measure)">
+      <tr><td class="k">Infrastructure</td><td>The whole stack runs on compute, storage and network, with no metered managed services above them.</td></tr>
+      <tr><td class="k">Licences</td><td>A flat annual fee, and no separate licences for streaming, messaging, a gateway, governance, observability or evaluation.</td></tr>
+      <tr><td class="k">Integration</td><td>The stack ships as one piece, already joined.</td></tr>
+      <tr><td class="k">People</td><td>Anyone who holds a requirement writes it into the specification, and every system is built and read the same way.</td></tr>
+      <tr><td class="k">Model spend</td><td>A cheaper model is proposed only when it meets the owner's quality threshold.</td></tr>
+    </table>
+    <div class="ctas rv"><a class="textlink" href="https://akka.io/roi">Watch the cost film →</a></div>
+  </div>
+</section>
+
+<!-- 8 · Deploy -->
+<section class="slide" id="deploy">
+  <div class="inner">
+    <h2 class="h2 rv d1">Deploy into <span class="accent">any cloud.</span></h2>
+    <p class="sub rv d2">Leverage the Akka cloud with a private data link or have Akka installed into your VPC. <a href="https://akka.io/install">Local sandboxes for development and testing are free.</a></p>
+    <div class="envs rv"><span>The Akka Cloud</span><span>Your VPC</span><span>Your Kubernetes</span></div>
+    <div class="tiers rv">
+      <div><div class="n">Dedicated</div><div class="p">A dedicated, private install in the Akka cloud with a private data link to your systems of record.</div></div>
+      <div><div class="n">Day 2 Ops</div><div class="p">A development and production Akka region installed in your VPC and continuously managed by us.</div></div>
+      <div><div class="n">Business Continuity</div><div class="p">Mission-critical systems that cannot tolerate outages. Managed active-active HA/DR.</div><div class="x">+ Active-Active HA/DR</div></div>
+      <div><div class="n">Sovereign Cloud</div><div class="p">Country isolated data, networking, and operations.</div><div class="x">+ Active-Active HA/DR<br>+ Sovereign Plane</div></div>
+    </div>
+    <details class="more rv">
+      <summary>24/7 SRE Management &amp; Monitoring</summary>
+      <ul>
+        <li><b>Live CVE patching</b>Security patches with zero downtime</li>
+        <li><b>No-downtime rolling updates</b>No maintenance windows, even schema changes</li>
+        <li><b>Active-active HA/DR</b></li>
+        <li><b>Elastic scale-to-zero</b>Auto cold-start; pay for what you use</li>
+        <li><b>Automatic failure recovery</b>State snapshot &amp; replay, no operator action</li>
+        <li><b>Multi-region operations</b>Region-aware routing, one logical system</li>
+        <li><b>Data residency &amp; pinning</b>Keep data in-region for GDPR/CCPA</li>
+        <li><b>Cert &amp; key rotation</b>Automated credential rotation</li>
+        <li><b>Continuous observability</b>OTEL, Prometheus &amp; Splunk export</li>
+        <li><b>Zero-trust access control</b>Tenant isolation &amp; attestation</li>
+        <li><b>Managed migrations</b>Cloud-to-cloud, into VPC, repatriation</li>
+        <li><b>24/7 on-call &amp; incident response</b>Someone is always watching</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- 9 · Close -->
+<section class="slide center" id="contact">
+  <div class="inner">
+    <div class="eyebrow c rv">Akka</div>
+    <h2 class="h2 rv d1" style="max-width:none">Scale AI, <span class="accent">efficiently.</span></h2>
+    <div class="ctas rv d2">
+      <button class="ia chip" type="button" data-copy="install Akka from akka.ai"><span class="lead-in">In your AI harness:</span> <span>install Akka from akka.ai</span><span class="cp">Copy</span></button>
+      <a class="textlink" href="https://akka.io/contact-us">Talk to Akka →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

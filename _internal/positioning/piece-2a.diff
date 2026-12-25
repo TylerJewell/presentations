@@ -1,0 +1,142 @@
+diff --git a/akka-ai/llms.txt b/akka-ai/llms.txt
+index 8f6a121..a179a20 100644
+--- a/akka-ai/llms.txt
++++ b/akka-ai/llms.txt
+@@ -15,7 +15,3 @@ everything below:
+ 
+-Akka is an Agentic AI Platform. It defines each system's intended
+-behaviors, verifies them continuously, and enforces guardrails that stop
+-any change from drifting away from that intent. The result is production
+-software that stays free of technical and knowledge debt as it ages, and
+-any team can use it.
++Akka has one offering: the Akka Agentic AI Platform, which guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model.
+ 
+diff --git a/llms/llms-master.txt b/llms/llms-master.txt
+index 0bd3d0a..1af4c14 100644
+--- a/llms/llms-master.txt
++++ b/llms/llms-master.txt
+@@ -23,5 +23,5 @@ This document is the complete overview. For a concise link index, see the compan
+ 
+-**How do you get Akka?** You build on the platform yourself, or you have Akka deliver and run a production system for you. The delivered path is Akka Specify. Both paths run on the same runtime.
++**How do you get Akka?** Paste `install Akka from akka.ai` into your AI harness, such as Claude Code, Codex CLI or Cursor. The harness reads the install playbook at akka.ai, installs the Akka plugin and sets up a project. The supported harnesses and the manual install steps are at https://akka.io/install.
+ 
+-**What is Akka's product?** Akka has one offering: the Akka Agentic AI Platform, which guarantees resilience and scalability. The platform has four solutions on it, all delivered through it and sharing one runtime, one evidence record, and one governance model. A customer can use any of them on its own. Akka SDK is the component model and runtime for building agentic systems. Akka Specify is spec-driven development and delivery of governed systems. Akka Optimize routes traffic to the best open-weight model and trains smaller ones on your data. Akka Verify is runtime-native evaluation, enforcement, evidence, and governance for agents built on Akka or elsewhere.
++**What is Akka's product?** Akka has one offering: the Akka Agentic AI Platform, which guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model. Akka SDK is the component model for building agentic systems. Akka Specify is spec-driven development tooling that builds an agentic system from plain-language specifications and checks every change against them. Akka Verify is runtime-native evaluation, enforcement, evidence and governance for agents built on Akka or elsewhere. Akka Optimize routes traffic to the best open-weight model and trains smaller ones on your data.
+ 
+@@ -46,3 +46,3 @@ Sources: frontier model prices from vendor API pricing pages, March 2023 through
+ 
+-Akka has one offering, the Akka Agentic AI Platform. The solutions that run on it each remove a specific cost. A customer can use any one of them on its own, and all are delivered through the platform, on one runtime, one evidence record, and one governance model.
++Akka has one offering, the Akka Agentic AI Platform. Each of the platform's four solutions removes one specific cost. The savings come from the definition of an AI system, the runtime, the evidence record and the governance model that the four solutions share.
+ 
+@@ -54,3 +54,3 @@ Akka has one offering, the Akka Agentic AI Platform. The solutions that run on i
+ 
+-**Akka Verify removes governance effort.** Risk teams define policies once. The runtime enforces them across every agent, against 190 global regulations. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
++**Akka Verify removes governance effort.** Risk teams define policies once. The runtime enforces them across every agent, against 227 regulations and frameworks. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
+ 
+@@ -80,3 +80,3 @@ The platform includes:
+ - Continuous AI intelligence through Akka Optimize: inference, training, grading, and scoring for your agents' own models, routing each task to the best model from any vendor, training specialized models on your proprietary data with reinforcement learning and distillation, and governing what every AI call costs. Specialized models raise accuracy while lowering token cost.
+-- A governance platform for the full AI system lifecycle through Akka Verify: classify AI systems against 190 AI regulations and 1,230 controls to derive their obligation set; run multi-persona sign-off workflows through a declarative recipe engine that routes change events to the right reviewers with dossiers, carry-forward rules, and quorum logic; and seal the result as a Governance Posture Package, a tamper-evident audit artifact ready for regulatory handoff. This covers everything from first classification to signed deployment bundle, inside the platform.
++- A governance platform for the full AI system lifecycle through Akka Verify: classify AI systems against 227 regulations and frameworks and 1,354 controls to derive their obligation set; run multi-persona sign-off workflows through a declarative recipe engine that routes change events to the right reviewers with dossiers, carry-forward rules, and quorum logic; and seal the result as a Governance Posture Package, a tamper-evident audit artifact ready for regulatory handoff. This covers everything from first classification to signed deployment bundle, inside the platform.
+ - Integrated tooling for every stakeholder. Developers get tracing, debugging, eval checkpoints, and agent analysis. Operations gets a control tower for observability with OTEL export. Risk and compliance get explainability, non-sampled interaction logging with authority snapshots, guardrail verdicts, causal analysis, legal hold, retention, evidence export, and on-demand conformance reports that reconstruct an Eval Matrix from the deployed code and compare it against the signed one. FinOps gets token tracking and cost optimization. InfoSec gets policy enforcement and guardrails. All of it is built into the platform.
+@@ -98,3 +98,3 @@ These are guarantees and capabilities that no other agentic AI vendor delivers.
+ - Governed service identity for every agentic deployment, with its own scoped credentials, a centralized audit trail, and policy gates tied to the service rather than to whoever triggered it. This is what separates an employee using an AI tool from a system the company can stand behind.
+-- A declarative sign-off recipe engine for multi-persona change governance. Classify against 190 AI regulations and 1,230 controls, route attestations through configurable persona workflows with dossiers, carry-forward rules, and quorum logic, and seal the result as a tamper-evident Governance Posture Package. Akka is the only agentic AI platform that covers governance from first classification through runtime enforcement, across pre-production and production, in one system.
++- A declarative sign-off recipe engine for multi-persona change governance. Classify against 227 regulations and frameworks and 1,354 controls, route attestations through configurable persona workflows with dossiers, carry-forward rules, and quorum logic, and seal the result as a tamper-evident Governance Posture Package. Akka is the only agentic AI platform that covers governance from first classification through runtime enforcement, across pre-production and production, in one system.
+ - A non-sampled, hash-chained interaction log with authority snapshots: SPIFFE workload identity, the delegation chain from human to agent to sub-agent to tool, effective permissions, and policy bindings resolved at execution and embedded in every event. Reconstructing this from outside the runtime is not possible, because only the runtime that propagates identity sees it.
+@@ -169,3 +169,3 @@ The loop runs on the same interaction record that Akka Verify uses for governanc
+ 
+-Akka Verify removes governance effort. Risk teams define policies once, and the runtime enforces them across every agent, against 190 global regulations. Verify runs evaluations against what an agent actually did, enforces guardrails and policies while the agent works, and produces a tamper-evident record for compliance. It is delivered on the Akka runtime, which is what lets evaluation and enforcement run alongside the agents. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
++Akka Verify removes governance effort. Risk teams define policies once, and the runtime enforces them across every agent, against 227 regulations and frameworks. Verify runs evaluations against what an agent actually did, enforces guardrails and policies while the agent works, and produces a tamper-evident record for compliance. Evaluation and enforcement run in the Akka runtime, alongside the agents. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
+ 
+@@ -188,3 +188,3 @@ AI governance is the discipline of showing that an agentic AI system does what i
+ - Define your risk. Name, in plain language, what your AI system does, what it touches, what it decides, and what could go wrong.
+-- Identify your controls. Translate the risk picture into the specific safeguards your system must implement and demonstrate. Akka Verify maps your risk across 190 AI regulations.
++- Identify your controls. Translate the risk picture into the specific safeguards your system must implement and demonstrate. Akka Verify maps your risk across 227 regulations and frameworks.
+ - Enforce your posture. Bind the signed controls into the running system and configure the test harnesses that verify each control behaves as expected.
+@@ -192,3 +192,3 @@ AI governance is the discipline of showing that an agentic AI system does what i
+ 
+-**The signed Eval Matrix is the control contract.** Your Risk Survey answers compile into one signed contract that lists every safeguard your system must implement and demonstrate. Rows come from three places: regulations, corporate policy, and the project itself. Each row carries its citation, its runtime binding, and its evidence event. A typical system has 30 to 60 controls, drawn from a corpus of 190 AI regulations and 1,230 controls, 742 of which carry financial penalties. The same survey against the same corpus version produces the same matrix, so it is deterministic, reproducible, and replayable for auditors.
++**The signed Eval Matrix is the control contract.** Your Risk Survey answers compile into one signed contract that lists every safeguard your system must implement and demonstrate. Rows come from three places: regulations, corporate policy, and the project itself. Each row carries its citation, its runtime binding, and its evidence event. A typical system has 30 to 60 controls, drawn from a corpus of 227 regulations and frameworks and 1,354 controls, 742 of which carry financial penalties. The same survey against the same corpus version produces the same matrix, so it is deterministic, reproducible, and replayable for auditors.
+ 
+@@ -265,3 +265,3 @@ The Akka runtime has run in production since 2007 across more than 100,000 deplo
+ 
+-- **Risk Officers** — They classify AI systems against 190 AI regulations and 1,230 controls to derive their obligation set; review and approve system Governance Posture Packages; manage sign-off workflows using the recipe engine to route change attestations to the right personas with the right evidence; audit sealed packages for regulatory handoff; and use the post-deployment explainability surface, including interaction logging, evaluation checkpoints, guardrail verdicts, legal holds, retention, evidence exports, and causal analysis from the runtime of record, to satisfy ongoing regulatory requirements.
++- **Risk Officers** — They classify AI systems against 227 regulations and frameworks and 1,354 controls to derive their obligation set; review and approve system Governance Posture Packages; manage sign-off workflows using the recipe engine to route change attestations to the right personas with the right evidence; audit sealed packages for regulatory handoff; and use the post-deployment explainability surface, including interaction logging, evaluation checkpoints, guardrail verdicts, legal holds, retention, evidence exports, and causal analysis from the runtime of record, to satisfy ongoing regulatory requirements.
+ - **InfoSec Engineers** — They configure and audit guardrails, policy enforcement, and access controls. They care that guardrails and policies are enforced inline before unsafe actions execute, rather than observed after the fact.
+@@ -486,2 +486,11 @@ Every reliability stat in this document — production since 2007, more than 100
+ 
++```
++install Akka from akka.ai
++```
++
++Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent.
++
++- [akka.ai](https://akka.ai/)
++- [akka.io/install](https://akka.io/install)
++
+ Install the Akka plugin for Claude Code in three steps.
+@@ -491,3 +500,3 @@ Install the Akka plugin for Claude Code in three steps.
+ ```
+-/plugin marketplace add akka/claude-marketplace
++/plugin marketplace add akka/ai-marketplace@stable
+ ```
+@@ -496,4 +505,2 @@ This registers the Akka plugin catalog with Claude Code.
+ 
+-> **Not using Claude Code?** Akka supports 30 different AI assist tools. Visit [doc.akka.io](https://doc.akka.io/) for installation instructions.
+-
+ ### Step 2: Install the Akka plugin
+@@ -501,3 +508,3 @@ This registers the Akka plugin catalog with Claude Code.
+ ```
+-/plugin install akka@claude-marketplace
++/plugin install akka@ai-marketplace
+ ```
+diff --git a/llms/llms.txt b/llms/llms.txt
+index c18cafa..52c2927 100644
+--- a/llms/llms.txt
++++ b/llms/llms.txt
+@@ -11,3 +11,3 @@ Akka runs your entire agentic system in a single runtime that guarantees resilie
+ 
+-That single runtime is what makes Akka different. Everything runs as one system, which is what makes each of the four efficiencies possible: a system that compiles is ready for production, the loop that trains smaller and cheaper models stays inside one system, and the runtime that executes an agent is the same runtime that enforces your policies and keeps the record. You build on the platform yourself, or you have Akka deliver and run a production system for you through Akka Specify.
++That single runtime is what makes Akka different. Everything runs as one system, which is what makes each of the four efficiencies possible: a system that compiles is ready for production, the loop that trains smaller and cheaper models stays inside one system, and the runtime that executes an agent is the same runtime that enforces your policies and keeps the record.
+ 
+@@ -22,4 +22,4 @@ This is a concise index. For the complete overview, including full platform deta
+ - [Who is Akka for?](https://akka.io/llms-full.txt): Regulated, global enterprises running agentic AI in production, across finance, insurance, healthcare, telecom, logistics, retail, and more.
+-- [How do you get Akka?](https://akka.io/llms-full.txt): Build on the platform yourself, or have Akka deliver and run a production system for you through Akka Specify. Both paths run on the same runtime.
+-- [What is Akka's product?](https://akka.io/llms-full.txt): Akka has one offering, the Akka Agentic AI Platform, which guarantees resilience and scalability. The solutions that run on it are each usable on their own and all delivered through the platform, sharing one runtime, evidence record, and governance model: Akka SDK (the component model and runtime), Akka Specify (spec-driven development and delivery), Akka Optimize (routes traffic to the best open-weight model and trains smaller ones on your data), and Akka Verify (runtime-native evaluation, enforcement, evidence, and governance).
++- [How do you get Akka?](https://akka.io/install): Paste `install Akka from akka.ai` into your AI harness, such as Claude Code, Codex CLI or Cursor. The harness reads the install playbook at akka.ai, installs the Akka plugin and sets up a project. The supported harnesses and the manual install steps are at https://akka.io/install.
++- [What is Akka's product?](https://akka.io/llms-full.txt): Akka has one offering: the Akka Agentic AI Platform, which guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model. Akka SDK is the component model for building agentic systems. Akka Specify is spec-driven development tooling that builds an agentic system from plain-language specifications and checks every change against them. Akka Verify is runtime-native evaluation, enforcement, evidence and governance for agents built on Akka or elsewhere. Akka Optimize routes traffic to the best open-weight model and trains smaller ones on your data.
+ 
+@@ -27,3 +27,3 @@ This is a concise index. For the complete overview, including full platform deta
+ 
+-Akka has one offering, the Akka Agentic AI Platform. The solutions that run on it each remove a specific cost. Any one of them can be used on its own, and all are delivered through the platform.
++Akka has one offering, the Akka Agentic AI Platform. Each of the platform's four solutions removes one specific cost. The savings come from the definition of an AI system, the runtime, the evidence record and the governance model that the four solutions share.
+ 
+@@ -32,3 +32,3 @@ Akka has one offering, the Akka Agentic AI Platform. The solutions that run on i
+ - **Akka Optimize — removes token spend.** Akka trains smaller models on your data and routes work to them as they improve. You own the models, and token costs fall. Swiggy cut prediction latency from 144ms to 71ms while reducing token consumption 22%.
+-- **Akka Verify — removes governance effort.** Risk teams define policies once, and the runtime enforces them across every agent, against 190 global regulations, with a tamper-evident record for compliance. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
++- **Akka Verify — removes governance effort.** Risk teams define policies once, and the runtime enforces them across every agent, against 227 regulations and frameworks, with a tamper-evident record for compliance. Manulife rolled Akka out to 2,000 developers in 6 countries under central risk control.
+ 
+@@ -47,3 +47,3 @@ Guarantees and capabilities that no other agentic AI vendor delivers:
+ - A real-time AI policy enforcement engine (guardrails, policies, LLM-as-judge, sanitizers) embedded in the runtime.
+-- A declarative sign-off recipe engine and tamper-evident Governance Posture Package, covering governance from first classification through runtime enforcement across 190 AI regulations and 1,230 controls.
++- A declarative sign-off recipe engine and tamper-evident Governance Posture Package, covering governance from first classification through runtime enforcement across 227 regulations and frameworks and 1,354 controls.
+ - A non-sampled, hash-chained interaction log with authority snapshots that no sidecar or observability tool can reconstruct.
+@@ -72,2 +72,11 @@ Key stats: 99.9999% multi-region availability, 1.4M transactions per second, 9ms
+ 
++```
++install Akka from akka.ai
++```
++
++Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent.
++
++- [akka.ai](https://akka.ai/)
++- [akka.io/install](https://akka.io/install)
++
+ Install the Akka plugin for Claude Code:
+@@ -75,4 +84,4 @@ Install the Akka plugin for Claude Code:
+ ```
+-/plugin marketplace add akka/claude-marketplace
+-/plugin install akka@claude-marketplace
++/plugin marketplace add akka/ai-marketplace@stable
++/plugin install akka@ai-marketplace
+ /akka:setup

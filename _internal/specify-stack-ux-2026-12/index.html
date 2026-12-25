@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specify UX: main and Robert's stack</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--red:#FF5400;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;--magenta:#ff2bd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+main{max-width:1600px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 12px;font-weight:600}
+h1 em{font-style:normal;color:var(--yellow)}
+.lede{max-width:820px;color:var(--white);margin:0 0 10px}
+.note{max-width:820px;color:var(--soft-grey);margin:0 0 8px}
+.mark{display:inline-block;padding:0 6px;border-radius:3px;background:var(--magenta);color:#fff;font-weight:600;font-size:14px}
+.pair{border-top:1px solid var(--medium-grey);padding-top:28px;margin-top:36px}
+h2{font-size:22px;margin:0 0 16px;font-weight:600}
+.prs{font:500 13px "JetBrains Mono",monospace;color:var(--soft-grey);margin-left:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+figure{margin:0}
+figcaption{color:var(--soft-grey);font-size:15px;min-height:4.8em;margin-bottom:10px}
+.side{display:block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.side.new{color:var(--yellow)}
+img{display:block;width:100%;height:auto;border:1px solid var(--medium-grey)}
+a{color:var(--blue)}
+a:hover img{border-color:var(--blue)}
+</style></head><body><main>
+<h1>Specify UX: main today and <em>Robert's stack</em></h1>
+<p class="lede">Each pair shows the same screen of the local console's demo, first on main and then with lightbend/kalix-console #2108 to #2112 applied. The screens were captured on 2026-12-08 with the console's integration-test backend and the demo data.</p>
+<p class="note"><span class="mark">Marked</span> elements use the outline and label the console's mocks use for new work. On the right, a mark names what the stack adds or changes and the PR that does it. On the left, a mark names what the stack removes or hides.</p>
+<p class="note">Select an image to open it at full size.</p>
+<section class="pair" id="01-design-landing">
+<h2>Design&#x27;s first screen <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, Design is one long page: the title, four summary cards, then an index of groups that scrolls the page.</figcaption><a href="before/01-design-landing.png"><img src="before/01-design-landing.png" alt="Design&#x27;s first screen on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, Design opens on Start here: the system&#x27;s story with Present, Share and Export. The six views move into the left nav. The title and the four cards are gone.</figcaption><a href="after/01-design-landing.png"><img src="after/01-design-landing.png" alt="Design&#x27;s first screen with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="02-design-components">
+<h2>Components <span class="prs">#2109, #2112</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, Components is one section of the long page, filtered by a row of kind chips above the grid.</figcaption><a href="before/02-design-components.png"><img src="before/02-design-components.png" alt="Components on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, How it is built shows one section per tab. Each column sorts and filters from its ▾ menu, and Download CSV and hidden columns move into the ⋯ at the end of the header.</figcaption><a href="after/02-design-components.png"><img src="after/02-design-components.png" alt="Components with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="03-component-tray">
+<h2>A component&#x27;s tray <span class="prs">#2108</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the tray shows the component&#x27;s kind, purpose, callers, state and source.</figcaption><a href="before/03-component-tray.png"><img src="before/03-component-tray.png" alt="A component&#x27;s tray on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, the tray adds Covered by: each test class that covers the component, with its last result.</figcaption><a href="after/03-component-tray.png"><img src="after/03-component-tray.png" alt="A component&#x27;s tray with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="04-column-menu">
+<h2>A column&#x27;s menu <span class="prs">#2109, #2112</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the Components grid has no column menus; the row of kind chips is its only filter. Releases and sign-offs, under How it changed, already has column menus and a row of Contains filters.</figcaption><a href="before/04-column-menu.png"><img src="before/04-column-menu.png" alt="A column&#x27;s menu on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, a column&#x27;s menu sorts it, filters it by its values, and hides it.</figcaption><a href="after/04-column-menu.png"><img src="after/04-column-menu.png" alt="A column&#x27;s menu with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="05-overview">
+<h2>Overview <span class="prs">#2108, #2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the Overview lists each change&#x27;s capabilities with priority and scenarios.</figcaption><a href="before/05-overview.png"><img src="before/05-overview.png" alt="Overview on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, the Overview is a tab under The system, and adds a Status column with each spec&#x27;s status.</figcaption><a href="after/05-overview.png"><img src="after/05-overview.png" alt="Overview with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="06-vocabulary">
+<h2>Vocabulary <span class="prs">#2109, #2112</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, Vocabulary is a section of the long page.</figcaption><a href="before/06-vocabulary.png"><img src="before/06-vocabulary.png" alt="Vocabulary on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, Vocabulary is a tab, and its columns filter from their menus.</figcaption><a href="after/06-vocabulary.png"><img src="after/06-vocabulary.png" alt="Vocabulary with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="07-search">
+<h2>Search <span class="prs">#2110, #2111</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the top bar has no search.</figcaption><a href="before/07-search.png"><img src="before/07-search.png" alt="Search on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, a Search box in the top bar opens with Ctrl K and finds pages and views by name. No module adds its own items yet, so a component or route name finds nothing.</figcaption><a href="after/07-search.png"><img src="after/07-search.png" alt="Search with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="09-now-1440">
+<h2>Now, at 1440 px <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the band names the page: Now.</figcaption><a href="before/09-now-1440.png"><img src="before/09-now-1440.png" alt="Now, at 1440 px on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, the band draws no title. The left nav&#x27;s highlighted item is the only name on screen.</figcaption><a href="after/09-now-1440.png"><img src="after/09-now-1440.png" alt="Now, at 1440 px with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="10-now-1280">
+<h2>Now, at 1280 px <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the band names the page, and the nav is a rail of icons.</figcaption><a href="before/10-now-1280.png"><img src="before/10-now-1280.png" alt="Now, at 1280 px on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, the band draws no title and the rail has no text, so nothing on screen names the page. This is the blocker in the review.</figcaption><a href="after/10-now-1280.png"><img src="after/10-now-1280.png" alt="Now, at 1280 px with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="11-design-1280">
+<h2>Design, at 1280 px <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the page is titled Design.</figcaption><a href="before/11-design-1280.png"><img src="before/11-design-1280.png" alt="Design, at 1280 px on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, the screen shows the Components tab with no page or view name beside it.</figcaption><a href="after/11-design-1280.png"><img src="after/11-design-1280.png" alt="Design, at 1280 px with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="12-architecture">
+<h2>Architecture <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, Architecture is a section of the long page.</figcaption><a href="before/12-architecture.png"><img src="before/12-architecture.png" alt="Architecture on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, How it is built opens on its Architecture tab. A link to a component (?component=) also lands here rather than on Components, which the review lists as a should-fix.</figcaption><a href="after/12-architecture.png"><img src="after/12-architecture.png" alt="Architecture with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="13-tests">
+<h2>Tests <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, Tests is a section of the long page.</figcaption><a href="before/13-tests.png"><img src="before/13-tests.png" alt="Tests on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, How it is checked holds Tests, Exit conditions and Probes as tabs.</figcaption><a href="after/13-tests.png"><img src="after/13-tests.png" alt="Tests with the stack" loading="lazy"></a></figure>
+</div></section><section class="pair" id="14-cost-1280">
+<h2>Optimize › Cost, at 1280 px <span class="prs">#2109</span></h2>
+<div class="cols">
+<figure><figcaption><span class="side">Main today</span>On main, the band names the page: Cost.</figcaption><a href="before/14-cost-1280.png"><img src="before/14-cost-1280.png" alt="Optimize › Cost, at 1280 px on main" loading="lazy"></a></figure>
+<figure><figcaption><span class="side new">With #2108 to #2112</span>With the stack, an Optimize page also loses its name at this width.</figcaption><a href="after/14-cost-1280.png"><img src="after/14-cost-1280.png" alt="Optimize › Cost, at 1280 px with the stack" loading="lazy"></a></figure>
+</div></section>
+</main></body></html>

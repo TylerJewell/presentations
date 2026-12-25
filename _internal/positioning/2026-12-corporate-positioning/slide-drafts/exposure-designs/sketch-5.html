@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Exposure slide, sketch 5: two slides</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="sketch.css">
+<style>
+  /* Two slides, one above the other. 16a keeps the current slide's two columns and puts the token table under the
+     rebuild figure, as its evidence. 16b is one picture of the rebuilt system and a thin table of what it gains, in
+     the arrangement of slide 11. */
+  .s4a .fig { font-size: 176px; line-height: .8; letter-spacing: -.055em; }
+  .s4a .say { font-size: 32px; line-height: 1.32; color: var(--ink); }
+  .s4a .lab { font-size: 22px; }
+  .tok { grid-template-columns: 230px 1fr 210px auto; grid-auto-rows: 54px; }
+  .pic text { font-family: var(--sans); }
+  .pic .box { fill: #0B0B0E; stroke: rgba(241, 241, 241, .5); stroke-width: 1.5; }
+  .pic .svc { font-weight: 600; font-size: 26px; fill: var(--ink); text-anchor: middle; }
+  .pic .tag { font-weight: 600; font-size: 17px; letter-spacing: .14em; fill: var(--soft-grey); }
+  .pic .call { font-weight: 600; font-size: 20px; letter-spacing: .14em; fill: var(--yellow); }
+  .pic .yl { fill: none; stroke: var(--yellow); stroke-width: 2; }
+  .gain { grid-template-columns: 340px 1fr; grid-auto-rows: 45px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== slide 16a ===================== -->
+<div class="stage s4a">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <!-- settled: the headline of the current slide 16 -->
+  <div class="top"><h1 class="tk-h"><span>Rebuilding costs</span><span class="y">less than patching.</span></h1></div>
+
+  <div class="vrule" style="left:668px;top:356px;height:492px"></div>
+
+  <!-- settled: both labels, both figures and their sentences are the current slide's. Its sentence "AI then works from
+       each system's specification to patch it and keep it current, so technical debt does not build up." moves to
+       16b, as the Instant patching row. -->
+  <div class="a lab" style="left:150px;top:356px">Keeping a legacy system</div>
+  <p class="a fig" style="left:150px;top:404px">7x</p>
+  <p class="a say" style="left:150px;top:574px;width:450px">as many vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release.</p>
+
+  <div class="a lab" style="left:736px;top:356px">Rebuilding it</div>
+  <p class="a fig y" style="left:736px;top:404px">&lt;$10K</p>
+  <p class="a say" style="left:1290px;top:404px;width:430px">in tokens, on average, to re&#8209;platform an enterprise system.</p>
+
+  <!-- the token table, under the figure it supports -->
+  <!-- (draft) the table label and every row name. Figures: about $18,000 (Tyler, 2026-12; memory
+       project_customer_proof_points); $167 = the median of the ten full rebuilds, 1.19B tokens at $0.14 per million
+       (economics article, model-usage table); $94.84 = the recorded loan-servicing rebuild, 168.2M tokens, 15 runs
+       (economics article, note 2). Pending: no token figure is on file for Manulife's underwriting calculator. -->
+  <div class="a lab" style="left:736px;top:592px;font-size:20px">Token cost to pre-production</div>
+  <div class="tt tok end" style="left:736px;top:630px;width:1034px">
+    <div class="l">John Hancock</div><div class="t">Three mainframe systems</div><div class="s">under a week</div><div class="c">about $18,000</div>
+    <div class="l">Manulife</div><div class="t">Underwriting calculator</div><div class="s">4 days</div><div class="c"><span class="pend">Figure pending</span></div>
+    <div class="l">Open source</div><div class="t">Median of ten full rebuilds</div><div class="s">1.19B tokens</div><div class="c">$167</div>
+    <div class="l">Akka</div><div class="t">Loan-servicing system</div><div class="s">168.2M tokens</div><div class="c">$94.84</div>
+  </div>
+
+  <div class="limit"></div>
+  <div class="note"><b>Sketch 5, slide 16a.</b> The current slide, with the token table under the rebuild figure as its evidence. The two columns set in with the headline and the table follows on the second beat. 76 words are visible, and 67 without the middle column of the table.</div>
+</div>
+
+<!-- ===================== slide 16b ===================== -->
+<div class="stage s4b">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <!-- (draft) headline and subtitle -->
+  <div class="top">
+    <h1 class="tk-h"><span>A rebuilt system is patched,</span><span class="y">integrated and reused.</span></h1>
+    <p class="tk-m">Akka rebuilds each system as event-driven services on the Akka runtime.</p>
+  </div>
+
+  <svg class="a pic" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFCE4A"/></marker>
+    </defs>
+
+    <!-- the runtime, under the rebuilt system and the next system -->
+    <rect x="150" y="598" width="1620" height="46" rx="6" fill="rgba(255,206,74,.08)" stroke="#FFCE4A" stroke-width="2"/>
+    <text x="174" y="629" style="font-weight:600;font-size:23px;fill:#FFCE4A">Akka runtime</text>
+
+    <!-- instant patching: a patch rises from the runtime to every service -->
+    <path class="yl" style="stroke-width:1.5" d="M245 598V512M459 598V512M673 598V512M887 598V512M1101 598V512"/>
+    <path d="M1700 598V512" fill="none" stroke="rgba(241,241,241,.4)" stroke-width="1.5"/>
+    <text class="call" x="470" y="628">INSTANT PATCHING</text><!-- (draft) -->
+
+    <!-- the events the services share -->
+    <path d="M150 556H1196" fill="none" stroke="rgba(241,241,241,.7)" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <text class="tag" x="264" y="545">EVENTS</text>
+    <g fill="#F1F1F1"><circle cx="245" cy="556" r="4.5"/><circle cx="459" cy="556" r="4.5"/><circle cx="673" cy="556" r="4.5"/><circle cx="887" cy="556" r="4.5"/><circle cx="1101" cy="556" r="4.5"/></g>
+
+    <!-- one service for each capability, as on slide 5 -->
+    <rect class="box" x="150" y="436" width="190" height="76" rx="8"/><text class="svc" x="245" y="483">Customers</text>
+    <rect class="box" x="364" y="436" width="190" height="76" rx="8"/><text class="svc" x="459" y="483">Pricing</text>
+    <rect class="box" x="578" y="436" width="190" height="76" rx="8"/><text class="svc" x="673" y="483">Billing</text>
+    <rect class="box" x="792" y="436" width="190" height="76" rx="8"/><text class="svc" x="887" y="483">Payments</text>
+
+    <!-- new features: one more service -->
+    <rect x="1006" y="436" width="190" height="76" rx="8" fill="rgba(255,206,74,.08)" stroke="#FFCE4A" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="svc" x="1101" y="472" style="fill:#FFCE4A">Fraud agent</text>
+    <text class="call" x="1101" y="498" style="font-size:16px;text-anchor:middle">NEW</text><!-- (draft) -->
+
+    <!-- the next system -->
+    <rect x="1470" y="436" width="300" height="76" rx="8" fill="#0B0B0E" stroke="rgba(241,241,241,.5)" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text class="svc" x="1620" y="483" style="fill:#CFCFCF">The next system</text><!-- (draft) -->
+
+    <!-- integration: the next system subscribes to the events -->
+    <path class="yl" d="M1196 556H1540V522" marker-end="url(#ah)"/>
+    <text class="call" x="1250" y="586">INTEGRATION</text><!-- (draft) -->
+
+    <!-- reuse: the next system uses the Payments service -->
+    <path class="yl" stroke-dasharray="7 6" d="M887 430C887 362 1620 362 1620 426" marker-end="url(#ah)"/>
+    <text class="call" x="1462" y="372" style="text-anchor:middle">REUSE</text><!-- (draft) -->
+  </svg>
+
+  <!-- (draft) all four labels and statements -->
+  <div class="tt gain end" style="left:150px;top:676px;width:1620px">
+    <div class="l">Instant patching</div><div class="t">AI patches each service from its specification.</div>
+    <div class="l">Integration</div><div class="t">Other systems subscribe to each service's events and APIs.</div>
+    <div class="l">Reuse</div><div class="t">The next system reuses services already built.</div>
+    <div class="l">New features</div><div class="t">A new feature is one more service.</div>
+  </div>
+
+  <div class="limit"></div>
+  <div class="note"><b>Sketch 5, slide 16b.</b> One picture of the rebuilt system and a thin table of what it gains, arranged as slide 11 is. The services set in with the headline; each gain then draws in yellow as its row appears. 72 words are visible. Slide 17 follows, where every system shares the runtime.</div>
+</div>
+</body>
+</html>

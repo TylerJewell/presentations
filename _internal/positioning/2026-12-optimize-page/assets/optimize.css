@@ -1,0 +1,249 @@
+/* The Akka Optimize page. Palette, type, spacing and the section frame come from site.css, which is a copy of
+   website/product-pages/assets/site.css.
+
+   At 900px and wider each section's figure is a slide (optimize-deck.js, played by overview-stage.js). Below 900px
+   optimize-phone.js plays each figure on a tall narrow stage. The .nar figures here are the same pictures as plain
+   HTML, each one finished: they show when scripts are off, and a phone figure is built from the same markup. No rule
+   reads prefers-reduced-motion. */
+
+/* review layer: marks for on-slide words and for drafts */
+.b-deck,.b-draft{display:inline-block;padding:3px 6px;border-radius:4px;font:600 9.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#000}
+.b-deck{background:var(--yellow)}.b-draft{background:var(--red)}.b-new{background:#e8e8e8}
+html.review [data-src="deck"]::after{background:var(--yellow)}
+html.review [data-src="draft"]::after{background:var(--red)}
+html.review [data-src="new"]::after{background:#e8e8e8}
+
+/* the yellow phrase of a headline is its second line */
+.h2.deck{max-width:none}
+
+
+.fig{margin-top:52px}
+.lab{font:600 10.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft-grey)}
+
+/* ---------- what every idea and every system costs: the first figure as plain HTML ---------- */
+.sp{border-top:1px solid var(--hair)}
+.sp-r{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 6em 7em;gap:0 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair);font-size:16.5px}
+/* the header row is set smaller, so its two figure columns are the rows' 6em and 7em in px */
+.sp-r.h{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 99px 115.5px;padding:12px 0;font-size:10.5px}
+.sp-r b{font-weight:600}
+.sp-r .wh{color:var(--soft-grey)}
+.sp-r .wh.live{color:var(--green)}
+.sp-r .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft-grey)}
+.sp-r .n.c{color:var(--yellow);font-weight:600}
+.sp-r.h .n{color:var(--soft-grey);font-weight:600}
+@media (max-width:899px){
+  /* where an idea is sits under its name; the columns are in px so that the header row, set in smaller type, lines
+     up with the rows under it */
+  .sp-r,.sp-r.h{grid-template-columns:minmax(0,1fr) 56px 76px;gap:0 12px}
+  .sp-r{font-size:15.5px}
+  .sp-r .wh{grid-column:1;grid-row:2;font-size:13.5px}
+  .sp-r.h .wh{display:none}
+  .sp-r .wh.live::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--green);vertical-align:1px}
+}
+
+/* ---------- cost per system against the systems on the runtime: the last figure as plain HTML ---------- */
+.cs{max-width:760px}
+.cs-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:14px;font-size:14.5px;color:var(--soft-grey)}
+.cs-key span{display:inline-flex;align-items:center;gap:10px}
+.cs-key span::before{content:'';width:22px;height:2px;background:var(--soft-grey)}
+.cs-key .y{color:var(--white)}
+.cs-key .y::before{background:var(--yellow)}
+.cs svg{display:block;width:100%;height:auto;overflow:visible}
+.cs .ax{stroke:var(--hair-hi);stroke-width:1;fill:none}
+.cs .own{stroke:var(--soft-grey);stroke-width:1.5;fill:none}
+.cs .akka{stroke:var(--yellow);stroke-width:2.5;fill:none}
+.cs .d-own{fill:var(--black);stroke:var(--soft-grey);stroke-width:1.5}
+.cs .d-akka{fill:var(--yellow)}
+.cs-x{display:flex;justify-content:flex-end;margin-top:10px}
+@media (max-width:899px){.cs{max-width:460px}}
+
+/* ---------- a list under a section's copy box: groups in columns, a name and a short line each ---------- */
+.vt{margin-top:44px}
+/* a pinned section has no padding of its own, so its last block carries it */
+html.dk-on .cbd.play .vt{padding-bottom:clamp(96px,11vh,136px)}
+html.dk-on:not(.cbd-side) .cbd.play.tb .cbd-box{padding-bottom:0}
+html.cbd-side .cbd.play .vt{margin-top:8px}
+.pt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
+.pt-g h4{margin:0 0 12px;font:600 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey)}
+.pt-g ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.pt-g li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pt-g b{display:block;font-weight:600;font-size:16px;color:var(--white)}
+.pt-g span{display:block;font-size:14.5px;line-height:1.4;color:var(--soft-grey)}
+@media (max-width:1100px){.pt{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 32px}}
+@media (max-width:599px){.pt{grid-template-columns:1fr}}
+
+/* ---------- the figures as plain HTML, and on a phone ---------- */
+.vx{max-width:430px;font:500 13px/1.35 var(--sans);color:var(--white)}
+.vx b{font-weight:600}
+.vx em{font-style:normal}
+.vx .lab{line-height:1.3}
+.vx-pill{display:inline-flex;align-items:center;box-sizing:border-box;min-height:28px;padding:4px 13px;border:1px solid rgba(241,241,241,.7);border-radius:14px;background:#000;font:600 12.5px/1.15 var(--sans);color:var(--white)}
+.vx-pill.y{border-color:var(--yellow);box-shadow:inset 0 0 0 .5px var(--yellow)}
+.vx-box{border:1.5px solid var(--yellow);border-radius:8px;background:#000;padding:12px 14px}
+.vx-box>b{display:block;text-align:center;font:700 16px/1.1 var(--sans);letter-spacing:-.02em}
+.vx-card{border:1px solid rgba(241,241,241,.35);border-radius:8px;background:#000;padding:11px 13px}
+.vx-card.y{border-color:var(--yellow)}
+.vx-g{color:var(--soft-grey)}
+.vx-y{color:var(--yellow)}
+.vx-w{font:700 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.vx-w.ok{color:var(--green)}.vx-w.bad{color:var(--red)}.vx-w.dim{color:var(--soft-grey)}.vx-w.y{color:var(--yellow)}
+/* a person */
+.vx-m{flex:none;width:17px;height:17px;overflow:visible;fill:#000;stroke:var(--white);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.vx-tk{flex:none;width:15px;height:12px;overflow:visible;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vx-dn{width:1px;height:18px;margin:0 auto;background:rgba(241,241,241,.38)}
+.vx-dn.l{margin-left:22px}
+.vx-row{display:flex;align-items:center;gap:10px}
+/* a row of pills that wraps */
+.vx-fl{display:flex;flex-wrap:wrap;gap:6px}
+.vx-fl.c{justify-content:center}
+.vx-kv{display:grid;grid-template-columns:100px minmax(0,1fr);gap:6px 10px;align-items:baseline}
+.vx-kv>span:nth-child(odd){font:600 9.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey)}
+/* a bar that grows from the left */
+.vx-ub{display:block;height:9px}
+.vx-ub u{display:block;height:100%;min-width:2px;border-radius:2px;background:var(--yellow);transform-origin:0 50%}
+/* text drawn as two bars */
+.vx-sk{display:block;height:5px;border-radius:3px;background:rgba(241,241,241,.3)}
+.vx-n{font-variant-numeric:tabular-nums}
+
+/* agents, the Akka gateway, models, and the record of one request */
+.vx-gw .lab{text-align:center}
+.vx-gw .vx-fl{margin:8px 0}
+.vx-gw .vx-card{margin-top:22px}
+.vx-gw .vx-card .lab{text-align:left}
+.vx-gw .vx-kv{margin:10px 0 12px}
+.vx-gw-t{display:grid;grid-template-columns:100px minmax(0,1fr);gap:7px 10px;align-items:center;margin-top:6px;font-size:12px;color:#cfcfcf}
+.vx-gw-c{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;padding-top:11px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-gw-c b{font:700 22px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
+
+/* one week's cost, divided four ways */
+.vx-ow-g{padding:12px 0 10px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-ow-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.vx-ow-h b{font:700 14px/1 var(--sans);font-variant-numeric:tabular-nums}
+.vx-ow-r{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:0 10px;align-items:center;padding:4px 0}
+.vx-ow-r span{font-weight:600;font-size:12.5px}
+.vx-ow-r em{text-align:right;color:#cfcfcf;font-variant-numeric:tabular-nums}
+
+/* conversations, and the trace of one request */
+.vx-in-c{display:grid;gap:6px;margin:8px 0 20px}
+.vx-in-c .vx-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center}
+.vx-in-c .vx-card>span{grid-column:1;font-size:12px;color:var(--soft-grey)}
+.vx-in-c .vx-card>em{grid-column:2;grid-row:1/span 2;font:700 14px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
+.vx-in-w{display:grid;grid-template-columns:78px minmax(0,1fr);gap:9px 10px;align-items:center;margin:10px 0 14px;font-size:12px;color:#cfcfcf}
+.vx-in-w i{position:relative;height:11px}
+.vx-in-w i u{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--yellow);transform-origin:0 50%}
+.vx-in-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:11px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-in-f b{display:block;margin-top:3px;font:700 14px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+
+/* a month of one budget, and what each threshold does */
+.vx-bg svg.ch{display:block;width:100%;height:auto;margin:12px 0 4px;overflow:visible}
+.vx-bg text{font:600 10px var(--sans);fill:var(--white)}
+.vx-bg text.cp{font:600 8.5px var(--sans);letter-spacing:.12em;fill:var(--soft-grey)}
+.vx-bg .k{stroke:var(--yellow);stroke-width:2.5;stroke-linecap:round}
+.vx-bg .ax{fill:none;stroke:rgba(241,241,241,.4);stroke-width:1}
+.vx-bg .th{fill:none;stroke:rgba(241,241,241,.3);stroke-width:1}
+.vx-bg .td{stroke:rgba(241,241,241,.5);stroke-width:1;stroke-dasharray:3 4}
+.vx-bg .cl{fill:none;stroke:var(--yellow);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.vx-bg .fc{fill:none;stroke:var(--white);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.vx-bg .fe{fill:var(--white)}
+.vx-bg-l>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(241,241,241,.2)}
+.vx-bg-l b{font:700 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+.vx-bg-l span{font-weight:600}
+
+/* the task plan, Akka Optimize, the models, and what Akka Optimize handles */
+.vx-lw svg.mk{display:block;width:100%;height:auto;margin:8px 0}
+.vx-lw .mk g rect{fill:var(--yellow)}
+.vx-lw-k{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:12px;color:#cfcfcf}
+.vx-lw-m{display:grid;gap:10px;margin:2px 0 18px}
+.vx-lw-m>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center}
+.vx-lw-m i{justify-self:center;box-sizing:border-box;border:1.2px solid var(--white);border-radius:3px}
+.vx-lw-m .y i{border:1.6px solid var(--yellow)}
+.vx-lw-m b{font:700 14.5px/1.2 var(--sans);letter-spacing:-.01em}
+.vx-lw-m p{margin:0}
+.vx-lw-m span{display:block;font-size:12px;color:var(--soft-grey)}
+.vx-lw-h{padding-top:12px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-lw-h div+div{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font:600 13.5px/1.3 var(--sans)}
+
+/* three kinds of request, what the gateway does with each, and what each costs */
+.vx-tq-r{padding:13px 0 14px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-tq-r>b{display:block;margin-bottom:9px;font:700 14.5px/1.2 var(--sans);letter-spacing:-.01em}
+.vx-tq-p{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:12px}
+.vx-tq-p .vx-g{grid-column:2;font-size:12px}
+.vx-tq-b{display:flex;gap:2px;height:10px}
+.vx-tq-b u{display:block;box-sizing:border-box;border-radius:2px;transform-origin:0 50%}
+.vx-tq-b u.c{flex:0 0 76%;border:1px solid var(--white)}
+.vx-tq-b u.f{flex:1 1 auto;background:var(--yellow)}
+
+/* use cases, a draft rule in the gateway, two models, and the replay */
+.vx-rt .vx-fl{margin-top:8px}
+.vx-rt .vx-box .vx-card{margin-top:11px}
+.vx-rt .vx-box .vx-card b{display:block;margin-top:5px;font-size:13.5px}
+.vx-rt-m{display:grid;grid-template-columns:1fr 1fr;justify-items:center;margin-bottom:22px}
+.vx-rt-m div{display:flex;flex-direction:column;align-items:center}
+.vx-rt-m .vx-dn.y{width:0;background:none;border-left:1.5px dashed var(--yellow)}
+.vx-rt-n{margin:9px 0 12px}
+.vx-rt-n b{display:block;font:700 26px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vx-rt-n span{display:block;margin-top:5px;color:#cfcfcf}
+.vx-rt-c{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:11px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-rt-c b{display:block;font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums}
+.vx-rt-c span{display:block;margin-top:4px;font-size:12px;color:#cfcfcf}
+
+/* two experiments: the share of the work, the limits and the result */
+.vx-ex .vx-card+.vx-card{margin-top:10px}
+.vx-ex .vx-row u{flex:0 0 14px;height:1px;background:rgba(241,241,241,.45)}
+.vx-ex .lab{margin:14px 0 8px}
+.vx-ex-t{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.vx-ex-t::before{content:'';position:absolute;left:12.5%;right:12.5%;top:6px;height:1px;background:rgba(241,241,241,.4)}
+.vx-ex-t span{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums}
+.vx-ex-t span::before{content:'';box-sizing:border-box;width:13px;height:13px;border:1.5px solid var(--white);border-radius:50%;background:#000;transition:inherit}
+.vx-ex-t span.y::before{border-color:var(--yellow);background:var(--yellow)}
+.vx-ex-p{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--soft-grey)}
+.vx-ex-l{display:grid;grid-template-columns:64px minmax(0,1fr);gap:9px 10px;align-items:center;font-size:12px;color:#cfcfcf}
+.vx-ex-l i{position:relative;height:1px;background:rgba(241,241,241,.5)}
+.vx-ex-l i::before{content:'';position:absolute;left:66%;top:-6px;width:2px;height:13px;background:var(--white)}
+.vx-ex-l i u{position:absolute;top:-5px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--green)}
+.vx-ex-l i u.out{left:90%;background:var(--red)}
+.vx-ex-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(241,241,241,.2)}
+.vx-ex-v span{font-size:12px;color:var(--soft-grey)}
+
+/* recorded requests, the teacher, the grader, the quality score and the trained model */
+.vx-tn .lab{margin-bottom:7px}
+.vx-tn .vx-dn{height:16px;margin-top:9px;margin-bottom:9px}
+.vx-tn-k{display:grid;gap:5px;width:150px}
+.vx-tn-k i{height:7px;border-radius:2px;background:rgba(241,241,241,.55)}
+.vx-tn .vx-card{display:inline-flex;align-items:center;gap:8px}
+.vx-tn svg.ch{display:block;width:210px;height:auto;overflow:visible}
+.vx-tn .ch .ax{fill:none;stroke:rgba(241,241,241,.4);stroke-width:1}
+.vx-tn .ch .sc{fill:none;stroke:var(--white);stroke-width:1;stroke-dasharray:4 4}
+.vx-tn .ch .v1{fill:none;stroke:var(--soft-grey);stroke-width:1.2}
+.vx-tn .ch .v2{fill:var(--yellow);transform-box:fill-box;transform-origin:50% 100%}
+.vx-tn .ch text{font:600 10px var(--sans);fill:var(--white)}
+.vx-tn .ch text.g{font-weight:500;fill:#cfcfcf}
+.vx-tn-n{margin:16px 0 0;padding-top:11px;border-top:1px solid rgba(241,241,241,.2);font-size:12.5px;color:#cfcfcf}
+
+/* the ledger of changes, and the first change before and after */
+.vx-pf-r{padding:12px 0;border-top:1px solid rgba(241,241,241,.2)}
+.vx-pf-r>b{display:block;font:700 14px/1.25 var(--sans);letter-spacing:-.01em}
+.vx-pf-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0 8px}
+.vx-pf-f em{display:block;margin-top:3px;font:600 14px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.vx-pf-t{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px;gap:0 8px;margin-top:22px}
+.vx-pf-t>*{padding:9px 0;border-top:1px solid rgba(241,241,241,.2);text-align:right;font-variant-numeric:tabular-nums}
+.vx-pf-t>.lab{border-top:0;padding-top:0}
+.vx-pf-t>:nth-child(3n+1){text-align:left}
+.vx-pf-t span{color:#cfcfcf}
+.vx-pf-t b{font-weight:700}
+.vx-pf-t i{display:flex;justify-content:flex-end;gap:3px}
+
+/* ---------- a phone figure before its parts have played ----------
+   optimize-phone.js marks a figure it plays with .vx-go and gives a part .on at its time. */
+.vx-go [data-on]{transition:opacity .4s ease,fill .4s ease,stroke .4s ease,border-color .4s ease,background-color .4s ease,color .4s ease,box-shadow .4s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.vx-go .vx-w[data-on]:not(.on),.vx-go .vx-tk[data-on]:not(.on),.vx-go .ap[data-on]:not(.on){opacity:0}
+.vx-go .vx-pill[data-on]:not(.on){border-color:rgba(241,241,241,.7);box-shadow:none}
+.vx-go .vx-card[data-on]:not(.on){border-color:rgba(241,241,241,.35)}
+.vx-go .vx-ub u[data-on]:not(.on),.vx-go .vx-in-w u[data-on]:not(.on),.vx-go .vx-tq-b u[data-on]:not(.on){transform:scaleX(0)}
+.vx-go .vx-bg .cl[data-on]{transition:stroke-dashoffset 1.6s linear}
+.vx-go .vx-bg .cl[data-on]:not(.on){stroke-dashoffset:1}
+.vx-go .vx-ex-t span[data-on]:not(.on)::before{border-color:var(--white);background:#000}
+.vx-go .vx-ex-l u[data-on]{transition:left .7s cubic-bezier(.5,0,.3,1),background-color .3s ease .4s}
+.vx-go .vx-ex-l u.out[data-on]:not(.on){left:38%;background:var(--green)}
+.vx-go .vx-tn .ch .v2[data-on]:not(.on){transform:scaleY(0)}
+.vx-go .vx-rt-m .vx-dn.y[data-on]:not(.on){opacity:0}

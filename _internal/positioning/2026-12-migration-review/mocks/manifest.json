@@ -1,0 +1,586 @@
+[
+ {
+  "id": "p1-01-plan-first-visit",
+  "phase": 1,
+  "title": "Migration plan, first visit: the agent drafts step 1",
+  "story_ids": [
+   "P1-01",
+   "P1-01a",
+   "P1-11",
+   "P1-12"
+  ],
+  "what_it_shows": "A first-time user's start: nothing is decided, the rail shows eight steps not started, and the agent says what it is reading while it drafts the answer to What are you moving?",
+  "labelled_png": "p1-01-plan-first-visit.png",
+  "clean_png": "p1-01-plan-first-visit-clean.png",
+  "html": "p1-01-plan-first-visit.html",
+  "clean_html": "p1-01-plan-first-visit-clean.html"
+ },
+ {
+  "id": "p1-02-plan-what-moves",
+  "phase": 1,
+  "title": "Step 1: What are you moving?",
+  "story_ids": [
+   "P1-01",
+   "P1-01a"
+  ],
+  "what_it_shows": "The migration's boundary: the old system with each measured fact's source and age, the new one as specified, what stays proposed by the agent for the person to confirm, and the scope sentence above Accept.",
+  "labelled_png": "p1-02-plan-what-moves.png",
+  "clean_png": "p1-02-plan-what-moves-clean.png",
+  "html": "p1-02-plan-what-moves.html",
+  "clean_html": "p1-02-plan-what-moves-clean.html"
+ },
+ {
+  "id": "p1-03-plan-what-moves-no-discover",
+  "phase": 1,
+  "title": "Step 1 when Discover has not run",
+  "story_ids": [
+   "P1-01",
+   "P1-01a"
+  ],
+  "what_it_shows": "Step 1 without Discover's findings: the offer to run Discover's probes or attest a fact, facts attested by named people, and a peak load with no source that names the probe or read that would give one.",
+  "labelled_png": "p1-03-plan-what-moves-no-discover.png",
+  "clean_png": "p1-03-plan-what-moves-no-discover-clean.png",
+  "html": "p1-03-plan-what-moves-no-discover.html",
+  "clean_html": "p1-03-plan-what-moves-no-discover-clean.html"
+ },
+ {
+  "id": "p1-04-plan-pieces",
+  "phase": 1,
+  "title": "Step 2: Which pieces can move on their own?",
+  "story_ids": [
+   "P1-03",
+   "P1-04"
+  ],
+  "what_it_shows": "Seven pieces, each named by what users do and the data it uses, with Merge and Split on every row, and the glossary entry for capability open.",
+  "labelled_png": "p1-04-plan-pieces.png",
+  "clean_png": "p1-04-plan-pieces-clean.png",
+  "html": "p1-04-plan-pieces.html",
+  "clean_html": "p1-04-plan-pieces-clean.html"
+ },
+ {
+  "id": "p1-05-plan-order",
+  "phase": 1,
+  "title": "Step 3: In what order?",
+  "story_ids": [
+   "P1-03",
+   "P1-04"
+  ],
+  "what_it_shows": "The suggested order with pieces that only read data first, the reason for each position, one piece moved by the person with their reason, and drag handles.",
+  "labelled_png": "p1-05-plan-order.png",
+  "clean_png": "p1-05-plan-order-clean.png",
+  "html": "p1-05-plan-order.html",
+  "clean_html": "p1-05-plan-order-clean.html"
+ },
+ {
+  "id": "p1-06-plan-order-drag",
+  "phase": 1,
+  "title": "Step 3: dragging a piece to a new place",
+  "story_ids": [
+   "P1-04"
+  ],
+  "what_it_shows": "Escrow statements lifted mid-drag with a shadow, at the list's width, and the drop position open between Payment posting and Collections notices.",
+  "labelled_png": "p1-06-plan-order-drag.png",
+  "clean_png": "p1-06-plan-order-drag-clean.png",
+  "html": "p1-06-plan-order-drag.html",
+  "clean_html": "p1-06-plan-order-drag-clean.html"
+ },
+ {
+  "id": "p1-07-plan-how",
+  "phase": 1,
+  "title": "Step 4: How should each piece move?",
+  "story_ids": [
+   "P1-05",
+   "P1-06"
+  ],
+  "what_it_shows": "One choice per piece from three plain patterns, each with the agent's reason, and the glossary entry for Try it quietly, then some users, then everyone open.",
+  "labelled_png": "p1-07-plan-how.png",
+  "clean_png": "p1-07-plan-how-clean.png",
+  "html": "p1-07-plan-how.html",
+  "clean_html": "p1-07-plan-how-clean.html"
+ },
+ {
+  "id": "p1-08-plan-if-wrong",
+  "phase": 1,
+  "title": "Step 5: If something goes wrong, what should happen?",
+  "story_ids": [
+   "P1-05",
+   "P1-07",
+   "P1-15"
+  ],
+  "what_it_shows": "The rule for each piece in plain words with its reason, and the monthly downtime as three plain options that become the availability targets.",
+  "labelled_png": "p1-08-plan-if-wrong.png",
+  "clean_png": "p1-08-plan-if-wrong-clean.png",
+  "html": "p1-08-plan-if-wrong.html",
+  "clean_html": "p1-08-plan-if-wrong-clean.html"
+ },
+ {
+  "id": "p1-09-plan-if-wrong-changed",
+  "phase": 1,
+  "title": "Step 5: changing the agent's proposal",
+  "story_ids": [
+   "P1-04",
+   "P1-07"
+  ],
+  "what_it_shows": "Payment posting's rule changed from the agent's Decide by stage to Callers get an error, opened in place with the rule it cannot use and the reason recorded.",
+  "labelled_png": "p1-09-plan-if-wrong-changed.png",
+  "clean_png": "p1-09-plan-if-wrong-changed-clean.png",
+  "html": "p1-09-plan-if-wrong-changed.html",
+  "clean_html": "p1-09-plan-if-wrong-changed-clean.html"
+ },
+ {
+  "id": "p1-10-plan-signals",
+  "phase": 1,
+  "title": "Step 6: How will you know it is working?",
+  "story_ids": [
+   "P1-06",
+   "P1-08"
+  ],
+  "what_it_shows": "Six proposed signals, each measured automatically with its source or confirmed by a named person.",
+  "labelled_png": "p1-10-plan-signals.png",
+  "clean_png": "p1-10-plan-signals-clean.png",
+  "html": "p1-10-plan-signals.html",
+  "clean_html": "p1-10-plan-signals-clean.html"
+ },
+ {
+  "id": "p1-11-plan-risks",
+  "phase": 1,
+  "title": "Step 7: What could go wrong?",
+  "story_ids": [
+   "P1-09"
+  ],
+  "what_it_shows": "Six proposed risks with how each would be noticed: four decided, with an owner or accepted with a reason, and two waiting for a decision.",
+  "labelled_png": "p1-11-plan-risks.png",
+  "clean_png": "p1-11-plan-risks-clean.png",
+  "html": "p1-11-plan-risks.html",
+  "clean_html": "p1-11-plan-risks-clean.html"
+ },
+ {
+  "id": "p1-12-plan-resume",
+  "phase": 1,
+  "title": "Coming back: the rail shows where you stopped",
+  "story_ids": [
+   "P1-10",
+   "P1-11"
+  ],
+  "what_it_shows": "The person returns to step 4 where they left it: three pieces accepted, four still at the agent's proposal, and the rail marking where they stopped.",
+  "labelled_png": "p1-12-plan-resume.png",
+  "clean_png": "p1-12-plan-resume-clean.png",
+  "html": "p1-12-plan-resume.html",
+  "clean_html": "p1-12-plan-resume-clean.html"
+ },
+ {
+  "id": "p1-13-plan-review",
+  "phase": 1,
+  "title": "Step 8: Review and approve",
+  "story_ids": [
+   "P1-01a",
+   "P1-13",
+   "P1-17",
+   "P1-18"
+  ],
+  "what_it_shows": "The plan stated in nine sentences, starting with the scope sentence from step 1, each with Change to open its step, Show details, and Approve the plan, which writes the plan and moves nothing.",
+  "labelled_png": "p1-13-plan-review.png",
+  "clean_png": "p1-13-plan-review-clean.png",
+  "html": "p1-13-plan-review.html",
+  "clean_html": "p1-13-plan-review-clean.html"
+ },
+ {
+  "id": "p1-14-plan-review-details",
+  "phase": 1,
+  "title": "Step 8: Review with Show details open",
+  "story_ids": [
+   "P1-03",
+   "P1-05",
+   "P1-07",
+   "P1-08",
+   "P1-13"
+  ],
+  "what_it_shows": "The review with its detailed tables open: each piece with topology, way of moving, failure rule and availability target, the signals with their sources, the risks and the estimate.",
+  "labelled_png": "p1-14-plan-review-details.png",
+  "clean_png": "p1-14-plan-review-details-clean.png",
+  "html": "p1-14-plan-review-details.html",
+  "clean_html": "p1-14-plan-review-details-clean.html"
+ },
+ {
+  "id": "p1-15-plan-phone",
+  "phase": 1,
+  "title": "Step 2 on a phone",
+  "story_ids": [
+   "P1-03",
+   "P1-04"
+  ],
+  "what_it_shows": "Which pieces can move on their own? at 390 pixels wide: the rail as one line of step marks, each piece as one stacked card, and the step commands.",
+  "labelled_png": "p1-15-plan-phone.png",
+  "clean_png": "p1-15-plan-phone-clean.png",
+  "html": "p1-15-plan-phone.html",
+  "clean_html": "p1-15-plan-phone-clean.html"
+ },
+ {
+  "id": "p1-16-ship-strategy",
+  "phase": 1,
+  "title": "Ship \u203a Strategy, read-only",
+  "story_ids": [
+   "P1-01a",
+   "P1-05",
+   "P1-12",
+   "P1-18",
+   "P2-21"
+  ],
+  "what_it_shows": "The approved plan as Ship shows it: the version line with export, the plan in sentences starting with the scope sentence, and the pieces, signals, risks and estimate, read-only.",
+  "labelled_png": "p1-16-ship-strategy.png",
+  "clean_png": "p1-16-ship-strategy-clean.png",
+  "html": "p1-16-ship-strategy.html",
+  "clean_html": "p1-16-ship-strategy-clean.html"
+ },
+ {
+  "id": "p1-17-ship-strategy-none",
+  "phase": 1,
+  "title": "Ship \u203a Strategy, none yet",
+  "story_ids": [
+   "P1-12"
+  ],
+  "what_it_shows": "Ship's Strategy tab when the migration plan was left for later: no strategy yet, who left it, and what the other tabs show.",
+  "labelled_png": "p1-17-ship-strategy-none.png",
+  "clean_png": "p1-17-ship-strategy-none-clean.png",
+  "html": "p1-17-ship-strategy-none.html",
+  "clean_html": "p1-17-ship-strategy-none-clean.html"
+ },
+ {
+  "id": "p1-18-ship-plan",
+  "phase": 1,
+  "title": "Ship \u203a Plan, before the start",
+  "story_ids": [
+   "P1-13",
+   "P1-14",
+   "P1-15",
+   "P1-16",
+   "P2-18",
+   "P2-19",
+   "P2-25",
+   "P2-32"
+  ],
+  "what_it_shows": "Whether the migration can start, its readiness checks with sources and ages including a freeze, a stale check and a check with no source, the pieces with rollback and retirement text, the baseline and the estimate.",
+  "labelled_png": "p1-18-ship-plan.png",
+  "clean_png": "p1-18-ship-plan-clean.png",
+  "html": "p1-18-ship-plan.html",
+  "clean_html": "p1-18-ship-plan-clean.html"
+ },
+ {
+  "id": "p1-19-releases",
+  "phase": 1,
+  "title": "Releases",
+  "story_ids": [
+   "P1-20",
+   "P2-29"
+  ],
+  "what_it_shows": "The Releases page under Specify: a summary sentence and the current releases with environment, window, idea count and state word.",
+  "labelled_png": "p1-19-releases.png",
+  "clean_png": "p1-19-releases-clean.png",
+  "html": "p1-19-releases.html",
+  "clean_html": "p1-19-releases-clean.html"
+ },
+ {
+  "id": "p1-20-releases-empty",
+  "phase": 1,
+  "title": "Releases, none yet",
+  "story_ids": [
+   "P1-20"
+  ],
+  "what_it_shows": "The Releases page before any release exists: one sentence and one button.",
+  "labelled_png": "p1-20-releases-empty.png",
+  "clean_png": "p1-20-releases-empty-clean.png",
+  "html": "p1-20-releases-empty.html",
+  "clean_html": "p1-20-releases-empty-clean.html"
+ },
+ {
+  "id": "p1-21-release-strategy",
+  "phase": 1,
+  "title": "A release's strategy",
+  "story_ids": [
+   "P1-19",
+   "P2-28",
+   "P1-15"
+  ],
+  "what_it_shows": "January go-live's strategy: the environment path with each environment's checks and sources, batching and cut-off, window and freeze, and the release rollback in reverse order.",
+  "labelled_png": "p1-21-release-strategy.png",
+  "clean_png": "p1-21-release-strategy-clean.png",
+  "html": "p1-21-release-strategy.html",
+  "clean_html": "p1-21-release-strategy-clean.html"
+ },
+ {
+  "id": "p1-22-design-user-journeys",
+  "phase": 1,
+  "title": "Design \u203a User journeys (renamed)",
+  "story_ids": [
+   "P1-03"
+  ],
+  "what_it_shows": "The Design page's Capabilities tab renamed User journeys and its Capability column renamed Journey, so that capability means only the part of the old system that moves.",
+  "labelled_png": "p1-22-design-user-journeys.png",
+  "clean_png": "p1-22-design-user-journeys-clean.png",
+  "html": "p1-22-design-user-journeys.html",
+  "clean_html": "p1-22-design-user-journeys-clean.html"
+ },
+ {
+  "id": "p2-01-migration",
+  "phase": 2,
+  "title": "Ship \u203a Migration: the first screen",
+  "story_ids": [
+   "P2-01",
+   "P2-02",
+   "P2-04",
+   "P2-05",
+   "P2-06",
+   "P2-22",
+   "P2-31",
+   "P2-32"
+  ],
+  "what_it_shows": "The first screen while the migration runs: one status sentence, one number, two items that need the lead with their decisions, and every capability in plan order with stage, state, next step, data and evidence age.",
+  "labelled_png": "p2-01-migration.png",
+  "clean_png": "p2-01-migration-clean.png",
+  "html": "p2-01-migration.html",
+  "clean_html": "p2-01-migration-clean.html"
+ },
+ {
+  "id": "p2-02-migration-calm",
+  "phase": 2,
+  "title": "Ship \u203a Migration: nothing needs you",
+  "story_ids": [
+   "P2-03",
+   "P2-01",
+   "P2-04"
+  ],
+  "what_it_shows": "The calm state of the first screen, which says in words that nothing needs the lead and names the next change with the date the stage record states.",
+  "labelled_png": "p2-02-migration-calm.png",
+  "clean_png": "p2-02-migration-calm-clean.png",
+  "html": "p2-02-migration-calm.html",
+  "clean_html": "p2-02-migration-calm-clean.html"
+ },
+ {
+  "id": "p2-03-migration-progress",
+  "phase": 2,
+  "title": "Ship \u203a Migration \u203a Progress",
+  "story_ids": [
+   "P2-07",
+   "P2-08",
+   "P2-09"
+  ],
+  "what_it_shows": "Progress as counts by stage with no overall percentage, a burn-up of capabilities on the new system with the plan line beside the actual line, and the finish as a range with its reason.",
+  "labelled_png": "p2-03-migration-progress.png",
+  "clean_png": "p2-03-migration-progress-clean.png",
+  "html": "p2-03-migration-progress.html",
+  "clean_html": "p2-03-migration-progress-clean.html"
+ },
+ {
+  "id": "p2-04-migration-early",
+  "phase": 2,
+  "title": "Ship \u203a Migration: early, not estimable, gaps shown",
+  "story_ids": [
+   "P2-09",
+   "P2-06",
+   "P2-17",
+   "P2-03"
+  ],
+  "what_it_shows": "The first week of the migration: two capabilities in Shadow, the finish shown as Not estimable yet, and each reading phase 2 cannot take shown as Not measured with what would measure it.",
+  "labelled_png": "p2-04-migration-early.png",
+  "clean_png": "p2-04-migration-early-clean.png",
+  "html": "p2-04-migration-early.html",
+  "clean_html": "p2-04-migration-early-clean.html"
+ },
+ {
+  "id": "p2-05-capability-tray",
+  "phase": 2,
+  "title": "Capability tray: Payment posting",
+  "story_ids": [
+   "P2-16",
+   "P2-05",
+   "P2-06",
+   "P2-10",
+   "P2-11",
+   "P2-13",
+   "P2-14",
+   "P2-32"
+  ],
+  "what_it_shows": "Payment posting opened beside the list: its attested stage, the share Not measured, the next step and the checks it rests on with their ages, planned and actual stages, parity in brief and the rollback text with no button.",
+  "labelled_png": "p2-05-capability-tray.png",
+  "clean_png": "p2-05-capability-tray-clean.png",
+  "html": "p2-05-capability-tray.html",
+  "clean_html": "p2-05-capability-tray-clean.html"
+ },
+ {
+  "id": "p2-06-capability-parity",
+  "phase": 2,
+  "title": "Capability tray: parity and ignored mismatches",
+  "story_ids": [
+   "P2-11",
+   "P2-12"
+  ],
+  "what_it_shows": "Parity for Payment posting: matched, mismatched and ignored counts with the window, the top mismatches with both values and one expanded in place, and ignored differences with owner and expiry.",
+  "labelled_png": "p2-06-capability-parity.png",
+  "clean_png": "p2-06-capability-parity-clean.png",
+  "html": "p2-06-capability-parity.html",
+  "clean_html": "p2-06-capability-parity-clean.html"
+ },
+ {
+  "id": "p2-07-capability-rollback",
+  "phase": 2,
+  "title": "Capability tray: rollback and its readiness",
+  "story_ids": [
+   "P2-13",
+   "P2-24"
+  ],
+  "what_it_shows": "The rollback as the plan stated it with its times not yet measured, and each rollback precondition with the age of its evidence, including a stale drill.",
+  "labelled_png": "p2-07-capability-rollback.png",
+  "clean_png": "p2-07-capability-rollback-clean.png",
+  "html": "p2-07-capability-rollback.html",
+  "clean_html": "p2-07-capability-rollback-clean.html"
+ },
+ {
+  "id": "p2-08-capability-blocked",
+  "phase": 2,
+  "title": "Capability tray: a blocked capability with no reading",
+  "story_ids": [
+   "P2-18",
+   "P2-20",
+   "P2-22",
+   "P2-23",
+   "P2-04"
+  ],
+  "what_it_shows": "Collections notices, blocked: what it waits on and who clears it, readings past their maximum age shown as No reading, and reconciliation runs with the drifting dataset named.",
+  "labelled_png": "p2-08-capability-blocked.png",
+  "clean_png": "p2-08-capability-blocked-clean.png",
+  "html": "p2-08-capability-blocked.html",
+  "clean_html": "p2-08-capability-blocked-clean.html"
+ },
+ {
+  "id": "p2-09-capability-retirement",
+  "phase": 2,
+  "title": "Capability tray: retirement at New system",
+  "story_ids": [
+   "P2-15"
+  ],
+  "what_it_shows": "Balance and payoff quotes at New system: the no-traffic window's progress per old route with its source, what retiring cannot undo, and the two retirement steps.",
+  "labelled_png": "p2-09-capability-retirement.png",
+  "clean_png": "p2-09-capability-retirement-clean.png",
+  "html": "p2-09-capability-retirement.html",
+  "clean_html": "p2-09-capability-retirement-clean.html"
+ },
+ {
+  "id": "p2-10-stage-command",
+  "phase": 2,
+  "title": "Recording a stage with akka specify",
+  "story_ids": [
+   "P2-05",
+   "P2-14"
+  ],
+  "what_it_shows": "The stage command run in a terminal, one refusal and one recorded change, with the row and the tray's history showing the recorded stage as attested and the refusal with its reason.",
+  "labelled_png": "p2-10-stage-command.png",
+  "clean_png": "p2-10-stage-command-clean.png",
+  "html": "p2-10-stage-command.html",
+  "clean_html": "p2-10-stage-command-clean.html"
+ },
+ {
+  "id": "p2-11-migration-stale",
+  "phase": 2,
+  "title": "Ship \u203a Migration: stale, expired and frozen",
+  "story_ids": [
+   "P2-18",
+   "P2-19",
+   "P2-25",
+   "P2-02"
+  ],
+  "what_it_shows": "The first screen when a reading is stale, an attestation has expired and a planned step falls in a freeze, each named with what renews it and counted as not ready.",
+  "labelled_png": "p2-11-migration-stale.png",
+  "clean_png": "p2-11-migration-stale-clean.png",
+  "html": "p2-11-migration-stale.html",
+  "clean_html": "p2-11-migration-stale-clean.html"
+ },
+ {
+  "id": "p2-12-migration-signals",
+  "phase": 2,
+  "title": "Ship \u203a Migration \u203a Signals",
+  "story_ids": [
+   "P2-17",
+   "P2-20",
+   "P2-21",
+   "P2-18",
+   "P2-19"
+  ],
+  "what_it_shows": "Every signal the migration rests on with its one source, age or expiry and maximum age, and the coverage line counting signals by source.",
+  "labelled_png": "p2-12-migration-signals.png",
+  "clean_png": "p2-12-migration-signals-clean.png",
+  "html": "p2-12-migration-signals.html",
+  "clean_html": "p2-12-migration-signals-clean.html"
+ },
+ {
+  "id": "p2-13-release",
+  "phase": 2,
+  "title": "A release: go or no-go",
+  "story_ids": [
+   "P2-26",
+   "P2-27",
+   "P2-28",
+   "P2-32"
+  ],
+  "what_it_shows": "January go-live's board: whether it can go, each idea's verdict, blocking check and migration summary, ideas per environment, and the release checks with their sources, with no go button.",
+  "labelled_png": "p2-13-release.png",
+  "clean_png": "p2-13-release-clean.png",
+  "html": "p2-13-release.html",
+  "clean_html": "p2-13-release-clean.html"
+ },
+ {
+  "id": "p2-14-now",
+  "phase": 2,
+  "title": "Now: migration and release rows",
+  "story_ids": [
+   "P2-30"
+  ],
+  "what_it_shows": "The Now page's Needs attention list with one row for the migration and one for the release, each carrying the same words as the first screen and linking to it.",
+  "labelled_png": "p2-14-now.png",
+  "clean_png": "p2-14-now-clean.png",
+  "html": "p2-14-now.html",
+  "clean_html": "p2-14-now-clean.html"
+ },
+ {
+  "id": "p2-15-needs-you-menu",
+  "phase": 2,
+  "title": "Needs you menu",
+  "story_ids": [
+   "P2-30"
+  ],
+  "what_it_shows": "The top bar's Needs you menu with the migration and the release, in the same words as the first screen.",
+  "labelled_png": "p2-15-needs-you-menu.png",
+  "clean_png": "p2-15-needs-you-menu-clean.png",
+  "html": "p2-15-needs-you-menu.html",
+  "clean_html": "p2-15-needs-you-menu-clean.html"
+ },
+ {
+  "id": "p2-16-migration-error",
+  "phase": 2,
+  "title": "Ship \u203a Migration: records cannot be read",
+  "story_ids": [
+   "P2-18",
+   "P2-01"
+  ],
+  "what_it_shows": "The error state when the stage records cannot be read: the error in words with a retry, and the last values read shown dimmed with their time.",
+  "labelled_png": "p2-16-migration-error.png",
+  "clean_png": "p2-16-migration-error-clean.png",
+  "html": "p2-16-migration-error.html",
+  "clean_html": "p2-16-migration-error-clean.html"
+ },
+ {
+  "id": "p2-17-migration-phone",
+  "phase": 2,
+  "title": "Ship \u203a Migration on a phone",
+  "story_ids": [
+   "P2-01",
+   "P2-02",
+   "P2-31",
+   "P2-04"
+  ],
+  "what_it_shows": "The first screen at 390 pixels wide: the status sentence, the number, the two items and each capability as one stacked row.",
+  "labelled_png": "p2-17-migration-phone.png",
+  "clean_png": "p2-17-migration-phone-clean.png",
+  "html": "p2-17-migration-phone.html",
+  "clean_html": "p2-17-migration-phone-clean.html"
+ }
+]

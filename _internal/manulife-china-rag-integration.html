@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG and Enterprise Integration — Manulife China</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000;
+  --medium-black:#141414;
+  --white:#F1F1F1;
+  --yellow:#FFCE4A;
+  --blue:#00DBDD;
+  --red:#FF5400;
+  --green:#72D35B;
+  --soft-grey:#A6A6A6;
+  --medium-grey:#4E4E4E;
+}
+*{box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+body{margin:0;background:var(--black);color:var(--white);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:960px;margin:0 auto;padding:72px 24px 120px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:0 0 18px}
+h1 span{color:var(--yellow)}
+.sub{font-size:20px;color:var(--soft-grey);margin:0 0 56px}
+h2{font-size:28px;line-height:1.2;font-weight:600;margin:72px 0 12px}
+h3{font-family:'Instrument Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:40px 0 8px}
+p{margin:0 0 16px}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 24px}
+th{font-family:'Instrument Sans',system-ui,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft-grey);font-weight:600;text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--medium-grey)}
+td{padding:12px 14px 12px 0;border-bottom:1px solid #262626;vertical-align:top}
+td:first-child{font-family:'Instrument Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--white);width:22%;min-width:150px}
+table.wide td:first-child{width:auto}
+.tag{font-family:'Instrument Sans',system-ui,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+code{font-family:inherit;font-size:inherit;font-weight:600;color:var(--white)}
+@media print{html,body{background:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}h2,h3{break-after:avoid}}
+@page{margin:0}
+@media (max-width:640px){
+  main{padding:40px 16px 80px}
+  h1{font-size:32px}
+  td:first-child{min-width:120px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Retrieval and <span>enterprise integration</span></h1>
+<p class="sub">The techniques that Akka uses to connect to knowledge stores, models, enterprise systems, identity, and monitoring, with the Verify and Optimize capabilities that govern those connections.</p>
+
+<h2>Position on retrieval</h2>
+<p>The Akka Agentic AI Platform runs the agent that consumes retrieved knowledge. The knowledge store stays under the customer's control: any of the common vector, search, and database stores can serve retrieval, and the platform does not ship a vector database.</p>
+<p>The Akka SDK supplies the agent component, durable Workflows for ingestion, session memory, and the retrieval integration points. Akka Specify records the retrieval layer as a knowledge-sources specification, and the generated system implements that specification against the store the customer selects.</p>
+
+<table>
+<tr><th>Concern</th><th>Where it is handled</th></tr>
+<tr><td>Index and search</td><td>The customer's store: Pinecone, Weaviate, Qdrant, Chroma, pgvector, Elasticsearch, OpenSearch, MongoDB Atlas, and comparable stores</td></tr>
+<tr><td>Embeddings</td><td>Any embedding model, including a model served inside the customer's environment</td></tr>
+<tr><td>Ingestion</td><td>A durable Akka Workflow that parses, splits, embeds, and writes, and resumes after a restart</td></tr>
+<tr><td>Agent and memory</td><td>The Akka SDK agent component with event-sourced session memory</td></tr>
+<tr><td>Policy on what the agent sees and does</td><td>Sanitizers, guardrails, and access control enforced by the runtime</td></tr>
+<tr><td>Measurement of retrieval quality</td><td>Akka Verify evaluation of recall, precision, ranking, and faithfulness</td></tr>
+</table>
+
+<h2>Retrieval mechanisms</h2>
+<table>
+<tr><th>Mechanism</th><th>What it does</th></tr>
+<tr><td>Retriever in the agent</td><td>An agent queries an embedding store before generation. The retriever returns the passages above a similarity threshold, and the agent adds them to the prompt.</td></tr>
+<tr><td>Ingestion Workflow</td><td>A Workflow walks the source documents, parses them, splits them into overlapping chunks, embeds each chunk, and writes it to the store. The Workflow pauses when the queue is empty and exposes start and abort endpoints.</td></tr>
+<tr><td>Retrieval as a tool</td><td>A function tool or an MCP tool exposes a search to the model, which decides when to call it. A tool-call guardrail can deny or log each retrieval request.</td></tr>
+<tr><td>Context from components</td><td>An agent reads an Event Sourced Entity, Key Value Entity, or View and adds the result to the prompt, so policy data, customer records, and product rules reach the model without a vector search.</td></tr>
+<tr><td>Real-time context</td><td>Consumers apply Kafka, Google Pub/Sub, or Azure Event Hubs messages to entity state. The next agent turn reads the updated state.</td></tr>
+<tr><td>Multimodal input</td><td>Image URLs and PDF documents are passed to a model that accepts them.</td></tr>
+<tr><td>Document storage</td><td>An <code>ObjectStorageProvider</code> reads and writes <code>object://bucket/key</code> locations on S3, S3-compatible stores such as MinIO, and Google Cloud Storage.</td></tr>
+<tr><td>Keyword search over entity data</td><td>A View exposes <code>text_search</code> with stemming over entity fields. The analyzer languages are Latin-script languages and Russian.</td></tr>
+<tr><td>Hybrid and graph retrieval</td><td>An agent classifies the question, then runs vector retrieval, keyword retrieval, graph traversal over extracted entities and relations, or a combination, against an external graph and vector database.</td></tr>
+<tr><td>Vectorless retrieval</td><td>A table-of-contents tree of a document guides which sections the agent fetches, with no embedding index.</td></tr>
+<tr><td>Governed context layer</td><td>A context service reads source systems through connector packs with allow-listed egress and credentials held by reference. It stores an entity graph in Neo4j, reports freshness per source on every answer, and records each decision in a hash-chained evidence ledger.</td></tr>
+</table>
+<h3>Memory</h3>
+<table>
+<tr><th>Mechanism</th><th>What it does</th></tr>
+<tr><td>Session memory</td><td>An Event Sourced Entity keyed by session id holds the conversation. The default window is 156 KiB.</td></tr>
+<tr><td>Filters and providers</td><td>Memory is included or excluded by agent id or role. <code>MemoryProvider.custom()</code> stores memory in a system the customer owns.</td></tr>
+<tr><td>Redaction before write</td><td><code>SessionMemoryInterceptor.beforeWrite</code> removes sensitive values before persistence.</td></tr>
+<tr><td>Compaction</td><td>A compaction agent summarises older turns while the full history stays in the journal.</td></tr>
+</table>
+
+<h2>Models and embeddings</h2>
+
+<table>
+<tr><th>Route</th><th>What it does</th></tr>
+<tr><td>Built-in providers</td><td>Anthropic, OpenAI, Azure OpenAI, Google Gemini, Vertex AI, Amazon Bedrock, Mistral, Hugging Face, Ollama, and LocalAI. Each agent selects its provider in configuration or code.</td></tr>
+<tr><td>OpenAI-compatible endpoint</td><td>The <code>openai</code> provider accepts a <code>base-url</code> and extra request headers, so any gateway or model server that speaks the OpenAI protocol serves the agent. This is the route to models hosted inside mainland China.</td></tr>
+<tr><td>Custom provider</td><td>A custom provider connects a model that uses a proprietary protocol.</td></tr>
+<tr><td>Self-hosted serving</td><td>The Akka Optimize serving add-on installs vLLM, a gateway, and GPU scheduling in the customer's own Kubernetes cluster. It serves open-weight models, a customer's own small models, or a base model with a LoRA adapter.</td></tr>
+<tr><td>Embedding models</td><td>Each retrieval pipeline selects its embedding model: an OpenAI-compatible embedding endpoint, a model served in the cluster, or a model that runs inside the service.</td></tr>
+<tr><td>Request behaviour</td><td>The runtime retries on 429, 408, 5xx, and timeouts, honours <code>Retry-After</code>, backs off from 500 ms to a 30 s cap, and attaches <code>x-akka-agent-id</code>, <code>x-akka-flow-id</code>, <code>x-akka-interaction-id</code>, and W3C trace context to every model request.</td></tr>
+</table>
+
+<h2>Enterprise integration inventory</h2>
+
+<h3>Inbound</h3>
+<div class="scroller">
+<table>
+<tr><th>Surface</th><th>What connects</th></tr>
+<tr><td>HTTP endpoints</td><td>REST services, server-sent events with resume, and WebSockets. Web portals, mobile back-ends, and API gateways call agents and components through these.</td></tr>
+<tr><td>gRPC endpoints</td><td>Proto-first services with streaming, secured by ACL, JWT, and TLS. Internal service meshes call the platform through these.</td></tr>
+<tr><td>MCP server endpoints</td><td><code>@McpEndpoint</code> exposes tools, resources, and prompts over Streamable HTTP. Desktop assistants and other MCP clients call Akka components as tools.</td></tr>
+<tr><td>Kafka</td><td>Consumers read Confluent Cloud, Amazon MSK, Aiven, or a self-hosted Kafka cluster using SASL PLAIN or SCRAM over TLS. Typed dispatch uses CloudEvents headers.</td></tr>
+<tr><td>Google Pub/Sub and Azure Event Hubs</td><td>Consumers read topics from either broker with the same annotation model.</td></tr>
+<tr><td>Other brokers and queues</td><td>IBM MQ, RabbitMQ, SQS, and similar queues and brokers.</td></tr>
+<tr><td>Webhooks</td><td>An HTTP endpoint receives callbacks from SaaS and core systems.</td></tr>
+<tr><td>Timers</td><td>Durable timers schedule retries, reminders, and deferred calls.</td></tr>
+<tr><td>Service streams</td><td>Services in one project exchange events directly with <code>@Produce.ServiceStream</code> and <code>@Consume.FromServiceStream</code>, with no broker.</td></tr>
+</table>
+</div>
+
+<h3>Outbound</h3>
+<div class="scroller">
+<table>
+<tr><th>Surface</th><th>What connects</th></tr>
+<tr><td>MCP client</td><td><code>RemoteMcpTools</code> binds an agent to MCP servers inside the project or at an HTTPS address, with a bearer or custom header, an allow-list of tool names, and a tool interceptor that can modify or deny a request or response.</td></tr>
+<tr><td>Agent-to-agent protocols</td><td>A Workflow calls agents on other platforms over A2A, ACP, or another agent-to-agent protocol. Each call is a Workflow step on the durable execution engine, so it carries retries, a step timeout, a pause for human acceptance, and a compensation step, and it resumes after a restart.</td></tr>
+<tr><td>HTTP client</td><td><code>HttpClientProvider</code> calls policy administration, claims, CRM, and document systems with a REST interface.</td></tr>
+<tr><td>gRPC client</td><td><code>GrpcClientProvider</code> calls gRPC services.</td></tr>
+<tr><td>Databases</td><td>PostgreSQL, MySQL, MongoDB, DynamoDB, Cassandra, Elasticsearch, and OpenSearch.</td></tr>
+<tr><td>Brokers</td><td><code>@Produce.ToTopic</code> publishes entity and workflow events to Kafka, Pub/Sub, or Event Hubs with CloudEvents metadata.</td></tr>
+<tr><td>Object storage</td><td>S3, S3-compatible stores, and Google Cloud Storage.</td></tr>
+<tr><td>Function tools</td><td>Methods on agents, external objects, and Akka components (entities, Workflows, Views) are exposed to the model as tools.</td></tr>
+<tr><td>Egress policy</td><td>A project network policy allows only same-project and platform traffic until rules are added. Each outbound address is an explicit rule.</td></tr>
+<tr><td>Business systems</td><td>Salesforce, SAP, ServiceNow, Workday, and policy-administration systems are reached over their REST interfaces or through MCP servers the customer already operates.</td></tr>
+</table>
+</div>
+
+<h3>Data, orchestration, and query</h3>
+<table>
+<tr><th>Surface</th><th>What it does</th></tr>
+<tr><td>Event Sourced Entities</td><td>Hold durable state as an append-only event journal with snapshots and replication across regions.</td></tr>
+<tr><td>Workflows</td><td>Run multi-step processes with retries, step timeouts, pauses for human acceptance, and compensation steps.</td></tr>
+<tr><td>Views</td><td>Provide SQL-like queries over entities, Workflows, and topics, with joins, <code>GROUP BY</code> with <code>collect()</code>, pagination, and streaming updates. Queries are defined at build time.</td></tr>
+<tr><td>Consumers</td><td>Apply events from entities, Workflows, and topics with at-least-once delivery. Handlers deduplicate.</td></tr>
+</table>
+
+<h3>Identity and access</h3>
+<table>
+<tr><th>Mechanism</th><th>What it does</th></tr>
+<tr><td>ACL</td><td>Allows or denies by service identity, internet principal, or all callers, at class or method level. The default is deny.</td></tr>
+<tr><td>mTLS</td><td>The platform authenticates calling services by certificate. An internet route can require client certificates against a customer CA.</td></tr>
+<tr><td>JWT</td><td>Validates bearer tokens from one or more issuers with signing keys held as project secrets. Claims are available to the handler for row-level decisions.</td></tr>
+<tr><td>SPIFFE ACL</td><td>Matches workload identity paths such as <code>svc/checkout/**</code> at component level.</td></tr>
+<tr><td>Operator sign-in</td><td>OIDC, SAML, role-based access, API tokens, and service accounts for console and CLI users on the Akka Agentic AI Platform.</td></tr>
+<tr><td>Secrets</td><td>Project secrets are injected as environment variables and never displayed in the CLI or console. Azure Key Vault is built in. AWS Secrets Manager, Google Secret Manager, and HashiCorp Vault are also supported.</td></tr>
+<tr><td>Sanitizers</td><td>Mask email, phone, card number, IBAN, and IP address by default, plus custom patterns and classes, applied to logs, model input, and tool results. Chinese resident identity numbers, bank cards, and mobile numbers are added as custom patterns.</td></tr>
+</table>
+
+<h3>Monitoring and operations</h3>
+<table>
+<tr><th>Mechanism</th><th>What it does</th></tr>
+<tr><td>OpenTelemetry</td><td>Exports logs, metrics, and traces over OTLP gRPC or HTTP, with OpenTelemetry or OpenInference semantic conventions.</td></tr>
+<tr><td>SIEM and metrics</td><td>Splunk HEC, Prometheus remote write, Azure Monitor, and Google Cloud. Datadog, Grafana, New Relic, Dynatrace, and Elastic receive data through OTLP.</td></tr>
+<tr><td>CI/CD</td><td>GitHub Actions workflows build, test, and deploy. <code>akka project apply</code> deploys declarative project descriptors. Evaluation experiments run under <code>-Deval=true</code> and gate a build.</td></tr>
+<tr><td>Container registries</td><td>The Akka registry or an external registry.</td></tr>
+</table>
+
+<h3>Deployment</h3>
+
+<table>
+<tr><th>Option</th><th>What it is</th></tr>
+<tr><td>Self-managed</td><td>The customer runs the service as a container on bare metal, virtual machines, or Kubernetes, with PostgreSQL as the store and a license key.</td></tr>
+<tr><td>Bring your own cloud</td><td>An Akka region runs in the customer's AWS, Azure, or Google Cloud account.</td></tr>
+<tr><td>Bring your own Kubernetes</td><td>An Akka region runs on the customer's Kubernetes 1.34 or later, with PostgreSQL 17 or later.</td></tr>
+<tr><td>Dedicated</td><td>A single-tenant region operated by Akka, with an optional private network link.</td></tr>
+<tr><td>Sovereign deployment in China</td><td>Country-isolated deployment with in-region state, journals, and evidence, and a federation plane inside the boundary. Akka publishes China, Hong Kong, and Singapore as supported jurisdictions.</td></tr>
+</table>
+<p>Every region is a legal jurisdiction. Akka does not move data into a region the customer has not selected, and replication filters restrict which entity data replicates between regions. Failover between regions is an operator action.</p>
+
+<h2>Akka Verify around retrieval and integration</h2>
+<p>Akka Verify evaluates the agent that consumes retrieval and records what it did. Each capability below attaches to the connections listed under enterprise integration.</p>
+<div class="scroller">
+<table>
+<tr><th>Capability</th><th>What it does for retrieval and integration</th></tr>
+<tr><td>Retrieval metrics</td><td>ContextRecall, ContextPrecision, ReciprocalRank, and NDCG@K score the passages a retriever returns against labelled ground-truth passages from a dataset.</td></tr>
+<tr><td>Faithfulness</td><td>TurnFaithfulness judges whether a reply is supported by the retrieved passages. CitationFaithfulness checks that each citation marker points to a passage that supports the claim. The customer supplies the judge model, so judging runs inside the trust boundary.</td></tr>
+<tr><td>Online evaluation</td><td>An <code>Evaluator</code> bound to agents or roles scores production interactions at a configured sampling ratio and writes an evaluation record with a control id. Judge agents for toxicity, summarisation, and hallucination are built in.</td></tr>
+<tr><td>Experiments in CI</td><td><code>ExperimentRunner</code> and <code>Gate</code> run evaluation cases against recorded or live traffic and fail a build on a regression.</td></tr>
+<tr><td>Red-team campaigns</td><td>redkit runs attack campaigns against a target with verdicts BROKE_THROUGH, HELD, and INCONCLUSIVE. Evaluators detect secret exfiltration, prompt injection, personal-data leakage, and jailbreaks. Hazards align to AILuminate and the OWASP LLM Top 10.</td></tr>
+<tr><td>Tool-call guardrails</td><td>A guardrail sees whether a tool call originates from a function tool or a remote MCP server and allows, denies, or fails it. Retrieval exposed through MCP is governed by the same mechanism.</td></tr>
+<tr><td>Sanitizer enforcement</td><td>Masking applies before retrieved text reaches the model, which keeps personal information out of prompts and logs.</td></tr>
+<tr><td>Governance ledger</td><td>Records interactions, activities, tool calls, evaluations, classifications, control configuration, and guardrail decisions, each with a SPIFFE source id. gRPC read access.</td></tr>
+<tr><td>Control binding</td><td>A <code>control-id</code> on guardrails, sanitizers, and evaluators ties each runtime decision to a regulatory control.</td></tr>
+<tr><td>Regulation corpus</td><td>Machine-readable controls for the jurisdictions in scope: PIPL (11 controls), Generative AI Interim Measures (7), NFRA AI guidance for banking and insurance (43), AI-generated content labeling measures (25), personal-information export certification (9), GB 45438 (2), anthropomorphic AI rules (13), and HKMA generative AI guidance (7).</td></tr>
+<tr><td>AI bill of materials</td><td>The CLI reads the code and writes a CycloneDX 1.6 inventory of agents, tools, models, endpoints, and ACLs. Dependency-Track, Snyk, and GitHub read the same file.</td></tr>
+<tr><td>Signed bundles and verdicts</td><td>A signed bundle freezes the decided controls as an OCI artifact with detached signatures. A verdict records one control's conclusion in one environment.</td></tr>
+<tr><td>Third-party agents</td><td>Traces from agents built on LangChain, LlamaIndex, CrewAI, and other frameworks enter through OpenTelemetry or OpenInference exports for evaluation and evidence. Inline enforcement requires the agent to run in Akka.</td></tr>
+</table>
+</div>
+
+<h2>Akka Optimize around models and gateways</h2>
+<div class="scroller">
+<table>
+<tr><th>Capability</th><th>What it does</th></tr>
+<tr><td>Gateway router</td><td>An Envoy-compatible proxy consults the router on each request. The router matches rulesets by header, path, model, or prompt text, then a semantic manifest, and returns a route header. The router never proxies traffic and never logs content.</td></tr>
+<tr><td>Classifiers</td><td>A named pointer to an OpenAI-compatible model decides the route when a rule defers.</td></tr>
+<tr><td>Semantic routing</td><td>Discovery mode learns use cases from embeddings. An operator labels them and freezes a manifest identified by hash. Routing decisions use no tokens.</td></tr>
+<tr><td>Capture</td><td>Opt-in recorders write one replayable artifact per exchange to stdout, a file, or object storage in the customer's account. capture-refinery converts artifacts into canonical interaction records.</td></tr>
+<tr><td>Targeting Assessment</td><td>A container inside the customer's network scores agent traffic for small-model candidacy from OpenTelemetry or OpenInference exports. Logs stay in the network.</td></tr>
+<tr><td>Trainer</td><td>Durable fine-tuning and evaluation jobs on Ray: SFT, GRPO, GSPO, and LoRA, with pause, resume, and branch.</td></tr>
+<tr><td>Registry</td><td>Immutable, versioned models, datasets, and bundles with digests, aliases, and lineage in S3 or Azure Blob storage.</td></tr>
+<tr><td>Portfolio</td><td>A versioned price catalog and hourly spend by caller, model, and use case.</td></tr>
+<tr><td>Sandbox</td><td>One container image holds the gateway, router, and spend services. An application points at it with its own provider key.</td></tr>
+</table>
+</div>
+
+</main>
+</body>
+</html>

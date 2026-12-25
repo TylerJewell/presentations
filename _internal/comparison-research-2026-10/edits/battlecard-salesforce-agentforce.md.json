@@ -1,0 +1,284 @@
+{
+ "file": "battlecards/battlecard-salesforce-agentforce.md",
+ "edits": [
+  {
+   "old": "**A comparison for teams building agentic AI — June 2026**",
+   "new": "**A comparison for teams building agentic AI — October 2026**",
+   "why": "date stamp",
+   "sources": []
+  },
+  {
+   "old": "It is priced by consumption (per-action Flex Credits or per-conversation), its agents are grounded in Salesforce CRM metadata and Data Cloud, and its governance is scoped to the Salesforce ecosystem through the Einstein Trust Layer — not to the EU AI Act broadly.",
+   "new": "It is priced by consumption (per-action Flex Credits or per-conversation) or per user, its agents are grounded in Salesforce CRM metadata and Data 360 (formerly Data Cloud), and its governance runs through the Einstein Trust Layer and MuleSoft Agent Fabric, with EU AI Act support limited to published guidance.",
+   "why": "claims #3, #12, #14 (bottom line)",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/",
+    "https://www.salesforce.com/ap/data/guide/",
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/guide-to-eu-ai-act/"
+   ]
+  },
+  {
+   "old": "| Scope | Agents grounded in Salesforce CRM metadata and Data Cloud; external systems reached via Flow/API calls |",
+   "new": "| Scope | Agents grounded in Salesforce CRM metadata and Data 360; external systems reached via Flow/API calls and A2A through MuleSoft Agent Fabric |",
+   "why": "claims #3, #5",
+   "sources": [
+    "https://www.salesforce.com/ap/data/guide/",
+    "https://docs.mulesoft.com/general/agent-fabric-overview"
+   ]
+  },
+  {
+   "old": "| Platform dependency | Add-on to Salesforce licenses; Data Cloud is a technical prerequisite |",
+   "new": "| Platform dependency | Add-on to Salesforce licenses; Data 360 is a technical prerequisite |",
+   "why": "claims #3",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "| Availability SLA | No contractual uptime SLA; MSA \"commercially reasonable efforts,\" ~99.9% in practice |",
+   "new": "| Availability SLA | No contractual uptime SLA; Main Services Agreement \"commercially reasonable efforts\" |",
+   "why": "claims #7, #8",
+   "sources": [
+    "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf"
+   ]
+  },
+  {
+   "old": "| Cost model | Consumption — Flex Credits (20 credits / $0.10 per action) or $2 per conversation |",
+   "new": "| Cost model | Consumption — Flex Credits (20 credits / $0.10 per action) or $2 per conversation; per-user add-ons $125–$150 a month with unmetered employee use |",
+   "why": "claims #13, #14",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/"
+   ]
+  },
+  {
+   "old": "| Governance / EU AI Act | Einstein Trust Layer — toxicity/bias detection, masking, audit log, scoped to Salesforce |",
+   "new": "| Governance / EU AI Act | Einstein Trust Layer — toxicity/bias detection, zero data retention, audit trail, no masking for agents; MuleSoft Agent Fabric policies for agents on any platform; EU AI Act guidance only |",
+   "why": "claims #9, #10, #11, #12",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking",
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/guide-to-eu-ai-act/"
+   ]
+  },
+  {
+   "old": "Its agents are authored in Agentforce Builder, compiled by Agent Script into Salesforce metadata, and executed by the Atlas Reasoning Engine — grounded in Salesforce CRM objects and Data Cloud.",
+   "new": "Its agents are written in Agent Script in Agentforce Builder, compiled into an Agent Graph, and executed by the Atlas Reasoning Engine — grounded in Salesforce CRM objects and Data 360 (formerly Data Cloud).",
+   "why": "claims #2, #3",
+   "sources": [
+    "https://architect.salesforce.com/docs/architect/fundamentals/guide/hybrid-reasoning-agentforce-builder-agent-script",
+    "https://www.salesforce.com/ap/data/guide/"
+   ]
+  },
+  {
+   "old": "a Data layer (Data Cloud and unified customer profiles)",
+   "new": "a Data layer (Data 360 and unified customer profiles)",
+   "why": "claims #3",
+   "sources": [
+    "https://www.salesforce.com/ap/data/guide/"
+   ]
+  },
+  {
+   "old": "Agentforce reaches non-Salesforce systems through Flow and API callouts, but the orchestration",
+   "new": "Agentforce reaches non-Salesforce systems through Flow, API callouts, and A2A connections from MuleSoft Agent Fabric, but the orchestration",
+   "why": "claims #5",
+   "sources": [
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/dreamforce-2026-announcements/"
+   ]
+  },
+  {
+   "old": "| General-purpose runtime for any agentic workload | Bounded to Salesforce; external systems via Flow/API |",
+   "new": "| General-purpose runtime for any agentic workload | Bounded to Salesforce; external systems via Flow/API and A2A |",
+   "why": "claims #5",
+   "sources": [
+    "https://docs.mulesoft.com/general/agent-fabric-overview"
+   ]
+  },
+  {
+   "old": "| State / reasoning location | Inside Salesforce (CRM metadata, Data Cloud) |",
+   "new": "| State / reasoning location | Inside Salesforce (CRM metadata, Data 360) |",
+   "why": "claims #3",
+   "sources": [
+    "https://www.salesforce.com/ap/data/guide/"
+   ]
+  },
+  {
+   "old": "| Platform prerequisite | Salesforce license + Data Cloud | None |",
+   "new": "| Platform prerequisite | Salesforce license + Data 360 | None |",
+   "why": "claims #3",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "Salesforce's standard Master Subscription Agreement commits to \"commercially reasonable efforts\" to make services available 24/7, not a numeric uptime guarantee; Salesforce reports roughly 99.9% uptime in practice but does not contractually commit to it, and the standard agreement provides no automatic service credits for downtime ([scnsoft.com](https://www.scnsoft.com/blog/salesforce-downtime), [redresscompliance.com](https://redresscompliance.com/salesforce-negotiations-contract-terms-faqs/)).",
+   "new": "Salesforce's standard Main Services Agreement (September 2026 version) commits to \"commercially reasonable efforts to make the online Purchased Services available 24 hours a day, 7 days a week,\" with no numeric uptime guarantee and no service credits for downtime ([Salesforce MSA](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf)).",
+   "why": "claims #7, #8 (unverified 99.9% removed)",
+   "sources": [
+    "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf"
+   ]
+  },
+  {
+   "old": "| Uptime in practice | ~99.9% reported, not contractually committed | 99.9999%, contractual |\n",
+   "new": "",
+   "why": "claims #8 (unverified row removed)",
+   "sources": [
+    "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf"
+   ]
+  },
+  {
+   "old": "Under Flex Credits, a standard agent action costs 20 credits — about $0.10 per action at roughly $500 per 100,000 credits; an alternative Conversations model bills $2 per conversation, and the two models cannot coexist in one org ([g2.com](https://www.g2.com/products/salesforce-agentforce/pricing), [jitendrazaa.com](https://www.jitendrazaa.com/blog/salesforce/salesforce-agentforce-credits-cost-model-complete-guide-2026/)).",
+   "new": "Under Flex Credits, a standard agent action costs 20 credits — $0.10 per action at $500 per 100,000 credits — and a voice action costs 30; an alternative Conversations model bills $2 per conversation, and the two models cannot coexist in one org. Per-user add-ons at $125 a user a month ($150 for Industries) cover unmetered employee use ([salesforce.com/agentforce/pricing](https://www.salesforce.com/agentforce/pricing/)).",
+   "why": "claims #13, #14",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/"
+   ]
+  },
+  {
+   "old": "## Governance: Salesforce-Scoped vs. the EU AI Act Broadly\n\nAgentforce governs through the Einstein Trust Layer: toxicity and bias detection, prompt/response masking, a zero-retention LLM gateway, and an audit trail logged to Data Cloud ([salesforce.com/eu](https://www.salesforce.com/eu/artificial-intelligence/trusted-ai/), [getgenerative.ai](https://www.getgenerative.ai/salesforce-einstein-trust-layer-cheat-sheet/)). It is real, and it is scoped to the Salesforce ecosystem and the data flowing through it. It is not a broad EU AI Act conformance program: it does not perform pre-deployment high-risk classification, gate a deployment before it ships, capture multi-persona regulatory sign-offs, or produce a sealed, portable audit artifact for systems outside Salesforce.",
+   "new": "## Governance: Trust Layer, Agent Fabric, and the EU AI Act\n\nAgentforce governs through the Einstein Trust Layer: toxicity and bias detection, a zero-retention LLM gateway, and an audit trail, with data masking disabled for agents ([Trailhead](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer), [Trailhead](https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking)). MuleSoft Agent Fabric extends Salesforce governance to agents built on any platform, with access, tool, and spend policies, Rogue Agent Detection, and an Agent Kill Switch ([docs.mulesoft.com](https://docs.mulesoft.com/general/agent-fabric-overview)). Salesforce supports the EU AI Act with published guidance that asks each customer to map its own systems ([salesforce.com](https://www.salesforce.com/blog/guide-to-eu-ai-act/)); neither the Trust Layer nor Agent Fabric classifies a system against the Act before deployment.",
+   "why": "claims #9, #10, #11, #12 (unverified negatives removed)",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking",
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/guide-to-eu-ai-act/"
+   ]
+  },
+  {
+   "old": "data movement runs through Salesforce platform services and Data Cloud.",
+   "new": "data movement runs through Salesforce platform services and Data 360.",
+   "why": "claims #3",
+   "sources": [
+    "https://www.salesforce.com/ap/data/guide/"
+   ]
+  },
+  {
+   "old": "| Product maturity | Agentforce 360 GA Feb 2026; new authoring model (Agent Script) and pricing model recently introduced |",
+   "new": "| Product maturity | Agentforce 360 GA Feb 2026; long-horizon runtime and Koa reasoning model in pilot as of Dreamforce, Sep 2026 |",
+   "why": "new since 2026-07-26",
+   "sources": [
+    "https://architect.salesforce.com/docs/architect/fundamentals/guide/hybrid-reasoning-agentforce-builder-agent-script",
+    "https://www.salesforce.com/blog/dreamforce-2026-announcements/"
+   ]
+  },
+  {
+   "old": "| Platform lock-in | Add-on to Salesforce licenses; Data Cloud is a technical prerequisite;",
+   "new": "| Platform lock-in | Add-on to Salesforce licenses; Data 360 is a technical prerequisite;",
+   "why": "claims #3",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "| Workload scope | Excellent inside Salesforce; external systems via Flow/API |",
+   "new": "| Workload scope | Excellent inside Salesforce; external systems via Flow/API and A2A |",
+   "why": "claims #5",
+   "sources": [
+    "https://docs.mulesoft.com/general/agent-fabric-overview"
+   ]
+  },
+  {
+   "old": "| Budget predictability | Consumption metering that scales with usage |",
+   "new": "| Budget predictability | Consumption metering that scales with usage, or per-user add-ons |",
+   "why": "claims #14",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/"
+   ]
+  },
+  {
+   "old": "The Einstein Trust Layer provides real safeguards — toxicity and bias detection, masking, a zero-retention gateway, and an audit trail — scoped to the Salesforce ecosystem. The EU AI Act applies to the entire AI system and expects pre-deployment high-risk classification, deployment gating, multi-persona sign-offs, immutable records, and a portable conformance artifact.",
+   "new": "The Einstein Trust Layer provides toxicity and bias detection, a zero-retention gateway, and an audit trail, and Salesforce disables its data masking for agents. MuleSoft Agent Fabric adds gateway policies for agents on other platforms. The EU AI Act applies to the entire AI system and expects pre-deployment high-risk classification, which Salesforce leaves to the customer.",
+   "why": "claims #9, #10, #12 (FAQ)",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking",
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/guide-to-eu-ai-act/"
+   ]
+  },
+  {
+   "old": "Agentforce is a consumption add-on: Flex Credits at roughly $0.10 per action (20 credits), or $2 per conversation, on top of the required Salesforce platform and Data Cloud licenses.",
+   "new": "Agentforce is a paid add-on: Flex Credits at $0.10 per action (20 credits), $2 per conversation, or per-user add-ons at $125–$150 a month, on top of the required Salesforce platform and Data 360 licenses.",
+   "why": "claims #3, #13, #14 (FAQ)",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/",
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "Agentforce can call external systems through Flow and API callouts, but the reasoning, orchestration, and state live inside Salesforce, and Data Cloud is a technical prerequisite.",
+   "new": "Agentforce can call external systems through Flow, API callouts, and A2A, but the reasoning, orchestration, and state live inside Salesforce, and Data 360 is a technical prerequisite.",
+   "why": "claims #3, #5 (FAQ)",
+   "sources": [
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "**Akka performance:** akka.io/blog/go-slow-to-go-fast",
+   "new": "**Updates checked 2026-10-26:** salesforce.com/agentforce/pricing — Flex Credits $500/100k, 20 per action, 30 per voice action, Conversations $2, add-ons $125/$150 per user per month with unmetered employee use; Salesforce_MSA.pdf (Sept 2026) — \"commercially reasonable efforts,\" no service credits; trailhead.salesforce.com (Einstein Trust Layer; data masking disabled for agents; Data 360 required for all Agentforce use); salesforce.com/ap/data/guide — Data 360, formerly Data Cloud; architect.salesforce.com hybrid-reasoning guide — Agent Script compiled to an Agent Graph run by Atlas; docs.mulesoft.com/general/agent-fabric-overview — Agent Fabric governance, A2A; salesforce.com/blog/dreamforce-2026-announcements — long-horizon runtime, Koa, Agent Optimizer; salesforce.com/blog/guide-to-eu-ai-act — EU AI Act guidance.\n**Akka performance:** akka.io/blog/go-slow-to-go-fast",
+   "why": "sources",
+   "sources": [
+    "https://www.salesforce.com/agentforce/pricing/",
+    "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf",
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking",
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce",
+    "https://www.salesforce.com/ap/data/guide/",
+    "https://architect.salesforce.com/docs/architect/fundamentals/guide/hybrid-reasoning-agentforce-builder-agent-script",
+    "https://docs.mulesoft.com/general/agent-fabric-overview",
+    "https://www.salesforce.com/blog/dreamforce-2026-announcements/",
+    "https://www.salesforce.com/blog/guide-to-eu-ai-act/"
+   ]
+  },
+  {
+   "old": "Akka — Scale AI, Efficiently. June 2026.*",
+   "new": "Akka — Scale AI, Efficiently. October 2026.*",
+   "why": "date stamp",
+   "sources": []
+  },
+  {
+   "old": "Agent Script compiled into Salesforce metadata; four-layer stack (Data Cloud / Application / AI-Model / Agent).",
+   "new": "Agent Script compiled into an Agent Graph (architect.salesforce.com); four-layer stack (Data 360 / Application / AI-Model / Agent).",
+   "why": "sources",
+   "sources": [
+    "https://architect.salesforce.com/docs/architect/fundamentals/guide/hybrid-reasoning-agentforce-builder-agent-script",
+    "https://www.salesforce.com/ap/data/guide/"
+   ]
+  },
+  {
+   "old": "add-on to Salesforce licenses, Data Cloud technical prerequisite, external systems via Flow/API.",
+   "new": "add-on to Salesforce licenses, Data 360 technical prerequisite, external systems via Flow/API.",
+   "why": "sources",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/explore-data-cloud-and-agentforce"
+   ]
+  },
+  {
+   "old": "scnsoft.com/blog/salesforce-downtime; redresscompliance.com — standard MSA \"commercially reasonable efforts,\" ~99.9% in practice, no contractual uptime commitment, no automatic credits.",
+   "new": "Salesforce_MSA.pdf (Main Services Agreement, Sept 2026) — \"commercially reasonable efforts,\" no contractual uptime commitment, no service credits.",
+   "why": "sources",
+   "sources": [
+    "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Salesforce_MSA.pdf"
+   ]
+  },
+  {
+   "old": "toxicity/bias detection, masking, zero-retention LLM gateway, audit trail logged to Data Cloud; scoped to the Salesforce ecosystem.",
+   "new": "toxicity/bias detection, zero-retention LLM gateway, audit trail; data masking disabled for agents (trailhead.salesforce.com).",
+   "why": "sources",
+   "sources": [
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking"
+   ]
+  },
+  {
+   "old": "Akka's shared-compute runtime is up to 90% cheaper to operate for the same agentic transaction volume",
+   "new": "The Akka shared-compute runtime is up to 90% cheaper to operate for the same agentic transaction volume",
+   "why": "house rule",
+   "sources": []
+  }
+ ]
+}

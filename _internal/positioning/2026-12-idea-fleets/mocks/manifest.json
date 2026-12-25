@@ -1,0 +1,551 @@
+[
+ {
+  "id": "mi-01-my-ideaition",
+  "screen": "My Work (My IdeAItion)",
+  "title": "My Work",
+  "story_ids": [
+   "S1-01",
+   "S1-04",
+   "S1-05",
+   "S2-04",
+   "S5-01"
+  ],
+  "what_it_shows": "The home: four counts with source and age, every idea the person owns on the machine grouped by state with station, tier, cost and run time against the limit, and the linked pull requests that wait on the person. A row opens the idea on its system's Ideas page.",
+  "width": 1440,
+  "labelled_png": "mi-01-my-ideaition.png",
+  "clean_png": "mi-01-my-ideaition-clean.png",
+  "html": "mi-01-my-ideaition.html",
+  "clean_html": "mi-01-my-ideaition-clean.html"
+ },
+ {
+  "id": "mi-02-my-ideaition-system-not-read",
+  "screen": "My Work (My IdeAItion)",
+  "title": "My Work: one system could not be read",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "A system whose companion call failed is named as not read, and its ideas are missing from the counts and the table, not shown as none.",
+  "width": 1440,
+  "labelled_png": "mi-02-my-ideaition-system-not-read.png",
+  "clean_png": "mi-02-my-ideaition-system-not-read-clean.png",
+  "html": "mi-02-my-ideaition-system-not-read.html",
+  "clean_html": "mi-02-my-ideaition-system-not-read-clean.html"
+ },
+ {
+  "id": "mi-03-my-ideaition-empty",
+  "screen": "My Work (My IdeAItion)",
+  "title": "My Work: first run, no ideas yet",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The first-run state before the person owns any idea on the machine: a title, one sentence and two commands.",
+  "width": 1440,
+  "labelled_png": "mi-03-my-ideaition-empty.png",
+  "clean_png": "mi-03-my-ideaition-empty-clean.png",
+  "html": "mi-03-my-ideaition-empty.html",
+  "clean_html": "mi-03-my-ideaition-empty-clean.html"
+ },
+ {
+  "id": "mi-04-my-ideaition-phone",
+  "screen": "My Work (My IdeAItion)",
+  "title": "My Work on a phone (390 px)",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "The home at 390 px: the counts two to a row and each idea as a block with the same facts as the table row.",
+  "width": 390,
+  "labelled_png": "mi-04-my-ideaition-phone.png",
+  "clean_png": "mi-04-my-ideaition-phone-clean.png",
+  "html": "mi-04-my-ideaition-phone.html",
+  "clean_html": "mi-04-my-ideaition-phone-clean.html"
+ },
+ {
+  "id": "mi-05-needs-me",
+  "screen": "Needs me",
+  "title": "Needs me",
+  "story_ids": [
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S2-03",
+   "S2-05"
+  ],
+  "what_it_shows": "Every kind of item in one list: waiting (a station end, every decision, a person-only step, a risk rule), stuck by a limit and by a threshold, at risk, informing, damaged and code items, each with its rule, threshold, source and the one action, which opens the idea at that step.",
+  "width": 1440,
+  "labelled_png": "mi-05-needs-me.png",
+  "clean_png": "mi-05-needs-me-clean.png",
+  "html": "mi-05-needs-me.html",
+  "clean_html": "mi-05-needs-me-clean.html"
+ },
+ {
+  "id": "mi-06-needs-me-rule",
+  "screen": "Needs me",
+  "title": "Needs me: the rule behind a stop",
+  "story_ids": [
+   "S2-03",
+   "S1-02",
+   "S2-02"
+  ],
+  "what_it_shows": "A waiting item's rule opened in the tray: the named risk rule, the tier in force and where it was set, and the two places to go: the idea, and Defaults.",
+  "width": 1440,
+  "labelled_png": "mi-06-needs-me-rule.png",
+  "clean_png": "mi-06-needs-me-rule-clean.png",
+  "html": "mi-06-needs-me-rule.html",
+  "clean_html": "mi-06-needs-me-rule-clean.html"
+ },
+ {
+  "id": "mi-07-needs-me-empty",
+  "screen": "Needs me",
+  "title": "Needs me: nothing needs you",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The empty state of Needs me, which says in words that nothing waits and how many ideas are running.",
+  "width": 1440,
+  "labelled_png": "mi-07-needs-me-empty.png",
+  "clean_png": "mi-07-needs-me-empty-clean.png",
+  "html": "mi-07-needs-me-empty.html",
+  "clean_html": "mi-07-needs-me-empty-clean.html"
+ },
+ {
+  "id": "mi-08-needs-me-phone",
+  "screen": "Needs me",
+  "title": "Needs me on a phone (390 px)",
+  "story_ids": [
+   "S1-01",
+   "S1-02",
+   "S2-03"
+  ],
+  "what_it_shows": "Needs me at 390 px: each item as a block with its kind, idea, reason, rule and threshold, source and action.",
+  "width": 390,
+  "labelled_png": "mi-08-needs-me-phone.png",
+  "clean_png": "mi-08-needs-me-phone-clean.png",
+  "html": "mi-08-needs-me-phone.html",
+  "clean_html": "mi-08-needs-me-phone-clean.html"
+ },
+ {
+  "id": "mi-09-open-idea-1-row",
+  "screen": "Opening an idea from My Work",
+  "title": "Opening an idea, step 1: a row in My Work",
+  "story_ids": [
+   "S5-01",
+   "S5-02"
+  ],
+  "what_it_shows": "Needs me with the Stuck filter on, while the System selector shows Claims Intake. The marked row belongs to an idea in Loan Origination Assistant.",
+  "width": 1440,
+  "labelled_png": "mi-09-open-idea-1-row.png",
+  "clean_png": "mi-09-open-idea-1-row-clean.png",
+  "html": "mi-09-open-idea-1-row.html",
+  "clean_html": "mi-09-open-idea-1-row-clean.html"
+ },
+ {
+  "id": "mi-10-open-idea-2-idea-page",
+  "screen": "Opening an idea from My Work",
+  "title": "Opening an idea, step 2: the system's Ideas page with the idea open",
+  "story_ids": [
+   "S5-01",
+   "S5-02",
+   "S5-03"
+  ],
+  "what_it_shows": "The Ideas page of Loan Origination Assistant with the idea open at the station that waits. The System selector has switched to that system, and the title band carries Back to My Work.",
+  "width": 1440,
+  "labelled_png": "mi-10-open-idea-2-idea-page.png",
+  "clean_png": "mi-10-open-idea-2-idea-page-clean.png",
+  "html": "mi-10-open-idea-2-idea-page.html",
+  "clean_html": "mi-10-open-idea-2-idea-page-clean.html"
+ },
+ {
+  "id": "mi-11-open-idea-3-back",
+  "screen": "Opening an idea from My Work",
+  "title": "Opening an idea, step 3: back in My Work as it was",
+  "story_ids": [
+   "S5-02"
+  ],
+  "what_it_shows": "After Back to My Work or the browser back arrow: Needs me with the Stuck filter still on, the opened row marked, and the System selector back on Claims Intake.",
+  "width": 1440,
+  "labelled_png": "mi-11-open-idea-3-back.png",
+  "clean_png": "mi-11-open-idea-3-back-clean.png",
+  "html": "mi-11-open-idea-3-back.html",
+  "clean_html": "mi-11-open-idea-3-back-clean.html"
+ },
+ {
+  "id": "mi-12-open-idea-system-not-registered",
+  "screen": "Opening an idea from My Work",
+  "title": "Opening an idea: its system is no longer registered",
+  "story_ids": [
+   "S5-03"
+  ],
+  "what_it_shows": "An address that names a system the console no longer lists: My Work opens with a notice naming the system and the idea, the System selector is unchanged, and the commands add the system again or open Systems.",
+  "width": 1440,
+  "labelled_png": "mi-12-open-idea-system-not-registered.png",
+  "clean_png": "mi-12-open-idea-system-not-registered-clean.png",
+  "html": "mi-12-open-idea-system-not-registered.html",
+  "clean_html": "mi-12-open-idea-system-not-registered-clean.html"
+ },
+ {
+  "id": "mi-13-run-lanes",
+  "screen": "Run lanes",
+  "title": "Run lanes",
+  "story_ids": [
+   "S2-02",
+   "S2-04",
+   "S2-01"
+  ],
+  "what_it_shows": "The open ideas in four columns, one for each autonomy tier, with where each tier was set and station overrides marked, then the named risk rules and the steps only a person can do with their stops. An idea opens on its system's Ideas page, where its tier is set.",
+  "width": 1440,
+  "labelled_png": "mi-13-run-lanes.png",
+  "clean_png": "mi-13-run-lanes-clean.png",
+  "html": "mi-13-run-lanes.html",
+  "clean_html": "mi-13-run-lanes-clean.html"
+ },
+ {
+  "id": "mi-14-precedents",
+  "screen": "Precedents",
+  "title": "Precedents",
+  "story_ids": [
+   "S3-02",
+   "S3-03",
+   "S3-06",
+   "S3-01"
+  ],
+  "what_it_shows": "The precedent set: two precedents a run wrote that wait for review, then every precedent with kind, source idea, status and date, and Correct and Exclude on each row.",
+  "width": 1440,
+  "labelled_png": "mi-14-precedents.png",
+  "clean_png": "mi-14-precedents-clean.png",
+  "html": "mi-14-precedents.html",
+  "clean_html": "mi-14-precedents-clean.html"
+ },
+ {
+  "id": "mi-15-precedent-correct",
+  "screen": "Precedents",
+  "title": "Precedents: correcting a precedent",
+  "story_ids": [
+   "S3-05",
+   "S3-02"
+  ],
+  "what_it_shows": "A fix that failed later, opened in the tray: the original wording and date kept beside the correction, and the status history with the Conform verdict that set each status.",
+  "width": 1440,
+  "labelled_png": "mi-15-precedent-correct.png",
+  "clean_png": "mi-15-precedent-correct-clean.png",
+  "html": "mi-15-precedent-correct.html",
+  "clean_html": "mi-15-precedent-correct-clean.html"
+ },
+ {
+  "id": "mi-16-precedents-empty",
+  "screen": "Precedents",
+  "title": "Precedents: first run, none yet",
+  "story_ids": [
+   "S3-01"
+  ],
+  "what_it_shows": "The first-run state of Precedents: one sentence saying what creates a precedent.",
+  "width": 1440,
+  "labelled_png": "mi-16-precedents-empty.png",
+  "clean_png": "mi-16-precedents-empty-clean.png",
+  "html": "mi-16-precedents-empty.html",
+  "clean_html": "mi-16-precedents-empty-clean.html"
+ },
+ {
+  "id": "mi-17-cost",
+  "screen": "Cost and limits",
+  "title": "Cost and limits",
+  "story_ids": [
+   "S1-04",
+   "S3-03",
+   "S2-05"
+  ],
+  "what_it_shows": "Spend against limits across ideas: the total with its source, the cost that has no price shown as not measured, and each idea against its limit. A row opens the idea, which holds its cost by station and model.",
+  "width": 1440,
+  "labelled_png": "mi-17-cost.png",
+  "clean_png": "mi-17-cost-clean.png",
+  "html": "mi-17-cost.html",
+  "clean_html": "mi-17-cost-clean.html"
+ },
+ {
+  "id": "mi-18-defaults",
+  "screen": "My defaults",
+  "title": "My defaults: tier 3, Stop at each station",
+  "story_ids": [
+   "S4-01",
+   "S4-05",
+   "S2-01"
+  ],
+  "what_it_shows": "The autonomy slider at the starting tier, what each tier stops for with the stops each would have made in recorded runs, and the other defaults with applies-to counts, overrides and a trial.",
+  "width": 1440,
+  "labelled_png": "mi-18-defaults.png",
+  "clean_png": "mi-18-defaults-clean.png",
+  "html": "mi-18-defaults.html",
+  "clean_html": "mi-18-defaults-clean.html"
+ },
+ {
+  "id": "mi-19-defaults-tier-1",
+  "screen": "My defaults",
+  "title": "My defaults: the slider at tier 1, Full autonomy",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Full autonomy: only person-only steps stop the agent, risk rules and station ends inform, and the change waits to be tested.",
+  "width": 1440,
+  "labelled_png": "mi-19-defaults-tier-1.png",
+  "clean_png": "mi-19-defaults-tier-1-clean.png",
+  "html": "mi-19-defaults-tier-1.html",
+  "clean_html": "mi-19-defaults-tier-1-clean.html"
+ },
+ {
+  "id": "mi-20-defaults-tier-2",
+  "screen": "My defaults",
+  "title": "My defaults: the slider at tier 2, Stop for risk",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Stop for risk: named risk rules also stop the agent, station ends inform, and the change waits to be tested.",
+  "width": 1440,
+  "labelled_png": "mi-20-defaults-tier-2.png",
+  "clean_png": "mi-20-defaults-tier-2-clean.png",
+  "html": "mi-20-defaults-tier-2.html",
+  "clean_html": "mi-20-defaults-tier-2-clean.html"
+ },
+ {
+  "id": "mi-21-defaults-tier-4",
+  "screen": "My defaults",
+  "title": "My defaults: the slider at tier 4, Every decision",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Every decision: every decision and question also stops the agent, and the change waits to be tested.",
+  "width": 1440,
+  "labelled_png": "mi-21-defaults-tier-4.png",
+  "clean_png": "mi-21-defaults-tier-4-clean.png",
+  "html": "mi-21-defaults-tier-4.html",
+  "clean_html": "mi-21-defaults-tier-4-clean.html"
+ },
+ {
+  "id": "mi-22-test-default",
+  "screen": "Test a default",
+  "title": "Test a default: a spending limit replayed",
+  "story_ids": [
+   "S4-02",
+   "S4-03",
+   "S4-04"
+  ],
+  "what_it_shows": "A lower spending limit replayed over recorded runs: runs replayed and changed, each changed run before and after with its outcome, the No model call qualifier, and Enforce, Keep as a trial and Discard.",
+  "width": 1440,
+  "labelled_png": "mi-22-test-default.png",
+  "clean_png": "mi-22-test-default-clean.png",
+  "html": "mi-22-test-default.html",
+  "clean_html": "mi-22-test-default-clean.html"
+ },
+ {
+  "id": "mi-23-test-tier",
+  "screen": "Test a default",
+  "title": "Test a default: an autonomy tier replayed",
+  "story_ids": [
+   "S4-02",
+   "S4-03",
+   "S2-01"
+  ],
+  "what_it_shows": "A move from tier 3 to tier 2 replayed over recorded runs: stops removed and added by rule, the runs that change with how long each removed stop waited, and the definition of No model call open as on hover.",
+  "width": 1440,
+  "labelled_png": "mi-23-test-tier.png",
+  "clean_png": "mi-23-test-tier-clean.png",
+  "html": "mi-23-test-tier.html",
+  "clean_html": "mi-23-test-tier-clean.html"
+ },
+ {
+  "id": "mi-24-test-enforced",
+  "screen": "Test a default",
+  "title": "Test a default: enforced, with rollback",
+  "story_ids": [
+   "S4-04",
+   "S4-05",
+   "S4-01"
+  ],
+  "what_it_shows": "After Enforce: the value in force and the prior value with Roll back, the default history, and the existing ideas that keep the value they started with.",
+  "width": 1440,
+  "labelled_png": "mi-24-test-enforced.png",
+  "clean_png": "mi-24-test-enforced-clean.png",
+  "html": "mi-24-test-enforced.html",
+  "clean_html": "mi-24-test-enforced-clean.html"
+ },
+ {
+  "id": "mi-25-systems",
+  "screen": "Systems on this machine",
+  "title": "Systems on this machine",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "Each system the console lists: path, project key, policy version and fetch age, record state, the person's ideas, open runs and last record event, with a stale policy and a damaged record.",
+  "width": 1440,
+  "labelled_png": "mi-25-systems.png",
+  "clean_png": "mi-25-systems-clean.png",
+  "html": "mi-25-systems.html",
+  "clean_html": "mi-25-systems-clean.html"
+ },
+ {
+  "id": "mi-26-code-work",
+  "screen": "Code work",
+  "title": "Code work",
+  "story_ids": [
+   "S1-05"
+  ],
+  "what_it_shows": "Every pull request linked to one of the person's ideas across six repositories, with state, review state, idea, and found or linked by hand; one idea has four rows. A row opens its idea, where pull requests are linked and unlinked.",
+  "width": 1440,
+  "labelled_png": "mi-26-code-work.png",
+  "clean_png": "mi-26-code-work-clean.png",
+  "html": "mi-26-code-work.html",
+  "clean_html": "mi-26-code-work-clean.html"
+ },
+ {
+  "id": "mi-27-code-work-empty",
+  "screen": "Code work",
+  "title": "Code work: no linked pull requests",
+  "story_ids": [
+   "S1-05"
+  ],
+  "what_it_shows": "The empty state of Code work, which states the one rule that links a pull request to an idea.",
+  "width": 1440,
+  "labelled_png": "mi-27-code-work-empty.png",
+  "clean_png": "mi-27-code-work-empty-clean.png",
+  "html": "mi-27-code-work-empty.html",
+  "clean_html": "mi-27-code-work-empty-clean.html"
+ },
+ {
+  "id": "mi-28-status-line",
+  "screen": "Status line",
+  "title": "Status line in Claude Code",
+  "story_ids": [
+   "S1-06"
+  ],
+  "what_it_shows": "The Claude Code status line drawn in a terminal below the console: the Needs me count, the urgent count, the linked pull requests that wait, and robert-mcp's own counts, with counts and names only.",
+  "width": 1440,
+  "labelled_png": "mi-28-status-line.png",
+  "clean_png": "mi-28-status-line-clean.png",
+  "html": "mi-28-status-line.html",
+  "clean_html": "mi-28-status-line-clean.html"
+ },
+ {
+  "id": "mi-29-system-ideas-link",
+  "screen": "Ideas page of one system",
+  "title": "Ideas page of one system: the link to My Work",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The existing Ideas page of one system, unchanged except for a link in its title band that opens My Work, and My Work in the left nav, which opens My Work.",
+  "width": 1440,
+  "labelled_png": "mi-29-system-ideas-link.png",
+  "clean_png": "mi-29-system-ideas-link-clean.png",
+  "html": "mi-29-system-ideas-link.html",
+  "clean_html": "mi-29-system-ideas-link-clean.html"
+ },
+ {
+  "id": "mi-30-idea-autonomy",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: its autonomy tier, and a station with its own tier",
+  "story_ids": [
+   "S2-01",
+   "S2-06"
+  ],
+  "what_it_shows": "The existing page of an open idea with two additions: an Autonomy fact with the four tiers, set on this idea, in place of Decisions and After each station; and, in the chosen station's panel, the tier in force at Ship, an override.",
+  "width": 1440,
+  "labelled_png": "mi-30-idea-autonomy.png",
+  "clean_png": "mi-30-idea-autonomy-clean.png",
+  "html": "mi-30-idea-autonomy.html",
+  "clean_html": "mi-30-idea-autonomy-clean.html"
+ },
+ {
+  "id": "mi-31-idea-station-tier",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: setting the tier for one station",
+  "story_ids": [
+   "S2-06"
+  ],
+  "what_it_shows": "The Set tier command open in the Ship station's panel, with the four tiers, the idea's tier and the tier in force marked.",
+  "width": 1440,
+  "labelled_png": "mi-31-idea-station-tier.png",
+  "clean_png": "mi-31-idea-station-tier-clean.png",
+  "html": "mi-31-idea-station-tier.html",
+  "clean_html": "mi-31-idea-station-tier-clean.html"
+ },
+ {
+  "id": "mi-32-idea-stops-and-reads",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: the stops at a station and what its run read",
+  "story_ids": [
+   "S2-03",
+   "S3-01",
+   "S3-04"
+  ],
+  "what_it_shows": "The Implement station's panel with two additions below the station's own content: each stop or informing item at the station with the rule behind it, and the precedents run 14 read from the person's other ideas, with the exclude commands.",
+  "width": 1440,
+  "labelled_png": "mi-32-idea-stops-and-reads.png",
+  "clean_png": "mi-32-idea-stops-and-reads-clean.png",
+  "html": "mi-32-idea-stops-and-reads.html",
+  "clean_html": "mi-32-idea-stops-and-reads-clean.html"
+ },
+ {
+  "id": "mi-33-idea-pull-requests",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: its linked pull requests",
+  "story_ids": [
+   "S1-05",
+   "S1-07"
+  ],
+  "what_it_shows": "The open idea with a Pull requests fact and, at its foot, four pull requests in four repositories: open, merged and draft, three found by the id in their description and one linked by hand, with the id text, Unlink on each row and the unlinked list.",
+  "width": 1440,
+  "labelled_png": "mi-33-idea-pull-requests.png",
+  "clean_png": "mi-33-idea-pull-requests-clean.png",
+  "html": "mi-33-idea-pull-requests.html",
+  "clean_html": "mi-33-idea-pull-requests-clean.html"
+ },
+ {
+  "id": "mi-34-idea-link-pr",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: link a pull request",
+  "story_ids": [
+   "S1-07"
+  ],
+  "what_it_shows": "The Link a pull request dialog: an address, what the console read about it, and that the link is written to ~/.akka/ only.",
+  "width": 1440,
+  "labelled_png": "mi-34-idea-link-pr.png",
+  "clean_png": "mi-34-idea-link-pr-clean.png",
+  "html": "mi-34-idea-link-pr.html",
+  "clean_html": "mi-34-idea-link-pr-clean.html"
+ },
+ {
+  "id": "mi-35-idea-unlink-pr",
+  "screen": "Ideas page of one system",
+  "title": "An open idea: unlink a pull request",
+  "story_ids": [
+   "S1-07"
+  ],
+  "what_it_shows": "The Unlink confirmation for a found pull request, stating that it will not be found again.",
+  "width": 1440,
+  "labelled_png": "mi-35-idea-unlink-pr.png",
+  "clean_png": "mi-35-idea-unlink-pr-clean.png",
+  "html": "mi-35-idea-unlink-pr.html",
+  "clean_html": "mi-35-idea-unlink-pr-clean.html"
+ },
+ {
+  "id": "mi-36-idea-phone",
+  "screen": "Ideas page of one system",
+  "title": "An open idea on a phone (390 px)",
+  "story_ids": [
+   "S5-02",
+   "S2-01",
+   "S2-06"
+  ],
+  "what_it_shows": "The open idea at 390 px, opened from My Work: Back to My Work in the title band, the Autonomy fact, and the tier at the chosen station.",
+  "width": 390,
+  "labelled_png": "mi-36-idea-phone.png",
+  "clean_png": "mi-36-idea-phone-clean.png",
+  "html": "mi-36-idea-phone.html",
+  "clean_html": "mi-36-idea-phone-clean.html"
+ }
+]

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 01: finish line</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A; --green: #72D35B; --cyan: #00DBDD;
+    --line: rgba(241, 241, 241, .28); --slab: #F1F1F1; --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+
+  /* One row per system. Every bar ends at the production line on the right; its length is the time to production. */
+  .row { position: absolute; left: 0; width: 1920px; height: 48px; }
+  .bar { position: absolute; right: 150px; top: 0; height: 48px; background: var(--slab); display: flex; align-items: center; white-space: nowrap; }
+  .bar.y { background: var(--yellow); }
+  /* A bar drawn open and set back from the line is a system the slide does not show as in production. */
+  .bar.open { right: 164px; background: none; border: 2.5px solid var(--yellow); }
+  .bar .lg { margin-left: 24px; filter: invert(1); }
+  .bar { color: #0A0A0A; }
+  .bar .tx { margin-left: 30px; }
+  .bar .fig { margin-left: auto; padding: 0 20px 0 16px; }
+  .out { position: absolute; top: 0; height: 48px; display: flex; align-items: center; gap: 24px; white-space: nowrap; }
+  .fig { font: 700 30px/1 var(--sans); letter-spacing: -.02em; }
+  .fig.y { color: var(--yellow); }
+  .lg { display: block; flex: none; }
+  .bank { font: 600 21px/1.08 var(--sans); letter-spacing: -.01em; color: var(--ink); text-align: left; }
+  .tx { display: flex; flex-direction: column; gap: 4px; }
+  .out .tx { align-items: flex-end; }
+  .tx b { font: 600 19px/1.1 var(--sans); color: var(--ink); }
+  .tx b i { font-style: normal; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+  .tx span { font: 500 17.5px/1.15 var(--sans); color: var(--ink-3); }
+  .bar .tx b { color: #0A0A0A; }
+  .bar .tx b i { color: #4E4E4E; }
+  .bar .tx span { color: #333; }
+  .bar .ph { border-color: #4E4E4E; color: #333; }
+  .tx em { font: 700 14.5px/1 var(--sans); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); margin-right: 10px; }
+  .tx em.live { color: var(--cyan); }
+  .ph { border: 1.5px dashed var(--ink-3); padding: 1px 8px; color: var(--ink-2); font-weight: 500; }
+
+  .pl { position: absolute; left: 1769px; top: 292px; width: 2px; height: 696px; background: var(--ink); }
+  .pl-l { position: absolute; right: 150px; top: 258px; font: 700 19px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .pl-l::before { content: ''; display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--green); margin-right: 12px; }
+  .ax { position: absolute; left: 150px; top: 987px; width: 1620px; height: 0; border-top: 1.5px solid var(--line); }
+  .tk { position: absolute; top: 999px; font: 600 16px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+  .tk.z { top: 996px; color: var(--yellow); font-weight: 700; font-size: 22px; }
+  .tick { position: absolute; top: 980px; width: 1.5px; height: 14px; background: var(--line); }
+
+  .era { position: absolute; left: 150px; top: 772px; }
+  .era b { display: block; font: 700 62px/1 var(--sans); letter-spacing: -.035em; color: var(--yellow); white-space: nowrap; }
+  .era span { display: block; margin-top: 16px; font: 500 27px/1.3 var(--sans); color: var(--ink-2); max-width: 600px; text-wrap: balance; }
+  .team { position: absolute; left: 1150px; top: 112px; width: 620px; margin: 0; font: 500 24px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <div class="pl-l">In production</div>
+  <div class="pl"></div>
+  <div id="rows"></div>
+  <div class="ax"></div>
+  <div class="tick" style="left:150px"></div><div class="tick" style="left:959px"></div>
+  <div class="tk" style="left:150px">24 months</div>
+  <div class="tk" style="left:960px;transform:translateX(-50%)">12 months</div>
+  <div class="tk z" style="right:150px">Instant</div>
+  <div class="era"><b>The last 12 months</b><span>Four of the six systems took less than a week.</span></div>
+  <p class="team">Senior engineers built the Verizon, Swiggy and Coupang systems. College graduates and product managers built the Dojo and John Hancock systems.</p>
+</div>
+<script>
+// m is the time to production in months, used for bar length only. "A few weeks" is drawn as three weeks and
+// "under a week" as one week, the longest each can be.
+const D = [
+  { logo: 'verizon', sys: 'Commerce platform', yr: 2018, m: 24, fig: '24 months', fact: 'Replaced a decade-old Oracle platform; 12,000 orders a minute, up from 1,600' },
+  { logo: 'swiggy', sys: '<span class="ph">[System name]</span>', yr: 2021, m: 14, fig: '14 months', fact: 'P99 latency 71 ms, down from 144 ms' },
+  { logo: 'coupang', sys: '20-year-old .NET application', yr: 2024, m: 9, fig: '9 months', fact: 'Over 1 million transactions a second' },
+  { logo: 'manulife', sys: 'AI agents', yr: 2025, m: 4, fig: '4 months', fact: 'Agents 30 to 50% faster than in Python' },
+  { logo: 'dojo', sys: 'Merchant onboarding', yr: 2025, m: 2.76, fig: '12 weeks', fact: 'Built by college graduates with no prior enterprise experience' },
+  { logo: 'ccsmedical', sys: 'Models and model training', yr: 2026, m: 2, fig: '2 months', fact: 'Migrated from AdaptiveML to Akka Optimize' },
+  { logo: 'bank', sys: 'Cheque-deposit system', yr: 2026, m: 0.69, fig: 'A few weeks', st: 'live', fact: 'Prototype rebuilt in one working day at 99.4% parity' },
+  { logo: 'aircanada', sys: 'RAG chat application', yr: 2026, m: 0.0986, fig: '72 hours', st: 'rewrite', fact: '210,000 lines of code became 9,000; evals rose from 60% to 99%' },
+  { logo: 'manulife', sys: 'Underwriting calculator', yr: 2026, m: 0.23, fig: 'Under a week', fact: 'From spreadsheets and Pega; 2,000 of 2,000 test cases pass' },
+  { logo: 'johnhancock', sys: 'Three mainframe systems', yr: 2026, m: 0.23, fig: 'Under a week', fact: 'About $18,000 in tokens for all three' },
+  { logo: 'johnhancock', sys: 'Licensing and compensation mainframe', yr: 2026, m: 0.1315, fig: '96 hours', st: 'pre', fact: '895 COBOL programs, 1,109 copybooks, 309 batch jobs' },
+];
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .78, swiggy: .92, coupang: .76, manulife: .74, johnhancock: 1.2, dojo: .66, ccsmedical: .80, aircanada: .64 };
+const H = 44, PX = 67.5, TOP = 304, PITCH = 60, GAP = 16;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const chip = { live: '<em class="live">Going live now</em>', rewrite: '<em>Rewrite</em>', pre: '<em>Pre-production</em>' };
+const text = d => `<div class="tx"><b>${d.sys}<i>${d.yr}</i></b><span>${chip[d.st] || ''}${d.fact}</span></div>`;
+document.getElementById('rows').innerHTML = D.map((d, i) => {
+  const w = Math.max(d.m * PX, 5), y = TOP + i * PITCH + (i > 4 ? GAP : 0), last = d.yr === 2026;
+  const open = d.st === 'rewrite' || d.st === 'pre';
+  const fig = `<span class="fig${last ? ' y' : ''}">${d.fig}</span>`;
+  let inside = '', outside = '';
+  if (w >= 900) inside = logo(d) + text(d) + fig;
+  else if (w >= 500) { inside = logo(d) + fig; outside = text(d); }
+  else if (w >= 170) { inside = fig; outside = text(d) + logo(d); }
+  else outside = text(d) + logo(d) + fig;
+  const right = 150 + (open ? 14 : 0) + w + 18;
+  return `<div class="row" style="top:${y}px">
+    <div class="bar${last ? ' y' : ''}${open ? ' open' : ''}" style="width:${w}px">${inside}</div>
+    ${outside ? `<div class="out" style="right:${right}px">${outside}</div>` : ''}</div>`;
+}).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

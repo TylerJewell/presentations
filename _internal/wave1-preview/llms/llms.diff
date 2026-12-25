@@ -1,0 +1,57 @@
+--- live/akka.io-llms.txt
++++ wave1/llms.txt
+@@ -71,9 +71,18 @@
+ ## Install
+ 
++```
++install Akka from akka.ai
++```
++
++Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent.
++
++- [akka.ai](https://akka.ai/)
++- [akka.io/install](https://akka.io/install)
++
+ Install the Akka plugin for Claude Code:
+ 
+ ```
+-/plugin marketplace add akka/claude-marketplace
+-/plugin install akka@claude-marketplace
++/plugin marketplace add akka/ai-marketplace@stable
++/plugin install akka@ai-marketplace
+ /akka:setup
+ ```
+--- live/akka.io-llms-full.txt
++++ wave1/llms-full.txt
+@@ -483,4 +483,13 @@
+ ## Install
+ 
++```
++install Akka from akka.ai
++```
++
++Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent.
++
++- [akka.ai](https://akka.ai/)
++- [akka.io/install](https://akka.io/install)
++
+ Install the Akka plugin for Claude Code in three steps.
+ 
+@@ -488,15 +497,13 @@
+ 
+ ```
+-/plugin marketplace add akka/claude-marketplace
++/plugin marketplace add akka/ai-marketplace@stable
+ ```
+ 
+ This registers the Akka plugin catalog with Claude Code.
+ 
+-> **Not using Claude Code?** Akka supports 30 different AI assist tools. Visit [doc.akka.io](https://doc.akka.io/) for installation instructions.
+-
+ ### Step 2: Install the Akka plugin
+ 
+ ```
+-/plugin install akka@claude-marketplace
++/plugin install akka@ai-marketplace
+ ```
+ 

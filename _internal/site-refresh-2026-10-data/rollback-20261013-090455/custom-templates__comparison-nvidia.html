@@ -1,0 +1,282 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: false
+    label: Comparison - Akka vs. NVIDIA
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Akka vs. NVIDIA: A Comparison for Teams Building Production Agentic AI</title>
+    <meta name="description" content="Akka vs. NVIDIA for agentic AI — NIM, NeMo, the NeMo Agent toolkit, AI Enterprise, and Blueprints are an inference + microservice-toolkit layer tied to NVIDIA GPUs and CUDA; Akka is the governed agentic application platform that runs above it. Compare scope, availability/SLA, durable state, governance, and cost.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1773693185271/template_Plugin.min.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1773693184337/template_main.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1773693188708/template_theme-overrides.css">
+    <link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1773693182105/template_Dev1.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{ "@context":"https://schema.org","@graph":[
+  {"@type":"TechArticle","headline":"Akka vs. NVIDIA: A Comparison for Teams Building Production Agentic AI","datePublished":"2026-06-19","dateModified":"2026-06-19","inLanguage":"en","author":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"publisher":{"@type":"Organization","name":"Akka","url":"https://akka.io"},"about":["Akka","NVIDIA NIM","NVIDIA NeMo","NeMo Agent toolkit","NVIDIA AI Enterprise","agentic AI","model serving","AI governance"]},
+  {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"We already run NVIDIA NIM and AI Enterprise. Why add Akka?","acceptedAnswer":{"@type":"Answer","text":"NIM and AI Enterprise are an excellent serving layer, and Akka runs above them. NIM serves the model; Akka runs the agentic application that uses it — native agents, durable memory, streaming, APIs, an operated 99.9999% availability SLA, and runtime governance. Akka calls your NIM endpoints rather than replacing them."}},
+    {"@type":"Question","name":"Isn't the NeMo Agent toolkit NVIDIA's agent platform?","acceptedAnswer":{"@type":"Answer","text":"The NeMo Agent toolkit is an open-source library, first released in March 2025 (renamed from the Agent Intelligence toolkit / AIQ), for connecting and profiling teams of agents across frameworks like LangChain, LlamaIndex, and CrewAI. It is code-level instrumentation you host and operate, not a hosted runtime with an availability SLA, durable state, HA/DR, or governance enforcement. Akka is the governed runtime; the toolkit can sit inside an application Akka runs."}},
+    {"@type":"Question","name":"Does NVIDIA AI Enterprise give us an uptime SLA?","acceptedAnswer":{"@type":"Answer","text":"AI Enterprise includes a support-response SLA — a 4-hour initial response, 8x5, plus security patches and maintenance branches. It does not include an availability or uptime SLA, because you run the software in your own infrastructure; the running system's uptime, RTO, and RPO are owned by the customer. Akka operates the runtime and guarantees 99.9999% availability with sub-1-minute RTO and zero-byte RPO."}},
+    {"@type":"Question","name":"Can we add governance on top of the NVIDIA stack?","acceptedAnswer":{"@type":"Answer","text":"NeMo Guardrails gives you content and topic rails. The EU AI Act expects more: enforcement inline to the runtime, immutable records witnessed as they happen, human override on running processes, pre-deployment classification, and a sealed audit artifact. Akka embeds all of this — classification against 189 regulations and 962 controls before a system ships — rather than leaving it to the customer to assemble."}}
+  ]}
+]}
+</script>
+    {{ standard_header_includes }}
+    <style>
+.comparison-content { --yellow:#F5C518;--black:#000;--dark:#07070C;--white:#fff;
+    --gray:#555;--muted:#9a9a9a;--dim:#6c6c6c;
+    --line:#222;--line-2:#2a2a2a;--card:#131316;--card-2:#1a1a1a;
+    --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --pad:clamp(24px,8vw,123px); }
+.comparison-content * { box-sizing:border-box }
+.comparison-content, .comparison-content { margin:0 }
+.comparison-content { background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+    font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.55 }
+.comparison-content a { color:inherit }
+.comparison-content section { position:relative;padding:104px var(--pad) }
+.comparison-content .inner { max-width:1180px;margin:0 auto }
+.comparison-content .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);font-weight:600 }
+.comparison-content .eyebrow::before { content:"";width:22px;height:1px;background:var(--yellow);opacity:.6 }
+.comparison-content h1, .comparison-content h2, .comparison-content h3 { margin:0;font-weight:700;letter-spacing:-.03em;color:var(--white) }
+.comparison-content h2 { font-size:clamp(30px,4vw,54px);line-height:1.1 }
+.comparison-content h3 { letter-spacing:-.01em }
+.comparison-content .accent { color:var(--yellow) }
+.comparison-content .lede { color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:66ch;line-height:1.6 }
+.comparison-content .sec-head { max-width:74ch;margin-bottom:48px }
+.comparison-content .sec-head h2 { margin:16px 0 18px }
+.comparison-content #hero { min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(90% 70% at 82% 0%,rgba(245,197,24,.10),transparent 55%),var(--black);overflow:hidden }
+.comparison-content #hero .inner { max-width:1000px }
+.comparison-content .hero-eyebrow { margin-bottom:28px }
+.comparison-content .hero-headline { font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:15ch }
+.comparison-content .hero .lede { font-size:clamp(17px,1.5vw,21px);margin-top:26px;max-width:70ch }
+.comparison-content .band--panel { background:var(--dark) }
+.comparison-content .band--hair { border-top:1px solid var(--line) }
+.comparison-content .versus { display:grid;grid-template-columns:1fr 1fr;gap:18px }
+.comparison-content .vcard { background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 30px }
+.comparison-content .vcard.akka { border-color:rgba(245,197,24,.4);background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card) }
+.comparison-content .vlabel { font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .vcard.akka .vlabel { color:var(--yellow) }
+.comparison-content .vcard h3 { font-size:24px;margin:8px 0 6px }
+.comparison-content .vcard .sub { color:var(--muted);font-size:14px;margin-bottom:8px }
+.comparison-content .vbody { margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.62 }
+.comparison-content .vbody + .vbody { margin-top:14px }
+.comparison-content .vcard.akka .vbody { color:#d7d7d7 }
+.comparison-content .versus-note { margin-top:26px;font-size:17px;color:#cfcfcf;border-left:2px solid var(--yellow);padding-left:20px;max-width:70ch;line-height:1.5 }
+.comparison-content .maptable { width:100%;border-collapse:collapse;margin-top:4px;font-size:14px }
+.comparison-content .maptable th, .comparison-content .maptable td { text-align:left;padding:18px 20px;border-top:1px solid var(--line);vertical-align:top }
+.comparison-content .maptable thead th { border-top:0;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600 }
+.comparison-content .maptable thead th:last-child { color:var(--yellow) }
+.comparison-content .maptable td:first-child { width:20%;color:var(--white);font-weight:600 }
+.comparison-content .maptable td:nth-child(2) { width:40%;color:var(--muted) }
+.comparison-content .maptable td:last-child { color:#e6e6e6 }
+.comparison-content .maptable tr td:last-child b { color:var(--yellow);font-weight:600 }
+.comparison-content .proofbar { display:grid;grid-template-columns:repeat(5,1fr);gap:14px }
+.comparison-content .pcard { background:linear-gradient(180deg,rgba(245,197,24,.05),transparent 55%),var(--card);border:1px solid rgba(245,197,24,.4);border-radius:14px;padding:24px 20px }
+.comparison-content .pcard .co { font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim) }
+.comparison-content .pcard .mv { font-size:30px;font-weight:700;color:var(--yellow);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px }
+.comparison-content .pcard .d { color:var(--muted);font-size:13px }
+.comparison-content .close { text-align:center }
+.comparison-content .close h2 { max-width:22ch;margin:0 auto 16px }
+.comparison-content .close .lede { margin:0 auto }
+.comparison-content .cta { display:inline-flex;align-items:center;gap:9px;margin-top:34px;background:var(--yellow);color:#000;
+    text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px }
+.comparison-content .cta span { transition:transform .18s cubic-bezier(.16,1,.3,1) }
+.comparison-content .cta:hover span { transform:translateX(4px) }
+.comparison-content .rv { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1) }
+.comparison-content .rv.in { opacity:1;transform:none }
+@media (max-width:960px) {
+.comparison-content .versus { grid-template-columns:1fr }
+.comparison-content .proofbar { grid-template-columns:repeat(2,1fr) }
+}
+@media (max-width:620px) {
+.comparison-content section { padding:64px var(--pad) }
+.comparison-content .proofbar { grid-template-columns:1fr }
+.comparison-content .maptable thead { display:none }
+.comparison-content .maptable tr { display:block;border-top:1px solid var(--line);padding:16px 0 }
+.comparison-content .maptable td { display:block;border-top:0;padding:4px 0;width:auto!important }
+.comparison-content .maptable td:first-child { margin-bottom:2px }
+}
+    </style>
+  </head>
+  <body>
+    {% global_partial path="AKKA-2024/templates/partials/header-april.html" %}
+
+    <div class="comparison-content">
+<!-- ===================== HERO — the category contrast ===================== -->
+  <section id="hero">
+    <div class="inner">
+      <div class="eyebrow hero-eyebrow rv">Compare — Akka vs. NVIDIA</div>
+      <h1 class="hero-headline rv">NVIDIA gives you AI infrastructure. <span class="accent">Akka is a platform.</span></h1>
+      <p class="lede rv">NVIDIA gives you the parts to serve and customize models — NIM containers, NeMo, an agent toolkit, and the AI Enterprise bundle that ships them. NIM, NeMo, the agent toolkit, and AI Enterprise are components you host, assemble, and operate yourself. An agentic application also needs a runtime that holds agent state, guarantees uptime, and enforces governance — and with NVIDIA you build and run that layer. Akka delivers it as one operated, governed platform.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT EACH ONE IS ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">NVIDIA vs. Akka</div>
+        <h2 class="rv">Components to assemble, or a platform that runs.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">NVIDIA — AI infrastructure &amp; model tooling</div>
+          <h3>You assemble it and operate it</h3>
+          <p class="vbody">NVIDIA gives you an inference-and-microservice layer: NIM containers serve models, NeMo customizes them, the NeMo Agent toolkit wires agents together in code, and AI Enterprise is the licensed bundle that maintains and patches them. Each is software you install, integrate, and run in your own infrastructure, optimized for NVIDIA GPUs and CUDA.</p>
+          <p class="vbody">The application above that layer — the agent runtime, durable memory, streaming, APIs, and governance — is yours to source, wire together, and keep running. AI Enterprise entitles you to a support-response SLA on the software; it does not run the system or guarantee its uptime.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Platform</div>
+          <h3>It comes built and operated</h3>
+          <p class="vbody">Akka gives you agents, durable state, streaming, APIs, and governance as one pre-integrated runtime. You describe the system you want, and the platform generates it, tests it, and runs it — on any hardware, any cloud, or on-prem, with no GPU or CUDA dependency in the application layer.</p>
+          <p class="vbody">Akka keeps it running around the clock, with active-active replication and automatic failover, and stands behind a contractual 99.9999% availability SLA on the entire platform, backed by indemnities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEAD-TO-HEAD TABLE ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Head to head</div>
+        <h2 class="rv">Line by line: who owns production.</h2>
+      </div>
+      <table class="maptable rv">
+        <thead>
+          <tr><th>Dimension</th><th>With NVIDIA</th><th>With Akka</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Availability</td>
+            <td>AI Enterprise carries a support-response SLA — a 4-hour initial response, 8x5 — and no uptime SLA. You run the software in your own infrastructure, so the running system's availability is yours to own.</td>
+            <td><b>99.9999% on the entire platform</b> — about 31 seconds a year — active-active, sub-1-minute RTO, zero-byte RPO, Akka-operated.</td>
+          </tr>
+          <tr>
+            <td>State &amp; memory</td>
+            <td>Models are served statelessly. Durable agent memory is not provided as managed infrastructure; you source and operate a state store and vector database and own their latency and failure modes.</td>
+            <td><b>Durable state held in memory</b>, sharded and replayable from the event journal — 4 ms reads, sub-10 ms writes, no external store to provision.</td>
+          </tr>
+          <tr>
+            <td>Governance</td>
+            <td>NeMo Guardrails provides content and topic rails. There is no inline runtime policy enforcement, immutable interaction ledger, or pre-deployment classification; further governance is yours to assemble.</td>
+            <td><b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>
+          </tr>
+          <tr>
+            <td>Runtime track record</td>
+            <td>The NeMo Agent toolkit is an open-source library first released March 2025 — framework-agnostic glue over LangChain, LlamaIndex, and CrewAI, hosted and operated by you, not a runtime with an availability SLA.</td>
+            <td><b>A production runtime since 2007</b>, 100,000+ deployments, operated under one SLA.</td>
+          </tr>
+          <tr>
+            <td>Infrastructure cost</td>
+            <td>AI Enterprise lists at $4,500 per GPU per year for the serving layer alone; the agent runtime, memory, streaming, APIs, and governance above it are provisioned and billed separately.</td>
+            <td><b>One shared-compute runtime</b> carries the same agentic volume on up to 90% less infrastructure, at a fixed annual fee. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+          </tr>
+          <tr>
+            <td>Portability</td>
+            <td>Optimized for and dependent on NVIDIA GPUs and CUDA for the serving layer.</td>
+            <td><b>Runs on any hardware, any cloud, on-prem, or sovereign</b> — portable specs, no GPU or CUDA dependency in the application layer.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== OBSERVE VS ENFORCE ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Governance &amp; the EU AI Act</div>
+        <h2 class="rv">Bolt on, or enforce.</h2>
+        <p class="lede rv" style="margin-top:18px">The difference is where governance runs: inside the runtime, or in a separate service alongside it. NVIDIA gives you content rails and leaves the rest of AI governance to tools you add on top. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.</p>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">NVIDIA — Bolt-on</div>
+          <h3>After the fact</h3>
+          <p class="sub">Add it around the stack</p>
+          <p class="vbody">NeMo Guardrails gives you programmable content and topic rails — keeping a model on-topic and filtering unsafe outputs. Beyond that, the stack publishes no inline runtime policy enforcement, no decision explainability, no human pause or override of a running process, no immutable interaction ledger, and no pre-deployment classification.</p>
+          <p class="vbody">Any further governance is a separate tool you add and operate. Log-based tools report after the fact and cannot gate a deployment or stop an action before it happens.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Akka — Enforce</div>
+          <h3>Before the action</h3>
+          <p class="sub">Block &amp; escalate</p>
+          <p class="vbody">With Akka, your risk and compliance teams write the policies themselves, in a separate versioned lifecycle that is independent of the agents — there is no developer code to customize. The runtime enforces every policy inline at the agent boundary, so human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHEN TO CHOOSE WHICH ===================== -->
+  <section class="band--panel">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Choosing between them</div>
+        <h2 class="rv">Pick for where you are.</h2>
+      </div>
+      <div class="versus rv">
+        <div class="vcard">
+          <div class="vlabel">Choose the infrastructure when</div>
+          <p class="vbody">Reach for NVIDIA when your priority is serving and customizing models — self-hosting inference on NVIDIA GPUs, fine-tuning with NeMo, and standardizing on CUDA — and your team is ready to build, integrate, and operate the agent runtime, memory, streaming, APIs, and governance around that serving layer, and to own the running system's uptime.</p>
+        </div>
+        <div class="vcard akka">
+          <div class="vlabel">Choose the platform when</div>
+          <p class="vbody">Reach for Akka when you are building an agentic application — agents, memory, streaming, APIs, and governance — and you want them pre-integrated and operated under one SLA, portable across any hardware or cloud, with durable state and runtime governance built in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF (the one one-sided section: evidence) ===================== -->
+  <section class="band--hair">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">Proof</div>
+        <h2 class="rv">Akka is proven in production.</h2>
+        <p class="lede rv" style="margin-top:18px">A sample of agentic and real-time systems on Akka Platform:</p>
+      </div>
+      <div class="proofbar rv">
+        <div class="pcard"><div class="co">Manulife</div><div class="mv">2,000</div><div class="d">developers across 100 projects on one governed platform</div></div>
+        <div class="pcard"><div class="co">Tubi</div><div class="mv">5B tok/s</div><div class="d">real-time hyper-personalization engine</div></div>
+        <div class="pcard"><div class="co">Swiggy</div><div class="mv">71 ms</div><div class="d">order-assignment AI, ~50% latency reduction</div></div>
+        <div class="pcard"><div class="co">John Deere</div><div class="mv">1,000+</div><div class="d">tractor sensors turned into real-time insight</div></div>
+        <div class="pcard"><div class="co">Verizon</div><div class="mv">750%</div><div class="d">order-processing capacity gain; 6s → 2.4s response</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="band--panel close">
+    <div class="inner">
+      <h2 class="rv">Run a platform.</h2>
+      <p class="lede rv">Akka Platform builds, runs, and governs the entire agentic application under a contractual SLA, on any hardware or cloud. Tell us what you are building, and we will show you how it runs in production.</p>
+      <div class="rv"><a class="cta" href="https://akka.io/contact">Talk to Akka <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+    </div>
+
+    
+    <script>
+var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1773693181011/template_main.min.js"></script>
+    {% global_partial path="AKKA-2024/templates/partials/footer.html" %}
+    {{ standard_footer_includes }}
+  </body>
+</html>

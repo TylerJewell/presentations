@@ -1,0 +1,135 @@
+{
+  "page": "vercel-ai-sdk",
+  "edits": [
+    {
+      "old": "The SDK runs inside serverless functions you deploy, so your engineers wire it together and build the durable runtime, cross-region state, and governance around it.",
+      "new": "The SDK runs on Vercel Functions or any other Node.js host. Your engineers wire it together, add Vercel Workflows or another engine for durable execution, and build the cross-region state and governance around it.",
+      "why": "claims #2, #5",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway",
+        "https://ai-sdk.dev/docs/introduction",
+        "https://vercel.com/docs/workflows"
+      ]
+    },
+    {
+      "old": "Serverless functions are stateless and short-lived, capped at 800 seconds before a 504 timeout. Durability for long-running agents comes from the Workflow DevKit, which records each step to an event log and replays it, with production state in distributed storage.",
+      "new": "Vercel Functions are stateless and stop at 800 seconds on Pro and Enterprise, or 1,800 seconds in beta, with a 504 timeout. Durability for long-running agents comes from Vercel Workflows, built on the open-source Workflow SDK, which records each step to an event log and replays it, with each run's state kept in one home region.",
+      "why": "claims #4, #5",
+      "sources": [
+        "https://vercel.com/docs/functions/limitations",
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/changelog/configure-where-run-state-lives-in-vercel-workflows"
+      ]
+    },
+    {
+      "old": "The SDK carries no inline AI-policy enforcement, classification, immutable ledger, or sealed audit artifact; those obligations stay <b style=\"color:var(--muted);font-weight:600\">with the customer</b> to build.",
+      "new": "AI SDK 7 holds a tool call for <b style=\"color:var(--muted);font-weight:600\">human approval</b>, with optional signed approvals. AI Gateway denies requests for unapproved models and providers and logs each request's model, tokens, and cost.",
+      "why": "claims #7",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/changelog/ai-gateway-routing-rules",
+        "https://vercel.com/docs/ai-gateway"
+      ]
+    },
+    {
+      "old": "<b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.",
+      "new": "<b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement on every action — HITL, HOTL, guardrails, evaluations — with every call recorded in tamper-evident storage.",
+      "why": "brief §3: head-to-head Governance row, Akka cell lead",
+      "sources": []
+    },
+    {
+      "old": "<tr>\n            <td>Runtime track record</td>",
+      "new": "<tr>\n            <td>Spec-driven delivery</td>\n            <td>v0 builds apps and agents from a chat prompt, then deploys them or opens a pull request for review. eve, the open-source agent framework from Vercel, runs scored evals that fail a CI run when a check misses its gate.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>AI Gateway routes requests across providers with ordered provider and model fallbacks, rewrites or denies requests for a model by rule, and sets budgets per team, project, API key, or member. AI Gateway adds no markup to provider token prices.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Runtime track record</td>",
+      "why": "new: spec row (Equivalents › Spec-driven); new: model optimization row (Equivalents › Model optimization)",
+      "sources": [
+        "https://v0.app/docs",
+        "https://eve.dev/docs/evals/overview",
+        "https://www.devclass.com/devops/2026/06/23/vercel-debuts-eve-open-source-agent-framework-tries-to-fix-shadow-ai-with-passport/5260169",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/changelog/ai-gateway-routing-rules"
+      ]
+    },
+    {
+      "old": "; the durable Workflow DevKit and DurableAgent are recent additions to the serverless model.",
+      "new": ". AI SDK 7 added the durable WorkflowAgent in June 2026. Vercel Workflows reached general availability in April 2026.",
+      "why": "claims #6, #13",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://workflow-sdk.dev/docs/ai",
+        "https://community.vercel.com/t/vercel-weekly-2026-04-20/38580"
+      ]
+    },
+    {
+      "old": "Active CPU while code runs, plus provisioned memory — that scales with load.",
+      "new": "Active CPU while code runs, provisioned memory, and invocations — that scales with load. Vercel Workflows meters events, data written, and data retained.",
+      "why": "claims #10",
+      "sources": [
+        "https://vercel.com/pricing",
+        "https://vercel.com/docs/functions/limitations"
+      ]
+    },
+    {
+      "old": "TypeScript on Vercel's serverless hosting; a production deployment accretes dependencies",
+      "new": "TypeScript on Vercel's serverless hosting, with BYOC on AWS in private beta and a self-hosted PostgreSQL backend for the Workflow SDK; a production deployment on Vercel accretes dependencies",
+      "why": "claims #11",
+      "sources": [
+        "https://vercel.com/blog/vercel-for-enterprise-apps-and-agents",
+        "https://workflow-sdk.dev/worlds/postgres"
+      ]
+    },
+    {
+      "old": "<h2 class=\"rv\">Bolt on, or enforce.</h2>",
+      "new": "<h2 class=\"rv\">Approvals in agent code, or controls on any AI system.</h2>",
+      "why": "claims #7; brief §3 (heading said the competitor only bolts on)",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7"
+      ]
+    },
+    {
+      "old": "The difference is who writes the policy and when the policy takes effect. With the Vercel AI SDK, logging and evaluation are libraries a team bolts on around the agent, after the fact. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "With the Vercel AI SDK, engineers write tool approvals into each agent's TypeScript code. AI Gateway rules decide which models a request may reach. Those controls cover AI SDK agents and model calls routed through AI Gateway. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #7; brief §3 intro",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/changelog/ai-gateway-routing-rules",
+        "https://vercel.com/docs/ai-gateway"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">Vercel AI SDK — Bolt on</div>\n          <h3>After the fact</h3>\n          <p class=\"sub\">Add &amp; monitor</p>",
+      "new": "<div class=\"vlabel\">Vercel AI SDK — Approvals in code</div>\n          <h3>Inside each agent</h3>\n          <p class=\"sub\">Approve, route &amp; log</p>",
+      "why": "claims #7; brief §3 card labels",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway"
+      ]
+    },
+    {
+      "old": "With the Vercel AI SDK, the safeguards live in application code, written by the same TypeScript engineers who build the agent. The SDK abstracts model calls, tool loops, and streaming; the security and privacy certifications cover the hosting platform. The decisions the agent makes fall outside them.",
+      "new": "With the Vercel AI SDK, tool approvals live in application code, written by the same TypeScript engineers who build the agent. AI SDK 7 holds a tool call until a person approves it and can sign each approval so it cannot be forged. AI Gateway applies team rules that deny unapproved models and providers and can restrict traffic to providers with zero-data-retention agreements.",
+      "why": "claims #7",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/changelog/ai-gateway-routing-rules"
+      ]
+    },
+    {
+      "old": "You can add logging and evaluation libraries, but they work on the record of what already happened. The actual blocking, the immutable ledger, pre-deployment classification, and the sealed audit artifact are things you wire in yourself, project by project — and there is no built-in path for a risk officer to author and version a governance contract of their own.",
+      "new": "These controls cover agents built with the AI SDK and model calls routed through AI Gateway. Vercel maps its controls to no AI regulation such as the EU AI Act. AI Gateway logs each request's model, provider attempts, tokens, and cost, and deletes prompts and responses after each request by default. A risk officer has no built-in path to author and version a governance contract of their own.",
+      "why": "claims #7, #12; brief §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/docs/security/compliance"
+      ]
+    },
+    {
+      "old": "Temporal fits when your team is ready",
+      "new": "The Vercel AI SDK fits when your team is ready",
+      "why": "brief §4 copy error (page names Temporal)",
+      "sources": []
+    }
+  ]
+}

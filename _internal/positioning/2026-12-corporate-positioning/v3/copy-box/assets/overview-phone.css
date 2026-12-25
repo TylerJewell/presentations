@@ -1,0 +1,264 @@
+/* The platform overview's figures below 900px. assets/overview-phone.js sets html.ph-on there and builds one figure
+   in each .ph-fig: the phone drawing of a slide of the deck, laid out on a tall narrow stage in type set at its own
+   size. Until then the .ph-fig elements are not shown and the .nar figures are. A .nar figure marked .ph-off is one
+   a phone figure replaces.
+
+   The script marks a .track with .ph-pin, and its section with .ph-sec, when the figure fits one screen under the
+   headline. That .track is as tall as the screen plus --pk screens, the scroll distance its figure plays over, and
+   its .pin stays under the header for that distance. A section without the marks lays out as the page does without
+   scripts. Heights are in svh, so the pin does not change size as a phone browser hides its address bar. */
+.ph-fig{display:none}
+html.ph-on .ph-fig{display:block;position:relative;margin-top:30px}
+html.ph-on .ph-off{display:none}
+.ph-in{position:relative;transform-origin:0 0}
+.ph-fig canvas{position:absolute;left:0;top:0;pointer-events:none}
+.ph-fig .lab{line-height:1.2;white-space:nowrap}
+
+/* overflow:visible is for a browser without overflow:clip, where the hidden overflow of .slide would stop the pin */
+html.ph-on .slide.ph-sec{overflow:visible;overflow:clip;padding-top:0;padding-bottom:0}
+html.ph-on .track.ph-pin{display:block;height:calc(100vh - var(--head) + var(--pk)*100vh);height:calc(100svh - var(--head) + var(--pk)*100svh)}
+/* the foot of the pin is left clear for the page's fixed Review button */
+html.ph-on .track.ph-pin>.pin{display:flex;flex-direction:column;justify-content:center;position:sticky;top:var(--head);
+  height:calc(100vh - var(--head));height:calc(100svh - var(--head));padding:14px 0 54px}
+html.ph-on .track.ph-pin>.pin>*{flex:none}
+html.ph-on .track.ph-pin .h2{font-size:27px;max-width:none;margin-bottom:10px}
+html.ph-on .track.ph-pin .sub{font-size:14.5px;line-height:1.4}
+html.ph-on .track.ph-pin .ph-fig{margin-top:18px}
+html.ph-on .track.ph-pin .ctas{margin-top:14px}
+/* the plain of the last figure runs to both edges of the screen and to the foot of its section */
+html.ph-on #limits{padding-bottom:0}
+html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter))}
+@media (max-width:640px){html.ph-on #limits .ph-fig{margin-left:-16px;margin-right:-16px}}
+
+/* ---- time to production: the year line down the left, the unit words shrinking beside it ---- */
+.ph-tm{padding:2px 0 30px 45px}
+.ph-tm-row{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:4px;align-items:baseline;margin-bottom:13px}
+.ph-tm-un{font:700 30px/1 var(--sans);letter-spacing:-.04em;color:var(--white);white-space:nowrap}
+.ph-tm-en{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:7px}
+.ph-tm-en+.ph-tm-en{margin-top:7px}
+.ph-tm-t{grid-row:1/3;text-align:right;font:700 13px/1.25 var(--sans);letter-spacing:-.01em;color:var(--yellow);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ph-tm-en b{font:600 12.5px/1.25 var(--sans);letter-spacing:-.015em;color:var(--white)}
+.ph-tm-d{font:500 11.5px/1.3 var(--sans);color:var(--soft-grey)}
+.ph-tm-ln{position:absolute;left:33px;width:0;border-left:1.5px solid rgba(241,241,241,.35);transform-origin:50% 0}
+.ph-tm-ln.ph-y{border-left-color:var(--yellow)}
+.ph-tm-mo{position:absolute;left:29px;width:10px;height:1.5px;background:rgba(255,206,74,.75)}
+.ph-tm-yr{position:absolute;left:0;width:40px;height:0}
+.ph-tm-yr>div{position:absolute;left:0;top:0;transform:translateY(-50%);display:flex;align-items:center}
+.ph-tm-yr span{width:25px;text-align:right;font:600 10.5px/1 var(--sans);color:var(--soft-grey);font-variant-numeric:tabular-nums}
+.ph-tm-yr i{margin-left:6px;width:6px;height:6px;border-radius:50%;background:var(--soft-grey)}
+.ph-tm-yr.ph-now span,.ph-tm-yr.ph-next span{color:var(--yellow);font-size:11px}
+.ph-tm-yr.ph-now i{background:var(--yellow)}
+.ph-tm-yr.ph-next i{margin-left:4px;width:10px;height:10px;box-sizing:border-box;background:#000;border:2px solid var(--yellow)}
+.ph-tm-nx{margin:0;font:500 13px/1.4 var(--sans);color:var(--white)}
+.ph-tm-nx .ph-ai{color:var(--yellow)}
+.ph-tm-nx u{position:relative;display:inline-block;width:16px;height:16px;margin-left:5px;vertical-align:-3px;color:var(--yellow);text-decoration:none}
+.ph-tm-nx u svg{display:block}
+.ph-tm-nx u b{position:absolute;left:50%;top:42%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--yellow);filter:blur(5px);opacity:0}
+.ph-tm-fd{position:absolute;left:33px;width:1.5px;height:30px;background:linear-gradient(rgba(255,206,74,.8),transparent);transform-origin:50% 0}
+.ph-tm-fd em{position:absolute;left:-2.25px;top:0;width:6px;height:6px;border-radius:50%;background:var(--yellow);opacity:0}
+
+/* ---- the road: seven stages in series, held by four constraints, then released ---- */
+.ph-rd-ln{position:absolute;text-align:center;font:600 11.5px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.ph-rd-pr{position:absolute;font:700 13px/1 var(--sans);letter-spacing:-.02em;color:var(--yellow);white-space:nowrap}
+.ph-rd-an{position:absolute}
+.ph-rd-an b{display:block;font:600 13px/16px var(--sans);letter-spacing:-.015em;white-space:nowrap}
+.ph-rd-an span{display:block;margin-top:1px;font:600 11px/1.15 var(--sans);letter-spacing:-.01em;color:var(--yellow)}
+/* a black edge around every letter that stands on the plain, so no dot or line of the plain touches a letter */
+.ph-rd-an,.ph-rd-pr{text-shadow:2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000,2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000}
+.ph-rd-sp{position:absolute;height:5px;box-sizing:border-box;border:1.5px solid var(--yellow);border-top:0}
+.ph-rd-by{position:absolute;text-align:center;font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--yellow)}
+
+/* ---- the platform, from the ground up ---- */
+.ph-pl-in{display:flex;gap:22px;padding:0 0 16px 4px}
+.ph-pl-in span{position:relative;display:flex;align-items:center;gap:6px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+.ph-pl-in svg{flex:none;color:var(--white)}
+.ph-pl-in i{position:absolute;left:8px;top:100%;margin-top:2px;width:1.5px;height:13px;background:repeating-linear-gradient(rgba(241,241,241,.6) 0 3px,transparent 3px 6px)}
+.ph-pl-sol,.ph-pl-md,.ph-pl-rt,.ph-pl-sh span{box-sizing:border-box;border:1px solid rgba(241,241,241,.55);border-radius:8px;background:#000}
+.ph-pl-sol{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:8px;align-items:baseline;padding:10px 12px 10px 14px;margin-bottom:6px}
+.ph-pl-sol b,.ph-pl-md b,.ph-pl-rt b{font:700 14.5px/1.2 var(--sans);letter-spacing:-.02em;color:var(--white);white-space:nowrap}
+.ph-pl-sol span,.ph-pl-md span,.ph-pl-rt span{font:500 12px/1.35 var(--sans);color:var(--soft-grey)}
+.ph-pl-r4{display:flex;align-items:stretch;margin-bottom:6px}
+.ph-pl-r4 .ph-pl-sol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;margin:0}
+.ph-pl-cn{position:relative;flex:none;width:20px;align-self:center;height:1.5px;background:repeating-linear-gradient(90deg,rgba(241,241,241,.6) 0 3px,transparent 3px 6px)}
+.ph-pl-cn i{position:absolute;left:0;top:-2.25px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--yellow);opacity:0}
+.ph-pl-md{flex:none;width:46%;display:flex;flex-direction:column;gap:3px;padding:10px 10px 10px 12px}
+.ph-pl-md span{font-size:11.5px}
+.ph-pl-sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.ph-pl-sh span{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 5px;font:500 11.5px/1.25 var(--sans);color:var(--soft-grey)}
+.ph-pl-rt{display:grid;grid-template-columns:auto 1fr;row-gap:5px;align-items:center;padding:11px 12px 11px 14px;margin-bottom:8px}
+.ph-pl-rt span{grid-column:1/3}
+.ph-pl-tl{display:flex;justify-content:flex-end;gap:4px}
+.ph-pl-tl i{position:relative;flex:none;width:12px;height:12px;box-sizing:border-box;border:1px solid rgba(241,241,241,.55);border-radius:2px}
+.ph-pl-tl u{position:absolute;left:-1px;right:-1px;bottom:-1px;height:0;border-radius:2px;background:var(--yellow)}
+.ph-pl-tl s{position:absolute;right:-3px;top:-3px;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:0}
+.ph-pl-env{box-sizing:border-box;overflow:hidden;border:1px dashed rgba(241,241,241,.5);border-radius:8px;padding:9px 12px 0 14px}
+.ph-pl-envs{display:flex;flex-wrap:wrap;gap:5px 16px;padding:9px 0 11px}
+.ph-pl-envs span{font:600 12px/1.2 var(--sans);color:var(--white);white-space:nowrap}
+.ph-pl-wk{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--yellow);opacity:0;pointer-events:none}
+
+/* ---- Akka Specify: the stations down a rail ---- */
+.ph-fa{display:flex;flex-direction:column;align-items:center}
+.ph-fa-in{display:flex;justify-content:center;gap:28px}
+.ph-fa-in span{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 13.5px/1.1 var(--sans);letter-spacing:-.015em;color:var(--white);white-space:nowrap}
+.ph-fa-in svg{flex:none}
+.ph-fa-j{display:block;overflow:visible}
+.ph-fa-j path{fill:none;stroke:rgba(241,241,241,.55);stroke-width:1.25}
+.ph-fa-bx{position:relative;box-sizing:border-box;width:100%;max-width:216px;border:1.5px solid var(--white);border-radius:8px;padding:13px 16px 12px}
+.ph-fa-bx>b{display:block;font:700 15px/1 var(--sans);letter-spacing:-.02em;color:var(--white)}
+.ph-fa-bx ol{position:relative;list-style:none;margin:14px 0 0;padding:0}
+.ph-fa-bx ol::before{content:'';position:absolute;left:11.25px;top:11px;bottom:11px;width:1.5px;background:rgba(241,241,241,.4)}
+.ph-fa-bx li{position:relative;height:23px;padding-left:30px;font:500 12.5px/23px var(--sans);color:var(--white);white-space:nowrap}
+.ph-fa-bx li::before{content:'';position:absolute;left:8.5px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--white)}
+.ph-fa-id{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--yellow);opacity:0}
+.ph-fa-out{display:flex;flex-direction:column;align-items:center}
+.ph-fa-out u{width:1.5px;height:20px;background:var(--yellow)}
+.ph-fa-out i{width:26px;height:26px;border-radius:4px;background:var(--yellow)}
+.ph-fa-out b{margin-top:9px;font:700 14px/1.1 var(--sans);letter-spacing:-.015em;color:var(--white)}
+
+/* ---- inside Akka Specify: the box open down the screen, its rail on the left, a panel under each group of stations ---- */
+.ph-pz{box-sizing:border-box;border:1.5px solid var(--white);border-radius:8px;padding:14px 14px 16px}
+.ph-pz>b{display:block;margin-bottom:12px;font:700 15px/1 var(--sans);letter-spacing:-.02em;color:var(--white)}
+.ph-pz ol{list-style:none;margin:0;padding:0}
+.ph-pz li{position:relative;height:24px;padding-left:26px;font:600 13px/24px var(--sans);color:var(--white);white-space:nowrap}
+.ph-pz li::before{content:'';position:absolute;left:5.5px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--white)}
+.ph-pz li.ph-on::before{background:var(--yellow)}
+.ph-pz-rl{position:absolute;width:1.5px;background:rgba(241,241,241,.4)}
+.ph-pz-id{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--yellow)}
+/* a hairline between panels starts at the panels' left edge, clear of the rail */
+.ph-pz-p+.ph-pz-p{margin-top:16px}
+.ph-pz-p+.ph-pz-p::before{content:'';display:block;margin:0 0 12px 26px;border-top:1px solid rgba(241,241,241,.2)}
+.ph-pz-c{margin:10px 0 0 26px}
+.ph-pz-c svg{display:block;overflow:visible}
+.ph-pz-c>p{margin:9px 0 0;font:500 12.5px/1.4 var(--sans);color:var(--soft-grey)}
+.ph-pz-cp{margin:14px 0 0 26px;font:500 13.5px/1.4 var(--sans);color:var(--white);text-wrap:balance}
+.ph-pz-two{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.ph-pz-two .lab{height:21px}
+.ph-pz-two span{display:block;height:25px;border-top:1px solid rgba(241,241,241,.16);font:500 12.5px/25px var(--sans);color:var(--soft-grey);white-space:nowrap}
+.ph-pz-wb{fill:#000;stroke:rgba(241,241,241,.3);stroke-width:1.25}
+.ph-pz-wf{fill:#000;stroke:rgba(241,241,241,.55);stroke-width:1.25}
+.ph-pz-ws{fill:rgba(241,241,241,.22)}
+.ph-pz-ch{fill:none;stroke:rgba(241,241,241,.5);stroke-width:1.5}
+.ph-pz-ch.ph-y{stroke:var(--yellow)}
+.ph-pz-py{fill:var(--yellow)}
+.ph-pz-pw{fill:var(--white)}
+.ph-pz-ok{fill:var(--green)}
+.ph-pz-ck{fill:none;stroke:#000;stroke-width:1.8}
+.ph-pz-sw{display:flex;align-items:center;gap:7px;margin:14px 0 8px}
+.ph-pz-sw i{width:13px;height:13px;border-radius:50%}
+.ph-pz-sw b{margin-left:4px;font:700 18px/1 var(--sans);letter-spacing:-.02em;color:var(--white)}
+.ph-pz-ln{fill:none;stroke:rgba(241,241,241,.35);stroke-width:1.25}
+.ph-pz-dn{fill:var(--white)}
+/* the first label of the token meter ends at the meter's 85% mark */
+.ph-pz-85{margin-top:18px;padding-right:15%;text-align:right}
+.ph-pz-m{position:relative;height:9px;margin:8px 0 10px;border-radius:4.5px;box-shadow:inset 0 0 0 1.25px rgba(241,241,241,.35)}
+.ph-pz-m u{display:block;width:0;height:100%;border-radius:4.5px;background:var(--yellow)}
+.ph-pz-m s{position:absolute;left:85%;top:-6px;bottom:-6px;width:1.5px;background:var(--white)}
+/* the two statuses stand in the same place */
+.ph-pz-ex{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px}
+.ph-pz-ex span{display:flex;gap:5px}
+.ph-pz-ex i{box-sizing:border-box;width:11px;height:11px;border:1.25px solid rgba(241,241,241,.5);border-radius:50%}
+.ph-pz-ex i.ph-on{border-color:var(--green);background:var(--green)}
+.ph-pz-ex b{grid-area:1/2;font:600 13px/1 var(--sans);color:var(--soft-grey);white-space:nowrap}
+.ph-pz-ex b+b{color:var(--green)}
+/* a row's rule runs across both columns, so the space between them is the first column's padding */
+.ph-pz-pl{display:grid;grid-template-columns:fit-content(56%) minmax(0,1fr);margin-top:14px}
+.ph-pz-pl>div{padding:5px 0;border-top:1px solid rgba(241,241,241,.16)}
+.ph-pz-pl>.lab{padding:0 12px 6px 0;border-top:0}
+.ph-pz-pl>.ph-pz-nm{padding:5px 12px 5px 16px;text-indent:-16px;font:500 12.5px/1.4 var(--sans);color:var(--soft-grey)}
+.ph-pz-nm i{display:inline-block;width:16px;text-indent:0;font:600 11px/1 var(--sans);color:var(--soft-grey)}
+.ph-pz-nm.ph-on{color:var(--white)}
+.ph-pz-nm.ph-on i{color:var(--yellow)}
+.ph-pz-sg{display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:9px;font:500 11.5px/1.5 var(--sans);color:var(--soft-grey)}
+.ph-pz-sg span{white-space:nowrap}
+
+/* ---- what AI writes, on what Akka provides ---- */
+.ph-ls svg{display:block;overflow:visible}
+.ph-ls text{font-family:var(--sans)}
+.ph-ls-pl{fill:#060606;stroke:rgba(241,241,241,.5);stroke-width:1;stroke-linejoin:round}
+.ph-ls-th{fill:none;stroke:rgba(241,241,241,.28);stroke-width:1;stroke-linejoin:round}
+.ph-ls-pl.ph-y{stroke:var(--yellow);stroke-width:1.5}
+.ph-ls-th.ph-y{stroke:var(--yellow)}
+.ph-ls-rn{font-weight:500;font-size:12px;fill:var(--white)}
+.ph-ls-cd{fill:#000;stroke:var(--yellow);stroke-width:1.25}
+.ph-ls-nm{font-weight:600;font-size:11.5px;fill:var(--white)}
+.ph-ls-eg{fill:none;stroke:rgba(241,241,241,.85);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.ph-ls-eg.ph-ls-ev{stroke-dasharray:3 4}
+.ph-ls-rq{fill:var(--yellow)}
+.ph-ls p{margin:0;font:500 14px/1.2 var(--sans);color:var(--white)}
+.ph-ls p:first-child{margin-bottom:9px}
+.ph-ls p:last-child{margin-top:10px}
+
+/* ---- two regions, joined active-active ---- */
+.ph-rt-rg{position:absolute;left:0;right:0;box-sizing:border-box;border:1.5px solid var(--yellow);border-radius:8px}
+.ph-rt-rg b{position:absolute;left:12px;top:10px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);white-space:nowrap}
+.ph-rt-aa{position:absolute;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+
+/* ---- controls, through Akka Verify, into every system ---- */
+.ph-vf ul{list-style:none;margin:0;padding:0}
+.ph-vf .ph-vf-ct{padding-top:9px}
+.ph-vf-ct li{display:flex;height:26px;margin-bottom:6px}
+.ph-vf-ct li span{display:flex;align-items:center;box-sizing:border-box;padding:0 13px;border:1px solid rgba(241,241,241,.7);border-radius:13px;background:#000;font:600 12.5px/1 var(--sans);color:var(--white);white-space:nowrap}
+.ph-vf-mid{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 0 10px}
+.ph-vf-vb{box-sizing:border-box;width:124px;height:40px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--yellow);border-radius:8px;background:#000;font:700 15px/1 var(--sans);letter-spacing:-.02em;color:var(--white);white-space:nowrap}
+.ph-vf-sy li{display:flex;align-items:center;gap:10px;min-height:31px;padding-right:30px}
+.ph-vf-sy li>div{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px}
+.ph-vf-sy b{font:600 13px/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
+.ph-vf-sy em{font:500 11px/1.2 var(--sans);font-style:normal;color:var(--soft-grey);white-space:nowrap}
+.ph-vf-mk{flex:none;display:flex;gap:3px}
+.ph-vf-mk i{width:8px;height:8px;box-sizing:border-box;border:1px solid var(--green);border-radius:2px}
+.ph-vf-db{margin-top:26px;border:1.5px solid var(--yellow);border-radius:8px;background:#000;padding:0 14px}
+.ph-vf-cl{display:flex;align-items:center;gap:16px;padding:11px 0}
+.ph-vf-cl+.ph-vf-cl{border-top:1px solid rgba(241,241,241,.22)}
+.ph-vf-cl svg{flex:none;overflow:visible}
+.ph-vf-cl b{display:block;font:700 14px/1 var(--sans);letter-spacing:-.015em;color:var(--white);margin-bottom:5px}
+.ph-vf-cl span{display:block;font:500 12px/1.35 var(--sans);color:var(--soft-grey)}
+.ph-vf-ov{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ph-vf-ln{fill:none;stroke:rgba(241,241,241,.38);stroke-width:1}
+.ph-vf-fd{fill:var(--yellow)}
+.ph-vf-fd.ph-w{fill:var(--white)}
+.ph-vf-ol{fill:none;stroke:rgba(241,241,241,.7);stroke-width:2.5}
+.ph-vf-tx{stroke:rgba(241,241,241,.45);stroke-width:5;stroke-linecap:round}
+.ph-vf-ym{fill:var(--yellow)}
+.ph-vf-tx.ph-k{stroke:rgba(0,0,0,.55)}
+.ph-vf-phd{stroke:var(--white);stroke-width:2.5}
+.ph-vf-gk{stroke:var(--green);stroke-width:2.5;fill:transparent}
+.ph-vf-ck{fill:none;stroke:#000;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- what every idea and every system costs ---- */
+.ph-sp-h,.ph-sp-r{display:grid;grid-template-columns:minmax(0,1fr) 52px 92px;column-gap:6px;align-items:center}
+.ph-sp-h{padding-bottom:8px;align-items:end}
+.ph-sp-h span:first-child{white-space:normal}
+.ph-sp-h span+span,.ph-sp-k,.ph-sp-c{text-align:right}
+.ph-sp-r{padding:8px 0;border-top:1px solid rgba(241,241,241,.2)}
+.ph-sp-r b{display:block;font:700 13.5px/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
+.ph-sp-r em{display:block;margin-top:2px;font:500 11.5px/1.2 var(--sans);font-style:normal;color:var(--soft-grey)}
+.ph-sp-r em.ph-live{color:var(--green)}
+.ph-sp-k{font:500 13px/1 var(--sans);color:var(--white);font-variant-numeric:tabular-nums}
+.ph-sp-c{font:700 13px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
+.ph-sp-cl{margin-top:0;padding:16px 0 9px;border-top:1px solid rgba(241,241,241,.2)}
+.ph-sp-b{display:grid;grid-template-columns:66px minmax(0,1fr) 50px;column-gap:8px;align-items:center;height:20px}
+.ph-sp-b span{font:500 11.5px/1 var(--sans);color:var(--soft-grey);white-space:nowrap}
+.ph-sp-b i{height:9px}
+.ph-sp-b u{display:block;height:100%;min-width:2px;border-radius:0 2px 2px 0;background:var(--yellow);transform-origin:0 50%}
+.ph-sp-b em{text-align:right;font:600 11.5px/1 var(--sans);font-style:normal;color:var(--white);font-variant-numeric:tabular-nums}
+
+/* ---- the cost of each system, on its own and on Akka ---- */
+.ph-sh svg{display:block;overflow:visible}
+.ph-sh-ax{fill:none;stroke:rgba(241,241,241,.4);stroke-width:1}
+.ph-sh-la{fill:none;stroke:var(--soft-grey);stroke-width:2;stroke-linecap:round}
+.ph-sh-lb{fill:none;stroke:var(--yellow);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ph-sh-da{fill:#000;stroke:var(--soft-grey);stroke-width:2}
+.ph-sh-db{fill:var(--yellow)}
+.ph-sh .lab,.ph-sh-n{position:absolute}
+.ph-sh-n{font:600 13px/1 var(--sans);color:var(--white);white-space:nowrap}
+.ph-sh-n.ph-y{color:var(--yellow)}
+
+/* ---- the plain of ideas ---- */
+.ph-lm-n{position:absolute;font:600 12.5px/1 var(--sans);letter-spacing:-.01em;color:var(--white);white-space:nowrap}
+
+/* a table that follows a .track is spaced as one that follows a figure; after a pinned track the pin's own foot is
+   the space above it, and the table closes its section */
+.track+.thin{margin-top:36px}
+html.ph-on .track.ph-pin+.thin{margin-top:0;margin-bottom:84px}
+/* the one-column .split already puts a gap between the headline and the figure */
+html.ph-on .split .ph-fig{margin-top:0}

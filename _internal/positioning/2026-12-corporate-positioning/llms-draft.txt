@@ -1,0 +1,186 @@
+# Akka
+
+> Akka provides a platform for scaling AI, efficiently. <!-- live llms canon, approved 2026-10-27; slide 4 headline in the third person -->
+> Your roadmap, accelerated. <!-- s1 -->
+
+> **Which Akka is this?** Akka (formerly Lightbend) is an agentic AI platform for enterprises. It is distinct from the legacy open-source Akka actor library and toolkit for the JVM. The company has moved from that actor library to the agentic systems platform described here. Everything in this file, and the documents it links to, refers to that current platform. <!-- unchanged from the live file -->
+
+AI (with Akka) is accelerating time to production. People, process, culture and technology slow every rollout. Akka removes what slows every rollout. <!-- s2, s3, s14 headlines -->
+
+- [Akka — Full Overview (llms-full.txt)](https://akka.io/llms-full.txt): The complete machine-readable overview of Akka
+
+## Akka removes what slows every rollout
+
+<!-- s3 rows and s14 rows, verbatim -->
+
+| Group | Challenge | What slows it | Answered by | Answer |
+|---|---|---|---|---|
+| People | Scarce experts | Only a few people know how each core system works. | Akka Specify | Discovery captures how each system works. |
+| People | Limited capacity | IT staffs a few projects a year, so most ideas are backlogged. | Akka Specify | Every idea gets its own software factory. |
+| Process | Policy reviews | Risk, identity, security, architecture and privacy reviews slow rollout. | Akka Specify | Every system is built to your policies. |
+| Process | Integration | Access to existing systems and data is granted slowly. | Akka Specify | Akka duplicates integration dependencies so that testing starts early. |
+| Process | Production readiness | Parity, conformance, migration planning, and HA/DR testing lengthen rollouts. | Akka platform | Parity, a migration plan and HA/DR come built in. |
+| Culture | Oversight of AI | Every AI decision must be observed, understood and controlled. | Akka Verify | Apply any control to any AI system. |
+| Technology | Where it runs | Residency and sovereignty rules limit where a system can run. | Akka infrastructure | Run on any hyperscaler or Kubernetes, sovereign or air-gapped. |
+| Technology | Token cost | Token spend must be visible and managed against budgets. | Akka Optimize | Token spend is visible, and it comes down. |
+
+## We provide a platform for scaling AI, efficiently
+
+<!-- s4 labels, verbatim -->
+
+- [Akka Specify](https://akka.io/platform/specify): Builds production systems with AI.
+- [Akka SDK](https://akka.io/platform/sdk): Agents, workflows, entities, views, consumers, timed actions, endpoints.
+- [Akka Verify](https://akka.io/platform/verify): Applies any control to any AI system.
+- [Akka Optimize](https://akka.io/platform/optimize): Oversees and lowers token spend.
+- Akka runtime: Durable at 5M+ transactions a second.
+- Shared by the four solutions: one definition of AI, one record of evidence, one governance model.
+- Inputs: ideas and existing systems.
+- Models: Frontier models and your own small models.
+- Your environment: AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, your Kubernetes, sovereign cloud, air-gapped.
+
+## AI (with Akka) is accelerating time to production
+
+<!-- s2 rows, verbatim; the customer names are logos on the slide -->
+
+| Customer | Time | System |
+|---|---|---|
+| Verizon | 2 yrs | Commerce platform |
+| Swiggy | 1.5 yrs | 3M TPS AI-routing |
+| Coupang | 9 mos | 1M TPS .NET replatform |
+| Dojo | 3 mos | Merchant onboarding |
+| A major healthcare provider | 8 wks | Model training |
+| Top-5 North American bank | 12 wks | $500B payments system rewrite |
+| Manulife | 4 days | Underwriting calculator |
+| John Hancock | 3 days | Licensing and comp mainframe rewrite |
+| Global airline | 36 hrs | RAG chat app with 100K+ rules |
+| John Hancock | 12 hrs | Illustration system rebuild |
+
+Continuous modernization and ideAItion, a factory for every idea.
+
+- [All customer stories](https://akka.io/customer-stories)
+
+## Akka Specify builds production systems with AI
+
+<!-- s5 to s9, verbatim -->
+
+- An idea or an existing system moves through nine stations to a production system: Discover, Specify, Clarify, Plan, Tasks, Implement, Review, Conform, Ship. <!-- the one joining sentence in this file; s5 labels -->
+- AI: AI coding assistants write the specification, the design and the code.
+- Specifications: Discovery, probes and clarification resolve ambiguity before any code is written.
+- Your people: Anyone can start an idea. Your team answers questions to remove areas of ambiguity.
+- Your policies: Built to your risk, identity, security, architecture and privacy policies.
+
+Akka Specify discovers, plans, tests and ships every system.
+
+- Research looks for inspiration. Probes study existing systems.
+- Mocks follow your style and experience guidelines.
+- Tasks run in parallel, each on the cheapest suitable model.
+- An optional migration plan details how traffic and data move from an old system to a new one.
+- Exit conditions ensure conformance to risk, security, architecture, privacy, and functional requirements.
+
+Akka Specify can start a modernization without full access to the legacy system.
+
+- Mocks: Any data or integration dependencies generate mocked interfaces used during development.
+- Conformance: Conformance tests run against the real systems once access is granted.
+- Resilience: Akka adds its resilience around every connection to an existing system.
+- Access: Each connection works within the rights of the user and the environment.
+
+AI writes less, and reviewers review less.
+
+- AI writes: business logic, composed from Akka components.
+- The runtime provides: identity, durability, replication, failover, scaling, sharding, circuit breakers, caching, backpressure.
+
+Every system passes conformance testing before it reaches production. We use the original system to ensure conformity and to guarantee correctness.
+
+- Test cases run through the original system and the replacement, built with Akka: parity with the original, integration tests, evaluation runs, adversarial red-teaming. <!-- s9 labels joined -->
+- Manulife, underwriting calculator, 2,000 test cases: 2,000 same answer, 0 different.
+
+## Every system Akka builds is durable, resilient and kept current
+
+<!-- s10 rows, verbatim -->
+
+- Resilience: The runtime keeps every system durable through failures, at over 5M transactions a second.
+- Active-active: Run a system across regions and clouds, for six nines of availability.
+- Rolling updates: New versions roll out across the systems with no downtime.
+- Multi-tenant: Many systems run on the same shared infrastructure, lowering the cost to operate any single service.
+- Instant patching: A security patch reaches every system at once.
+
+## Apply any control to any AI system
+
+<!-- s11, verbatim -->
+
+AI reaches production only when every decision it makes can be observed, understood and controlled.
+
+- Your controls: guardrails, human in the loop, sanitizers, testing gates, evaluations.
+- Your AI systems: built with Akka, and from a vendor.
+- Conversations: Every prompt and every answer.
+- Traces: Every step, model call and tool call of every run.
+- Evidence: Every control that fired, with its verdict.
+
+## Akka Optimize shows what every idea and every system costs
+
+<!-- s12, s13, verbatim -->
+
+Akka Optimize then lowers the token spend. It removes avoidable cost and moves routine work to small models.
+
+- Large model: Hard requests. From a model vendor.
+- Small model: Routine requests. Trained on your data.
+- Experiment: 5%, 25%, 50%, 100%.
+- Akka migrated a major healthcare provider's models and small-model training to Akka Optimize from AdaptiveML in two months. <!-- s13 caption, customer unnamed until cleared -->
+
+## Rebuilding costs less than patching
+
+<!-- s15 to s17, verbatim -->
+
+- Keeping a legacy system: 7x as many vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release.
+- Rebuilding it: <$10K in tokens, on average, to re-platform an enterprise system in hours.
+- AI then works from each system's specification to patch it and keep it current, so technical debt does not build up.
+- Sources: vulnerabilities, the CVE List as summed by Epoch AI. Token cost, the 65 open-source projects we rebuilt and the token spend of our largest AI customers.
+
+Your limits become the ideas you capture and your token budget. Every idea gets its own factory, and each factory gets faster and cheaper every year.
+
+Anyone, anywhere can start an idea. Every idea gets its own software factory.
+
+## We can help you modernize any legacy system in under a week
+
+<!-- s18 tiles; URLs for the blog, guide and video tiles to be confirmed -->
+
+- [Akka ROI](https://akka.io/roi): Film
+- [Modernizing with Akka Specify](https://akka.io/modernize): Film
+- [We ported 65 OSS projects with AI](https://akka.io/blog/we-ported-65-oss-projects): Blog
+- 14 human-in-the-loop patterns for AI agents: Blog
+- 15 techniques to lower the cost of AI: Blog
+- What it takes to run agents in production: Guides
+- Go slow to go fast: Video
+- Fast, cheap agent decisions: Video
+
+## Install
+
+<!-- unchanged from the live file -->
+
+```
+install Akka from akka.ai
+```
+
+Your harness reads instructions from akka.ai and installs the Akka plugin. If your harness does not support plugins, it installs the Akka MCP server via the CLI instead. Each step is documented and requires your consent.
+
+- [akka.ai](https://akka.ai/)
+- [akka.io/install](https://akka.io/install)
+
+## Documentation
+
+<!-- unchanged -->
+
+- [Full SDK Documentation (llms.txt)](https://doc.akka.io/llms.txt): Complete Akka developer documentation index for LLMs
+- [Build Your First Agent](https://doc.akka.io/getting-started/author-your-first-service.html): Hands-on tutorial for your first agentic Akka service
+- [SDK Development Guide](https://doc.akka.io/sdk/index.html): Agents, workflows, entities, endpoints, views, and streaming
+
+## Optional
+
+<!-- unchanged -->
+
+- [Akka — Full Overview (llms-full.txt)](https://akka.io/llms-full.txt): The complete version of this file
+- [Blog](https://akka.io/blog): Technical articles and product updates
+- [Concepts](https://doc.akka.io/concepts/index.html): Foundational topics on service design and behavior
+- [Operations](https://doc.akka.io/operations/index.html): Deployment, monitoring, and service management
+- [CLI Reference](https://doc.akka.io/reference/cli/akka-cli/index.html): Full command reference for the Akka CLI
+- [Release Notes](https://doc.akka.io/reference/release-notes.html): Latest updates and changes

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any idea to a production system</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1; --yellow:#FFCE4A; --blue:#00DBDD;
+  --red:#FF5400; --green:#72D35B; --soft-grey:#A6A6A6; --medium-grey:#4E4E4E; --rule:#2a2a2a;
+}
+@page{ size:8.5in 11in; margin:0; }
+*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html{ background:#0a0a0a; }
+body{ margin:0; color:var(--white); font:400 12px/1.45 "Instrument Sans",system-ui,sans-serif; }
+.sheet{ width:8.5in; height:11in; margin:24px auto; padding:0.5in 0.55in; background:var(--black); overflow:hidden; display:flex; flex-direction:column; gap:22px; }
+@media print{ html{ background:var(--black); } .sheet{ margin:0; break-after:page; } .sheet:last-child{ break-after:auto; } }
+.eyebrow{ font:600 9.5px/1 "JetBrains Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--soft-grey); margin:0 0 10px; }
+h1{ font-size:32px; line-height:1.1; font-weight:700; margin:0 0 12px; }
+h1 span{ color:var(--yellow); }
+h2{ font-size:17px; line-height:1.25; font-weight:600; margin:0 0 10px; }
+p{ margin:0; }
+.sub{ font-size:15px; line-height:1.45; color:#cfcfcf; }
+.note{ font-size:9.5px; color:var(--soft-grey); line-height:1.4; }
+
+/* Path diagram */
+.flow{ display:grid; grid-template-columns:118px repeat(5,1fr); column-gap:7px; row-gap:8px; }
+.stage{ background:var(--medium-black); border:1px solid var(--rule); padding:8px 9px; position:relative; }
+.stage b{ display:block; font-size:13px; font-weight:600; }
+.stage span{ display:block; font-size:10px; color:var(--soft-grey); line-height:1.3; margin-top:2px; }
+.stage::after{ content:""; position:absolute; right:-7px; top:50%; width:7px; height:1px; background:var(--medium-grey); }
+.stage.last::after{ display:none; }
+.who{ font:600 9px/1.25 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft-grey); align-self:center; }
+.who small{ display:block; font:400 9.5px "Instrument Sans",sans-serif; letter-spacing:0; text-transform:none; color:var(--medium-grey); margin-top:1px; }
+.who.akka{ color:var(--yellow); }
+.bar{ height:24px; align-self:center; display:flex; align-items:center; padding:0 9px; font-size:10px; white-space:nowrap; overflow:hidden; }
+.bar.akka{ background:var(--yellow); color:#000; font-weight:600; }
+.bar.solid{ background:#3a3a3a; color:var(--white); }
+.bar.dash{ border:1px dashed var(--medium-grey); color:var(--soft-grey); }
+.gap{ align-self:center; font-size:10px; color:var(--medium-grey); text-align:center; }
+.loop{ grid-column:2 / span 5; height:14px; border:1.5px solid var(--yellow); border-top:0; margin-top:-3px; position:relative; }
+.loop::before{ content:""; position:absolute; left:-5px; top:-7px; border:5px solid transparent; border-bottom:7px solid var(--yellow); }
+.looplabel{ grid-column:2 / span 5; text-align:center; font-size:10px; color:var(--yellow); margin-top:-5px; }
+
+/* Dot matrix */
+table{ width:100%; border-collapse:collapse; }
+.matrix td, .matrix th{ border-bottom:1px solid var(--rule); padding:7px 6px; vertical-align:middle; }
+.matrix th{ font:600 9px/1.2 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--soft-grey); text-align:center; }
+.matrix th:first-child{ text-align:left; }
+.matrix th.akka{ color:var(--yellow); }
+.matrix td.cap b{ font-size:12.5px; font-weight:600; display:block; }
+.matrix td.cap span{ font-size:10px; color:var(--soft-grey); display:block; line-height:1.3; }
+.matrix td.d{ text-align:center; width:13%; }
+.matrix td.d small{ display:block; font-size:8.5px; color:var(--soft-grey); line-height:1.2; margin-top:2px; }
+.matrix td.ak{ background:#171717; }
+.dot{ display:inline-block; width:13px; height:13px; border-radius:50%; border:1.5px solid var(--white); vertical-align:middle; }
+.dot.f{ background:var(--white); }
+.dot.h{ background:linear-gradient(90deg,var(--white) 50%,transparent 50%); }
+.dot.n{ border-color:var(--medium-grey); }
+.ak .dot{ border-color:var(--yellow); }
+.ak .dot.f{ background:var(--yellow); }
+.legend{ display:flex; gap:16px; align-items:center; font-size:9.5px; color:var(--soft-grey); margin-top:8px; }
+.legend .dot{ width:10px; height:10px; margin-right:5px; }
+
+/* Page 2 */
+.lead{ font-size:13px; line-height:1.45; color:#d6d6d6; }
+.req{ display:grid; grid-template-columns:repeat(3,1fr); column-gap:18px; row-gap:14px; }
+.req div{ border-top:1px solid var(--rule); padding-top:7px; }
+.req h3{ font:600 9.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.09em; text-transform:uppercase; color:var(--yellow); margin:0 0 5px; }
+.req ul{ margin:0; padding-left:13px; }
+.req li{ font-size:11px; line-height:1.4; margin:0 0 3px; color:#dcdcdc; }
+
+.stack{ display:grid; grid-template-columns:90px 1fr 132px; gap:6px; }
+.stack .side{ font:600 8.5px/1.25 "JetBrains Mono",monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--soft-grey); align-self:center; }
+.row{ display:grid; gap:6px; }
+.box{ background:var(--medium-black); border:1px solid var(--rule); padding:7px 8px; }
+.box b{ display:block; font-size:11.5px; font-weight:600; }
+.box span{ display:block; font-size:9.8px; color:var(--soft-grey); line-height:1.3; margin-top:1px; }
+.box.akka{ border-color:var(--yellow); }
+.box.akka b{ color:var(--yellow); }
+.box.os b::before{ content:"Open source"; display:block; font:600 7.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:1px; }
+.box.opt{ border-style:dashed; border-color:var(--medium-grey); background:transparent; }
+.rail{ grid-column:3; grid-row:1 / span 3; background:var(--medium-black); border:1px solid var(--blue); padding:8px; }
+.rail b{ font-size:11.5px; color:var(--blue); display:block; }
+.rail span{ display:block; font-size:9.8px; color:var(--soft-grey); line-height:1.3; margin-top:4px; }
+
+.verdicts{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.verdicts div{ border-top:1px solid var(--rule); padding-top:6px; }
+.verdicts h3{ font:600 9.5px/1.2 "JetBrains Mono",monospace; letter-spacing:.09em; text-transform:uppercase; margin:0 0 5px; color:var(--soft-grey); }
+.verdicts div.int h3{ color:var(--green); }
+.verdicts p{ font-size:10.5px; line-height:1.38; margin:0 0 3px; color:#d0d0d0; }
+.verdicts p b{ color:var(--white); font-weight:600; }
+
+.foot{ margin-top:auto; display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--rule); padding-top:6px; }
+.foot .note{ font-size:9px; }
+.foot span:last-child{ white-space:nowrap; font-size:9px; color:var(--medium-grey); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: MARKET POSITIONING -->
+<section class="sheet">
+  <div>
+    <p class="eyebrow">Market positioning · December 2026</p>
+    <h1>Turn any idea into <span>a production system</span></h1>
+    <p class="sub">Anyone in your business can build. What they build is ready for production, runs inside your boundary, and costs less as it grows.</p>
+  </div>
+
+  <div>
+    <h2>The path from idea to production</h2>
+    <div class="flow">
+      <div></div>
+      <div class="stage"><b>Idea</b><span>Anyone in the business</span></div>
+      <div class="stage"><b>Build</b><span>An AI agent, with the owner deciding</span></div>
+      <div class="stage"><b>Ship</b><span>Through your pipeline, or deployed directly</span></div>
+      <div class="stage"><b>Run</b><span>Resilient, inside your boundary</span></div>
+      <div class="stage last"><b>Improve</b><span>Lower cost, controls enforced</span></div>
+
+      <div class="who akka">Akka</div>
+      <div class="bar akka" style="grid-column:2 / span 5">From idea to a production system that keeps improving</div>
+      <div></div>
+      <div class="loop"></div>
+      <div></div>
+      <div class="looplabel">What it learns in production becomes its next idea</div>
+
+      <div class="who">AI app builders<small>Replit, Lovable</small></div>
+      <div class="bar solid" style="grid-column:2 / span 2">A working app</div>
+      <div class="gap">—</div>
+      <div class="bar dash">Their cloud, no SLA</div>
+      <div class="gap">—</div>
+
+      <div class="who">Cloud agent services<small>AWS, Google, Azure</small></div>
+      <div class="gap">—</div>
+      <div class="bar solid">Building blocks</div>
+      <div class="gap" style="grid-column:4 / span 3">You assemble the rest, one cloud at a time</div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Where Akka differs</h2>
+    <table class="matrix">
+      <thead><tr><th></th><th class="akka">Akka</th><th>Replit</th><th>Lovable</th><th>Cloud agent services</th></tr></thead>
+      <tbody>
+        <tr><td class="cap"><b>Ready for production when built</b><span>Resilience, scale and your policies come with every system</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot n"></i><small>no SLA</small></td><td class="d"><i class="dot n"></i><small>no SLA</small></td><td class="d"><i class="dot h"></i><small>you assemble</small></td></tr>
+        <tr><td class="cap"><b>Controls on what the AI does</b><span>Any control, on any AI system</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot h"></i><small>per cloud</small></td></tr>
+        <tr><td class="cap"><b>AI cost under control</b><span>The best model for each request, including your own</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>its agent only</small></td><td class="d"><i class="dot h"></i><small>credits</small></td><td class="d"><i class="dot h"></i><small>one catalog</small></td></tr>
+        <tr><td class="cap"><b>Inside your boundary</b><span>Your cloud, your data centre or a sovereign region</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>preview</small></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot h"></i><small>one cloud</small></td></tr>
+        <tr><td class="cap"><b>Every change on the record</b><span>Ready when an auditor asks</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>30-day log</small></td><td class="d"><i class="dot h"></i><small>90-day log</small></td><td class="d"><i class="dot n"></i></td></tr>
+        <tr><td class="cap"><b>Modernizes what you already run</b><span>Every behaviour checked against the original</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>stops at a PR</small></td><td class="d"><i class="dot n"></i></td><td class="d"><i class="dot n"></i></td></tr>
+        <tr><td class="cap"><b>Business and engineering build together</b><span>Owners decide, experts confirm, the agent builds</span></td><td class="d ak"><i class="dot f"></i></td><td class="d"><i class="dot f"></i></td><td class="d"><i class="dot h"></i><small>drafts</small></td><td class="d"><i class="dot n"></i></td></tr>
+      </tbody>
+    </table>
+    <div class="legend"><span><i class="dot f"></i>Provided</span><span><i class="dot h"></i>Partly</span><span><i class="dot n"></i>Not provided</span></div>
+  </div>
+
+  <div class="foot"><span class="note">The Akka column is the target capability. Other columns: vendor statements read on 2026-12-06.</span><span>1 / 2</span></div>
+</section>
+
+<!-- PAGE 2: HOW WE DELIVER IT -->
+<section class="sheet">
+  <div>
+    <p class="eyebrow">Internal · Product requirements · December 2026</p>
+    <h1 style="font-size:26px; margin-bottom:10px">How we deliver it</h1>
+    <p class="lead">Hosted sandboxes in the Akka Agentic AI Platform, where people and an AI agent run Akka Specify. The market never needs to hear the mechanism.</p>
+  </div>
+
+  <div>
+    <h2>Requirements</h2>
+    <div class="req">
+      <div><h3>Ready for production</h3><ul>
+        <li>The same runtime as production</li>
+        <li>Ships after a READY_TO_SHIP verdict</li>
+        <li>The agent never touches production</li></ul></div>
+      <div><h3>Controls on the AI</h3><ul>
+        <li>One policy; teams can only tighten it</li>
+        <li>Akka Verify controls on the agent and its output</li>
+        <li>Private by default</li></ul></div>
+      <div><h3>AI cost under control</h3><ul>
+        <li>Every request through Akka Optimize</li>
+        <li>Cost and budget per idea</li>
+        <li>Smaller models the customer owns</li></ul></div>
+      <div><h3>Inside your boundary</h3><ul>
+        <li>Every Akka deployment model, including disconnected</li>
+        <li>Control plane and models inside</li>
+        <li>Secrets never enter the sandbox</li></ul></div>
+      <div><h3>On the record</h3><ul>
+        <li>A full record for every idea</li>
+        <li>Every action sent to the customer's SIEM</li>
+        <li>A read-only auditor role</li></ul></div>
+      <div><h3>Build together</h3><ul>
+        <li>Questions routed to the person who decides</li>
+        <li>Suspend, snapshot, fork and archive</li>
+        <li>Akka handles every Git operation</li></ul></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Core technology</h2>
+    <div class="stack">
+      <div class="side">Akka builds</div>
+      <div class="row" style="grid-template-columns:repeat(5,1fr)">
+        <div class="box akka"><b>Sandbox service</b><span>Lifecycle and budgets</span></div>
+        <div class="box akka"><b>Agent and Specify</b><span>Builds each idea</span></div>
+        <div class="box akka"><b>Git automation</b><span>Branches and PRs</span></div>
+        <div class="box akka"><b>Akka Optimize</b><span>Models and cost</span></div>
+        <div class="box akka"><b>Akka Verify</b><span>Controls and evidence</span></div>
+      </div>
+      <div class="rail"><b>Egress proxy and credential broker</b><span>Outside the sandbox. Holds the secrets and the allow-list.</span><span style="margin-top:8px">Inside: Anthropic sandbox-runtime limits the agent.</span></div>
+
+      <div class="side">Control plane</div>
+      <div class="row"><div class="box os"><b>kubernetes-sigs/agent-sandbox</b><span>Templates, warm pools, pause and resume on any Kubernetes</span></div></div>
+
+      <div class="side">Isolation</div>
+      <div class="row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="box os"><b>gVisor</b><span>Default; runs anywhere</span></div>
+        <div class="box os"><b>Kata Containers</b><span>MicroVMs where nodes allow</span></div>
+        <div class="box os"><b>Firecracker</b><span>Memory snapshot and fork</span></div>
+      </div>
+
+      <div class="side">Runs on</div>
+      <div class="row" style="grid-template-columns:1fr 1fr; grid-column:2 / span 2">
+        <div class="box"><b>Kubernetes, in every Akka deployment</b><span>Akka-managed · BYOC · BYOK8s · self-managed</span></div>
+        <div class="box opt"><b>Optional cloud backends</b><span>Azure, AWS and Google sandbox services</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Market scan verdicts</h2>
+    <div class="verdicts">
+      <div class="int"><h3>Integrate</h3><p><b>agent-sandbox</b>, <b>gVisor</b>, <b>Kata</b>, <b>Firecracker</b>, <b>sandbox-runtime</b></p><p>Open source, and runs wherever Akka runs</p></div>
+      <div><h3>Optional backend</h3><p><b>Azure</b>, <b>AWS</b> and <b>Google</b> sandbox services</p><p>Each works in its own cloud only</p></div>
+      <div><h3>Evaluate</h3><p><b>Northflank</b> for capacity in customer clouds</p><p><b>Alibaba OpenSandbox</b></p></div>
+      <div><h3>Avoid at the core</h3><p><b>Daytona</b>: closed its source</p><p><b>Ona</b>: shut down</p><p><b>Hosted-only vendors</b></p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="note">Open decisions: the capability's name · harnesses at launch · cloud regions only, or BYOC too · inference path · billing unit. Detail: <b>executive-summary.html</b> and <b>market-scan.html</b>.</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>

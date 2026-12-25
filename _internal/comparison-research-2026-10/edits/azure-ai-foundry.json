@@ -1,0 +1,199 @@
+{
+  "page": "azure-ai-foundry",
+  "edits": [
+    {
+      "old": "hero-eyebrow rv\">Compare — Akka vs. Azure AI Foundry</div>",
+      "new": "hero-eyebrow rv\">Compare — Akka vs. Microsoft Foundry (formerly Azure AI Foundry)</div>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<h1 class=\"hero-headline rv\">Azure AI Foundry is a cloud AI toolkit.",
+      "new": "<h1 class=\"hero-headline rv\">Foundry is a cloud AI toolkit.",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<p class=\"lede rv\">Azure AI Foundry hands you",
+      "new": "<p class=\"lede rv\">Foundry hands you",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<div class=\"eyebrow rv\">Azure AI Foundry vs. Akka</div>",
+      "new": "<div class=\"eyebrow rv\">Foundry vs. Akka</div>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">Azure AI Foundry — Cloud AI toolkit</div>",
+      "new": "<div class=\"vlabel\">Foundry — Cloud AI toolkit</div>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "A production agent on Azure AI Foundry is stitched",
+      "new": "A production agent on Foundry is stitched",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "The Agent Service that ties them together carries no availability or state-durability SLA, and moving the system off Azure means rebuilding it.",
+      "new": "Foundry provides no automatic failover or disaster recovery for the Agent Service that ties them together, and moving the system off Azure means rebuilding it.",
+      "why": "claims #3 (unverifiable negative replaced with #4)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "<th>With Azure AI Foundry</th>",
+      "new": "<th>With Foundry</th>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td>The Agent Service carries no availability or state-durability SLA, and Foundry provides no automatic failover or built-in disaster recovery, per Microsoft's documentation.</td>",
+      "new": "<td>Foundry provides no automatic failover or built-in disaster recovery, and the Agent Service has no supported active-active multi-region replication, per Microsoft's documentation.</td>",
+      "why": "claims #3 (unverifiable negative replaced), #4",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency",
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-service-disaster-recovery"
+      ]
+    },
+    {
+      "old": "The Agent Service has no native memory. Agent state and thread memory live in",
+      "new": "Agent Service long-term memory is a managed feature in preview. Agent state and conversation threads live in",
+      "why": "claims #6",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory",
+        "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup"
+      ]
+    },
+    {
+      "old": "<td>Assessment and mapping spread across Purview Compliance Manager, Content Safety, API Management, Monitor, and Entra logs — several services that observe, score, and document after the fact.</td>",
+      "new": "<td>Guardrails check agent inputs, tool calls, tool responses, and outputs (agent support in preview) for agents built in Foundry Agent Service only. Purview Compliance Manager has assessment templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF.</td>",
+      "why": "claims #7, #8, #9",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments"
+      ]
+    },
+    {
+      "old": "<b>Risk teams define policies independently</b>; the runtime enforces them inline on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.",
+      "new": "<b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement — HITL, HOTL, guardrails, evaluations — into tamper-evident storage.",
+      "why": "brief §3 (Governance row Akka cell)",
+      "sources": []
+    },
+    {
+      "old": "<tr>\n            <td>Portability</td>",
+      "new": "<tr>\n            <td>Spec-driven delivery</td>\n            <td>GitHub's open-source Spec Kit takes a project from a written specification through a plan and tasks to implementation. Foundry scores agents with rubric evaluators (preview).</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>Model router sends each prompt to one of 35 models from OpenAI, Anthropic, xAI, DeepSeek, Meta, and Fireworks. Fine-tuning supports supervised, preference, and reinforcement training.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Portability</td>",
+      "why": "new: spec row, model optimization row",
+      "sources": [
+        "https://github.com/github/spec-kit",
+        "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/",
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router",
+        "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/cost-management"
+      ]
+    },
+    {
+      "old": "Model routing, evaluation, and fine-tuning are assembled from separate Azure services and operated yourself, each on its own meter.",
+      "new": "Model routing, evaluation, and fine-tuning are separate Foundry capabilities, each on its own meter.",
+      "why": "claims #12",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router",
+        "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/cost-management"
+      ]
+    },
+    {
+      "old": "<tr><td>Azure AI Foundry Agent Service</td><td class=\"meter\">Per token, per tool call</td>",
+      "new": "<tr><td>Foundry Agent Service</td><td class=\"meter\">Per vCPU-hour and GiB-hour (hosted agents), per tool session or transaction</td>",
+      "why": "claims #1, #13",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/foundry-agent-service/"
+      ]
+    },
+    {
+      "old": "<td>Azure AI Foundry Models</td>",
+      "new": "<td>Foundry Models</td>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/foundry-agent-service/"
+      ]
+    },
+    {
+      "old": "<td>Azure AI Foundry evaluations</td>",
+      "new": "<td>Foundry evaluations</td>",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<td class=\"meter\">Per training hour, per hosting hour</td>",
+      "new": "<td class=\"meter\">Per training token or hour, per hosting hour</td>",
+      "why": "claims #14",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/cost-management"
+      ]
+    },
+    {
+      "old": "<h2 class=\"rv\">Observe, or enforce.</h2>",
+      "new": "<h2 class=\"rv\">Apply any control to any AI system.</h2>",
+      "why": "claims #9, #10 (heading says the competitor only observes); Tyler-approved headline verbatim",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents"
+      ]
+    },
+    {
+      "old": "The difference is where governance runs: inside the runtime, or in a separate service alongside it. Azure AI Foundry assesses and documents through a set of services that observe and score after the fact. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "Foundry guardrails block flagged content in the inputs, tool calls, tool responses, and outputs of agents built in Foundry Agent Service. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #1, #9; brief §3 intro",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">Azure AI Foundry — Observe</div>\n          <h3>After the fact</h3>\n          <p class=\"sub\">Assess &amp; document across services</p>\n          <p class=\"vbody\">Azure AI Foundry offers assessment and mapping spread across several services. Purview Compliance Manager ingests regulations such as the EU AI Act, extracts controls, maps improvement actions, and syncs Foundry evaluation results; Content Safety filters content, API Management applies gateway policies, and Monitor and Entra collect logs. Every one of those services observes, scores and records.</p>\n          <p class=\"vbody\">No single enforcement plane is woven into the agent's execution. The evaluations score after the run and the logs are read after the fact. There is no built-in way to pause or override a running agent, capture authorization atomically at execution time, or gate a release on a pre-deployment classification.</p>",
+      "new": "<div class=\"vlabel\">Foundry — Guardrails</div>\n          <h3>Inside Foundry Agent Service</h3>\n          <p class=\"sub\">Block, stop &amp; assess</p>\n          <p class=\"vbody\">Foundry guardrails check an agent's input, tool calls, tool responses, and output, and block content that breaks a control. Guardrails for agents are in preview and apply only to agents built in Foundry Agent Service. Control Plane lets an administrator stop a hosted agent or block requests to a registered agent.</p>\n          <p class=\"vbody\">Purview Compliance Manager has assessment templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF, and syncs 15 automated Foundry evaluation results into them. Purview captures agent prompts and responses in its unified audit log.</p>",
+      "why": "claims #1, #7, #8, #9, #10, #11; brief §3 competitor card",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+        "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents",
+        "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments",
+        "https://learn.microsoft.com/en-us/purview/ai-azure-foundry"
+      ]
+    },
+    {
+      "old": "Reach for Azure AI Foundry when",
+      "new": "Reach for Foundry when",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    },
+    {
+      "old": "<p class=\"lede rv\">Azure AI Foundry gives you",
+      "new": "<p class=\"lede rv\">Foundry gives you",
+      "why": "claims #1 (product renamed Microsoft Foundry)",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/how-to/high-availability-resiliency"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft slides: IT solutions delivery, three treatments</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../../../../website/demo/talk/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../../website/demo/mock/tokens.css">
+<link rel="stylesheet" href="../../../../../website/demo/mock/player.css">
+<link rel="stylesheet" href="../../../../../website/demo/talk/talk.css">
+<link rel="stylesheet" href="../../../2026-12-what-akka-enables/deck/lib/deck.css">
+<script src="../../../../../website/demo/mock/lib/core.js"></script>
+<script src="../../../../../website/demo/mock/lib/camera.js"></script>
+<script src="../../../../../website/demo/talk/lib/kit.js"></script>
+<script src="../../../../../website/demo/talk/lib/deck.js"></script>
+<script src="../../../../../website/demo/talk/lib/presenter.js"></script>
+<script>
+window.TALK_ACTS = { impact: { name: 'IT solutions delivery' } };
+window.TALK_PLAY = 'slide'; window.TALK_SPEED = 2; window.TALK_STRIP = false;
+window.TALK_ORDER = ['start', 'p1', 'p2', 'p3', 'answered2'];
+</script>
+<script src="ix.js"></script>
+<script>registerSlide({ id: 'start', act: 'legacy', title: 'Click to play', beats: [{ t: 0.5, say: 'Lead slide: click to play p1.' }], render(root) { Mock.dotGrid(root); }, at() {} });</script><script src="p1.js"></script><script src="p2.js"></script><script src="p3.js"></script><script src="answered2.js"></script>
+<script>
+/* For review frames: ?capture=1&t=9.4#s=p1 shows slide p1 at slide time 9.4 s, and &live=3 moves the live clock on
+   3 s first, so a frame inside the motion can be photographed. */
+addEventListener('load', () => {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('t')) return;
+  const go = () => {
+    if (!window.deck || !window.deck.outline) { setTimeout(go, 30); return; }
+    const all = window.deck.outline(), id = new URLSearchParams(location.hash.slice(1)).get('s');
+    const s = all.find((x) => x.id === id) || all[0], t = Number(q.get('t'));
+    let b = s.beats.findIndex((x) => t <= x.t);
+    if (b < 0) b = s.beats.length - 1;
+    const from = b ? s.beats[b - 1].t : 0;
+    if (q.has('live')) window.deck.tick(Number(q.get('live')));
+    window.deck.peek(s.index, b, (t - from) / (s.beats[b].t - from || 1));
+  };
+  go();
+});
+</script>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+</body>
+</html>

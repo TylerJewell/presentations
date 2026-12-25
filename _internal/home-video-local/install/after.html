@@ -1,0 +1,2206 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Scale AI, Efficiently - Akka is the Agentic AI Platform for Enterprises</title>
+    <link rel="icon" href="https://akka.io/hubfs/website/static/favicon/favicon.ico">
+    <meta name="description" content="The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible.">
+    <meta meta name="viewport" content="width=device-width, initial-scale=1">
+     
+      <meta property="og:image" content="https://akka.io/hubfs/akka-home/featured-akka-home-scale-ai.png">
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "image": "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/akka-home/featured-akka-home-scale-ai.png"
+        }
+      </script>
+
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    
+    
+    
+    
+
+    
+        
+<!--     <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/all.css"/>      -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible.">
+    <meta property="og:title" content="Scale AI, Efficiently - Akka is the Agentic AI Platform for Enterprises">
+    <meta name="twitter:description" content="The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible.">
+    <meta name="twitter:title" content="Scale AI, Efficiently - Akka is the Agentic AI Platform for Enterprises">
+
+    
+
+    
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/180483679747/1783700344298/template_Plugin.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749484047/1783700345343/template_main.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177749412157/1785440087003/template_theme-overrides.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/template_assets/1/177760109709/1783700345998/template_Dev1.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1791989738419/module_Header_2026_Mega.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/210711693179/1786464788854/module_Home_Banner_Video.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/210720759946/1785947613536/module_Home_Intro_Module.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/210730221168/1785417049102/module_Home_service.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/210730253868/1785417050040/module_Home_links.min.css">
+<link rel="stylesheet" href="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1792018849743/module_Footer_2026_Mega.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=optional">
+<style>
+  @font-face {
+    font-family: "Instrument Sans";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Instrument_Sans/700.woff2") format("woff2"), url("/_hcms/googlefonts/Instrument_Sans/700.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Instrument Sans";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Instrument_Sans/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Instrument_Sans/regular.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Instrument Sans";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Instrument_Sans/500.woff2") format("woff2"), url("/_hcms/googlefonts/Instrument_Sans/500.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Instrument Sans";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Instrument_Sans/600.woff2") format("woff2"), url("/_hcms/googlefonts/Instrument_Sans/600.woff") format("woff");
+  }
+</style>
+
+<!-- Editor Styles -->
+<style id="hs_editor_style" type="text/css">
+/* HubSpot Styles (default) */
+.dnd_area-row-0-hidden {
+  display: block !important;
+}
+.dnd_area-row-1-hidden {
+  display: block !important;
+}
+</style>
+    
+
+    
+    <link rel="canonical" href="https://akka.io">
+
+<!-- OneTrust Cookies Consent Notice start for akka.io -->
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="28b912e7-09e9-43d5-91e4-3d1897044004"></script>
+<script type="text/javascript">
+function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for akka.io -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KBJGH35');</script>
+<!-- End Google Tag Manager -->
+<meta property="og:image" content="https://akka.io/hubfs/akka-home/featured-akka-home-scale-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Akka — Scale AI, Efficiently — The Agentic Systems Platform">
+<meta name="twitter:image" content="https://akka.io/hubfs/akka-home/featured-akka-home-scale-ai.png">
+<meta name="twitter:image:alt" content="Akka — Scale AI, Efficiently — The Agentic Systems Platform">
+
+<meta property="og:url" content="https://akka.io">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Akka", "applicationCategory": "DeveloperApplication", "url": "https://akka.io/", "installUrl": "https://akka.ai/", "publisher": {"@type": "Organization", "name": "Akka", "url": "https://akka.io/"}}</script>
+  <meta name="generator" content="HubSpot"><style> /* The line takes one face, size and colour: the lead, the instruction, its quotes and Copy.
+    Copy keeps the River Blue hover and the green copied state. */
+ #ct-band .ct-end button.akka-install,
+ #ct-band .ct-end button.akka-install .akka-install__lead,
+ #ct-band .ct-end button.akka-install .akka-install__s,
+ #ct-band .ct-end button.akka-install .akka-install__cp{font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:13px;font-weight:500;line-height:1;letter-spacing:0;text-transform:none;color:#A6A6A6}
+ #ct-band .ct-end button.akka-install:hover .akka-install__cp,
+ #ct-band .ct-end button.akka-install:focus-visible .akka-install__cp{color:#00DBDD}
+ #ct-band .ct-end button.akka-install.is-copied .akka-install__cp{color:#72D35B}</style>
+</head>
+  <body id="akka-marketing-site" class="">
+    
+
+
+    <div class="body-wrapper   hs-content-id-210655290656 hs-site-page page ">
+      
+      <div data-global-resource-path="AKKA-2024/templates/partials/header-april.html">
+
+<div class="top_space"></div>
+<header class="header">
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+  
+  <div class="header__container content-wrapper">
+    
+    <div id="hs_cos_wrapper_header_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="header-2026">
+  <div class="header-2026__bar">
+    <div class="header-2026__brand">
+      
+        
+        
+        <a class="header-2026__logo-link" href="https://akka.io/old?hsLang=en">
+          <span style="display:none;">Logo</span>
+          
+          
+          
+          <img src="https://akka.io/hubfs/AKKA-2024/Images/akka_logo.svg" alt="akka_logo" width="109" height="25">
+        </a>
+      
+    </div>
+
+    <div class="header-2026__actions">
+      <a class="header-2026__contact" href="https://akka.io/contact-us?hsLang=en">Contact</a>
+
+      <a class="header-2026__search js-kapa-trigger" href="#" aria-label="Open AI search">
+        <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14.5" cy="14.5" r="9.5" stroke="currentColor" stroke-width="3" />
+          <path d="M21.5 21.5L29 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <button class="menu_button js-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-2026__overlay" aria-hidden="true">
+    <div class="header-2026__overlay-inner">
+      <div class="header-2026__megamenu-panel">
+        <div class="mega-grid">
+
+          <!-- COLUMN 1: OFFERINGS + COMPARE -->
+          <div class="mega-col mega-col--platform">
+            <div class="mega-col-top">
+              <div class="mega-heading">PLATFORM</div>
+              <div class="mega-links mega-links--large">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="https://akka.io/platform/overview?hsLang=en">Overview</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/platform/specify?hsLang=en">Specify</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/platform/verify?hsLang=en">Verify</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/platform/optimize?hsLang=en">Optimize</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/platform/sdk?hsLang=en">SDK</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mega-compare-section">
+              <div class="mega-heading">COMPARE</div>
+              <div class="mega-compare">
+                <a href="https://akka.io/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a>
+                <a href="https://akka.io/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a>
+                <a href="https://akka.io/compare/akka-vs-crewai?hsLang=en">CrewAI</a>
+                <a href="https://akka.io/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a>
+                <a href="https://akka.io/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise Agent Platform</a>
+                <a href="https://akka.io/compare/akka-vs-langchain?hsLang=en">LangChain</a>
+                <a href="https://akka.io/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a>
+                <a href="https://akka.io/compare/akka-vs-n8n?hsLang=en">n8n</a>
+                <a href="https://akka.io/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a>
+                <a href="https://akka.io/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a>
+                <a href="https://akka.io/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a>
+                <a href="https://akka.io/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a>
+                <a href="https://akka.io/compare/akka-vs-temporal?hsLang=en">Temporal</a>
+                <a href="https://akka.io/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: CUSTOMERS -->
+          <div class="mega-col mega-col--news">
+            <div class="mega-heading">CUSTOMERS</div>
+            <div class="customers-split">
+
+              <div class="customers-featured">
+                <div class="mega-feature-card">
+                  <div class="mega-feature-card__media">
+                    <img src="https://akka.io/hubfs/Manulife_logo_with_AI.svg" alt="Manulife" loading="lazy" width="1200" height="800" style="max-width:100%;height:auto;">
+                  </div>
+                  <div class="mega-feature-card__content">
+                    <div class="mega-feature-card__text">
+                      <p><strong>Manulife Selects Akka to Operationalize Agentic AI</strong></p>
+                      <p style="font-size:16px;">Akka provides a global insurance leader a secure and scalable foundation to build high volume of trusted AI-powered applications.</p>
+                    </div>
+                  </div>
+                  <a class="mega-feature-card__inner" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">
+                    <div class="mega-feature-card__cta">
+                      Read the story
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9h22M16 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="customers-more">
+                <a class="cust-thumb" href="https://akka.io/customer-stories/john-deere?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png" alt="John Deere" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=960&amp;height=300&amp;name=johndeere.png 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=1920&amp;height=600&amp;name=johndeere.png 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=2880&amp;height=900&amp;name=johndeere.png 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=3840&amp;height=1200&amp;name=johndeere.png 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=4800&amp;height=1500&amp;name=johndeere.png 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/johndeere.png?width=5760&amp;height=1800&amp;name=johndeere.png 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>John Deere</span></a>
+                <a class="cust-thumb" href="https://akka.io/customer-stories/swiggy?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png" alt="Swiggy" width="2200" height="1467" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=1100&amp;height=734&amp;name=swiggy.png 1100w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=2200&amp;height=1467&amp;name=swiggy.png 2200w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=3300&amp;height=2201&amp;name=swiggy.png 3300w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=4400&amp;height=2934&amp;name=swiggy.png 4400w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=5500&amp;height=3668&amp;name=swiggy.png 5500w, https://akka.io/hs-fs/hubfs/website/mega-menu/swiggy.png?width=6600&amp;height=4401&amp;name=swiggy.png 6600w" sizes="(max-width: 2200px) 100vw, 2200px"><span>Swiggy</span></a>
+                <a class="cust-thumb" href="https://akka.io/customer-stories/tubi?hsLang=en"><img src="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg" alt="Tubi" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=960&amp;height=300&amp;name=tubi.jpg 960w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=1920&amp;height=600&amp;name=tubi.jpg 1920w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=2880&amp;height=900&amp;name=tubi.jpg 2880w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=3840&amp;height=1200&amp;name=tubi.jpg 3840w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=4800&amp;height=1500&amp;name=tubi.jpg 4800w, https://akka.io/hs-fs/hubfs/website/mega-menu/tubi.jpg?width=5760&amp;height=1800&amp;name=tubi.jpg 5760w" sizes="(max-width: 1920px) 100vw, 1920px"><span>Tubi</span></a>
+
+                <div class="mega-compare cust-compare">
+                  <a href="https://akka.io/customer-stories/verizon?hsLang=en">Verizon</a>
+                  <a href="https://akka.io/customer-stories/capital-one?hsLang=en">Capital One</a>
+                  <a href="https://akka.io/customer-stories/walmart?hsLang=en">Walmart</a>
+                  <a href="https://akka.io/customer-stories/doctolib?hsLang=en">Doctolib</a>
+                  <a href="https://akka.io/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a>
+                  <a href="https://akka.io/customer-stories/cern?hsLang=en">CERN</a>
+                  <a href="https://akka.io/customer-stories/renault?hsLang=en">Renault</a>
+                  <a href="https://akka.io/customer-stories/eero?hsLang=en">Amazon eero</a>
+                  <a href="https://akka.io/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a>
+                </div>
+
+                <a class="cust-seeall" href="https://akka.io/customers?hsLang=en">More customer stories <span aria-hidden="true">→</span></a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMN 3: DEVELOPERS + COMPANY (stacked) -->
+          <div class="mega-col mega-col--devco">
+
+            <div class="devco-block mega-col--dev">
+              <div class="mega-heading">DEVELOPERS</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none" class="mega-install">
+                    <a role="menuitem" href="https://akka.io/install?hsLang=en">Install Akka</a>
+                    <div class="mega-install__line"><div class="mega-install__title">In your AI harness:</div><button type="button" role="menuitem" class="akka-install akka-install--mini"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+                  </li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io" target="_blank" rel="noopener">Documentation</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/sdk/spec-driven-development.html" target="_blank" rel="noopener">Spec-Driven Development</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/getting-started/samples.html" target="_blank" rel="noopener">AI Samples</a></li>
+                  <li role="none"><a role="menuitem" href="https://doc.akka.io/reference/release-notes.html" target="_blank" rel="noopener">Release Notes</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support</a></li>
+                  <li role="none"><a role="menuitem" href="https://akkademy.akka.io/learn" target="_blank" rel="noopener">Free Training</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactiveprinciples.org" target="_blank" rel="noopener">Reactive Principles</a></li>
+                  <li role="none"><a role="menuitem" href="https://www.reactivemanifesto.org" target="_blank" rel="noopener">Reactive Manifesto</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="devco-block mega-col--company">
+              <div class="mega-heading">COMPANY</div>
+              <div class="mega-links">
+                <ul role="menu">
+                  <li role="none"><a role="menuitem" href="https://akka.io/about-us?hsLang=en">About</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/customers?hsLang=en">Customer Stories</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/blog?hsLang=en">Blog</a></li>
+                  <li role="none"><a role="menuitem" href="https://trust.akka.io/" target="_blank" rel="noopener">Trust Center</a></li>
+                  <li role="none"><a role="menuitem" href="https://support.akka.io/" target="_blank" rel="noopener">Support Portal</a></li>
+                  <li role="none"><a role="menuitem" href="https://console.akka.io/login" target="_blank" rel="noopener">Platform Login</a></li>
+                  <li role="none"><a role="menuitem" href="https://akka.io/partners?hsLang=en">Partners</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+  </div>
+
+  
+  <div class="container-fluid content-wrapper">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+</header></div>
+      
+
+      
+
+      <main id="main-content" class="body-container-wrapper">
+        
+<div class="container-fluid body-container body-container--home">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-1 dnd-section dnd_area-row-0-hidden">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-2 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775678949913" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="home_banner_section home_banner_video_section home_banner_video_section--Full screen " style="--hero-overlay-opacity: 50%; --hero-title-max-width: 940px; --hero-content-max-width: 940px;">
+  <div class="hero_video_wrap">
+    <video id="heroVideo" class="hero_video" autoplay muted loop playsinline preload="auto">
+      <source src="https://akka.io/hubfs/0_Animation_Connection_1920x1080.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero_video_overlay"></div>    
+  </div>
+
+  <div class="container hero_content_inner">
+    <div class="hero_content_center">
+      
+      
+        <div class="home_banner_title">
+          <h1>Scale AI, Efficiently</h1>
+        </div>
+      
+
+      
+        <div class="home_banner_content">
+          <div class="prose">
+            THE AGENTIC SYSTEMS PLATFORM
+          </div>
+        </div>
+      
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-3 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_home_tour_band" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><!-- Home tour band: the console screenshots playing in order on the home page, with
+     links into akka.io/platform/tour. Built by tools/hubspot/port_tour.py from
+     website/console-tour/home-band.html and tour.js; edit those and re-run the port
+     rather than editing this module. Every class is scoped under #ct-band. -->
+<!-- band:start  (home-preview.py lifts this block into a copy of the akka.io home page) -->
+<style>
+ #ct-band{
+  --ct-white:#F1F1F1;--ct-yellow:#FFCE4A;--ct-blue:#00DBDD;--ct-soft-grey:#A6A6A6;--ct-medium-grey:#4E4E4E;
+  /* Band surface sampled from the akka.io home page. */
+  --ct-band:#0B1A2A;--ct-band-line:#1C2B3B;
+  --ct-pad:clamp(16px,8vw,123px);
+  --ct-step:3500;
+  box-sizing:border-box;margin-top:20px;padding:72px var(--ct-pad);color:var(--ct-white);
+  font-family:inherit;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 140% at 85% 30%,#15385A 0%,#0D2135 50%,var(--ct-band) 100%)}
+ #ct-band *{box-sizing:border-box}
+ #ct-band a{color:inherit;text-decoration:none}
+ #ct-band .ct-in{max-width:1290px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,1fr) 2.1fr;
+  gap:clamp(28px,5vw,72px);align-items:center}
+
+ /* Headline values match .acalc__headline, the AI Spend band's headline. */
+ #ct-band h2.ct-title{margin:0 0 14px;font-family:inherit;font-size:48px;line-height:53px;font-weight:600;
+  letter-spacing:-0.96px;color:var(--ct-white);text-wrap:balance}
+ /* Each item carries its separator in front. The list is pulled left by one separator width and
+    clips that strip, so a separator shows only between items on the same line. */
+ #ct-band .ct-sub{list-style:none;margin:0 0 32px -1.1em;padding:0;display:flex;flex-wrap:wrap;clip-path:inset(0 0 0 1.1em);
+  font-size:15px;line-height:24px;color:var(--ct-soft-grey)}
+ #ct-band .ct-sub li{margin:0;padding:0;white-space:nowrap}
+ #ct-band .ct-sub li::before{content:"\00B7";display:inline-block;width:1.1em;text-align:center;color:var(--ct-medium-grey)}
+ /* Progress across every screen: finished segments grey, the current one fills yellow. */
+ #ct-band .ct-progress{display:flex;gap:3px;height:3px;margin:0 0 12px}
+ #ct-band .ct-progress span{flex:1 1 0;height:3px;border-radius:2px;background:var(--ct-band-line);overflow:hidden}
+ #ct-band .ct-progress i{display:block;height:100%;width:0;background:var(--ct-yellow)}
+ #ct-band .ct-progress span.done i{width:100%;background:var(--ct-soft-grey)}
+ #ct-band .ct-now{margin:0 0 24px;font-size:13px;line-height:18px;letter-spacing:.02em;color:var(--ct-soft-grey);
+  display:flex;gap:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+ #ct-band .ct-now .n{color:var(--ct-white)}
+
+ /* Section list: thin-table rows with a hairline between them */
+ #ct-band .ct-sections{list-style:none;margin:0;padding:0}
+ #ct-band .ct-sections li{margin:0;padding:0;border-bottom:1px solid var(--ct-band-line);position:relative}
+ #ct-band .ct-sections a{display:grid;grid-template-columns:34px 1fr 20px;align-items:baseline;padding:17px 0 6px}
+ /* Line icons after the console sidebar's own: Dashboard grid, Specs book, a shield for Verify, Spend receipt. */
+ #ct-band .ct-ic{align-self:start;margin-top:4px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;color:var(--ct-medium-grey);transition:color .2s}
+ #ct-band .ct-ic circle{fill:currentColor;stroke:none}
+ #ct-band li.done .ct-ic{color:var(--ct-soft-grey)}
+ #ct-band .ct-nm{display:block;font-size:20px;font-weight:500;line-height:28px;color:var(--ct-soft-grey);transition:color .2s}
+ #ct-band .ct-def{display:block;margin-top:1px;font-size:14px;line-height:20px;color:var(--ct-soft-grey)}
+ #ct-band .ct-go{align-self:center;width:16px;height:16px;stroke:var(--ct-blue);fill:none;stroke-width:2;opacity:0;transform:translateX(-4px);
+  transition:opacity .2s,transform .2s}
+ #ct-band .ct-bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ct-yellow)}
+ #ct-band li.on .ct-ic{color:var(--ct-yellow)}
+ #ct-band li.on .ct-nm{color:var(--ct-white)}
+ #ct-band .ct-sections a:hover .ct-nm,#ct-band .ct-sections a:focus-visible .ct-nm{color:var(--ct-blue)}
+ #ct-band .ct-sections a:hover .ct-go,#ct-band .ct-sections a:focus-visible .ct-go{opacity:1;transform:none}
+ #ct-band .ct-sections a:focus-visible{outline:none}
+
+ #ct-band .ct-right{border-radius:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.85)}
+ #ct-band .ct-stage{position:relative;display:block;aspect-ratio:16/9;border-radius:12px 12px 0 0;overflow:hidden;background:#05090E;
+  border:1px solid #22344A;transition:border-color .2s}
+ #ct-band .ct-stage:hover,#ct-band .ct-stage:focus-visible{border-color:var(--ct-blue);outline:none}
+ #ct-band .ct-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;
+  transition:opacity .45s ease}
+ #ct-band .ct-stage img.on{opacity:1}
+ /* The install line is a bar docked under the screenshot, the stage's width and closed by
+    its frame, so it reads as part of the console rather than a caption. */
+ #ct-band .ct-end button.akka-install{padding:12px 16px;background:#05090E;border:1px solid #22344A;border-top:0;
+  border-radius:0 0 12px 12px;font-size:13px}
+ #ct-band .ct-end .akka-install__cp{border-color:#22344A;padding:6px 8px}
+
+ @media (max-width:860px){
+  #ct-band{padding:48px var(--ct-pad)}
+  #ct-band .ct-in{grid-template-columns:1fr}
+  #ct-band .ct-right{order:-1}
+  #ct-band .ct-sections a{padding:14px 0 5px}
+  #ct-band .ct-nm{font-size:18px}
+  #ct-band h2.ct-title{font-size:34px;line-height:39px}
+  #ct-band .ct-sub{margin-bottom:24px}
+ }
+ @media (prefers-reduced-motion:reduce){
+  #ct-band .ct-stage img,#ct-band .ct-stage,#ct-band .ct-ic,#ct-band .ct-nm,#ct-band .ct-go{transition:none}
+ }
+</style>
+<div id="ct-band">
+ <div class="ct-in">
+  <div>
+   <h2 class="ct-title">Built as One</h2>
+   <ul class="ct-sub">
+    <li>Orchestration</li><li>Guardrails</li><li>Evaluations</li><li>Routing</li><li>Inference</li><li>Training</li><li>Streaming</li><li>Factories</li><li>Spend</li><li>HITL</li><li>Sanitizers</li><li>Traces</li><li>Red Teaming</li><li>Memory</li><li>Controls</li><li>Endpoints</li><li>Experiments</li>
+   </ul>
+   <div class="ct-progress" id="ct-progress" aria-hidden="true"></div>
+   <div class="ct-now"><span><span class="n" id="ct-n">1</span> / <span id="ct-total">58</span></span><span id="ct-crumb"></span></div>
+   <ol class="ct-sections" id="ct-sections">
+    <li data-section="Platform"><a href="https://akka.io/platform/tour#canvas"><svg class="ct-ic" viewbox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="1.6" /><circle cx="12" cy="6" r="1.6" /><circle cx="18" cy="6" r="1.6" /><circle cx="6" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="18" cy="12" r="1.6" /><circle cx="6" cy="18" r="1.6" /><circle cx="12" cy="18" r="1.6" /><circle cx="18" cy="18" r="1.6" /></svg><span><span class="ct-nm">Platform</span><span class="ct-def">A shared AI runtime</span></span><svg class="ct-go" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><span class="ct-bar"></span></li>
+    <li data-section="Specify"><a href="https://akka.io/platform/tour#specs"><svg class="ct-ic" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 0v14c-3-1.3-6-1.3-9 0z" /><path d="M12 5.5c3-1.3 6-1.3 9 0v14c-3-1.3-6-1.3-9 0z" /></svg><span><span class="ct-nm">Specify</span><span class="ct-def">Spec-driven AI delivery</span></span><svg class="ct-go" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><span class="ct-bar"></span></li>
+    <li data-section="Verify"><a href="https://akka.io/platform/tour#controls-board"><svg class="ct-ic" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg><span><span class="ct-nm">Verify</span><span class="ct-def">AI governance</span></span><svg class="ct-go" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><span class="ct-bar"></span></li>
+    <li data-section="Optimize"><a href="https://akka.io/platform/tour#spend"><svg class="ct-ic" viewbox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" /><path d="M9 8h6M9 12h6M9 16h4" /></svg><span><span class="ct-nm">Optimize</span><span class="ct-def">AI token management</span></span><svg class="ct-go" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><span class="ct-bar"></span></li>
+   </ol>
+  </div>
+  <div class="ct-right">
+   <a class="ct-stage" id="ct-stage" href="https://akka.io/platform/tour?hsLang=en">
+    <img alt="" sizes="(max-width: 860px) 100vw, 860px">
+    <img alt="" sizes="(max-width: 860px) 100vw, 860px">
+   </a>
+   <div class="ct-end"><button type="button" class="akka-install akka-install--panel akka-install--lead"><span class="akka-install__lead">In your AI harness:</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button></div>
+  </div>
+ </div>
+</div>
+<script>
+window.TOUR_IMG_BASE = "https://akka.io/hubfs/website/platform-tour/";
+// Console tour data, shared by index.html and home-band.html.
+// `crumb` is the small line in the home band and `title` the heading on the tour page;
+// both are author copy. `label` is the screenshot's own page heading, shown when `title`
+// is empty. `id` names the screen's image files and its #link on the tour page.
+window.TOUR = {
+  sections: ["Platform", "Specify", "Verify", "Optimize"],
+  screens: [
+    { id: "system",                  section: "Platform",  crumb: "system › overview",                                 label: "Loan Origination Assistant",                      title: "System overview" },
+    { id: "agents",                  section: "Platform",  crumb: "system › agents",                                   label: "Agents",                                          title: "Agents" },
+    { id: "agent",                   section: "Platform",  crumb: "system › agents › applicant-support",               label: "applicant-support",                               title: "Agent identity and cost" },
+    { id: "canvas",                  section: "Platform",  crumb: "ask",                                               label: "Is the Loan Origination Assistant ready to ship?", title: "AI explorer" },
+    { id: "specs",                   section: "Specify",   crumb: "build › specs",                                     label: "Specs for Loan Origination Assistant",            title: "Spec-driven delivery" },
+    { id: "codebook-graph",          section: "Specify",   crumb: "build › code",                                      label: "Codebook for Loan Origination Assistant",         title: "Self-documenting systems" },
+    { id: "codebook-endpoint",       section: "Specify",   crumb: "build › code",                                      label: "Codebook for Loan Origination Assistant",         title: "Self-explaining code" },
+    { id: "exit-conditions",         section: "Specify",   crumb: "build › exit conditions",                           label: "Exit conditions for Loan Origination Assistant",  title: "Exit conditions" },
+    { id: "playground",              section: "Platform",  crumb: "inference › playground",                            label: "Playground",                                      title: "Agent playground" },
+    { id: "integration",             section: "Specify",   crumb: "test › integration",                                label: "Integration",                                     title: "Integration tests" },
+    { id: "evals",                   section: "Specify",   crumb: "test › evals",                                      label: "Evals for Loan Origination Assistant",            title: "Evals" },
+    { id: "evals-run",               section: "Specify",   crumb: "test › evals › notice-writer-explanations",         label: "Evals for Loan Origination Assistant",            title: "Eval results" },
+    { id: "adversarial",             section: "Specify",   crumb: "test › adversarial",                                label: "Adversarial tests for Loan Origination Assistant", title: "Adversarial testing" },
+    { id: "adversarial-run",         section: "Specify",   crumb: "test › adversarial › notice-writer-red-team",       label: "Adversarial tests for Loan Origination Assistant", title: "Red team results" },
+    { id: "controls-board",          section: "Verify",    crumb: "controls › decide",                                 label: "Loan Origination Assistant",                      title: "One board for the contract" },
+    { id: "controls-describe",       section: "Verify",    crumb: "controls › describe",                               label: "Loan Origination Assistant",                      title: "Risk profile" },
+    { id: "controls-plan",           section: "Verify",    crumb: "controls › plan",                                   label: "Loan Origination Assistant",                      title: "Controls bound to code" },
+    { id: "controls-inforce",        section: "Verify",    crumb: "controls › in force › v6",                          label: "Loan Origination Assistant",                      title: "Controls in force" },
+    { id: "controls-compare",        section: "Verify",    crumb: "controls › v5 › v6",                                label: "Loan Origination Assistant",                      title: "Compare two versions" },
+    { id: "conversations",           section: "Verify",    crumb: "activity › conversations",                          label: "Conversations",                                   title: "Historical conversations" },
+    { id: "conversation",            section: "Verify",    crumb: "activity › conversations › transcript",             label: "A conversation with verdicts",                    title: "Conversation transcript" },
+    { id: "conversation-map",        section: "Verify",    crumb: "activity › conversations › flow map",               label: "A conversation with verdicts",                    title: "Conversation flow map" },
+    { id: "traces",                  section: "Verify",    crumb: "activity › traces",                                 label: "Traces",                                          title: "Traces" },
+    { id: "trace",                   section: "Verify",    crumb: "activity › traces › trace",                         label: "A gateway trace",                                 title: "API trace" },
+    { id: "trace-exchange",          section: "Verify",    crumb: "activity › traces › trace",                         label: "A gateway trace",                                 title: "Gateway exchange" },
+    { id: "replay-trace",            section: "Verify",    crumb: "activity › replay › trace",                         label: "Trace replay",                                    title: "Trace replay" },
+    { id: "service",                 section: "Platform",  crumb: "build › diagnose",                                  label: "loan-origination",                                title: "Orchestration" },
+    { id: "human",                   section: "Verify",    crumb: "human › waiting",                                   label: "Human",                                           title: "HITL console" },
+    { id: "human-decision",          section: "Verify",    crumb: "human › waiting › event",                           label: "The first waiting decision",                      title: "HITL action" },
+    { id: "human-halts",             section: "Verify",    crumb: "human › halts",                                     label: "Halts",                                           title: "Halts" },
+    { id: "verdicts",                section: "Verify",    crumb: "evidence › by control",                             label: "Verdicts",                                        title: "Control outcomes and drift" },
+    { id: "verdicts-drift",          section: "Verify",    crumb: "evidence › by control",                             label: "Verdicts",                                        title: "Verdict drift" },
+    { id: "verdict",                 section: "Verify",    crumb: "evidence › all verdicts › verdict",                 label: "Verdicts",                                        title: "Control evidence" },
+    { id: "evaluations",             section: "Verify",    crumb: "evidence › by control",                             label: "Online evaluations",                              title: "Online evaluations" },
+    { id: "compliance",              section: "Verify",    crumb: "evidence › compliance",                             label: "Compliance",                                      title: "Compliance" },
+    { id: "packs",                   section: "Verify",    crumb: "evidence › packs",                                  label: "Evidence packs",                                  title: "Evidence packs" },
+    { id: "spend",                   section: "Optimize",  crumb: "cost › costs",                                      label: "Spend",                                           title: "Spend" },
+    { id: "efficiency",              section: "Optimize",  crumb: "cost › efficiency",                                 label: "Token efficiency",                                title: "Token efficiency" },
+    { id: "efficiency-opportunity",  section: "Optimize",  crumb: "cost › efficiency",                                 label: "A saving, explained",                             title: "A saving, explained" },
+    { id: "use-cases",               section: "Optimize",  crumb: "inference › use cases",                             label: "Use cases",                                       title: "Use cases" },
+    { id: "use-case",                section: "Optimize",  crumb: "inference › use cases › refund-request",            label: "A use case",                                      title: "A use case" },
+    { id: "budgets",                 section: "Optimize",  crumb: "cost › budgets",                                    label: "Budgets",                                         title: "Budgets" },
+    { id: "budget",                  section: "Optimize",  crumb: "cost › budgets › support team",                     label: "Support team",                                    title: "Burn and forecast" },
+    { id: "budget-variance",         section: "Optimize",  crumb: "cost › budgets › support team",                     label: "Support team",                                    title: "Variance explained" },
+    { id: "experiments-canary",      section: "Optimize",  crumb: "inference › experiments › canary",                  label: "Smaller model for ticket triage",                 title: "A canary on live traffic" },
+    { id: "experiments-hold",        section: "Optimize",  crumb: "inference › experiments › on hold",                 label: "Mistral for x-region=eu",                         title: "Held on a breach" },
+    { id: "experiments-watch",       section: "Optimize",  crumb: "inference › experiments › watch",                   label: "claude-haiku-4-5 for order status",               title: "Watch after promotion" },
+    { id: "experiments-direct",      section: "Optimize",  crumb: "inference › experiments › promoted directly",       label: "support-slm-v2 for refunds",                      title: "Promote directly" },
+    { id: "experiments-new",         section: "Optimize",  crumb: "inference › experiments › new",                     label: "New experiment",                                  title: "Technique catalogue" },
+    { id: "changes",                 section: "Optimize",  crumb: "cost › changes",                                    label: "Changes",                                         title: "Changes" },
+    { id: "change",                  section: "Optimize",  crumb: "cost › changes › sql-report",                       label: "Preview a change",                                title: "A change record" },
+    { id: "rulesets",                section: "Optimize",  crumb: "inference › routing",                               label: "Rulesets",                                        title: "Rulesets" },
+    { id: "prices",                  section: "Optimize",  crumb: "cost › prices",                                     label: "Prices",                                          title: "Model prices" },
+    { id: "models",                  section: "Optimize",  crumb: "inference › models",                                label: "Model registry",                                  title: "Model registry" },
+    { id: "model-self-hosted",       section: "Optimize",  crumb: "inference › models › gpt-oss-20b",                  label: "support-slm-v1",                                  title: "Self-hosted model" },
+    { id: "training",                section: "Optimize",  crumb: "training › runs",                                   label: "Training",                                        title: "Training" },
+    { id: "gateway",                 section: "Optimize",  crumb: "inference › gateway",                               label: "Gateway",                                         title: "Live gateway traffic" },
+    { id: "serving",                 section: "Optimize",  crumb: "inference › serving",                               label: "Serving",                                         title: "Serving policies" }
+  ]
+};
+
+// Images load from img/ beside the page unless TOUR_IMG_BASE names another folder (akka.io sets it).
+window.TOUR.screens.forEach(function (s) {
+  var base = (window.TOUR_IMG_BASE || "img/") + s.id;
+  s.src = base + "-1280.webp";
+  s.srcset = base + "-1280.webp 1280w, " + base + "-2560.webp 2560w";
+});
+
+// Crossfades a stage's two <img> layers to screen `s`. The incoming layer is shown only
+// once it has loaded; a newer call supersedes an older one still loading.
+window.TOUR.show = function (stage, s) {
+  var imgs = stage.querySelectorAll("img");
+  var front = stage.querySelector("img.on") || imgs[1];
+  var back = front === imgs[0] ? imgs[1] : imgs[0];
+  var token = (stage._token = (stage._token || 0) + 1);
+  function swap() {
+    if (token !== stage._token) return;
+    back.classList.add("on");
+    front.classList.remove("on");
+  }
+  back.onload = swap;
+  back.alt = s.title || s.label;
+  back.srcset = s.srcset;
+  back.src = s.src;
+  if (back.complete && back.naturalWidth) swap();
+};
+
+window.TOUR.preload = function (s, sizes) {
+  var im = new Image();
+  im.sizes = sizes;
+  im.srcset = s.srcset;
+  im.src = s.src;
+};
+</script>
+<script>
+(function () {
+  var S = TOUR.screens, i = 0, t = 0, paused = false, visible = true, last = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("ct-stage"), band = $("ct-band"), rows = {};
+  var STEP = parseFloat(getComputedStyle(band).getPropertyValue("--ct-step"));
+  var SIZES = "(max-width: 860px) 100vw, 860px";
+
+  // Section rows are in the markup so the band has its full height before script runs.
+  var TOUR_URL = stage.getAttribute("href");
+  TOUR.sections.forEach(function (name) {
+    var li = band.querySelector('li[data-section="' + name + '"]');
+    var first = S.find(function (s) { return s.section === name; });
+    li.querySelector("a").href = TOUR_URL + "#" + first.id;
+    rows[name] = li;
+  });
+  var segs = S.map(function () {
+    var seg = document.createElement("span");
+    seg.appendChild(document.createElement("i"));
+    $("ct-progress").appendChild(seg);
+    return seg;
+  });
+  $("ct-total").textContent = S.length;
+
+  function show(k) {
+    i = (k + S.length) % S.length;
+    t = 0;
+    var s = S[i];
+    segs.forEach(function (seg, k) {
+      seg.classList.toggle("done", k < i);
+      seg.firstChild.style.width = "";
+    });
+    Object.keys(rows).forEach(function (name) {
+      rows[name].classList.toggle("on", name === s.section);
+      rows[name].classList.toggle("done", TOUR.sections.indexOf(name) < TOUR.sections.indexOf(s.section));
+      if (name !== s.section) rows[name].querySelector(".ct-bar").style.width = "0";
+    });
+    $("ct-n").textContent = i + 1;
+    $("ct-crumb").textContent = s.crumb;
+    stage.href = TOUR_URL + "#" + s.id;
+    stage.setAttribute("aria-label", "Open the tour at screen " + (i + 1) + ": " + (s.title || s.label));
+    TOUR.show(stage, s);
+    TOUR.preload(S[(i + 1) % S.length], SIZES);
+  }
+
+  // The progress segment for the current screen fills over its step, and the active
+  // section row's bar fills across that section's screens.
+  function frame(now) {
+    if (last !== null && !paused && visible) t += now - last;
+    last = now;
+    if (t >= STEP) show(i + 1);
+    var s = S[i], inSec = S.filter(function (x) { return x.section === s.section; });
+    var k = inSec.indexOf(s), f = Math.min(t / STEP, 1);
+    segs[i].firstChild.style.width = f * 100 + "%";
+    rows[s.section].querySelector(".ct-bar").style.width = ((k + f) / inSec.length * 100) + "%";
+    requestAnimationFrame(frame);
+  }
+
+  band.addEventListener("mouseenter", function () { paused = true; });
+  band.addEventListener("mouseleave", function () { paused = false; });
+  band.addEventListener("focusin", function () { paused = true; });
+  band.addEventListener("focusout", function () { paused = false; });
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(band);
+  document.addEventListener("visibilitychange", function () { visible = !document.hidden; });
+
+  show(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+<!-- install-line:start (written by tools/hubspot/install_line.py; edit install-line/ instead) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=optional" rel="stylesheet">
+<style>
+/* The install line: one button that copies "install Akka from akka.ai".
+   Sizes: inline (no modifier), --quiet, --chip and --panel. Selectors carry the element
+   name so the HubSpot theme's button rules do not outrank them. */
+button.akka-install{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  font:500 14px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F1F1F1;
+  white-space:nowrap;-webkit-font-smoothing:antialiased;text-transform:none;letter-spacing:0}
+button.akka-install *{font-family:inherit}
+button.akka-install .akka-install__g{color:#FFCE4A;font-weight:600}
+button.akka-install .akka-install__cp{font:600 10px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#A6A6A6;transition:color .15s}
+button.akka-install:hover .akka-install__cp,button.akka-install:focus-visible .akka-install__cp{color:#00DBDD}
+button.akka-install:focus-visible{outline:1px solid #00DBDD;outline-offset:6px}
+button.akka-install.is-copied .akka-install__cp{color:#72D35B}
+
+button.akka-install--quiet{color:#A6A6A6;font-size:13px}
+button.akka-install--quiet .akka-install__g{color:#A6A6A6}
+button.akka-install--quiet:hover,button.akka-install--quiet:focus-visible{color:#F1F1F1}
+button.akka-install--quiet:hover .akka-install__g,button.akka-install--quiet:focus-visible .akka-install__g{color:#FFCE4A}
+
+button.akka-install--chip{padding:12px 14px;background:#141414;border:1px solid rgba(241,241,241,.22);transition:border-color .15s}
+button.akka-install--chip:hover,button.akka-install--chip:focus-visible{border-color:#00DBDD;outline:none}
+
+button.akka-install--panel{display:flex;width:100%;padding:22px 24px;background:#141414;border:1px solid rgba(241,241,241,.22);font-size:18px}
+button.akka-install--panel .akka-install__cp{margin-left:auto;border:1px solid rgba(241,241,241,.22);padding:8px 10px}
+button.akka-install--panel:hover .akka-install__cp,button.akka-install--panel:focus-visible .akka-install__cp{border-color:#00DBDD}
+button.akka-install--panel:focus-visible{outline-offset:4px}
+
+/* --mini is the /install panel at menu scale. */
+button.akka-install--mini{display:flex;width:100%;gap:7px;padding:8px 9px;background:#141414;border:1px solid rgba(241,241,241,.22);font-size:11px}
+button.akka-install--mini .akka-install__cp{margin-left:auto;border:1px solid rgba(241,241,241,.22);padding:4px 5px;font-size:8px}
+button.akka-install--mini:hover .akka-install__cp,button.akka-install--mini:focus-visible .akka-install__cp{border-color:#00DBDD}
+button.akka-install--mini:focus-visible{outline-offset:3px}
+
+/* --lead names where the instruction goes: "In your AI harness:" in the page's sans face,
+   then the instruction in quotes. It replaces the glyph, and below 480px the lead wraps
+   above the instruction. */
+button.akka-install--lead{flex-wrap:wrap;row-gap:8px}
+button.akka-install .akka-install__lead{font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-weight:500;color:#A6A6A6;letter-spacing:0}
+button.akka-install--lead .akka-install__s::before{content:"\201C";color:#A6A6A6}
+button.akka-install--lead .akka-install__s::after{content:"\201D";color:#A6A6A6}
+button.akka-install--lead.is-copied .akka-install__s::before,button.akka-install--lead.is-copied .akka-install__s::after{color:#72D35B}
+
+/* Below 480px the chip with its label is wider than the column. The label leaves the layout
+   but stays in the accessibility tree, so the copied state is still announced, and the glyph
+   carries the copied state instead. */
+@media (max-width:480px){
+  button.akka-install .akka-install__cp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  button.akka-install.is-copied .akka-install__g{color:#72D35B}
+  button.akka-install--panel{font-size:15px;padding:18px 16px}
+}
+</style>
+<script>
+/* Copies "install Akka from akka.ai" from any .akka-install button. A page can carry the
+   script more than once (the footer and the page body both include it); the flag keeps
+   one listener. */
+(function () {
+  if (window.__akkaInstallLine) return;
+  window.__akkaInstallLine = true;
+  var TEXT = "install Akka from akka.ai";
+
+  function fallback() {
+    var a = document.createElement("textarea");
+    a.value = TEXT;
+    a.setAttribute("readonly", "");
+    a.style.position = "fixed";
+    a.style.opacity = "0";
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(a);
+  }
+
+  function copy() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(TEXT).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.akka-install") : null;
+    if (!b) return;
+    copy();
+    var cp = b.querySelector(".akka-install__cp");
+    b.classList.add("is-copied");
+    if (cp) cp.textContent = "Copied";
+    clearTimeout(b._akkaInstallTimer);
+    b._akkaInstallTimer = setTimeout(function () {
+      b.classList.remove("is-copied");
+      if (cp) cp.textContent = "Copy";
+    }, 1600);
+  });
+})();
+</script>
+<!-- install-line:end --></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-4 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775684903151" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=1344&amp;height=768&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg" alt="INSURANCE / FINANCE" loading="lazy" width="1344" height="768" srcset="https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=672&amp;height=384&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 672w, https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=1344&amp;height=768&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 1344w, https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=2016&amp;height=1152&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 2016w, https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=2688&amp;height=1536&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 2688w, https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=3360&amp;height=1920&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 3360w, https://akka.io/hs-fs/hubfs/6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg?width=4032&amp;height=2304&amp;name=6d48bb58910905d6c6cdd80a76dca94b933870e4-1.jpg 4032w" sizes="(max-width: 1344px) 100vw, 1344px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          INSURANCE / FINANCE
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/manulife.svg" alt="manulife" loading="lazy" width="150" height="25">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          Manulife Scales Agentic AI Globally
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          Akka to provide Manulife a secure and scalable software foundation to build hundreds of trusted AI-powered business applications.
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-5 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775685280475" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=1400&amp;height=933&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png" alt="CONSULTING" loading="lazy" width="1400" height="933" srcset="https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=700&amp;height=467&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 700w, https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=1400&amp;height=933&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 1400w, https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=2100&amp;height=1400&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 2100w, https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=2800&amp;height=1866&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 2800w, https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=3500&amp;height=2333&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 3500w, https://akka.io/hs-fs/hubfs/4f01075f720527c7d7717069954a9768a411b3e4.png?width=4200&amp;height=2799&amp;name=4f01075f720527c7d7717069954a9768a411b3e4.png 4200w" sizes="(max-width: 1400px) 100vw, 1400px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          CONSULTING
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://akka.io/blog/news-akka-and-deloitte?hsLang=en">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/Logo_of_Deloitte%201.svg" alt="Logo_of_Deloitte 1" loading="lazy" width="108" height="21">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          Deloitte Delivers Agentic AI Outcomes at Scale
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          “Quite simply, Akka provides the industry’s best way to build agentic AI systems that scale in the enterprise and ensure stability, performance, and outcomes.”&nbsp;<br>-- Applied AI practice leader at Deloitte Canada
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://akka.io/blog/news-akka-and-deloitte?hsLang=en" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-6 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_home_video_band" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><!-- Home video band: the demo film as a muted backdrop with a play button that opens it with
+     sound. Built by tools/hubspot/port_home_video.py from website/home-video/band.html; edit that
+     and re-run the port rather than editing this module. Every class is scoped under #hv-band. -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=optional" rel="stylesheet">
+<style>
+#hv-band{--hv-b:#00DBDD;--hv-w:#F1F1F1;--hv-g:#A6A6A6;
+  --hv-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  position:relative;height:clamp(420px,64vh,660px);overflow:hidden;background:#0B1A2A;color:var(--hv-w);
+  font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  /* The home page's bands sit 20px apart on the page's #040C15, which shows as a dark strip
+     between them; the band's own navy keeps the strip visible above and below it. */
+  margin-top:20px}
+#hv-band *,#hv-band *::before,#hv-band *::after{box-sizing:border-box}
+#hv-band button{font-family:inherit}
+/* The film plays muted and dimmed as a backdrop; the band's edges fade into its navy. */
+#hv-band .hv-auto{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#0B1A2A;
+  opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 6s ease-out}
+#hv-band.hv-in .hv-auto{opacity:.42;transform:none}
+#hv-band::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#0B1A2A 0,rgba(11,26,42,0) 24%,rgba(11,26,42,0) 76%,#0B1A2A 100%),
+  radial-gradient(ellipse 70% 80% at 50% 50%,rgba(11,26,42,0) 35%,rgba(11,26,42,.88) 100%)}
+#hv-band .hv-play{appearance:none;position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:14px;margin:0;padding:0;border:0;background:none;
+  color:var(--hv-w);cursor:pointer}
+#hv-band .hv-ring{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;
+  border:1px solid rgba(241,241,241,.55);background:rgba(4,12,21,.55);transition:border-color .2s,transform .2s,color .2s}
+#hv-band .hv-ring svg{width:30px;height:30px;margin-left:4px}
+#hv-band .hv-play:hover .hv-ring,#hv-band .hv-play:focus-visible .hv-ring{border-color:var(--hv-b);color:var(--hv-b);transform:scale(1.05)}
+#hv-band .hv-play:focus-visible{outline:none}
+#hv-band .hv-len{font:600 12px/1 var(--hv-mono);letter-spacing:.12em;color:var(--hv-g)}
+/* Pauses the backdrop for anyone who wants it still. */
+#hv-band .hv-hold{appearance:none;position:absolute;right:16px;bottom:16px;z-index:2;display:grid;place-items:center;
+  width:32px;height:32px;margin:0;padding:0;border:1px solid rgba(241,241,241,.18);border-radius:50%;
+  background:rgba(4,12,21,.55);color:var(--hv-g);cursor:pointer;transition:border-color .15s,color .15s}
+#hv-band .hv-hold:hover,#hv-band .hv-hold:focus-visible{border-color:var(--hv-b);color:var(--hv-w);outline:none}
+#hv-band .hv-hold svg{width:12px;height:12px}
+#hv-band .hv-hold .on,#hv-band .hv-hold.held .off{display:none}
+#hv-band .hv-hold.held .on{display:block}
+#hv-band .hv-lb{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;
+  padding:56px 16px 16px;background:rgba(0,0,0,.94)}
+#hv-band .hv-lb.open{display:flex}
+#hv-band .hv-lb video{display:block;width:min(100%,calc((100vh - 96px) * 16 / 9));height:auto;max-height:calc(100vh - 96px);background:#000}
+#hv-band .hv-x{appearance:none;position:absolute;top:14px;right:16px;margin:0;padding:8px 12px;
+  border:1px solid rgba(241,241,241,.22);border-radius:999px;background:none;color:var(--hv-g);
+  font:600 11px/1 var(--hv-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#hv-band .hv-x:hover,#hv-band .hv-x:focus-visible{border-color:var(--hv-b);color:var(--hv-w);outline:none}
+/* Reduced motion keeps the backdrop playing (the pause control stops it) and drops the zoom. */
+@media (prefers-reduced-motion:reduce){
+  #hv-band .hv-auto{transform:none;transition:opacity 1.6s ease}
+}
+</style>
+<section id="hv-band" aria-label="Akka demo video">
+  <video class="hv-auto" muted playsinline loop preload="none" aria-hidden="true" poster="https://akka.io/hubfs/website/home-video/akka-demo-poster.jpeg" data-src="https://akka.io/hubfs/website/home-video/akka-demo.mp4?v=1793185247"></video>
+  <button type="button" class="hv-play" aria-label="Play the Akka demo video with sound, 5 minutes 22 seconds">
+    <span class="hv-ring"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+    <span class="hv-len">5:22</span>
+  </button>
+  <button type="button" class="hv-hold" aria-label="Pause the background video" aria-pressed="false">
+    <svg class="off" viewbox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" /></svg>
+    <svg class="on" viewbox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor" /></svg>
+  </button>
+  <div class="hv-lb" role="dialog" aria-modal="true" aria-label="Akka demo video">
+    <button type="button" class="hv-x">Close</button>
+    <video controls playsinline preload="none"></video>
+  </div>
+</section>
+<script>
+(function () {
+  var band = document.getElementById('hv-band');
+  if (!band) return;
+  var v = band.querySelector('.hv-auto'), hold = band.querySelector('.hv-hold');
+  var play = band.querySelector('.hv-play'), lb = band.querySelector('.hv-lb'), full = lb.querySelector('video');
+  var held = false, inView = false;
+  // The backdrop loads once the band is near and plays while half of it is on screen.
+  function load() { if (!v.src) v.src = v.dataset.src; }
+  function run() { if (inView && !held && !lb.classList.contains('open')) { load(); v.play().catch(function () {}); } else v.pause(); }
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); },
+    { rootMargin: '600px 0px' }).observe(band);
+  new IntersectionObserver(function (es) {
+    var r = es[0].intersectionRatio;
+    band.classList.toggle('hv-in', r >= 0.15);
+    inView = r >= 0.5;
+    run();
+  }, { threshold: [0, 0.15, 0.5, 1] }).observe(band);
+  hold.addEventListener('click', function () {
+    held = !held;
+    hold.classList.toggle('held', held);
+    hold.setAttribute('aria-pressed', String(held));
+    hold.setAttribute('aria-label', held ? 'Play the background video' : 'Pause the background video');
+    run();
+  });
+  function close() {
+    full.pause(); full.removeAttribute('src'); full.load();
+    lb.classList.remove('open'); document.documentElement.style.overflow = '';
+    play.focus(); run();
+  }
+  play.addEventListener('click', function () {
+    full.src = v.dataset.src; lb.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    v.pause(); full.play().catch(function () {});
+    lb.querySelector('.hv-x').focus();
+  });
+  lb.querySelector('.hv-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-7 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775685349763" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=900&amp;height=390&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png" alt="FINANCE" loading="lazy" width="900" height="390" srcset="https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=450&amp;height=195&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 450w, https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=900&amp;height=390&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 900w, https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=1350&amp;height=585&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 1350w, https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=1800&amp;height=780&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 1800w, https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=2250&amp;height=975&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 2250w, https://akka.io/hs-fs/hubfs/3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png?width=2700&amp;height=1170&amp;name=3fb55b5e4ed753e765c92fb558bad57cb5199ae4.png 2700w" sizes="(max-width: 900px) 100vw, 900px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          PAYMENTS / FINANCE
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://dojo.tech/" target="_blank" rel="noopener">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/DOJO_LOGO_DOJO_BLACK_RGB-ac56694884f16942c7b9af69824fcddc%201.svg" alt="DOJO_LOGO_DOJO_BLACK_RGB-ac56694884f16942c7b9af69824fcddc 1" loading="lazy" width="95" height="26">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          Agentic AI Accelerates European Expansion
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          Dojo onboards thousands of merchants every month&nbsp;by migrating business workflows to agentic architecture with AI-assisted Akka development.
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://dojo.tech/" target="_blank" rel="noopener" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-8 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775685236442" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=2200&amp;height=1467&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png" alt="FOOD DELIVERY" loading="lazy" width="2200" height="1467" srcset="https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=1100&amp;height=734&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 1100w, https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=2200&amp;height=1467&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 2200w, https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=3300&amp;height=2201&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 3300w, https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=4400&amp;height=2934&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 4400w, https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=5500&amp;height=3668&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 5500w, https://akka.io/hs-fs/hubfs/64c1c4cf72fb149338382ed9ac082099f79b33fb.png?width=6600&amp;height=4401&amp;name=64c1c4cf72fb149338382ed9ac082099f79b33fb.png 6600w" sizes="(max-width: 2200px) 100vw, 2200px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          FOOD DELIVERY
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://akka.io/customer-stories/swiggy?hsLang=en">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/swiggy-logo-white%201.svg" alt="swiggy-logo-white 1" loading="lazy" width="106" height="32">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          Swiggy Cuts Prediction Latency by 50%
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          Akka-powered micro-batching and smarter feature reuse cut Swiggy's order-assignment AI response times to 71ms at scale.
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://akka.io/blog/2x-latency-improvement-in-swiggy-ml-and-ai-platform?hsLang=en" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-9 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_home_cost_band" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><!-- Akka cost band — full-width block for the home page, between the first and second
+     customer story. Portable fragment: styles and markup travel together, so this file
+     can be pasted into a HubSpot custom module unchanged. Every class is scoped under
+     .acalc so nothing reaches the theme. The call to action is the theme's own
+     btn_arrow / cta-service-btn markup, so it carries the site's Learn More treatment
+     and needs no CSS here — it renders unstyled outside akka.io.
+
+     Type is the theme's own: the band inherits Akka Sans, and the headline carries the
+     .hero-banner__title values so it sets the same as the customer story titles above
+     and below it. Add the class acalc--mono to the wrapper to set the labels and figures
+     in JetBrains Mono instead.
+
+     The two figures are first-year infrastructure totals read off the agentic cost
+     calculator at 5,000 billion tokens a year. Refresh them whenever rates.json changes:
+     open agentic-cost-calculator/physical.html, the page /calculator serves, and read
+     #kFee and #kAws with #vol at 5000. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+
+<style>
+/* Full-bleed image layer, built the way .hero-banner builds its own. The overlay carries
+   the banner's gradient with the right-hand stops raised: the banners hold their text in
+   the left column, and this band runs a figure out to either side. */
+/* margin-top matches .hero-banner: the gap is what draws the rule between sections, and
+   the band below supplies its own. */
+.acalc-band{position:relative;overflow:hidden;color:#fff;margin-top:20px;}
+.acalc-band__media{position:absolute;inset:0;z-index:0;}
+.acalc-band__media img{width:100%;height:100%;object-fit:cover;display:block;}
+.acalc-band__overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,
+    rgba(7,18,35,.93) 0%,rgba(7,18,35,.88) 30%,rgba(7,18,35,.80) 60%,rgba(7,18,35,.78) 100%);
+}
+.acalc-band .acalc{position:relative;z-index:2;}
+
+.acalc{
+  --acalc-blue:#00DBDD;
+  --acalc-green:#72D35B;
+  --acalc-red:#FF5400;
+  --acalc-title:#E9EEF2;
+  --acalc-soft-grey:#A6A6A6;
+  --acalc-medium-grey:#4E4E4E;
+  /* The divider carries the image behind it, so it sits well above the .08 hairline the
+     theme uses on flat panels. */
+  --acalc-hair:hsla(0,0%,100%,.30);
+  --acalc-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+
+  position:relative;
+  box-sizing:border-box;
+  max-width:1440px;
+  margin:0 auto;
+  padding:90px 66px;
+  color:var(--acalc-soft-grey);
+  text-align:center;
+}
+.acalc *{box-sizing:border-box;}
+
+/* The values of .hero-banner__eyebrow and .hero-banner__title, so the band sets its
+   heading the way the customer stories around it set theirs. */
+.acalc__eyebrow{
+  text-align:left;
+  font-size:16px;line-height:32px;letter-spacing:.15em;text-transform:uppercase;
+  color:#A7B0B8;margin:0 0 29px;
+}
+.acalc__headline{
+  text-align:left;
+  font-size:48px;line-height:53px;font-weight:600;letter-spacing:-0.96px;
+  color:var(--acalc-title);
+  margin:0 0 48px;max-width:760px;overflow-wrap:break-word;
+}
+
+/* The .provsel control of the calculator, at headline size. The box is set below the
+   headline's own size so it clears the line above it. */
+.acalc__prov{
+  font:inherit;letter-spacing:inherit;width:auto;
+  font-size:.76em;line-height:1.05;vertical-align:baseline;margin-right:4px;
+  /* The theme gives every select a fixed 50px height, which is taller than this text
+     needs; the box is sized to the type instead. */
+  height:43px;
+  padding:0 38px 0 12px;border:1px solid var(--acalc-blue);border-radius:5px;
+  background-color:rgba(0,219,221,.12);color:var(--acalc-blue);
+  cursor:pointer;color-scheme:dark;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300DBDD' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  transition:background-color .18s ease;
+}
+.acalc__prov:hover{background-color:rgba(0,219,221,.22);}
+.acalc__prov:focus{outline:none;box-shadow:0 0 0 3px rgba(0,219,221,.25);}
+.acalc__prov option{background:#141414;color:#F1F1F1;font-weight:400;font-size:17px;}
+
+/* The comparison of calculator-v13, enlarged and centred in the band. */
+.acalc__vs{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:clamp(28px,5vw,72px);
+  max-width:1000px;margin:0 auto;
+}
+/* Both sides read inward, so the figures sit either side of the bar rather than at the
+   outer edges of the band. */
+.acalc__vs-side{min-width:0;}
+.acalc__vs-side--akka{text-align:right;}
+.acalc__vs-side--aws{text-align:left;}
+.acalc__vs-l{
+  font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--acalc-soft-grey);margin:0;
+}
+.acalc__vs-v{
+  font-size:clamp(44px,7vw,88px);font-weight:600;
+  line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+  margin:16px 0 0;
+}
+.acalc__vs-side--akka .acalc__vs-v{color:var(--acalc-green);}
+.acalc__vs-side--aws .acalc__vs-v{color:var(--acalc-red);}
+
+.acalc--mono .acalc__vs-l{font-family:var(--acalc-mono);font-size:11px;letter-spacing:2px;}
+.acalc--mono .acalc__vs-v{font-family:var(--acalc-mono);}
+
+.acalc__vs-mid{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;align-self:stretch;
+}
+.acalc__vs-mid::before,.acalc__vs-mid::after{
+  content:"";flex:1;width:1px;background:var(--acalc-hair);min-height:20px;
+}
+.acalc__vs-mid span{
+  font-family:var(--acalc-mono);font-size:12px;text-transform:uppercase;
+  letter-spacing:2px;color:var(--acalc-soft-grey);
+}
+
+.acalc__foot{
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;margin-top:42px;
+}
+.acalc__basis{font-size:17px;line-height:1.3;color:var(--acalc-soft-grey);margin:0;}
+
+/* The theme sizes .cta-service-btn for a card; here it reads beside the line of text.
+   The arrow slides inside a 20px window, and a centred text-align offsets it by 10px. */
+.acalc__foot .btn_arrow{text-align:left;}
+.acalc__foot .cta-service-btn{font-size:17px;line-height:1.4;}
+
+@media (max-width:991px){
+  .acalc__headline{font-size:32px;line-height:38px;max-width:none;margin-bottom:36px;}
+}
+@media (max-width:767px){
+  .acalc{padding:56px 27px;}
+  .acalc__vs{grid-template-columns:1fr;gap:22px;}
+  .acalc__vs-side--akka,.acalc__vs-side--aws{text-align:center;}
+  .acalc__vs-mid{flex-direction:row;align-self:auto;gap:14px;}
+  .acalc__vs-mid::before,.acalc__vs-mid::after{width:auto;height:1px;min-height:0;}
+  .acalc__foot{margin-top:38px;}
+}
+</style>
+
+<div class="acalc-band">
+  <div class="acalc-band__media">
+    <img src="https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=2048&amp;height=2048&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png" alt="" loading="lazy" width="2048" height="2048" srcset="https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=1536&amp;height=1536&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 1536w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=2048&amp;height=2048&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 2048w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=3072&amp;height=3072&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 3072w" sizes="100vw">
+  </div>
+  <div class="acalc-band__overlay"></div>
+
+  <div class="acalc">
+    <div class="acalc__eyebrow">AI Spend</div>
+    <h2 class="acalc__headline">What will your AI agents cost you on <select class="acalc__prov" id="acalc-prov" aria-label="Cloud provider"><option value="aws">AWS</option><option value="azure">Azure</option><option value="gcp">GCP</option></select>?</h2>
+
+  <div class="acalc__vs">
+    <div class="acalc__vs-side acalc__vs-side--akka">
+      <p class="acalc__vs-l">With Akka</p>
+      <p class="acalc__vs-v" id="acalc-akka">$836K</p>
+    </div>
+    <div class="acalc__vs-mid"><span>vs</span></div>
+    <div class="acalc__vs-side acalc__vs-side--aws">
+      <p class="acalc__vs-l" id="acalc-them-l">Integrating it yourself on AWS</p>
+      <p class="acalc__vs-v" id="acalc-them">$5.17M</p>
+    </div>
+  </div>
+
+  <div class="acalc__foot">
+    <p class="acalc__basis" id="acalc-basis">Agentic infrastructure for 5 trillion tokens with 80% accuracy</p>
+    <div class="btn_arrow textLink small_font">
+      <a class="cta-service-btn" href="https://akka.io/calculator?hsLang=en" aria-label="Calculate your spend">
+        <span>Calculate your spend</span>
+        <div class="button_arrow">
+          <div class="arrow_container d-flex align-items-center">
+            <div class="hide_arrow">
+              <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+              </svg>
+            </div>
+            <div class="visible_arrow">
+              <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  // First-year infrastructure totals at 5,000 billion tokens, read off the published
+  // calculator. Its headline compares the column whose accuracy matches Akka's 80.2%, so
+  // `them` is that column's total and `acc` its accuracy.
+  var P={
+    aws:  {label:'AWS',   them:'$5.17M', akka:'$836K',  acc:'80%'},
+    azure:{label:'Azure', them:'$4.25M', akka:'$1.66M', acc:'80%'},
+    gcp:  {label:'GCP',   them:'$6.20M', akka:'$2.30M', acc:'73%'}
+  };
+  var sel=document.getElementById('acalc-prov'),
+      them=document.getElementById('acalc-them'),
+      themL=document.getElementById('acalc-them-l'),
+      akka=document.getElementById('acalc-akka'),
+      basis=document.getElementById('acalc-basis');
+
+  function show(){
+    var d=P[sel.value];
+    themL.textContent='Integrating it yourself on '+d.label;
+    them.textContent=d.them;
+    akka.textContent=d.akka;
+    basis.textContent='Agentic infrastructure for 5 trillion tokens with '+d.acc+' accuracy';
+  }
+  sel.addEventListener('change',show);
+  show();
+})();
+</script></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-10 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775685320626" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=1920&amp;height=600&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png" alt="AGRICULTURE" loading="lazy" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=960&amp;height=300&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 960w, https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=1920&amp;height=600&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 1920w, https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=2880&amp;height=900&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 2880w, https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=3840&amp;height=1200&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 3840w, https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=4800&amp;height=1500&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 4800w, https://akka.io/hs-fs/hubfs/c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png?width=5760&amp;height=1800&amp;name=c6f904e103ca07a2a910885251b9d9cc6cdc75dd.png 5760w" sizes="(max-width: 1920px) 100vw, 1920px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          AGRICULTURE
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://akka.io/customer-stories/john-deere?hsLang=en">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/image%202.svg" alt="image 2" loading="lazy" width="156" height="34">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          John Deere Creates Smarter Farms
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          Akka powers John Deere's Precision Ag platform, turning 1,000+ tractor sensors into real-time insights that boost crop yields and cut costs.
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://akka.io/customer-stories/john-deere-improves-crop-yields-with-precision-agriculture?hsLang=en" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-11 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775685145617" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="hero-banner ">
+  <div class="hero-banner__media">
+    
+      <img src="https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=1920&amp;height=600&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg" alt="STREAMING" loading="lazy" width="1920" height="600" srcset="https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=960&amp;height=300&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 960w, https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=1920&amp;height=600&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 1920w, https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=2880&amp;height=900&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 2880w, https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=3840&amp;height=1200&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 3840w, https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=4800&amp;height=1500&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 4800w, https://akka.io/hs-fs/hubfs/d08e4597472e3e6241593a254a6378fc2614e0f8.jpg?width=5760&amp;height=1800&amp;name=d08e4597472e3e6241593a254a6378fc2614e0f8.jpg 5760w" sizes="(max-width: 1920px) 100vw, 1920px">
+    
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__inner">
+    <div class="hero-banner__content">
+      
+        <div class="hero-banner__eyebrow">
+          STREAMING
+        </div>
+      
+
+      
+        <div class="hero-banner__brand">
+          
+          
+          <a class="hero-banner__button" href="https://akka.io/customer-stories/tubi?hsLang=en">
+          
+            <img class="hero-banner__brand-image" src="https://akka.io/hubfs/tubi-logo%201.svg" alt="tubi-logo 1" loading="lazy" width="72" height="31">
+          
+          </a>          
+        </div>
+      
+
+      
+        <h2 class="hero-banner__title">
+          Hyper-Personalized User Experiences Increases Ad Revenue
+        </h2>
+      
+
+      
+        <div class="hero-banner__description">
+          "Akka has enabled Tubi to provide customer experiences unlike any other in the video-on-demand space." <br>- Tubi CTO
+        </div>
+        
+      
+      
+      
+      <div class="btn_arrow textLink small_font">
+        
+        <a class="cta-service-btn" href="https://akka.io/customer-stories/personalized-user-experiences-drive-increased-advertising-revenue-at-tubi?hsLang=en" aria-label="Learn More">
+          <span>Learn More</span>
+          <div class="button_arrow">
+            <div class="arrow_container d-flex align-items-center">
+              <div class="hide_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+              <div class="visible_arrow">
+                <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                  <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+             
+      </div>
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-12 dnd_area-row-1-hidden dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775719546555" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="feature-grid-section ">
+  <div class="feature-grid-section__inner">
+    
+      
+      
+
+      
+      <div class="feature-card">
+          <div class="feature-card__media">
+            
+              <img src="https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=1024&amp;height=1024&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png" alt="Total Cost" loading="lazy" width="1024" height="1024" srcset="https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=512&amp;height=512&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 512w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=1024&amp;height=1024&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 1024w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=1536&amp;height=1536&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 1536w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=2048&amp;height=2048&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 2048w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=2560&amp;height=2560&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 2560w, https://akka.io/hs-fs/hubfs/e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png?width=3072&amp;height=3072&amp;name=e95d046095e7d91c36145e81a9e4e554d70c4ef4-1.png 3072w" sizes="(max-width: 1024px) 100vw, 1024px">
+            
+            <div class="feature-card__overlay"></div>
+          </div>
+
+          <div class="feature-card__content">
+            
+              <h3 class="feature-card__title">Total Cost</h3>
+            
+
+            
+              <div class="feature-card__description richtext-no-space">
+                <span>Best-in-class system efficiency reduces infrastructure and token consumption</span>
+              </div>
+            
+            
+            
+            
+            <div class="btn_arrow textLink small_font">
+            
+              <a class="cta-service-btn" href="https://akka.io/calculator?hsLang=en" aria-label="Learn More">
+                <span>Learn More</span>
+                <div class="button_arrow">
+                  <div class="arrow_container d-flex align-items-center">
+                    <div class="hide_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="visible_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </a>
+                 
+            </div>
+          </div>
+
+      
+        </div>      
+    
+      
+      
+
+      
+      <div class="feature-card">
+          <div class="feature-card__media">
+            
+              <img src="https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=1024&amp;height=1024&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png" alt="Compliance" loading="lazy" width="1024" height="1024" srcset="https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=512&amp;height=512&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 512w, https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=1024&amp;height=1024&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 1024w, https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=1536&amp;height=1536&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 1536w, https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=2048&amp;height=2048&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 2048w, https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=2560&amp;height=2560&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 2560w, https://akka.io/hs-fs/hubfs/c2237b790d43cdc63789b6e7408802c373f566e1-1.png?width=3072&amp;height=3072&amp;name=c2237b790d43cdc63789b6e7408802c373f566e1-1.png 3072w" sizes="(max-width: 1024px) 100vw, 1024px">
+            
+            <div class="feature-card__overlay"></div>
+          </div>
+
+          <div class="feature-card__content">
+            
+              <h3 class="feature-card__title">Compliance</h3>
+            
+
+            
+              <div class="feature-card__description richtext-no-space">
+                <span>Contain and explain agentic decisions to satisfy EU AI Act and Singapore IMDA</span>
+              </div>
+            
+            
+            
+            
+            <div class="btn_arrow textLink small_font">
+            
+              <a class="cta-service-btn" href="https://akka.io/platform/overview?hsLang=en" aria-label="Learn More">
+                <span>Learn More</span>
+                <div class="button_arrow">
+                  <div class="arrow_container d-flex align-items-center">
+                    <div class="hide_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="visible_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </a>
+                 
+            </div>
+          </div>
+
+      
+        </div>      
+    
+      
+      
+
+      
+      <div class="feature-card">
+          <div class="feature-card__media">
+            
+              <img src="https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=1024&amp;height=1024&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png" alt="Resilience" loading="lazy" width="1024" height="1024" srcset="https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=512&amp;height=512&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 512w, https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=1024&amp;height=1024&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 1024w, https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=1536&amp;height=1536&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 1536w, https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=2048&amp;height=2048&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 2048w, https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=2560&amp;height=2560&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 2560w, https://akka.io/hs-fs/hubfs/1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png?width=3072&amp;height=3072&amp;name=1ed62fab3aff9432e245f0d3fa851538e115fbfc-1.png 3072w" sizes="(max-width: 1024px) 100vw, 1024px">
+            
+            <div class="feature-card__overlay"></div>
+          </div>
+
+          <div class="feature-card__content">
+            
+              <h3 class="feature-card__title">Resilience</h3>
+            
+
+            
+              <div class="feature-card__description richtext-no-space">
+                <span>State and workflows persist across regions and handle unexpected behavior</span>
+              </div>
+            
+            
+            
+            
+            <div class="btn_arrow textLink small_font">
+            
+              <a class="cta-service-btn" href="https://akka.io/platform/overview?hsLang=en" aria-label="Learn More">
+                <span>Learn More</span>
+                <div class="button_arrow">
+                  <div class="arrow_container d-flex align-items-center">
+                    <div class="hide_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="visible_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </a>
+                 
+            </div>
+          </div>
+
+      
+        </div>      
+    
+      
+      
+
+      
+      <div class="feature-card">
+          <div class="feature-card__media">
+            
+              <img src="https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=1024&amp;height=1024&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png" alt="Sovereignty" loading="lazy" width="1024" height="1024" srcset="https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=512&amp;height=512&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 512w, https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=1024&amp;height=1024&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 1024w, https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=1536&amp;height=1536&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 1536w, https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=2048&amp;height=2048&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 2048w, https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=2560&amp;height=2560&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 2560w, https://akka.io/hs-fs/hubfs/420c65843b3d561bca9d4b49a8d1e919da66a366-1.png?width=3072&amp;height=3072&amp;name=420c65843b3d561bca9d4b49a8d1e919da66a366-1.png 3072w" sizes="(max-width: 1024px) 100vw, 1024px">
+            
+            <div class="feature-card__overlay"></div>
+          </div>
+
+          <div class="feature-card__content">
+            
+              <h3 class="feature-card__title">Sovereignty</h3>
+            
+
+            
+              <div class="feature-card__description richtext-no-space">
+                <span>Workloads run within defined geographic, security, and infrastructure boundaries</span>
+              </div>
+            
+            
+            
+            
+            <div class="btn_arrow textLink small_font">
+            
+              <a class="cta-service-btn" href="https://akka.io/platform/overview?hsLang=en" aria-label="Learn More">
+                <span>Learn More</span>
+                <div class="button_arrow">
+                  <div class="arrow_container d-flex align-items-center">
+                    <div class="hide_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="visible_arrow">
+                      <svg width="26" height="18" viewbox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </a>
+                 
+            </div>
+          </div>
+
+      
+        </div>      
+    
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-13 dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-14 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1775720891298" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="cta-button-strip ">
+  
+    <div class="cta-button-strip__bg">
+      <img src="https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=1440&amp;height=970&amp;name=Stripes%20_%20BW.png" alt="Stripes _ BW" loading="lazy" width="1440" height="970" srcset="https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=720&amp;height=485&amp;name=Stripes%20_%20BW.png 720w, https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=1440&amp;height=970&amp;name=Stripes%20_%20BW.png 1440w, https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=2160&amp;height=1455&amp;name=Stripes%20_%20BW.png 2160w, https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=2880&amp;height=1940&amp;name=Stripes%20_%20BW.png 2880w, https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=3600&amp;height=2425&amp;name=Stripes%20_%20BW.png 3600w, https://akka.io/hs-fs/hubfs/Stripes%20_%20BW.png?width=4320&amp;height=2910&amp;name=Stripes%20_%20BW.png 4320w" sizes="(max-width: 1440px) 100vw, 1440px">
+    </div>
+  
+
+  <div class="cta-button-strip__overlay"></div>
+
+  <div class="container cta-button-strip__inner">
+    <div class="cta-button-strip__grid cta-button-strip__grid--3 columns">
+      
+        
+        
+
+        
+          <a class="cta-button-strip__item" href="https://akka.io/platform/overview?hsLang=en" aria-label="Platform Overview">
+            <span class="cta-button-strip__text">Platform Overview</span>
+          </a>
+        
+      
+        
+        
+
+        
+          <a class="cta-button-strip__item" href="https://akka.io/get-started/contact?hsLang=en" aria-label="Request a Demo">
+            <span class="cta-button-strip__text">Request a Demo</span>
+          </a>
+        
+      
+        
+        
+
+        
+          <a class="cta-button-strip__item" href="https://akka.io/install?hsLang=en" aria-label="Start Building">
+            <span class="cta-button-strip__text">Start Building</span>
+          </a>
+        
+      
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+      </main>
+
+      
+      <div data-global-resource-path="AKKA-2024/templates/partials/footer.html"><footer>
+ <div id="hs_cos_wrapper_footer_mega" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+<div class="footer-2026-mega">
+  <div class="baseSec footerSec">
+    <span class="overlayColor"></span>
+
+    <div class="desktopCircle">
+      <span class="circleLeft"><svg width="853" height="874" viewbox="0 0 853 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0l)"><ellipse cx="0.000305176" cy="451.861" rx="352.529" ry="322.401" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0l" x="-852.528" y="-370.539" width="1705.06" height="1644.8" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="circleRight"><svg width="718" height="874" viewbox="0 0 718 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0r)"><ellipse cx="873.119" cy="338.229" rx="373.116" ry="341.229" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0r" x="0.00292969" y="-503" width="1746.23" height="1682.46" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="250" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+    <div class="mobileCircle">
+      <span class="mobcircleLeft"><svg width="257" height="370" viewbox="0 0 257 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0ml)"><ellipse cx="-64" cy="306.5" rx="171" ry="156.5" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0ml" x="-385" y="0" width="642" height="613" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+      <span class="mobcircleRight"><svg width="272" height="361" viewbox="0 0 272 361" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#f0mr)"><ellipse cx="301" cy="288" rx="151" ry="138" fill="black" fill-opacity="0.5" /></g>
+        <defs><filter id="f0mr" x="0" y="0" width="602" height="576" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feflood flood-opacity="0" result="bg" /><feblend mode="normal" in="SourceGraphic" in2="bg" result="shape" /><fegaussianblur stdDeviation="75" result="e1" /></filter></defs>
+      </svg></span>
+    </div>
+
+    <div class="container">
+      <div class="footerContentWrapper">
+        <div class="footerInstall">
+          <button type="button" class="akka-install akka-install--chip"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+          <div class="footerInstall__links">
+            <a href="https://console.akka.io/login">Platform Login</a>
+            <a href="https://akka.io/contact-us?hsLang=en">Contact</a>
+          </div>
+        </div>
+
+        <nav class="footerNav" aria-label="Footer">
+
+          <!-- PLATFORM + INDUSTRIES -->
+          <div class="footerCol">
+            <h6>Platform</h6>
+            <ul>
+              <li><a href="https://akka.io/platform/overview?hsLang=en">Overview</a></li>
+              <li><a href="https://akka.io/platform/specify?hsLang=en">Specify</a></li>
+              <li><a href="https://akka.io/platform/verify?hsLang=en">Verify</a></li>
+              <li><a href="https://akka.io/platform/optimize?hsLang=en">Optimize</a></li>
+              <li><a href="https://akka.io/platform/sdk?hsLang=en">SDK</a></li>
+            </ul>
+            <h6>Industries</h6>
+            <ul>
+              <li><a href="https://akka.io/industries/financial-services?hsLang=en">Financial Services</a></li>
+              <li><a href="https://akka.io/industries/telecommunications?hsLang=en">Telecommunications</a></li>
+              <li><a href="https://akka.io/industries/retail?hsLang=en">Retail &amp; E-commerce</a></li>
+              <li><a href="https://akka.io/industries/manufacturing?hsLang=en">Manufacturing</a></li>
+              <li><a href="https://akka.io/industries/media?hsLang=en">Media &amp; Streaming</a></li>
+              <li><a href="https://akka.io/industries/public-sector?hsLang=en">Public Sector</a></li>
+            </ul>
+          </div>
+
+          <!-- CUSTOMERS -->
+          <div class="footerCol footerCol--customers">
+            <h6>Customers</h6>
+            <ul>
+              <li><a href="https://akka.io/blog/manulife-selects-akka-to-operationalize-agentic-ai?hsLang=en">Manulife</a></li>
+              <li><a href="https://akka.io/customer-stories/john-deere?hsLang=en">John Deere</a></li>
+              <li><a href="https://akka.io/customer-stories/swiggy?hsLang=en">Swiggy</a></li>
+              <li><a href="https://akka.io/customer-stories/tubi?hsLang=en">Tubi</a></li>
+              <li><a href="https://akka.io/customer-stories/verizon?hsLang=en">Verizon</a></li>
+              <li><a href="https://akka.io/customer-stories/capital-one?hsLang=en">Capital One</a></li>
+              <li><a href="https://akka.io/customer-stories/walmart?hsLang=en">Walmart</a></li>
+              <li><a href="https://akka.io/customer-stories/doctolib?hsLang=en">Doctolib</a></li>
+              <li><a href="https://akka.io/customer-stories/norwegian-cruise-line?hsLang=en">Norwegian Cruise Line</a></li>
+              <li><a href="https://akka.io/customer-stories/cern?hsLang=en">CERN</a></li>
+              <li><a href="https://akka.io/customer-stories/renault?hsLang=en">Renault</a></li>
+              <li><a href="https://akka.io/customer-stories/eero?hsLang=en">Amazon eero</a></li>
+              <li><a href="https://akka.io/blog/news-akka-and-deloitte?hsLang=en">Deloitte</a></li>
+            </ul>
+            <a class="seeall" href="https://akka.io/customers?hsLang=en">All customer stories <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- COMPARE -->
+          <div class="footerCol footerCol--compare">
+            <h6>Compare</h6>
+            <ul>
+              <li><a href="https://akka.io/compare/akka-vs-aws-bedrock?hsLang=en">AWS Bedrock AgentCore</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-azure-ai-foundry?hsLang=en">Azure AI Foundry</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-crewai?hsLang=en">CrewAI</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-databricks?hsLang=en">Databricks Mosaic AI</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-google-gemini-enterprise?hsLang=en">Gemini Enterprise</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-langchain?hsLang=en">LangChain</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-llamaindex?hsLang=en">LlamaIndex</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-n8n?hsLang=en">n8n</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-nvidia?hsLang=en">NVIDIA</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-orkes?hsLang=en">Orkes Conductor</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-pydantic-ai?hsLang=en">PydanticAI</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-salesforce-agentforce?hsLang=en">Salesforce Agentforce</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-temporal?hsLang=en">Temporal</a></li>
+              <li><a href="https://akka.io/compare/akka-vs-vercel-ai-sdk?hsLang=en">Vercel AI SDK</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA SDK -->
+          <div class="footerCol">
+            <h6>Akka SDK</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/getting-started/index.html">Getting Started</a></li>
+              <li><a href="https://doc.akka.io/sdk/spec-driven-development.html">Spec-Driven Development</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents.html">Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/autonomous-agents.html">Autonomous Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/orchestrating.html">Orchestrating Agents</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/multi-agent-systems.html">Multi-Agent Systems</a></li>
+              <li><a href="https://doc.akka.io/sdk/use-cases/rag-and-knowledge.html">RAG &amp; Knowledge</a></li>
+              <li><a href="https://doc.akka.io/sdk/agents/guardrails.html">Guardrails &amp; Evaluation</a></li>
+              <li><a href="https://doc.akka.io/sdk/workflows.html">Workflows</a></li>
+              <li><a href="https://doc.akka.io/sdk/event-sourced-entities.html">Event Sourced Entities</a></li>
+              <li><a href="https://doc.akka.io/sdk/views.html">Views</a></li>
+              <li><a href="https://doc.akka.io/sdk/mcp-endpoints.html">MCP Endpoints</a></li>
+              <li><a href="https://doc.akka.io/sdk/model-provider-details.html">Model Providers</a></li>
+            </ul>
+          </div>
+
+          <!-- AKKA LIBRARIES -->
+          <div class="footerCol">
+            <h6>Akka Libraries</h6>
+            <ul>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index.html">Actors</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/stream/index.html">Streams</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-http/current/introduction.html">Akka HTTP</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-grpc/current/whygrpc.html">Akka gRPC</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster.html">Cluster</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/cluster-sharding.html">Cluster Sharding</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/persistence.html">Event Sourcing</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-core/current/typed/index-persistence-durable-state.html">Durable State</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-projection/current/">Projections</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-management/current/">Management</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-diagnostics/current/">Diagnostics</a></li>
+              <li><a href="https://doc.akka.io/libraries/akka-edge/current/index.html">Edge</a></li>
+            </ul>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="footerCol">
+            <h6>Resources</h6>
+            <ul>
+              <li><a href="https://akka.io/about-us?hsLang=en">About</a></li>
+              <li><a href="https://akka.io/contact-us?hsLang=en">Contact</a></li>
+              <li><a href="https://akka.io/blog?hsLang=en">Blog</a></li>
+              <li><a href="https://support.akka.io/">Support</a></li>
+              <li><a href="https://console.akka.io/login">Platform Login</a></li>
+              <li><a href="https://akkademy.akka.io/learn">Akkademy (Free Training)</a></li>
+              <li><a href="https://doc.akka.io/getting-started/samples.html">Samples &amp; Blueprints</a></li>
+              <li><a href="https://akka.io/platform/capabilities?hsLang=en">Platform Capabilities</a></li>
+              <li><a href="https://akka.io/efficiency?hsLang=en">Efficiency</a></li>
+              <li><a href="https://akka.io/calculator?hsLang=en">Calculator</a></li>
+              <li><a href="https://akka.io/guides?hsLang=en">Guides</a></li>
+              <li><a href="https://akka.io/newsletter?hsLang=en">Newsletter</a></li>
+              <li><a href="https://www.reactiveprinciples.org">Reactive Principles</a></li>
+              <li><a href="https://trust.akka.io/">Trust Center</a></li>
+              <li class="sub"><a href="https://trust.akka.io/soc3">SOC 3 Report</a></li>
+              <li class="sub"><a href="https://trust.akka.io/resilience-guarantee">Resilience Guarantee</a></li>
+              <li class="sub"><a href="https://trust.akka.io/availability-guarantee">Availability Guarantee</a></li>
+              <li><a href="https://akka.io/partners?hsLang=en">Partners</a></li>
+              <li><a href="https://doc.akka.io/reference/release-notes.html">Release Notes</a></li>
+              <li><a href="https://doc.akka.io/reference/security-announcements/">Security Announcements</a></li>
+            </ul>
+          </div>
+
+        </nav>
+
+        <!-- bottom bar: socials + legal -->
+        <div class="footerBottomBar">
+          <div class="socialsIconsMain">
+            <div class="socialsIconOutter"><a aria-label="GitHub" href="https://github.com/akka" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Discord" href="https://discord.com/invite/QZc652rgtf" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="YouTube" href="https://www.youtube.com/@akka-io" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="X" href="https://x.com/akka_io_" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Bluesky" href="https://bsky.app/profile/akka.bsky.social" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="Facebook" href="https://www.facebook.com/AkkaCommunity" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a></div>
+            <div class="socialsIconOutter"><a aria-label="RSS" href="https://akka.io/blog/rss.xml?hsLang=en" target="_blank" rel="noopener"><svg viewbox="0 0 24 24"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.71-7.118-15.758-15.839-15.82zm0-3.368c10.58.046 19.152 8.594 19.183 19.188h4.817c-.03-13.231-10.755-23.954-24-24v4.812z" /></svg></a></div>
+          </div>
+
+          <div class="copyRightLinkWrapper">
+            <div class="copyRightLinkMain"><p>©2026 Lightbend, Inc. dba Akka. All rights reserved.</p></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/terms-of-use?hsLang=en">Terms</a></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/privacy?hsLang=en">Privacy Policy</a></div>
+            <div class="copyRightLinkMain"><a href="https://akka.io/legal/patents?hsLang=en">Patents</a></div>
+            <div class="copyRightLinkMain"><p><a class="ot-sdk-show-settings">Cookie Settings</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footerBottomLogo">
+        <img src="https://akka.io/hubfs/AKKA-2024/Images/Vector.png" alt="Akka" loading="lazy">
+      </div>
+    </div>
+    <div class="footerBottomLine"></div>
+  </div>
+</div></div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://akka.io/#organization",
+ "name": "Akka",
+ "alternateName": "Lightbend",
+ "url": "https://akka.io/",
+ "logo": "https://akka.io/hubfs/website/social-share-images/akka-1200-628.jpg",
+ "description": "Akka is an agentic AI platform for enterprises. The Akka Agentic AI Platform runs agents, memory, orchestration, governance, and model economics in a single runtime that guarantees resilience and scalability. Distinct from the open-source Akka actor library and toolkit for the JVM, which is the company's lineage.",
+ "foundingDate": "2009",
+ "sameAs": [
+  "https://github.com/akka",
+  "https://www.youtube.com/@akka-io",
+  "https://x.com/akka_io_",
+  "https://bsky.app/profile/akka.bsky.social",
+  "https://www.facebook.com/AkkaCommunity"
+ ],
+ "contactPoint": [
+  {
+   "@type": "ContactPoint",
+   "contactType": "sales",
+   "url": "https://akka.io/contact-us"
+  }
+ ]
+}
+</script></div>
+      
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>  
+    
+    <script src="https://akka.io/hubfs/hub_generated/template_assets/1/191018520490/1783700349364/template_preCodeCopy.min.js"></script>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="https://akka.io/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/template_assets/1/177777262126/1783700340756/template_jquery-1.12.4.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/template_assets/1/177749484049/1783700343576/template_main.min.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="https://akka.io/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216876187969/1791989738419/module_Header_2026_Mega.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/210711693179/1786464788854/module_Home_Banner_Video.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/210720759946/1785947613536/module_Home_Intro_Module.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/210730221168/1785417049102/module_Home_service.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/210730253868/1785417050040/module_Home_links.min.js"></script>
+<script src="https://akka.io/hubfs/hub_generated/module_assets/1/216888150034/1792018849743/module_Footer_2026_Mega.min.js"></script>
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/akka.io"]);
+_hsq.push(["setPageId", "210655290656"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 210655290656,
+    "legacyPageId": "210655290656",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 210655290656,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="https://akka.io/hs/scriptloader/45500578.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "9458779b-5692-4db3-9cb6-96f4c661653d",
+    ticks: 1793186003616,
+    page_id: 210655290656,
+    
+    content_group_id: 0,
+    portal_id: 45500578,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "210655290656",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="https://akka.io/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>

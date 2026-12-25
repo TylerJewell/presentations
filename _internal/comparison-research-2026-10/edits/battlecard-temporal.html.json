@@ -1,0 +1,195 @@
+{
+  "file": "battlecards/battlecard-temporal.html",
+  "edits": [
+    {
+      "old": "\"dateModified\":\"2026-06-19\"",
+      "new": "\"dateModified\":\"2026-10-27\"",
+      "why": "brief: dateModified",
+      "sources": []
+    },
+    {
+      "old": "you also need native agents, durable memory, streaming, and runtime governance — which Temporal does not provide.",
+      "new": "you also need native agents, durable memory, data streaming, and runtime governance, which Temporal leaves to third-party frameworks and partner integrations.",
+      "why": "claims #6, #8 (JSON-LD FAQ)",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "\"name\":\"Temporal raised $300M at a $5B valuation and targets agentic AI. Doesn't that close the gap?\"",
+      "new": "\"name\":\"Temporal raised $550M at a $12.55B valuation in September 2026 and targets agentic AI. Doesn't that close the gap?\"",
+      "why": "claims #13 (JSON-LD FAQ)",
+      "sources": [
+        "https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation"
+      ]
+    },
+    {
+      "old": "\"text\":\"You can add log-analysis tools, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, and authorization capture at execution time. Bolt-on tools read logs after the fact and cannot gate a deployment or classify a system before it ships. Akka embeds all of this and covers pre-deployment governance.\"",
+      "new": "\"text\":\"Temporal supports governance through partner integrations. Tenuo checks authorization before each Activity runs, and Temporal can pause, cancel, or terminate running work. Temporal and partner controls act only on Temporal workflows and map to no named regulation. Temporal offers no pre-deployment classification. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.\"",
+      "why": "claims #9, #10 (JSON-LD FAQ)",
+      "sources": [
+        "https://tenuo.ai/temporal",
+        "https://docs.temporal.io/encyclopedia/workflow/workflow-pause",
+        "https://docs.temporal.io/activity-operations/pause",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<div class=\"meta\">June 2026</div>",
+      "new": "<div class=\"meta\">October 2026</div>",
+      "why": "brief: date stamp",
+      "sources": []
+    },
+    {
+      "old": "An agentic system also needs agents, memory, streaming, APIs, and governance — with Temporal you source, integrate, and operate each yourself.",
+      "new": "An agentic system also needs agents, memory, streaming, APIs, and governance. With Temporal you source, integrate, and operate the agent framework, memory, API layer, and governance tools yourself. Streaming agent output with Workflow Streams is in public preview.",
+      "why": "claims #6",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Orchestration only; agents, memory, streaming, APIs, and governance are sourced and integrated by the customer</td>",
+      "new": "<td class=\"comp-col\">Orchestration, plus Workflow Streams for agent output (public preview); agent frameworks, memory, APIs, and governance are sourced and integrated by the customer</td>",
+      "why": "claims #6",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">None native — bolt-on (~200ms)</td>",
+      "new": "<td class=\"comp-col\">Workflow state in the Event History; agent memory via a third-party integration (e.g., xMemory)</td>",
+      "why": "claims #5",
+      "sources": [
+        "https://docs.temporal.io/workflow-execution/event",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<td class=\"comp-col\">Infrastructure compliance only; no AI policy enforcement, explainability, or classification</td>",
+      "new": "<td class=\"comp-col\">Infrastructure compliance; no first-party AI policy enforcement, explainability, classification, or regulation mapping; partner guardrails (Tenuo, OpenBox) for Temporal workflows only</td>",
+      "why": "claims #8, #9",
+      "sources": [
+        "https://temporal.io/security",
+        "https://docs.temporal.io/develop/python/integrations/",
+        "https://tenuo.ai/temporal"
+      ]
+    },
+    {
+      "old": "Temporal leaves the rest to you — you select, wire, and operate the memory layer, the streaming tier, the API layer, the agent framework, and the governance stack around the orchestration core, and own every failure across those seams.",
+      "new": "Temporal leaves the rest to you. You select, wire, and operate the memory layer, the data-streaming tier, the API layer, the agent framework, and the partner governance tools around the orchestration core, and you own every failure between them.",
+      "why": "claims #6, #8",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<td class=\"bad\">None — bolt-on (~200ms)</td>",
+      "new": "<td class=\"bad\">Workflow state in the Event History; agent memory via third-party integration</td>",
+      "why": "claims #5",
+      "sources": [
+        "https://docs.temporal.io/workflow-execution/event",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<tr><td>Real-time streaming</td><td class=\"bad\">None</td>",
+      "new": "<tr><td>Real-time streaming</td><td class=\"bad\">Workflow Streams for agent output to a UI (public preview); data pipelines provisioned separately</td>",
+      "why": "claims #6",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications"
+      ]
+    },
+    {
+      "old": "<tr><td>Governance / policy enforcement</td><td class=\"bad\">None</td>",
+      "new": "<tr><td>Governance / policy enforcement</td><td class=\"bad\">Partner integrations (Tenuo, OpenBox); Temporal workflows only</td>",
+      "why": "claims #8, #9",
+      "sources": [
+        "https://docs.temporal.io/develop/python/integrations/",
+        "https://tenuo.ai/temporal"
+      ]
+    },
+    {
+      "old": "Temporal holds SOC 2 Type II, GDPR, and HIPAA — infrastructure-security compliance. It publishes no AI-governance capability: no real-time policy enforcement, no decision explainability, no human pause/override of a running process, no immutable interaction ledger, no pre-deployment classification, no sealed audit artifact.",
+      "new": "Temporal holds SOC 2 Type II, GDPR, and HIPAA for its infrastructure. Operators can pause, cancel, or terminate running work, and Workflow Pause is in pre-release. Each workflow keeps an append-only Event History, which Temporal calls an audit log and does not describe as tamper-evident. Temporal ships no AI-policy enforcement, decision explainability, or pre-deployment classification of its own. Partner guardrails such as Tenuo block an Activity before it runs, on Temporal workflows only.",
+      "why": "claims #9, #10, #11, #12",
+      "sources": [
+        "https://temporal.io/security",
+        "https://docs.temporal.io/encyclopedia/workflow/workflow-pause",
+        "https://docs.temporal.io/activity-operations/pause",
+        "https://docs.temporal.io/workflow-execution/event",
+        "https://docs.temporal.io/cloud/audit-logging",
+        "https://docs.temporal.io/develop/python/integrations/",
+        "https://tenuo.ai/temporal"
+      ]
+    },
+    {
+      "old": "Temporal has no streaming engine; real-time pipelines are provisioned separately.",
+      "new": "Temporal Workflow Streams, in public preview, streams agent output from a workflow to a user interface. High-throughput data pipelines are provisioned separately.",
+      "why": "claims #6",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications"
+      ]
+    },
+    {
+      "old": "<td>Venture-funded: $300M Series D at a $5B valuation (2026); scaling on investor capital toward profitability</td>",
+      "new": "<td>Venture-funded: $550M Series E at a $12.55B valuation (September 2026), after a $300M Series D in February 2026; scaling on investor capital toward profitability</td>",
+      "why": "claims #13",
+      "sources": [
+        "https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation"
+      ]
+    },
+    {
+      "old": "you also need native agents, durable memory, streaming, and runtime governance &mdash; which Temporal does not provide.",
+      "new": "you also need native agents, durable memory, data streaming, and runtime governance, which Temporal leaves to third-party frameworks and partner integrations.",
+      "why": "claims #6, #8",
+      "sources": [
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<div class=\"q\">Temporal raised $300M at a $5B valuation and targets agentic AI. Doesn't that close the gap?</div>",
+      "new": "<div class=\"q\">Temporal raised $550M at a $12.55B valuation in September 2026 and targets agentic AI. Doesn't that close the gap?</div>",
+      "why": "claims #13",
+      "sources": [
+        "https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation"
+      ]
+    },
+    {
+      "old": "<div class=\"a\">You can add log-analysis tools, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, and authorization capture at execution time. Bolt-on tools read logs after the fact and cannot gate a deployment or classify a system before it ships. Akka embeds all of this and covers pre-deployment governance.</div>",
+      "new": "<div class=\"a\">Temporal supports governance through partner integrations. Tenuo checks authorization before each Activity runs, and Temporal can pause, cancel, or terminate running work. Temporal and partner controls act only on Temporal workflows and map to no named regulation. Temporal offers no pre-deployment classification. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.</div>",
+      "why": "claims #9, #10",
+      "sources": [
+        "https://tenuo.ai/temporal",
+        "https://docs.temporal.io/encyclopedia/workflow/workflow-pause",
+        "https://docs.temporal.io/activity-operations/pause",
+        "https://docs.temporal.io/develop/python/integrations/"
+      ]
+    },
+    {
+      "old": "<strong>Temporal Series D:</strong> $300M at $5B valuation, Feb 2026 (businesswire / geekwire); 380% YoY revenue growth<br>",
+      "new": "<strong>Temporal Series E:</strong> $550M at $12.55B valuation, Sep 14, 2026, led by Lightspeed; run-rate revenue above $250M; 4,300+ paying customers (temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation); prior $300M Series D at $5B, Feb 2026<br>\n    <strong>Temporal Workflow Streams:</strong> public preview, Jun 17, 2026 (temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications)<br>\n    <strong>Temporal governance:</strong> Workflow Pause, pre-release (docs.temporal.io/encyclopedia/workflow/workflow-pause); Event History (docs.temporal.io/workflow-execution/event); control-plane audit logs, 30 days (docs.temporal.io/cloud/audit-logging); partner guardrails (docs.temporal.io/develop/python/integrations/, tenuo.ai/temporal)<br>",
+      "why": "claims #6, #10, #11, #13; sources",
+      "sources": [
+        "https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation",
+        "https://temporal.io/blog/workflow-streams-live-interactivity-agents-other-applications",
+        "https://docs.temporal.io/encyclopedia/workflow/workflow-pause",
+        "https://docs.temporal.io/workflow-execution/event",
+        "https://docs.temporal.io/cloud/audit-logging",
+        "https://docs.temporal.io/develop/python/integrations/",
+        "https://tenuo.ai/temporal"
+      ]
+    },
+    {
+      "old": "<div>June 2026</div>",
+      "new": "<div>October 2026</div>",
+      "why": "brief: date stamp",
+      "sources": []
+    }
+  ]
+}

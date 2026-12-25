@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration strategies: study and backlog</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--red:#FF5400;--green:#72D35B;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;}
+html,body{background:var(--black);color:var(--white);margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:700;margin:10px 0 14px}
+h2{font-size:26px;line-height:1.2;margin:56px 0 14px;padding-top:14px;border-top:1px solid var(--medium-grey)}
+h3{font-size:19px;margin:30px 0 8px}
+h4{font-size:16px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px;max-width:74ch}
+a{color:var(--blue)}
+a:hover{text-decoration:underline}
+.accent{color:var(--yellow)}
+.mono,.eyebrow,.lbl,.id,.tag,.toc ul{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft-grey);margin-top:28px}
+.lede{font-size:18px;color:var(--white);max-width:66ch}
+.note{font-size:14px;color:var(--soft-grey)}
+.toc{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:1px solid var(--medium-grey);padding:10px 0}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.toc a{color:var(--soft-grey);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);margin:12px 0 22px}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table.thin{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.thin th,table.thin td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--medium-grey)}
+table.thin th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-grey);font-weight:500}
+table.thin td.id{font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap;color:var(--soft-grey)}
+table.thin td.lbl{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft-grey);border:1px solid var(--medium-grey);padding:1px 6px;white-space:nowrap}
+figure{margin:18px 0 26px}
+figure svg{width:100%;max-width:520px;height:auto;display:block}
+figure svg .box{fill:none;stroke:var(--soft-grey);stroke-width:1}
+figure svg .arr{stroke:var(--soft-grey);stroke-width:1;fill:none}
+figure svg .lab{fill:var(--white);font-family:"JetBrains Mono",monospace;font-size:13px}
+figure svg .sub{fill:var(--soft-grey);font-family:"Instrument Sans",sans-serif;font-size:11px}
+figcaption{font-size:13px;color:var(--soft-grey);margin-top:6px;max-width:66ch}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--blue)}
+footer{margin:60px 0 40px;font-size:13px;color:var(--soft-grey);border-top:1px solid var(--medium-grey);padding-top:14px}
+@media (max-width:600px){h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">Internal · Positioning · Migration strategies · Research as of 2026-12-07</p>
+<h1>Moving a capability from an old system to a new one: <span class="accent">study and consolidated backlog</span></h1>
+<p class="lede">This study synthesizes nine research files on migration techniques for the Akka Agentic AI Platform, with Akka Specify as the tooling that builds and checks them. It covers six stages of migration, the migration management service that Tyler proposed, discovery proportionality in Specify, the market landscape, and a backlog of 102 consolidated work items drawn from 122 research items.</p>
+<p class="note">Status marks follow the research files. Verified: read in a primary source (doc page, repository source, or data file) during the research. Read: a page read in full. Search: a search snippet or summary only. Unverified: from memory or not read. Proposal: a design that no source and no Akka feature supports. Computed here: a figure calculated during this synthesis from numbers in the files.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+<ul>
+<li><a href="#summary">1 Summary</a></li>
+<li><a href="#concept">2 Migration service</a></li>
+<li><a href="#control">3 Control levels</a></li>
+<li><a href="#stage1">Stage 1</a></li>
+<li><a href="#stage2">Stage 2</a></li>
+<li><a href="#stage3">Stage 3</a></li>
+<li><a href="#stage4">Stage 4</a></li>
+<li><a href="#stage5">Stage 5</a></li>
+<li><a href="#stage6">Stage 6</a></li>
+<li><a href="#discovery">5 Discovery</a></li>
+<li><a href="#market">6 Market</a></li>
+<li><a href="#backlog">7 Backlog</a></li>
+<li><a href="#open">8 Open questions</a></li>
+<li><a href="#sources">9 Sources</a></li>
+</ul>
+</nav>
+
+<main>
+
+<section id="summary">
+<h2>1. Summary for executives</h2>
+<p>The study covers how an old system is replaced, how traffic and data move, how equivalence is proven, how a cutover is rolled back, and how the old system is decommissioned. Each stage is set against what Akka Specify does today and what it would need. The study also covers how Specify discovers an existing system without spending more effort than the change requires, and what existing products do for migration control.</p>
+<ol>
+<li><strong>No product read for this study combines the four elements the migration management service needs.</strong> Those are a per-capability stage model, detection of prerequisites configured outside Akka, parity evidence from the old system, and a gate on the traffic step. Progressive-delivery tools gate traffic on the metrics of one deployment. Cloud migration programs track server state. Mainframe comparison tools cover one surface each. This holds for the products read, not for every product. (Section 6.)</li>
+<li><strong>The Akka route descriptor cannot split traffic.</strong> A route maps a hostname and path prefix to one service. It has no weight, header match, mirror or canary field (verified). Akka-fronted traffic can move between old and new code by prefix only.</li>
+<li><strong>The deciding factor is whether customer traffic reaches Akka first.</strong> If it does, Specify can carry out the new system's side of each stage after a person agrees. If it does not, the traffic split happens at the customer's edge, and Specify can record and check the switch but cannot make it.</li>
+<li><strong>Parity evidence is measurable but no gate on it exists.</strong> The reference implementation reports 2,424 of 2,437 deterministic read RPCs at zero diff (99.5%), 2,424 of 2,482 live-callable RPCs (97.7%), and 230 of 252 held-out scenarios (91.3%). Specify has comparison probes, fixtures and exit conditions, and none of them computes an interval on a mismatch rate. Zero mismatches in about 2,995 independent comparisons bound the true rate below 0.1% (computed here).</li>
+<li><strong>The reference rollback has nine code-level gaps.</strong> The largest are these. A failed drain releases the fence and returns the package to CUTOVER. The mode flips even when the post-rollback diff is not zero. The mode map is in memory and resets on restart. Writes admitted before the fence are not waited for before the authoritative read. (Stage 5.)</li>
+<li><strong>Shadow mode in the reference implementation does not suppress outbound effects, on the code read so far.</strong> That read used a summarizing fetch. The line-level read is still open, and the study states the claim with that limit.</li>
+<li><strong>Discovery size follows the system, not the change.</strong> The probe picker lists 19 probes with no time or request estimate. Nothing is cached between runs. Files in languages without an adapter, such as MUMPS and COBOL, produce no gap line, so a run reads as complete.</li>
+<li><strong>Decommission depends on finding callers the router cannot see.</strong> Router logs show front-door callers only. Network flow logs are the one source that sees callers that bypass the router, and no product read in this study checks them.</li>
+</ol>
+<p><strong>Recommended direction.</strong> Build the lifecycle record, the readiness catalogue and the probe contract first, together with the parity record and an interval-based gate, because the migration service cannot gate anything without them. Add strategy and stage fields to the plan so the plan carries the same states the service tracks. Make discovery weight-based and show an estimate before any probe runs. Treat weighted and mirrored route rules as a request to the Akka platform with its own design. Defer generated formal models until the parity record exists. Of the 102 consolidated items, 13 are Now, 62 are Next and 27 are Later (Section 7).</p>
+</section>
+
+<section id="concept">
+<h2>2. The migration management service</h2>
+<h3>2.1 The concept as stated</h3>
+<p>The migration management service is deployed either with the modernized system or separately. For each capability, which is a slice of the old system moved independently, it does four things. It manages the migration lifecycle, meaning the stage and the transitions between stages, and it controls what Akka can control. For prerequisites configured outside Akka, such as the network edge, DNS, load balancers, change-data-capture connectors, database grants on the old system, certificates and freeze windows, it detects whether each is in place and reports ready or not ready. It gives one overall ready or not-ready answer for the capability. It shows which stage each capability is in, for example shadow, canary at a percentage, cutover, rollback or decommission, with the evidence behind that stage.</p>
+
+<h3>2.2 Lifecycle model</h3>
+<p>Seven files each proposed stage states. This model merges them into one set. The traffic track holds the states that decide which system answers a request. The decommission track holds the states that follow cutover. The data track is a second state variable for each capability and is described in Section 2.2.3. No state in this model exists in Specify today (brief). Every transition below is a proposal.</p>
+
+<figure>
+<svg viewBox="0 0 420 600" role="img" aria-label="Lifecycle of one capability. Decommission track in a column at left, rollback track at right.">
+<style>.bx{fill:none;stroke:#A6A6A6;stroke-width:1}.ar{stroke:#A6A6A6;stroke-width:1;fill:none}.lb{fill:#F1F1F1;font-family:"JetBrains Mono",monospace;font-size:12px}.sb{fill:#A6A6A6;font-family:"Instrument Sans",sans-serif;font-size:10px}</style>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A6A6A6"/></marker></defs>
+<rect class="bx" x="10" y="10" width="190" height="44"/><text class="lb" x="20" y="30">PLANNED</text><text class="sb" x="20" y="45">old answers; strategy set</text>
+<rect class="bx" x="10" y="76" width="190" height="44"/><text class="lb" x="20" y="96">CHARACTERIZED</text><text class="sb" x="20" y="111">old answers; fixtures frozen</text>
+<rect class="bx" x="10" y="142" width="190" height="44"/><text class="lb" x="20" y="162">SHADOW</text><text class="sb" x="20" y="177">old answers; new mirrored</text>
+<rect class="bx" x="10" y="208" width="190" height="44"/><text class="lb" x="20" y="228">CANARY(n)</text><text class="sb" x="20" y="243">new answers n percent</text>
+<rect class="bx" x="10" y="274" width="190" height="44"/><text class="lb" x="20" y="294">CUTOVER</text><text class="sb" x="20" y="309">new answers; old warm</text>
+<rect class="bx" x="10" y="340" width="190" height="44"/><text class="lb" x="20" y="360">CALLER_DRAIN</text><text class="sb" x="20" y="375">old callers leaving</text>
+<rect class="bx" x="10" y="406" width="190" height="44"/><text class="lb" x="20" y="426">READ_ONLY</text><text class="sb" x="20" y="441">old writes fenced</text>
+<rect class="bx" x="10" y="472" width="190" height="44"/><text class="lb" x="20" y="492">ARCHIVED</text><text class="sb" x="20" y="507">archive verified</text>
+<rect class="bx" x="10" y="538" width="190" height="44"/><text class="lb" x="20" y="558">RETIRED</text><text class="sb" x="20" y="573">terminal</text>
+<line class="ar" x1="105" y1="54" x2="105" y2="76" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="120" x2="105" y2="142" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="186" x2="105" y2="208" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="252" x2="105" y2="274" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="318" x2="105" y2="340" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="384" x2="105" y2="406" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="450" x2="105" y2="472" marker-end="url(#ah)"/>
+<line class="ar" x1="105" y1="516" x2="105" y2="538" marker-end="url(#ah)"/>
+<rect class="bx" x="260" y="274" width="140" height="44"/><text class="lb" x="270" y="294">FENCING</text><text class="sb" x="270" y="309">fence, barrier</text>
+<rect class="bx" x="260" y="340" width="140" height="44"/><text class="lb" x="270" y="360">DRAINING</text><text class="sb" x="270" y="375">reverse sync to mark</text>
+<rect class="bx" x="260" y="406" width="140" height="44"/><text class="lb" x="270" y="426">ROLLED_BACK</text><text class="sb" x="270" y="441">old answers again</text>
+<rect class="bx" x="260" y="472" width="140" height="44"/><text class="lb" x="270" y="492">ROLLBACK_FAILED</text><text class="sb" x="270" y="507">fence stays on</text>
+<path class="ar" d="M200,230 H230 V296" />
+<line class="ar" x1="200" y1="296" x2="260" y2="296" marker-end="url(#ah)"/>
+<line class="ar" x1="325" y1="318" x2="325" y2="340" marker-end="url(#ah)"/>
+<line class="ar" x1="325" y1="384" x2="325" y2="406" marker-end="url(#ah)"/>
+<path class="ar" d="M390,362 H408 V494 H400" marker-end="url(#ah)" style="stroke-dasharray:3 3"/>
+<text class="sb" x="260" y="535">from DRAINING on error or diff</text>
+<text class="sb" x="260" y="552">or from any state with writes</text>
+</svg>
+<figcaption>Lifecycle of one capability (proposal). Left column: decommission track. Right column: rollback track. The arrow from CANARY and CUTOVER into FENCING applies whenever the new system has accepted writes for the capability. A capability with no new-system writes since cutover returns to ROLLED_BACK by a route flip without a drain.</figcaption>
+</figure>
+
+<h4>2.2.1 States and transitions</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>State</th><th>Who answers</th><th>Entry criteria</th><th>Exit criteria</th><th>Sources</th></tr></thead>
+<tbody>
+<tr><td>PLANNED</td><td>Old system</td><td>Capability registered with owner, replacement strategy, R value and position in the order.</td><td>Fixtures recorded and scrubbed for each entry point, coverage record written, build and held-out split recorded.</td><td class="id">F1 section 8; F4 P0 to P1; F7 Not ready</td></tr>
+<tr><td>CHARACTERIZED</td><td>Old system</td><td>Entry above.</td><td>Build-set comparison passes with every diff classified. Shadow readiness passes (RC-04, RC-05, RC-09, RC-12, RC-13, RC-27, RC-28, RC-34). Moves to SHADOW.</td><td class="id">F4 P1; F2 LEGACY</td></tr>
+<tr><td>SHADOW</td><td>Old system; new receives a mirror</td><td>Shadow readiness passes. Outbound-effect suppression holds (RC-06). Router runs in shadow mode.</td><td>Window gate passes (RC-30), held-out gate passes (RC-31), model check passes where a protocol changed (RC-32), parity exit condition passes (RC-33). The derived state READY_FOR_CANARY holds and an approver starts the canary. Returns to CHARACTERIZED on any unclassified diff or any new class A diff in production shadow.</td><td class="id">F2 SHADOW; F4 P2 to P3; F4 section 7</td></tr>
+<tr><td>CANARY(n)</td><td>New system for n percent; old for the rest</td><td>Canary-step checks pass (RC-02, RC-11, RC-35). Approver named. Analysis configured.</td><td>Analysis passes for the step, and the next n is set, or CUTOVER at 100. Analysis fails: rollback. Analysis inconclusive or without data: analysis pauses at the current n and does not pass.</td><td class="id">F2 CANARY; F7 Canary at N percent; F7 S7-08</td></tr>
+<tr><td>CUTOVER</td><td>New system for 100 percent; old warm</td><td>Canary at 100 passed. Data cutover gate passes (RC-20, RC-24). Rollback preconditions and freeze check pass (RC-25, RC-26, RC-35, RC-40). Customer edge switch and operations acceptance attested (RC-41).</td><td>Cutover window closes with analysis passing: moves to CALLER_DRAIN. Rollback trigger: moves to ROLLBACK.</td><td class="id">F2 CUTOVER; F3 section 5; F5 section 4</td></tr>
+<tr><td>FENCING</td><td>Neither system accepts new writes for the capability</td><td>Operator with the rollback role starts the rollback. Request carries a reason and an incident reference.</td><td>Fence active on the router and the new system, persisted (RC-37), and every in-flight write has finished. Moves to DRAINING.</td><td class="id">F5 section 4; F3 FENCED</td></tr>
+<tr><td>DRAINING</td><td>Neither system accepts new writes</td><td>Fence active.</td><td>Every new-system record for the capability is present in the old system, by count and by per-record check. Post-drain diff is zero. Route moved. Mode persisted. Moves to ROLLED_BACK. Any replay error, any non-zero diff or a runbook timeout moves to ROLLBACK_FAILED. The fence stays on in that case.</td><td class="id">F5 section 4; F3 section 2.10</td></tr>
+<tr><td>ROLLED_BACK</td><td>Old system</td><td>Drain complete, diff zero, route on the old system, mode persisted.</td><td>Re-cutover needs a new readiness check and a drill dated after the rollback, then moves to CUTOVER. A code change returns the capability to CHARACTERIZED or SHADOW, per the F4 rules. Re-cutover through CANARY steps is an open question (Section 8).</td><td class="id">F5 section 4; F4 section 7</td></tr>
+<tr><td>ROLLBACK_FAILED</td><td>Neither system accepts new writes</td><td>Replay error, non-zero diff at completion, or runbook timeout while DRAINING.</td><td>Operator chooses one: retry the drain, move to FIXING_FORWARD, or restore from backup (point-in-time restore, a new migration step).</td><td class="id">F5 section 2.2 and 2.3</td></tr>
+<tr><td>FIXING_FORWARD</td><td>New system</td><td>Operator decision to keep the new system with a fix.</td><td>Fix ship complete and readiness green. Moves to CUTOVER.</td><td class="id">F5 section 4</td></tr>
+<tr><td>CALLER_DRAIN</td><td>New system; old system still serves callers not yet moved</td><td>Entry from CUTOVER after the agreed stable period and after the rollback window closes. Also entered directly by a RETIRE decision with no replacement.</td><td>Zero callers in the router log, flow log, database session and scheduler sources for N days, or each remaining caller dispositioned (RC-44 to RC-47). Moves to READ_ONLY.</td><td class="id">F6 section 4 (named draining there; renamed here to avoid a clash with DRAINING); F1 section 2.10</td></tr>
+<tr><td>READ_ONLY</td><td>Old system answers reads only</td><td>Writes fenced at one point, and scheduled writers disabled (RC-48).</td><td>Observation period ends: moves to ARCHIVED. A rollback opened before the period ends returns to FENCING.</td><td class="id">F6 section 4</td></tr>
+<tr><td>ARCHIVED</td><td>None (archive)</td><td>Archive created, checksum manifest verified, read-back sample passed, retention schedule approved, hold check recorded (RC-51, RC-52).</td><td>Disposal decision signed off. Moves to RETIRED. No return from ARCHIVED: restoring from archive is a new migration.</td><td class="id">F6 section 4</td></tr>
+<tr><td>RETIRED</td><td>None</td><td>Security items removed, disposal done, cost lines stopped (RC-49, RC-50, RC-53).</td><td>Terminal. Archive and evidence stay under the retention schedule.</td><td class="id">F6 section 4</td></tr>
+<tr><td>DEFERRED</td><td>Old system</td><td>Ranked below the current wave.</td><td>Re-ranked into a wave. Off the main line.</td><td class="id">F1 section 8</td></tr>
+<tr><td>RETAINED</td><td>Old system</td><td>R value Retain, by decision.</td><td>A new decision, or the end of the programme. Off the main line.</td><td class="id">F1 section 8</td></tr>
+</tbody></table></div>
+<p class="note">Two rollback states in the files are not carried into this model. ROUTE_RESTORED_UNSYNCED (file 5) is described as allowed only when the capability has had zero new-system writes, yet its name says unsynced. A zero-write flip goes to ROLLED_BACK directly here. ROLLBACK_READY (file 5) and READY_FOR_SHADOW and READY_FOR_CANARY (file 7) are derived from checks and are not stored states.</p>
+
+<h4>2.2.2 Entry to the rollback track</h4>
+<p>The automatic route flip is allowed only when the old system is warm and writable, and when the capability has had zero new-system writes since cutover or its reverse-sync lag is zero (file 5, section 2.12; proposal). Every other rollback is a person's decision. The rollback role and the two-approver rule for rollbacks with writes are proposals in M-19.</p>
+
+<h4>2.2.3 Data track (parallel state variable)</h4>
+<p>The data track runs beside the traffic track for each capability. Its states in order are DATA_NOT_STARTED, BACKFILLING, CDC_CATCHING_UP, IN_SYNC, DUAL_WRITE (optional), FENCED, REVERSE_SYNC_ACTIVE, DATA_CUTOVER_COMPLETE, DATA_RETIRING and DATA_RETIRED (file 3, section 5). The FENCED state in file 3 covers the FENCING and DRAINING states above. CUTOVER requires the data track to be IN_SYNC or to have completed a drained fence with a passing reconciliation (file 3). The files do not state whether SHADOW requires any data state (Section 8).</p>
+
+<h3>2.3 Readiness-check catalogue</h3>
+<p>The catalogue merges the readiness signals from all nine files. Each check names its owner, its detection method and the condition for ready. Used-at codes: S is entry to SHADOW, C is CANARY, K is CUTOVER, R is rollback, D is a decommission exit. Every check carries a maximum age, because a check that passed once can stop passing (file 7, section 3, citing HCP Terraform and CloudFormation drift tools). The service never writes to the old system to make a check pass. The only write it may make is the probe in RC-43, and that probe needs approval.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>ID</th><th>Check</th><th>Owner</th><th>Detection</th><th>Ready when</th><th>Source</th><th>Used at</th></tr></thead>
+<tbody>
+<tr><td class="id">RC-01</td><td>New instances ready on target image</td><td>Akka</td><td>Service status or Platform API (metrics query not verified)</td><td>All instances ready in every region on the target image</td><td class="id">F0 section 6</td><td class="id">C K</td></tr>
+<tr><td class="id">RC-02</td><td>Route rule accepted for the capability</td><td>Akka</td><td>Route get command or API</td><td>Rule exists, synced in all regions, maps to the new service</td><td class="id">F0 section 6; F2 R2-05</td><td class="id">C K</td></tr>
+<tr><td class="id">RC-03</td><td>Replication lag under threshold</td><td>Akka</td><td>Control Tower view; metrics query unverified</td><td>Lag under the agreed threshold for the window</td><td class="id">F0 section 6</td><td class="id">K</td></tr>
+<tr><td class="id">RC-04</td><td>Router reports one mode per capability</td><td>Router owner</td><td>Mode endpoint (GET form unconfirmed)</td><td>Each mode equals the migration record</td><td class="id">F2 R2-01; M-01</td><td class="id">S C K R</td></tr>
+<tr><td class="id">RC-05</td><td>TLS certificates beyond threshold</td><td>Akka and customer</td><td>Handshake probe; read notAfter, SAN and chain</td><td>Chain verifies; notAfter beyond threshold</td><td class="id">F2 R2-08; F0 section 6; F4 section 5</td><td class="id">S</td></tr>
+<tr><td class="id">RC-06</td><td>Shadow path makes no outbound call</td><td>Akka</td><td>Outbound-call counter over the shadow window</td><td>Zero calls with the shadow flag set</td><td class="id">F2 R2-12; M-81</td><td class="id">S, held in SHADOW</td></tr>
+<tr><td class="id">RC-07</td><td>Diff store current</td><td>Akka router</td><td>Last diff timestamp and count per capability</td><td>Last diff inside the interval set for the capability</td><td class="id">F4 section 5</td><td class="id">S</td></tr>
+<tr><td class="id">RC-08</td><td>Mirror count matches edge count</td><td>Router and edge owner</td><td>Request counters over five minutes</td><td>Ratio inside the agreed tolerance</td><td class="id">F4 section 5</td><td class="id">S</td></tr>
+<tr><td class="id">RC-09</td><td>Edge sends the capability path to the router</td><td>Customer</td><td>Active HTTP probe with a capability-named body</td><td>Response comes from the router, not the old system</td><td class="id">F7 section 3</td><td class="id">S</td></tr>
+<tr><td class="id">RC-10</td><td>DNS resolves to the intended target</td><td>Customer</td><td>Lookups on several resolvers; TTL read</td><td>Target matches; TTL at or below the planned value</td><td class="id">F2 R2-02; F5 section 3; F7 section 3</td><td class="id">S C R</td></tr>
+<tr><td class="id">RC-11</td><td>Load balancer weights and target health</td><td>Customer (an Akka route cannot weight, Section 3)</td><td>Cloud load balancer API or proxy configuration</td><td>Weights equal n; no failing health check</td><td class="id">F2 R2-03, R2-04</td><td class="id">C</td></tr>
+<tr><td class="id">RC-12</td><td>Network path to and from the old system</td><td>Customer</td><td>TCP connect from each named source</td><td>Connect succeeds from each source</td><td class="id">F2 R2-06; F3 section 4; M-07</td><td class="id">S R</td></tr>
+<tr><td class="id">RC-13</td><td>Protocol handshake with the old system</td><td>Customer and Specify</td><td>XWB sign-on; MLLP test message with ACK; 3270 logon</td><td>Expected reply within the stated time</td><td class="id">F2 R2-07; M-08</td><td class="id">S</td></tr>
+<tr><td class="id">RC-14</td><td>Old-system target registered and healthy</td><td>Customer</td><td>Load balancer target group or route query</td><td>Registered and healthy</td><td class="id">F5 section 3</td><td class="id">R</td></tr>
+<tr><td class="id">RC-15</td><td>CDC connector and all tasks running</td><td>Customer</td><td>Debezium status REST; DMS task status; vendor interface (not read)</td><td>RUNNING, no restarts in window</td><td class="id">F3 section 4; F2 R2-09</td><td class="id">data track</td></tr>
+<tr><td class="id">RC-16</td><td>CDC lag under threshold</td><td>Customer</td><td>Heartbeat row or lag metric</td><td>Below threshold for the stated window</td><td class="id">F3 section 4; F7 section 3; M-05</td><td class="id">K</td></tr>
+<tr><td class="id">RC-17</td><td>Replication slot active, WAL within budget</td><td>Customer</td><td>pg_replication_slots query</td><td>Slot active; lag bounded</td><td class="id">F3 section 4</td><td class="id">data track</td></tr>
+<tr><td class="id">RC-18</td><td>Log retention covers the agreed outage</td><td>Customer</td><td>Retention setting compared with the outage maximum</td><td>Retention at least the outage (DMS guidance: 24 hours on RDS)</td><td class="id">F3 section 4</td><td class="id">data track</td></tr>
+<tr><td class="id">RC-19</td><td>Source log format and capture-user privileges</td><td>Customer</td><td>binlog_format, supplemental logging, wal_level; has_table_privilege; superuser check</td><td>Matches the connector's documented requirement; no superuser</td><td class="id">F3 section 4; F2 R2-10; M-06</td><td class="id">data track</td></tr>
+<tr><td class="id">RC-20</td><td>Reconciliation drift under threshold</td><td>Migration service runner in the customer environment</td><td>Latest reconciliation output</td><td>Drift below threshold for N consecutive runs</td><td class="id">F3 section 4; M-26</td><td class="id">K</td></tr>
+<tr><td class="id">RC-21</td><td>Outbox backlog within bound</td><td>Akka publisher</td><td>Outbox count and oldest message age</td><td>Oldest age within the bound</td><td class="id">F3 S3-13; M-10</td><td class="id">data track</td></tr>
+<tr><td class="id">RC-22</td><td>Reverse-sync backlog zero</td><td>Akka</td><td>Consumer offset or journal query</td><td>Zero at the switch</td><td class="id">F3 section 4; F5 section 3</td><td class="id">R</td></tr>
+<tr><td class="id">RC-23</td><td>No new-system writes since cutover, or lag zero</td><td>Akka</td><td>Newest write timestamp or sequence compared with newest replayed record</td><td>Lag zero, or zero writes</td><td class="id">F5 section 3</td><td class="id">R</td></tr>
+<tr><td class="id">RC-24</td><td>Row validation without unexplained mismatch</td><td>Replication tool (customer)</td><td>DMS-style validation summary</td><td>Zero mismatched or suspended rows, or each has a disposition; no-key tables named as gaps</td><td class="id">F7 section 3; M-20</td><td class="id">K</td></tr>
+<tr><td class="id">RC-25</td><td>Newest backup within RPO</td><td>Customer</td><td>Latest restorable time, or newest backup manifest</td><td>Within RPO (5 minutes proposed for CUTOVER)</td><td class="id">F5 section 3; F3 section 4; M-09</td><td class="id">K R</td></tr>
+<tr><td class="id">RC-26</td><td>Restore drill passed on a copy</td><td>Customer</td><td>Drill record</td><td>Dated within N days (30 proposed)</td><td class="id">F5 section 3; M-09</td><td class="id">K R</td></tr>
+<tr><td class="id">RC-27</td><td>Fixtures recorded, scrubbed and frozen</td><td>Specify</td><td>Freeze record; scanner run</td><td>Hash exists; zero scrubber findings; split recorded before build</td><td class="id">F4 section 5</td><td class="id">CHARACTERIZED</td></tr>
+<tr><td class="id">RC-28</td><td>Recording on old-system inputs at expected rate</td><td>Customer</td><td>Recorded interactions per capability per hour against the traffic baseline</td><td>Within range for 24 hours</td><td class="id">F4 section 5</td><td class="id">S</td></tr>
+<tr><td class="id">RC-29</td><td>Build-set comparison with classified diffs</td><td>Specify</td><td>Comparison probe output</td><td>Zero unclassified diffs; zero class A</td><td class="id">F4 section 3.6, 7</td><td class="id">S</td></tr>
+<tr><td class="id">RC-30</td><td>Window gate on mismatch rate</td><td>Specify</td><td>Clopper-Pearson bound over clustered units (M-41)</td><td>Upper bound below threshold for each class, at the required sample size</td><td class="id">F4 section 3.13; M-41</td><td class="id">C K</td></tr>
+<tr><td class="id">RC-31</td><td>Held-out gate</td><td>Specify</td><td>Held-out replay; visibility log</td><td>Pass with an interval; zero reads by the build agent</td><td class="id">F4 section 3.7; M-51</td><td class="id">C</td></tr>
+<tr><td class="id">RC-32</td><td>Protocol model check with negative control</td><td>Specify</td><td>TLC run; model hash and TLC version recorded</td><td>Positive config passes; negative config fails</td><td class="id">F4 section 3.12; M-89; M-80</td><td class="id">C K where the protocol changed</td></tr>
+<tr><td class="id">RC-33</td><td>Parity exit condition passes on the build</td><td>Specify</td><td>conform output for the capability</td><td>READY_TO_SHIP for the build</td><td class="id">F7 S7-04; M-48</td><td class="id">C K</td></tr>
+<tr><td class="id">RC-34</td><td>Clocks within determinism tolerance</td><td>Customer (old) and Akka (new)</td><td>Clock offset check against a reference</td><td>Below the clock probe tolerance</td><td class="id">F4 section 5</td><td class="id">S</td></tr>
+<tr><td class="id">RC-35</td><td>Rollback drill passed on a copy, current versions</td><td>Specify</td><td>Drill record with date and versions</td><td>Dated within the interval (90 days proposed) and after any proxy or router change</td><td class="id">F5 section 2.13; F4 section 5; M-78</td><td class="id">C K R</td></tr>
+<tr><td class="id">RC-36</td><td>Route flip and return pass in staging</td><td>Specify and customer</td><td>Route flip test on the current build</td><td>Both directions pass in the last run</td><td class="id">F7 S7-10; M-75</td><td class="id">K</td></tr>
+<tr><td class="id">RC-37</td><td>Fence and mode persisted</td><td>Akka and router</td><td>Health endpoint reads persisted fence and mode</td><td>Matches the migration record</td><td class="id">F5 section 3; F2 S2-01; M-35</td><td class="id">C R</td></tr>
+<tr><td class="id">RC-38</td><td>Dependency graph consistent with fences</td><td>Migration service</td><td>Graph compared with dependent modes</td><td>No dependent in CUTOVER without a fence on it</td><td class="id">F5 section 2.6; M-24</td><td class="id">R</td></tr>
+<tr><td class="id">RC-39</td><td>External effects classified</td><td>Akka ledger</td><td>Ledger by effect type</td><td>Each type compensable, idempotent or irreversible; irreversible types listed</td><td class="id">F5 section 3; M-39</td><td class="id">R</td></tr>
+<tr><td class="id">RC-40</td><td>Freeze window does not overlap the step</td><td>Customer</td><td>Change calendar API, or a signed attestation</td><td>No overlap (an emergency rollback is marked as one)</td><td class="id">F7 S7-11; F2 R2-11; F3 section 4</td><td class="id">C K R</td></tr>
+<tr><td class="id">RC-41</td><td>Operations owner accepted cutover; edge switch done</td><td>Customer</td><td>Named attestation with expiry</td><td>Present and unexpired</td><td class="id">F7 section 3; F2 S2-13; M-43</td><td class="id">K</td></tr>
+<tr><td class="id">RC-42</td><td>Named incident contact for the old system</td><td>Customer</td><td>Attestation field</td><td>Present</td><td class="id">F7 section 3</td><td class="id">K</td></tr>
+<tr><td class="id">RC-43</td><td>Reverse-sync write path to the old system</td><td>Customer</td><td>Grant read; probe write to a reserved record, behind approval</td><td>Grants present; probe round-trips within 7 days (proposed)</td><td class="id">F5 section 3; F7 section 3; M-06</td><td class="id">K R</td></tr>
+<tr><td class="id">RC-44</td><td>Old routes carry no traffic for N days</td><td>Customer and Akka</td><td>Router last-request log per route</td><td>No request in N days (30 proposed)</td><td class="id">F6 section 3; M-11</td><td class="id">D</td></tr>
+<tr><td class="id">RC-45</td><td>No unexpected callers in flow logs</td><td>Customer</td><td>VPC or firewall flow logs to the old ports</td><td>No unlisted source for N days</td><td class="id">F6 section 3; M-11</td><td class="id">D</td></tr>
+<tr><td class="id">RC-46</td><td>No live or recent reads by consumer accounts</td><td>Customer</td><td>Session views (pg_stat_activity, sys.dm_exec_sessions, v$session), sampled; audit log</td><td>Zero non-system sessions across the window</td><td class="id">F6 section 3</td><td class="id">D</td></tr>
+<tr><td class="id">RC-47</td><td>Scheduled jobs disabled or dispositioned</td><td>Customer</td><td>Scheduler export</td><td>Every entry has a disposition</td><td class="id">F6 section 3; M-12</td><td class="id">D</td></tr>
+<tr><td class="id">RC-48</td><td>Writes stopped at one point</td><td>Customer</td><td>Grant check; write-denied errors</td><td>No write succeeds</td><td class="id">F6 section 3; F3 section 5</td><td class="id">D</td></tr>
+<tr><td class="id">RC-49</td><td>Service accounts and credentials revoked</td><td>Customer</td><td>Directory, secrets store and key listings</td><td>Disabled; last sign-in older than the window; archive keys kept</td><td class="id">F6 section 3; M-13</td><td class="id">D</td></tr>
+<tr><td class="id">RC-50</td><td>Firewall, DNS and load balancer references removed</td><td>Customer</td><td>Cloud network query; resolver check; pool query</td><td>No references; NXDOMAIN or new target beyond TTL; pool empty</td><td class="id">F6 section 3</td><td class="id">D</td></tr>
+<tr><td class="id">RC-51</td><td>Archive verified</td><td>Customer, with a Specify condition</td><td>Checksum manifest; sampled read-back</td><td>Manifest matches; read-back passes</td><td class="id">F6 section 3; M-87</td><td class="id">D</td></tr>
+<tr><td class="id">RC-52</td><td>Hold register checked; retention schedule approved</td><td>Legal and records (owner); service reads</td><td>Dated register entry; approved schedule</td><td>Checked on the disposal date and recorded</td><td class="id">F6 section 3; M-88; M-76</td><td class="id">D</td></tr>
+<tr><td class="id">RC-53</td><td>Cost lines stopped</td><td>Customer finance</td><td>Invoice or contract status</td><td>Each line stopped, with a date</td><td class="id">F6 section 3; M-16</td><td class="id">D</td></tr>
+<tr><td class="id">RC-54</td><td>Parity evidence and fixture metadata kept</td><td>Specify</td><td>Fixture metadata; graduated conditions with retention</td><td>Metadata present; retention period not passed</td><td class="id">F6 S6-03, S6-07; M-49, M-50</td><td class="id">D</td></tr>
+</tbody></table></div>
+<p>The overall answer is ready or not ready for the next transition only. The service computes it from the checks that transition needs, and it reports each check's result, detection method, last-run time and staleness (M-03).</p>
+</section>
+
+<h3>2.4 What the service shows</h3>
+<p>For each capability, the dashboard shows the current state and the time it was entered, with the named approver for the next transition. It lists the checks for the next transition, each with result, detection method, last-run time and maximum age, and marks stale checks as stale. It shows the overall answer. It shows the analysis for the current traffic weight: metric, threshold, observed value and pass, fail or inconclusive. It shows the parity result from Specify with its exit-condition identifier, and the validation summary from the replication tool. It lists open attestations with expiry and owner, the evidence record of every transition, and the rollback history (file 7, section 5; file 4, section 6). The local console page that carries this view is M-95.</p>
+
+<h3>2.5 Control actions and who may take them</h3>
+<p>The roles below are proposals. The file that proposed each one is given in the Source column.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Action</th><th>Who may take it (proposal)</th><th>Recorded</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Register a capability and its prerequisites</td><td>Migration lead</td><td>Actor, time, prerequisite list</td><td class="id">F7 section 6</td></tr>
+<tr><td>Run a readiness check</td><td>Any member, or the scheduler</td><td>Result, detection method, time</td><td class="id">F7 section 6</td></tr>
+<tr><td>Attest a customer-owned prerequisite</td><td>Named operations owner of the old system</td><td>Attestation, signer, expiry</td><td class="id">F7 section 6; F2 S2-13</td></tr>
+<tr><td>Advance a transition</td><td>Approver named for that transition, after its checks pass</td><td>Actor, checks, evidence references</td><td class="id">F7 section 6</td></tr>
+<tr><td>Set a traffic weight</td><td>Approver for the canary step</td><td>Old and new weight; analysis at the time</td><td class="id">F7 section 6</td></tr>
+<tr><td>Pause or resume analysis</td><td>Migration lead</td><td>Reason</td><td class="id">F7 section 6</td></tr>
+<tr><td>Start a rollback</td><td>Operator with the rollback role</td><td>Reason, incident reference, time</td><td class="id">F5 section 4; M-19</td></tr>
+<tr><td>Roll back a capability that has new-system writes</td><td>Two distinct approvers</td><td>Both approvals, reverse-sync state</td><td class="id">F5 S5-08; M-19</td></tr>
+<tr><td>Stop traffic to the new system</td><td>Migration lead or on-call owner; no approval step</td><td>Reason, time, state reached</td><td class="id">F7 section 6</td></tr>
+<tr><td>Waive a check</td><td>Named owner, with a reason and an expiry</td><td>Waiver, owner, expiry</td><td class="id">F7 section 6; Specify waive exists (brief)</td></tr>
+</tbody></table></div>
+<p>Approval for a transition needs the same permission as the transition itself. Approval given outside the tool does not count (file 7, citing Kargo). Stopping traffic to the new system needs no approval, because that is the safe direction (file 7, citing Argo Rollouts).</p>
+
+<h3>2.6 Audit record</h3>
+<p>Each record holds the capability identifier, the state before and after, the entry criteria with their results, the readiness check results used with each detection method, probe input, output, timestamp and maximum age, attestations with signer and expiry, analysis results at each traffic change, Specify exit-condition identifiers with the build they ran against, and the actor for every write, including refused writes. Records are append-only. A correction is a new record that refers to the one it corrects (file 7, section 7; M-04).</p>
+
+<h3>2.7 Architecture on Akka components (proposal)</h3>
+<p>File 0 proposes the components below. None of them is a verified Akka feature. Each is built from components that the platform documents: event-sourced entities, workflows with pause and timeout, timed actions, consumers, views and HTTP endpoints. The verification status of each component below is therefore a status of its parts.</p>
+<ul>
+<li><strong>CapabilityEntity</strong> (event-sourced entity, keyed by capability identifier). Holds the stage, the readiness result per prerequisite and the change history. Refuses a transition whose entry criteria are not met.</li>
+<li><strong>CutoverWorkflow</strong> (workflow, one instance per transition). Re-checks readiness, requests sign-off through a pause with a timeout that does not advance, applies the stage change to the router and the entity, verifies health and parity counters over a window, and compensates by restoring the previous stage. External calls carry a deduplication token.</li>
+<li><strong>ReadinessTimer</strong> (timed action per capability). Calls prerequisite probes and writes results to the entity. Its payload carries only an identifier.</li>
+<li><strong>EvidenceConsumer</strong> (consumer on the router's diff topic or a service stream). Records parity results into a view. The handler classifies errors, because a consumer that throws redelivers the same message and stalls.</li>
+<li><strong>CdcHeartbeatConsumer</strong> (consumer on a topic that the CDC connector writes heartbeats to). Its last-seen time is the CDC readiness signal.</li>
+<li><strong>StageView</strong> (view). The overall answer per capability and the evidence behind each stage.</li>
+<li><strong>MigrationEndpoint</strong> (HTTP endpoint). The read API for the dashboard and the write API for sign-offs and stage requests, protected by an access control and a token.</li>
+<li><strong>Router</strong>. Either an Akka service that receives the traffic for a prefix and forwards it to the old system over HTTP or to the new service by stage, or a component at the customer's edge. The first option is possible only if traffic reaches Akka first.</li>
+</ul>
+<p><strong>Placement.</strong> Option A places the service in the same project as the modernized system. It shares regions, hostnames and observability, and its failure domain matches the new system's. Option B places it in a separate project in the same regions. It reads the new system's state through its API, and it keeps running while the new system is paused. File 0 recommends B for control state and A for the router if the router must sit in front of the new system. The choice is open (Section 8).</p>
+<p><strong>Limits.</strong> The traffic split is a service-side choice unless ingress gains weights (M-30). Shadow comparison doubles load on the old system and needs the old system to tolerate it. Reverse sync runs through a workflow and a consumer, and both retry, so the old system's writes must be idempotent. Whether readiness checks on the customer side can reach the customer network depends on the Akka runtime's reach into that network, and that needs a check for each deployment before the design is committed.</p>
+
+<section id="control">
+<h2>3. Control levels and the deciding factor</h2>
+<p>Three parties hold control of a migration. Specify builds and checks at design and build time. It writes the switchover mechanics into the new system, such as the router, the shadow comparison, the reverse-sync workflow and the fence, and it gates each release on exit conditions proved against a copy of the old system. The Akka platform carries out the new system's side of each stage when the new system runs on Akka, after a person agrees. Today, <code>/akka:ship</code> runs organization-declared ship steps after a dry run and a yes (verified). Customer operations owns the old system's side. That covers the traffic in front of the old system, the change capture from its database, write access to it, freeze windows, incident response and final decommission. Specify records these as sign-off and attestation exit conditions, and the migration service adds detection for them.</p>
+<p>The deciding factor is whether customer traffic reaches Akka first. If it does, the Akka platform and Specify control the traffic step, and the old system is reached through an Akka service over HTTP. If it does not, the split happens at the customer's edge, the role of Akka shrinks to the new system and the service's own state, and the switch is a customer action that Specify can only record.</p>
+<h3>3.1 What Akka routes can and cannot do today</h3>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Capability</th><th>Today</th><th>Source status</th></tr></thead>
+<tbody>
+<tr><td>Route by hostname and path prefix to one service</td><td>Yes. Prefix must start with /. The service receives the full path; no rewrite.</td><td class="id">Verified (route descriptor; invoke-service page)</td></tr>
+<tr><td>Weighted split between two services</td><td>No. Route has no weight field.</td><td class="id">Verified (descriptor fields)</td></tr>
+<tr><td>Header or cohort match</td><td>No.</td><td class="id">Verified</td></tr>
+<tr><td>Traffic mirroring (shadow)</td><td>No. An Akka service makes the second call itself.</td><td class="id">Verified</td></tr>
+<tr><td>Session affinity</td><td>No session affinity field.</td><td class="id">Verified</td></tr>
+<tr><td>Streaming beyond 60 seconds</td><td>Yes, with allowStreaming, up to 30 minutes.</td><td class="id">Verified</td></tr>
+<tr><td>Route change propagation time</td><td>Not documented in the pages read.</td><td class="id">Unverified (M-29 measures it)</td></tr>
+<tr><td>DNS change time</td><td>A search snippet gives up to 24 hours.</td><td class="id">Search, unverified</td></tr>
+<tr><td>Percentage split for model traffic</td><td>Yes. Routing ruleset canary outcome with a percent from 0 to 100, through the inference gateway. Not a service route.</td><td class="id">Verified (routing ruleset)</td></tr>
+<tr><td>Service rollback to a prior image in one command</td><td>No. Redeploy an older image, or pause and resume.</td><td class="id">Verified (no rollback in CLI)</td></tr>
+<tr><td>Service-level read-only or fence</td><td>No. primarySelectionMode none is regional for replicated components.</td><td class="id">Verified</td></tr>
+<tr><td>Pause a service and keep its data</td><td>Yes. Scales to zero.</td><td class="id">Verified</td></tr>
+<tr><td>Restore a deleted service</td><td>Yes, within two weeks.</td><td class="id">Verified</td></tr>
+</tbody></table></div>
+<p>Specify's ship pipeline has author, review and release tiers, and it returns READY_TO_SHIP or NOT_READY. It runs ship steps from the organization's policy file only with <code>--execute</code>, after a dry run (verified, akka/cli). Exit conditions take three forms: a command, a test, or a sign-off. Autonomy values are auto, human-signoff and attested (verified). A cutover-plan gate kind exists (verified). Probes speak HTTP only (verified).</p>
+</section>
+
+<section id="stages">
+<h2>4. Stages of a migration</h2>
+<p>Each stage below has a technique table, the findings, the notable cases, and a comparison of what Specify has with what it needs. Stage 4 carries a formal-methods subsection, and Stage 5 carries the code-level gaps in the reference implementation.</p>
+
+<h3 id="stage1">Stage 1: Replacement strategy</h3>
+<p>A replacement strategy decides what is replaced, in what order, and how the old and new systems share work during the change. The evidence favours incremental replacement for systems that cannot stop. The clearest failure in the sources is TSB's 2018 migration of about five million customer records in one weekend, which the Slaughter and May review found was never weighed against alternatives (ITPro, search-read). Big bang fits a small, well-tested system with a short, reversible cutover.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Big bang</td><td>All data and users switch in one event.</td><td>Small, low-coupling system; tested short migration; quick verified rollback.</td><td>Unreconciled data after the switch; no tested route back.</td><td>New system loader and reports; customer freeze and extract.</td></tr>
+<tr><td>Strangler fig by capability</td><td>New capabilities grow beside the old; a facade routes each request.</td><td>System that cannot stop, with separable capabilities and an interception point.</td><td>Facade becomes a second monolith; capabilities share data.</td><td>Facade or router; route on the Akka platform if on Akka.</td></tr>
+<tr><td>Phased by cohort, site or tenant</td><td>Groups move in waves; each wave is a rollback unit.</td><td>Users group naturally and can move independently.</td><td>Cross-group state; waves stall with no defined end.</td><td>Cohort routing and wave plan in the migration service.</td></tr>
+<tr><td>Parallel run</td><td>Old and new process the same inputs; outputs are compared.</td><td>Outputs are computable and comparable; a mismatch budget can be set.</td><td>Comparison too loose (errors pass) or too strict (benign fields fail).</td><td>Comparison harness; migration service holds the budget.</td></tr>
+<tr><td>Wrap, anti-corruption layer, facade</td><td>Old system kept whole behind a new interface that translates.</td><td>Consumers need a new interface; old model is hard to change.</td><td>Translation drops a silent rule; facade treated as permanent.</td><td>New system code; translated-endpoint list in the service.</td></tr>
+<tr><td>Federate and coexist</td><td>A new capability reads and writes several old systems in place.</td><td>Cross-system capability needed before any retirement.</td><td>Two sources of truth for one field.</td><td>Field-ownership map in the service.</td></tr>
+<tr><td>Data-first</td><td>Data moves and stays in sync before traffic moves.</td><td>Data is the hardest part; many capabilities share one database.</td><td>Copy drifts with no alert; two writers.</td><td>Stage 3 mechanics; reconciliation evidence in the service.</td></tr>
+<tr><td>Branch by abstraction</td><td>A dependency is replaced behind an interface, in the main code line.</td><td>A library or module is replaced and the system must stay releasable.</td><td>Abstraction leaks the old shape; flags never removed.</td><td>New system code; flag state per client section.</td></tr>
+<tr><td>Cloud Rs (7 Rs at AWS; 5 or 6 at Azure; three at Google)</td><td>Classify how much an application changes.</td><td>Setting the expected size of change per capability.</td><td>Read as an order of work; the Rs do not set order or cutover.</td><td>A capability property, not a stage.</td></tr>
+</tbody></table></div>
+<h4>Key findings</h4>
+<ul>
+<li>A replacement strategy is chosen per capability, and Specify's plan has no per-capability strategy field today. The plan carries a Rollback field per delivery phase (brief). File 1 says the plan requires a rollback per phase. The brief says the field exists. Whether the plan enforces it is not stated (Section 8).</li>
+<li>Strategy decides which lifecycle stages apply. Strangler, federate, data-first and branch by abstraction need dependency tracking. Without it, the slice order cannot be checked against the coupling rule.</li>
+<li>Slices go first when they are simple, well tested and low-impact. They go later when they hold money, records of care or regulated data. A slice that writes a shared dataset moves with every slice that writes it.</li>
+<li>A pause without defined exit criteria has no end. The VA program had five sites live, a pause from April 2023, and a plan to resume in mid-2026 at four Michigan facilities (GAO-25-108091).</li>
+</ul>
+<h4>Notable cases</h4>
+<ul>
+<li><strong>TSB, 2018 (failure).</strong> About five million records moved in one weekend. Disruption ran to December 2018 (Bank of England, read). The Slaughter and May review, published 19 November 2019, found the big-bang choice was never weighed against alternatives, testing was weak and supplier oversight was insufficient (ITPro, read; review itself search only). TSB disputes part of the report. The FCA and PRA fined TSB £48.65m after a 30 percent discount, against an undiscounted £69.5m (Bank of England, read).</li>
+<li><strong>VA Electronic Health Record, in progress.</strong> About 160 medical centers, around 94 percent of the total, would still lack the system in mid-2026. About 1,800 configuration change requests were unaddressed in February 2025. Cost estimates range from $16.1 billion (VA) to $49.8 billion (independent) (GAO-25-108091, read; draft caveat noted by the research).</li>
+<li><strong>Commonwealth Bank of Australia, core banking (incremental, reported).</strong> About 18 months, SAP core moved to AWS, online through the final cutover (bank newsroom, search). The cutover strategy was not described in enough detail to classify. Figures are vendor and bank reports, not audited.</li>
+</ul>
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Element</th><th>Specify today</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Per-capability strategy</td><td>None; plan has delivery phases.</td><td>Strategy, R value, owner, reason per capability (M-69).</td></tr>
+<tr><td>Strategy alternatives for big bang</td><td>None.</td><td>Review gate requiring two strategies considered (M-72).</td></tr>
+<tr><td>Slice ordering with score basis</td><td>None.</td><td>Risk, value and coupling scores with basis and date (M-23).</td></tr>
+<tr><td>Dependency graph</td><td>None.</td><td>Edges from call and data logs (M-24).</td></tr>
+<tr><td>Wave plan with pause rule</td><td>None.</td><td>Entry and exit criteria, pause trigger, owner per wave (M-25).</td></tr>
+<tr><td>Facade removal condition</td><td>None.</td><td>Named removal condition in the plan (M-73).</td></tr>
+</tbody></table></div>
+
+<h3 id="stage2">Stage 2: Traffic movement</h3>
+<p>Traffic movement decides which system answers each request. The routing layer is the control point. It receives requests, sends each to the old or new system, and can copy requests to the new system without answering the caller from it. The router's location decides who controls the switch. A router in front of the old system is controlled by the customer's operations team. A router in front of Akka is controlled by whoever deploys Akka. Protocol matters: HTTP routers are standard, but binary RPC, HL7 over MLLP, message queues, 3270 screens and batch files each need a decoder or another divert point. Shadow traffic is the main source of evidence in this stage, and its main risk is a mirrored write that reaches an outbound system such as a payment or a notice.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Routing facade (divert the flow)</td><td>Receives all traffic for endpoints and forwards each request.</td><td>Old system has a few entry points a key can be read from.</td><td>Traffic reaches the old system by a path that bypasses the facade.</td><td>Customer edge, Akka in front, or sidecar.</td></tr>
+<tr><td>Per-capability router</td><td>Keeps a mode per capability: LEGACY, SHADOW, CUTOVER, ROLLBACK_FENCE.</td><td>Capabilities move on different schedules.</td><td>Mode held in memory, lost on restart.</td><td>Router; mode store in the new system.</td></tr>
+<tr><td>Shadow and mirror</td><td>Copy of each request goes to the new system; its response is discarded.</td><td>New side can run without side effects, or its effects can be suppressed.</td><td>Shadow writes reach real systems; diff noise hides real diffs.</td><td>Router with a mirror rule; comparison in the new system.</td></tr>
+<tr><td>Canary with analysis</td><td>Small share of live traffic to new; share grows if metrics hold.</td><td>Traffic can be split per request or per cohort.</td><td>Sample too small; HTTP metrics pass a wrong amount.</td><td>Analysis in the service; share on the router.</td></tr>
+<tr><td>Blue-green</td><td>Two full environments; all traffic switches at once.</td><td>Environment can run whole and state can be shared.</td><td>Environments write to different stores and diverge.</td><td>Router switch; blue kept warm.</td></tr>
+<tr><td>Feature flags</td><td>Code asks a flag service which path to take.</td><td>Switch is inside a service's code path.</td><td>Flag service outage returns the wrong default.</td><td>Flag service; default must be LEGACY.</td></tr>
+<tr><td>Cohort routing</td><td>Traffic moves by a stable caller attribute: tenant, site, user.</td><td>State partitions by cohort.</td><td>Cross-cohort reads; key missing on some requests.</td><td>Mapping table with one owner.</td></tr>
+<tr><td>Protocol decoding</td><td>Router reads RPC names, MLLP messages, screens or queue keys.</td><td>Old system is not HTTP.</td><td>Generic TCP mirror cannot split by RPC name.</td><td>Protocol module in the router.</td></tr>
+<tr><td>Writes under shadow</td><td>Choice of read-only shadow, shadow store, suppressed effects, or idempotent keys.</td><td>Any mirrored write.</td><td>Mail, payment or EDI sent from shadow.</td><td>New system adapters.</td></tr>
+<tr><td>Session pinning</td><td>Open sessions stay on the target that started them.</td><td>Interactive systems.</td><td>Session continues on the wrong target and reads stale state.</td><td>Router session map or new system.</td></tr>
+</tbody></table></div>
+<h4>Key findings</h4>
+<ul>
+<li>Akka routes move a whole hostname and prefix to one service. A split between the old system and Akka needs a service Akka runs to fan out, or a router outside Akka (verified).</li>
+<li>The reference implementation's SHADOW read path calls both systems. Its direct write endpoint for VistA has no mode check and no Akka counterpart. The /akka/ reverse proxy forwards without consulting the mode. Only the rollback fence blocks POSTs to clinical writes. On the code read so far, SHADOW does not suppress outbound effects. That read used a summarizing fetch, and the research states that a local clone and a line-level read are needed before the claim is stated as fact. The shadow-compare path that may write was not read.</li>
+<li>The reference implementation's mode map is a package-level map that defaults every package to LEGACY at start. A restart returns every package to LEGACY (read through a summarizing fetch).</li>
+<li>The reference implementation's rollback fence is a single boolean-style state with no lock or token. Two concurrent rollbacks on one package are not guarded (read through the same fetch).</li>
+<li>The allergy writeback creates a new entry on each POST because its identifier is derived from time (code read through the same fetch). A repeated request therefore creates a duplicate.</li>
+<li>Latency rises with mirror cost. The router buffers request bodies to copy them. Mirror cost is roughly linear in the mirror fraction, and no measured latency figure is in the sources.</li>
+</ul>
+<h4>Notable cases and sources</h4>
+<ul>
+<li>Envoy route mirroring (request_mirror_policies) and Istio mirroring with mirrorPercentage (verified from API and task pages). Istio mirrors are fire and forget, and the -shadow host suffix is added.</li>
+<li>Twitter Diffy (archived repository, README read). It runs a candidate, a primary and a secondary copy of the old code, and subtracts the noise between the two copies. It blocks POST, PUT and DELETE by default.</li>
+<li>GitHub Scientist (README read). Control result returned; candidate run and compared. Its README says it is only safe for methods that do not change data.</li>
+<li>Argo Rollouts analysis (read): successCondition, failureCondition, failureLimit default 0, and abort on background failure. Kayenta is not on that page.</li>
+</ul>
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Element</th><th>Specify today</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Per-capability mode record</td><td>None.</td><td>Mode, canary percent, mirror rate, transition time, router-reported mode (M-01).</td></tr>
+<tr><td>Router contract for modes</td><td>None.</td><td>Modes, keys and mode endpoint generated from the spec (M-83).</td></tr>
+<tr><td>Outbound suppression in shadow</td><td>None.</td><td>Adapters accept a shadow flag and count suppressed calls (M-81).</td></tr>
+<tr><td>Diff classification store</td><td>Diffs logged, not classified.</td><td>Record per diff with class and reason; console view (M-82).</td></tr>
+<tr><td>Canary-step exit condition</td><td>None. Plan has a Rollback field.</td><td>Kind canary-step reading error rate, latency and diff rate (M-46).</td></tr>
+<tr><td>Weights on Akka routes</td><td>None.</td><td>Weighted route rules (M-30); mirror rule (M-31).</td></tr>
+<tr><td>Readiness of edge, DNS, TLS, reachability</td><td>None; probes check HTTP targets only.</td><td>Probes in M-07; handshake modules in M-08.</td></tr>
+<tr><td>Session pinning</td><td>None.</td><td>Session map keyed by session identifier (M-101).</td></tr>
+<tr><td>Plan section for shadow, canary, drain</td><td>Rollback field only.</td><td>Plan section per capability (M-74).</td></tr>
+</tbody></table></div>
+</section>
+
+<h3 id="stage3">Stage 3: Data movement and consistency</h3>
+<p>Data movement either keeps the two systems in agreement or lets them diverge without a signal. The techniques form a small set: a one-time copy under a freeze, a backfill followed by change data capture until lag is near zero, and a cutover that stops writes to the old system briefly. Dual write, which writes each change to both stores from application code, is the common shortcut and the most common source of divergence, because the two writes cannot be made atomic. The safer forms derive the second store from one ordered log. Reverse sync, which moves Akka-side writes back into the old system for rollback, is the least documented area, and the reference implementation addresses it with a fence.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Bulk copy under freeze</td><td>Copy in one pass while old writes stop; verify; switch.</td><td>Small data; natural quiet period.</td><td>Copy overruns the window; writes bypass the freeze.</td><td>Customer runbook; new import path.</td></tr>
+<tr><td>Backfill plus CDC</td><td>Snapshot, then apply changes from the log until close.</td><td>Old data changes during migration.</td><td>Replication slot growth; log expiry; duplicates around snapshot.</td><td>Connector and grants on customer side; apply logic in new system.</td></tr>
+<tr><td>Trigger and polling capture</td><td>Triggers write change rows; polling reads updated_at.</td><td>No readable log.</td><td>Triggers add write latency; polling misses deletes and intermediate states.</td><td>Customer database.</td></tr>
+<tr><td>Dual write</td><td>Application writes both stores in one request.</td><td>Only where a background reconciliation repairs drift on a known schedule.</td><td>Partial failure and ordering leave stores diverged.</td><td>New system code.</td></tr>
+<tr><td>Four-step online migration (Stripe)</td><td>Dual write; change read paths; change write paths; remove old data.</td><td>Schema move without downtime.</td><td>No rollback procedure in the article.</td><td>New system; verification with a comparison library.</td></tr>
+<tr><td>Expand and contract</td><td>Add the new form, move readers and writers, remove the old form.</td><td>Any schema change while old and new code run together.</td><td>Contract skipped; both forms persist.</td><td>New system code and schema.</td></tr>
+<tr><td>Transactional outbox and inbox</td><td>Outgoing message stored in the same transaction as the change; relay publishes.</td><td>New system publishes events.</td><td>Relay lag grows unbounded; consumers not idempotent.</td><td>New system; Akka consumers and topics.</td></tr>
+<tr><td>Event interception</td><td>Writes captured at a boundary the team controls, without old code change.</td><td>Old system cannot be modified.</td><td>Trigger error aborts the old write; proxy misses batch and direct writes.</td><td>Proxy, broker or triggers on the old side.</td></tr>
+<tr><td>Legacy mimic</td><td>New system writes the old storage format so old readers see changes.</td><td>Old readers cannot change during migration.</td><td>Format writer wrong on an edge case that readers depend on.</td><td>New system writer; removed at retirement.</td></tr>
+<tr><td>Reverse sync</td><td>New-side writes replayed into the old system.</td><td>A rollback must leave the old system current.</td><td>Writes during drain; replay duplicates records.</td><td>New system workflow; old system accepts replay.</td></tr>
+<tr><td>Fenced drain</td><td>Fence stops new writes; replay to a high-water mark; switch back only on zero diff.</td><td>New-side writes exist that the old system lacks.</td><td>Failed drain released; in-flight writes land after the fence.</td><td>New system and proxy; old system accepts replay.</td></tr>
+<tr><td>Idempotency and ID mapping</td><td>Stable identifier mapping between old and new keys.</td><td>Any entity that moves in both directions.</td><td>Keys collide when each system allocates identifiers.</td><td>Mapping table; written in the first transaction.</td></tr>
+<tr><td>Reconciliation</td><td>Counts, checksums, per-entity hashes, drift rate, time to consistent.</td><td>Both stores hold live data.</td><td>Equal counts hide offsetting errors; live comparison gives false mismatches.</td><td>Runner in the customer environment; results in the service.</td></tr>
+<tr><td>Schema translation</td><td>Mapping an old layout (FileMan, copybooks, IMS) to the new model.</td><td>Old data layout differs from the new model.</td><td>Silent truncation; dictionary not read.</td><td>Translation code and tests in the new system.</td></tr>
+<tr><td>Archive and do not migrate</td><td>Derived data rebuilt; history archived; expired data deleted.</td><td>Moving everything prolongs the freeze.</td><td>Retention applied from the wrong trigger date.</td><td>Data inventory with an owner per dataset.</td></tr>
+</tbody></table></div>
+<h4>Key findings</h4>
+<ul>
+<li>Two writes to two stores cannot be made atomic without a distributed transaction. Retrying the failed side can apply a change twice if the first attempt committed (Kleppmann, read).</li>
+<li>Akka documents at-least-once delivery for consumers and topics, and states that deduplication is not handled automatically. A consumer that throws redelivers the same message and stalls until the fault is fixed, unless the handler returns ignore (verified, Akka consuming and producing page).</li>
+<li>Akka events from one source instance are ordered. Events are not ordered across every entity (verified, delivery guarantees page). Whole-system order must not be assumed by a migration step.</li>
+<li>In multi-region deployments, an in-memory set in a consumer does not prevent duplicates across regions (verified).</li>
+<li>Reverse sync needs a complete, ordered write log, idempotent replay that reproduces the old invariants, and a fence that stops writes during the drain.</li>
+<li>Two-way replication is not a substitute. AWS DMS documents that its bidirectional replication is not a full multi-master solution and has no conflict resolution (read).</li>
+<li>Reconciliation is the test that the stores agree. Its trend, the drift rate over runs, is the signal, not a single run.</li>
+</ul>
+<h4>Notable cases</h4>
+<ul>
+<li>Stripe, online migrations (read): four phases with no downtime. The backfill ran offline against a copy. Each change was kept to a few hundred lines so it could be reverted. Read paths were compared in production with Scientist.</li>
+<li>GitHub online schema changes (gh-ost, read): triggerless, binlog-based, postponed cutover; the cutover is a two-step blocking swap that fails safely on timeout.</li>
+<li>Ghostferry (read in part): inline verifier computes row fingerprints during the copy and during cutover verification.</li>
+<li>Microsoft strangler-fig guidance (read): an initial ETL load followed by change capture before cutover, with the facade warned against becoming a bottleneck.</li>
+</ul>
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Element</th><th>Specify today</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Data-sync state per capability</td><td>None.</td><td>Second state variable for the data track (M-02).</td></tr>
+<tr><td>CDC and slot readiness</td><td>None.</td><td>Detectors for connector status, lag, slot and retention (M-05).</td></tr>
+<tr><td>Grant and write-path checks</td><td>None.</td><td>Grant checker and reverse-sync probe (M-06).</td></tr>
+<tr><td>Reconciliation runner</td><td>None.</td><td>Counts, checksums, hashes, drift rate per run, with the wave block (M-26).</td></tr>
+<tr><td>ID mapping table</td><td>None.</td><td>Immutable mapping, queryable both ways (M-38).</td></tr>
+<tr><td>Idempotent consumer pattern</td><td>None.</td><td>Reference consumer tracking sequence per entity (M-98).</td></tr>
+<tr><td>Reverse-sync workflow</td><td>None.</td><td>Durable workflow with backlog and drain (M-36).</td></tr>
+<tr><td>External-effect ledger</td><td>None.</td><td>Ledger by effect type and compensation register (M-39).</td></tr>
+<tr><td>Outbox backlog check</td><td>None.</td><td>Count and oldest age per capability (M-10).</td></tr>
+<tr><td>Data cutover gate</td><td>None.</td><td>Gate passes only when reconciliation, lag and fence all pass (M-47).</td></tr>
+<tr><td>Data inventory decisions</td><td>None.</td><td>Finding per dataset with migrate, derive, archive or delete decision (M-92).</td></tr>
+</tbody></table></div>
+
+<h3 id="stage4">Stage 4: Proof of equivalence</h3>
+<p>Proof of equivalence is the evidence that the new system answers the same way as the old one for the inputs that matter, and that the remaining differences are understood. No single technique gives it. A characterization suite records what the old system does. Differential comparison and live shadow traffic measure how often the new system differs. Noise classification separates real differences from non-determinism. Held-out inputs test whether the rebuild generalizes. Formal models check the cutover protocol, which tests cannot exercise exhaustively. Specify compares the old and new systems for parity and conformity. The old system's observed behaviour is the reference the new system is checked against. Each technique below produces evidence about that comparison.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Characterization and golden master</td><td>Records what the old code does for chosen inputs; full output stored.</td><td>Before changing legacy code with no specification.</td><td>Golden files regenerated whenever they fail.</td><td>Recording on customer side; replay in Specify.</td></tr>
+<tr><td>Approval testing</td><td>Actual output written to a file; a reviewer approves it once.</td><td>Large or structured outputs.</td><td>Approval without reading.</td><td>Sign-off in Specify.</td></tr>
+<tr><td>Record and replay</td><td>Captured requests replayed against the new system.</td><td>Production traffic describes the workload.</td><td>Replays fail on missing session state.</td><td>Capture by customer; replay in Specify.</td></tr>
+<tr><td>Differential testing</td><td>Old and new run on the same input; outputs compared.</td><td>Both can run on the same input.</td><td>Comparison misses structure; baseline noise hidden.</td><td>Comparison probes; router.</td></tr>
+<tr><td>Live shadow and N-version</td><td>Production traffic to both; old answer returned; differences logged.</td><td>Old must stay authoritative.</td><td>Shadow writes change an external party's state.</td><td>Router and diff store.</td></tr>
+<tr><td>Noise classification</td><td>Normalize, then classify each remaining difference.</td><td>Always, once two systems are compared.</td><td>Rules added after seeing diffs measure tuning, not equivalence.</td><td>Probe contract; sign-off for classes.</td></tr>
+<tr><td>Held-out sets</td><td>Inputs the build never saw.</td><td>Whenever the build read the examples it is tested on.</td><td>Split leakage; gap reported without sample size.</td><td>Split and visibility log.</td></tr>
+<tr><td>Coverage</td><td>Which entry points, data states and error paths the suite exercised.</td><td>Before stating equivalence for a capability.</td><td>Percentage of entry points while error paths are untested.</td><td>Discovery surface probes; tags on fixtures.</td></tr>
+<tr><td>Boundary and adverse cases</td><td>Edge inputs; refusal and failure cases.</td><td>Every capability.</td><td>Boundaries taken from the new system's assumptions.</td><td>Adverse probe; copy targets.</td></tr>
+<tr><td>Property-based and metamorphic</td><td>Generated inputs checked against a property.</td><td>Properties the old system holds and the new must keep.</td><td>Properties true only on the happy path.</td><td>Plugin-generated tests.</td></tr>
+<tr><td>Mutation testing</td><td>Small code changes; the suite must fail on them.</td><td>After the parity suite passes.</td><td>Equivalent mutants counted as survivors.</td><td>Mutation probe.</td></tr>
+<tr><td>Formal models</td><td>States, actions and invariants checked by a model checker.</td><td>A cutover protocol with concurrency or failure.</td><td>Model proves only its constants; links to code are unchecked.</td><td>Generated model in the plugin.</td></tr>
+<tr><td>Statistical acceptance</td><td>Sample size and upper bound on a mismatch rate.</td><td>A gate needs a rate, not a count.</td><td>Correlated requests inflate the effective sample.</td><td>Exit-condition gate.</td></tr>
+<tr><td>Graduated checks</td><td>Parity runs on frozen fixtures after the old system is off.</td><td>Decommission and later changes.</td><td>Fixtures frozen from the new system's responses.</td><td>Fixtures freeze and graduate.</td></tr>
+</tbody></table></div>
+<h4>Key findings</h4>
+<ul>
+<li>Parity claims need the old system's behaviour as the reference. A rebuild that matches the examples it was built against does not establish that it generalizes. The reference implementation's held-out figure, 91.3 percent, is lower than its build figure, 99.5 percent, which is the pattern a fitted build produces.</li>
+<li>Noise is the largest source of false mismatches. The reference classifies 45 non-deterministic RPCs into seven categories (Section 4.2).</li>
+<li>A pass rate measures equivalence only when the normalization rules are versioned and each rule is tied to the diffs it covers.</li>
+<li>Akka features for this stage are the comparison probes, fixtures, determinism and mutation probes, and exit conditions with attest and sign-off. None of them computes an interval.</li>
+</ul>
+
+<h4>Notable cases and sources</h4>
+<ul>
+<li>Google SRE canarying chapter (read): metrics must show a problem, changes must be attributable, and intervals must fit the canary duration.</li>
+<li>Newcombe et al., formal methods at AWS, CACM 2015 (summary only; paywalled full text not read). Per a search summary: a specification does not verify the implementation. The 2025 follow-up reports a move toward semi-formal methods and property-based testing (summary).</li>
+<li>MongoDB conformance checking (summary): server logs translated to a TLA+ trace and checked for permitted behaviour.</li>
+<li>Oracle FLEXCUBE parallel run guidance (read): postings reach the new system first; daily comparison of journals and trial balances; a warning that weak checks can extend the run indefinitely.</li>
+</ul>
+
+<h4>4.1 Formal methods: the reference implementation's TLA+ and Lean work</h4>
+<p>The reference implementation's formal files were read in full: the TLA+ module, two model configurations, and a Lean file. The TLA+ module models four modes, two stores, a set of committed writes, a legacy outage flag and a rollback-verified flag. The brief reports 132 states for three writes, and the research did not run TLC, so that figure is unverified.</p>
+<h5>What the TLA+ module proves, for the configured constants</h5>
+<ul>
+<li><code>NoLostCommittedWrite</code>: every committed write is in the active store.</li>
+<li><code>NoSplitBrainPrimary</code>: the stores relate correctly in each mode.</li>
+<li><code>RollbackRestoresZeroDiff</code>: after a verified rollback, the stores are equal.</li>
+</ul>
+<h5>What the TLA+ module does not prove</h5>
+<ul>
+<li>It has no liveness. The specification has no fairness condition and no property lines, so it does not show that a rollback or promotion ever completes.</li>
+<li>The outage is not modeled during the fence or the drain. The outage toggle is enabled only in CUTOVER, so the case the fence exists for is never explored.</li>
+<li>Dual write is one atomic step. A write that one store accepts and the other refuses has no defined result in the model.</li>
+<li>The model has one global mode. The proxy keeps a mode per package.</li>
+<li>The proofs cover the model. They do not cover the Go proxy, the Akka entities, the PostgreSQL journal or the YottaDB writes.</li>
+</ul>
+<h5>What the Lean file proves</h5>
+<p>The Lean file has four theorems. They are not one result.</p>
+<ol>
+<li>The fenced cutover and rollback preserve writes. This restates the safety claim as an inductive invariant with no outage and no bounded constants. It is a second model. Nothing links it to the TLA+ module, and no refinement proof relates them.</li>
+<li>Monotonicity of the cross-agency allergy and warfarin checks. Adding records to a chart cannot turn a block into an allow. This holds by construction of the list operation, and says nothing about clinical correctness.</li>
+<li>The phi guardrail blocks dashed and bare nine-digit SSN patterns. It proves a pattern match. A prompt with spaces or a split number passes. It is not evidence of PHI protection.</li>
+<li>Graduation of an RPC from shim to implementation preserves input-output pairs, given a hypothesis that the two agree on every input. Testing cannot establish that hypothesis. The evidence has to come from the parity suite.</li>
+</ol>
+<p>The Lean and TLA+ artifacts are separate. A Lean result does not check the TLA+ result. Specify can generate a model per capability and run TLC with a negative control. The Lean proof is worth keeping only for a small core invariant that is expensive to get wrong, not as a gate for each capability (file 4, recommendation 6).</p>
+<h5>Negative control</h5>
+<p>The second configuration sets UseRollbackFence to FALSE and uses two writes. The unfenced action moves CUTOVER directly to LEGACY or SHADOW. The brief reports that TLC catches this. The research did not run TLC, so the catch is unverified. Running the configuration is a single check.</p>
+
+<h4>4.2 Corrected parity denominators</h4>
+<p>The reference implementation's data files were read through the GitHub API. The table restates each figure with its denominator. The brief calls 97.7 percent "raw"; the data file's key is a combined zero-diff figure, and the word "raw" does not appear in it.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Figure</th><th>Count</th><th>Denominator meaning</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Deterministic reads at zero diff</td><td>2,424 of 2,437</td><td>99.47 percent. Excludes the 45 non-deterministic or harness RPCs. 13 deterministic reads remain.</td><td class="id">Read, data file</td></tr>
+<tr><td>All live-callable RPCs at zero diff</td><td>2,424 of 2,482</td><td>97.67 percent. The 2,424 are exactly the deterministic zero-diff set, so no non-deterministic RPC passes. The 58 remaining diffs are 13 deterministic plus 45 non-deterministic or harness.</td><td class="id">Read, data file; computed here</td></tr>
+<tr><td>Blind first round</td><td>888 of 2,482</td><td>About 36 percent. The file does not say how this round differs from the repaired run.</td><td class="id">Read</td></tr>
+<tr><td>Held-out scenarios at zero diff</td><td>230 of 252</td><td>91.27 percent. The unit is a scenario across 69 packages, not an RPC. Tier 1: 164 (65.1 percent). Tier 2 shim: 66 (26.2 percent). The file does not describe how the split was made.</td><td class="id">Read, data file</td></tr>
+<tr><td>Held-out interval</td><td>22 failures of 252</td><td>Wilson 95 percent interval about 5.8 to 12.9 percent failing.</td><td class="id">Computed here; matches the research</td></tr>
+</tbody></table></div>
+<p>The brief describes the held-out set as "unseen patients." The data file contains no description of the split, and the scenario names it lists are empty arguments and boundary identifiers. The phrase is unverified. Non-deterministic classes: OS host-file spool 6, OS process or symbol table 11, OS TaskMan 9, wall clock 5, Oracle mutation drift on live OK 5, YottaDB runtime error 2, write mutation or session 7. They sum to 45.</p>
+
+<h4>4.3 Statistical gate</h4>
+<p>A gate needs a sample size and an upper bound, not a rate. With zero mismatches in n independent comparisons, the one-sided 95 percent upper bound on the true rate is 1 minus 0.05 to the power 1/n. The rule of three gives the same answer to within a small margin.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Target upper bound, 95 percent</th><th>Zero-mismatch comparisons needed</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>1 in 100 (1 percent)</td><td>299 (about 300)</td><td>Computed here, exact</td></tr>
+<tr><td>1 in 1,000 (0.1 percent)</td><td>2,995</td><td>Computed here, exact. The rule of three gives 3,000.</td></tr>
+<tr><td>1 in 10,000 (0.01 percent)</td><td>About 29,956</td><td>Computed here, exact</td></tr>
+</tbody></table></div>
+<p>With one mismatch observed, the exact bound is about 0.16 percent one-sided and 0.19 percent two-sided at 3,000 comparisons (Poisson, computed here). Either fails a 0.1 percent threshold, so the window must be larger. Requests from one patient, session or tenant are correlated, so the effective sample is the number of independent units. Intervals must cluster by that unit. The window must span the cycles the capability runs in.</p>
+<p><strong>Correction to file 4.</strong> The acceptance example in backlog item S4-02 says zero of 2,999 comparisons passes at 0.1 percent, and that zero of 2,999 fails at the same threshold. The exact bound says 2,995 is the smallest sample that passes. Zero of 2,994 fails, and zero of 2,999 passes. M-41 uses the corrected boundary.</p>
+<p>The threshold values are policy decisions for the customer's risk owner. The reference implementation reports none. Specify should not ship default thresholds without that owner.</p>
+
+<h4>4.4 What Specify could generate or check</h4>
+<ul>
+<li>A parameterized cutover and rollback model per capability, from a template based on the reference module, with a negative control that TLC must fail (M-89).</li>
+<li>Weak-fairness liveness properties for promotion and fenced completion, which the reference model lacks (M-90).</li>
+<li>Trace validation of the router's mode transitions against the generated model. The trace check is sound only as a check on the trace. A passing trace does not prove the implementation has no other behaviours (M-28).</li>
+<li>A statistical gate kind (M-41), a per-capability parity record that includes the diff-class and rule-set version (M-42), and a held-out split with a visibility log (M-51).</li>
+<li>Property tests whose properties are confirmed on the old system before use (M-91).</li>
+</ul>
+<p>Deterministic simulation and fault injection are not present in Specify. The determinism probe is the nearest precursor. Fault injection at the old system's side is customer work (M-57).</p>
+
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>Specify piece</th><th>Status and gap</th></tr></thead>
+<tbody>
+<tr><td>Characterization</td><td>traffic probe; fixtures freeze</td><td>Exists. Missing: golden files with an approval record (M-54).</td></tr>
+<tr><td>Differential</td><td>comparison probes (answers, stream-cut)</td><td>Exists. Missing: noise baseline (M-53).</td></tr>
+<tr><td>Live shadow</td><td>stream-cut as a live diff proxy</td><td>Partial. Missing: router-side shadow with a returned-answer policy and diff store.</td></tr>
+<tr><td>Noise handling</td><td>determinism and clock probes</td><td>Exists. Missing: versioned rules and classes (M-52).</td></tr>
+<tr><td>Held-out sets</td><td>fixtures records and replay</td><td>Partial. Missing: enforced split, visibility log, gate (M-51). Specify has no held-out split today.</td></tr>
+<tr><td>Coverage</td><td>surface, coverage, size probes</td><td>Entry points only. Missing: data-state and error tags (M-55).</td></tr>
+<tr><td>Mutation</td><td>mutation probe</td><td>Exists. Missing: run against the router (M-56).</td></tr>
+<tr><td>Statistical acceptance</td><td>exit conditions with a command</td><td>Missing. No interval logic (M-41).</td></tr>
+<tr><td>Formal models, trace validation, property tests, simulation</td><td>none</td><td>Missing (M-89, M-28, M-91).</td></tr>
+<tr><td>Graduated checks</td><td>fixtures freeze; conditions graduate</td><td>Exists. Missing: stage and retention (M-49).</td></tr>
+</tbody></table></div>
+<p>Live probes speak HTTP only. Non-HTTP protocols, such as MUMPS remote procedures, message queues and database writes, need a probe outside Specify or an adapter.</p>
+
+<h4>4.5 Per-capability parity record and readiness</h4>
+<p>The migration service needs one parity record per capability, filled from the probes and the router. Its fields are the mismatch rate with count, window and interval; the held-out pass rate with count, interval, threshold and view count; classified diffs by class with rule-set version and reviewer; the model-check status with hash, version and negative-control result; the last rollback drill with date and result; coverage; the mutation score; and the fixture freeze state (file 4, section 6; M-42). Staleness works as follows. A stale record reverts the capability to its prior stage. Readiness rows for this stage include the recording rate, scrubbed fixtures, frozen fixtures, the shadow mirror ratio, diff store currency, clock tolerance and a freeze check. They are catalogued as RC-27 to RC-34 in Section 2.3.</p>
+
+<h3 id="stage5">Stage 5: Rollback</h3>
+<p>Rollback moves traffic and authority back from the new system to the old one. It is safe only when the old system has missed no writes. Once the new system has accepted writes the old system has not seen, a plain route flip loses or forks data. The fenced drain with reverse sync is the required path in that case. Public incidents show three recurring causes of failed rollback: the backup or fallback was never tested, a change made the old version unable to read new data, and a fix reached every host at once with no staged ring. The customer's operations team owns the old system's write path, its backups and the decision to fail back.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Route flip</td><td>Router sends traffic back to the old system.</td><td>Old system has missed no writes since cutover; or no new-system writes exist.</td><td>Split writes through cached DNS or long-lived connections.</td><td>Router or DNS; decision in the service.</td></tr>
+<tr><td>Fenced drain with reverse sync</td><td>Fence, replay of new-only records, diff check, then switch back.</td><td>New system accepted writes the old system lacks.</td><td>Failed drain released to the prior mode; in-flight writes land after the fence.</td><td>New system and proxy; old system accepts replay.</td></tr>
+<tr><td>Point-in-time restore</td><td>Database restored to a chosen time from backup and logs, as a new instance.</td><td>Data corrupted or deleted; no other copy.</td><td>Writes after the restore point are lost unless replayed.</td><td>Customer infrastructure.</td></tr>
+<tr><td>Roll forward</td><td>Keep the new system and fix it.</td><td>Defect narrow; fix testable on a copy in the time budget.</td><td>Fix changes the data format, so a later rollback cannot read it.</td><td>Normal forward ship.</td></tr>
+<tr><td>Keep old system warm</td><td>Old system deployed, patched and reachable until decommission.</td><td>Always, until decommission.</td><td>Warm but stale; warm but unwritable after a grant change.</td><td>Customer infrastructure; detected by the service.</td></tr>
+<tr><td>Partial rollback</td><td>One capability returns; others stay cut over.</td><td>One capability is defective and others are healthy.</td><td>Leaf rolled back while consumers stay on the new system.</td><td>Dependency graph in the service.</td></tr>
+<tr><td>Expand, migrate, contract rollback</td><td>Rollback safe at each phase boundary.</td><td>Any schema change a rollback might reach.</td><td>Contract removes the old shape; the rollback is then unsafe.</td><td>Schema change steps in the new system.</td></tr>
+<tr><td>Feature flags</td><td>Turn a flag off to return to the old path.</td><td>Behaviour change inside the new system.</td><td>Flag controls reads but not writes.</td><td>Flag service.</td></tr>
+<tr><td>Canary as rollback trigger</td><td>Metric comparison between canary and control.</td><td>Stateless change.</td><td>Canary population cannot show the failure.</td><td>Analysis in the service.</td></tr>
+<tr><td>External effects and compensation</td><td>Each external effect is idempotent, compensable or irreversible.</td><td>New system sends payments, messages, orders or filings.</td><td>Compensation runs before the original reached the party.</td><td>New system ledger; customer decision.</td></tr>
+</tbody></table></div>
+
+<h4>Key findings</h4>
+<ul>
+<li>Route rollback for stateless change is standard. For stateful change it is safe only with a tested drain, and the drain's reverse sync must reproduce the old system's invariants.</li>
+<li>A backup that has never been restored is not evidence of a backup. GitLab's 2017 incident recovered from a snapshot about six hours old, after a backup that had failed for an unknown period (GitLab post-mortem, read).</li>
+<li>Automatic rollback is allowed only for the route flip, and only when the old system is warm and writable and the new system has no unreplayed writes (proposal, file 5, section 2.12). Every other rollback is a person's decision.</li>
+<li>The reference drill is the only public example found that runs a fenced rollback with a diff and an idempotency check. It ran on the live container, not on a copy.</li>
+</ul>
+
+<h4>Notable cases</h4>
+<ul>
+<li><strong>GitLab, 31 January 2017.</strong> About 300 GB removed from the primary database. The pg_dump backup had failed for an unknown period because the client and server versions differed. Disk snapshots were not enabled on the database servers. The LVM snapshot used for recovery was about six hours old. Nobody owned the backup procedure, so nobody tested it (GitLab post-mortem, read).</li>
+<li><strong>Atlassian, April 2022.</strong> A script permanently deleted some cloud sites, about 400 customers. Immutable backups for 30 days allowed restore, but restoring a large group into the live environment was not automated. Restoration ran in batches of up to 60 tenants, and all customers were restored by 18 April (Atlassian, read).</li>
+<li><strong>Knight Capital, 2012.</strong> The SEC release of 16 October 2013 reports more than 4 million orders sent and a loss above $460 million, and says the firm lacked adequate controls for code deployment and testing (SEC, read). Press accounts of server-level detail are unverified.</li>
+<li><strong>CrowdStrike, July 2024.</strong> A content update reached every host at once. The root cause analysis, dated 6 August 2024, reports 21 input fields defined and 20 supplied, and a missing bounds check (search excerpts; full PDF not read). Its fix is staged rings with rollback per ring.</li>
+</ul>
+
+<h4>Code-level gaps in the reference implementation</h4>
+<p>The reference implementation's rollback code was read through the GitHub API for the rollback handler, the rollback drill, the formal files and the drill report. These gaps are properties of that code, not of the approach. A production design must close each one.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>#</th><th>Gap</th><th>Effect</th><th>Closed by</th></tr></thead>
+<tbody>
+<tr><td class="id">1</td><td>A deferred function resets the mode to the previous mode when the handler returns an error. The fence lifts on every exit path.</td><td>A failed drain returns the package to CUTOVER while the old system is only partly replayed; writes resume to the new system.</td><td>M-36, M-78; state ROLLBACK_FAILED with the fence kept</td></tr>
+<tr><td class="id">2</td><td>The mode is set to the target after replay, whether or not the post-rollback diff is zero. The response reports the diff, and the code does not check it.</td><td>The mode flips on a non-zero diff.</td><td>M-78 (flip only on zero diff); M-36 acceptance</td></tr>
+<tr><td class="id">3</td><td>The fence is set, then the authoritative read happens. The fence check is at request admission under a read lock. A write admitted just before the fence can commit after the read.</td><td>An in-flight write is absent from the replay.</td><td>M-36 (barrier before read); M-100 test that forces the race</td></tr>
+<tr><td class="id">4</td><td>The fence check covers one path: POST to the clinical resource route only.</td><td>Other write paths are not fenced.</td><td>M-100; fence at the data layer</td></tr>
+<tr><td class="id">5</td><td>The mode map is package-level and initialized to LEGACY for every package at start.</td><td>A proxy restart during CUTOVER returns every package to LEGACY.</td><td>M-35 (persisted mode; refuse start on disagreement)</td></tr>
+<tr><td class="id">6</td><td>Replay skips any record whose identifier already exists in the old system, whatever its content.</td><td>Content divergence under an existing identifier is visible only in the post-replay diff. Two systems allocating identifiers can collide.</td><td>M-38 (mapping table with a collision check)</td></tr>
+<tr><td class="id">7</td><td>Records are replayed one at a time with no transaction.</td><td>A failure leaves a partial replay (see gap 1).</td><td>M-36; M-100</td></tr>
+<tr><td class="id">8</td><td>Rollback accepts only three packages.</td><td>The other packages with modes have no rollback path.</td><td>M-100 scope; M-80 model extension</td></tr>
+<tr><td class="id">9</td><td>The drill wrote test records into the live container, using reserved identifiers.</td><td>A drill passing on live data cannot be repeated safely by another team.</td><td>M-78 (drill on a copy, guarded)</td></tr>
+<tr><td class="id">10</td><td>The fence is a single state with no token or lock.</td><td>Two concurrent rollbacks on one package are not guarded (read through a summarizing fetch).</td><td>M-102 (fence token and per-package lock)</td></tr>
+<tr><td class="id">11</td><td>Fence and mode live in process memory.</td><td>A second proxy instance has no fence; a restart clears it.</td><td>M-35</td></tr>
+</tbody></table></div>
+<p>Gap 10 and the SHADOW write claim (Stage 2) rest on a summarizing fetch. File 5 read the rollback handler through the GitHub API and did not record gap 10. Gaps 1 to 9 and 11 come from that read. Line numbers differ slightly between files 3 and 5 (for example, the defer at line 670 to 677 in one and at 673 in the other). Both are recorded as read.</p>
+
+<h4>Model gaps</h4>
+<p>The formal model has a fence step, a drain step, a completion step and a negative-control action. It does not cover a drain that fails partway, so no failed drain ever returns to CUTOVER in the model. It does not cover writes in flight when the fence is raised, a proxy restart that loses the mode, or writes that bypass the proxy. A proof about the model does not cover these. Model extension is M-80.</p>
+
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Element</th><th>Specify today</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Rollback ship target</td><td>Auditors, then ship steps; no rollback target.</td><td>Rollback target with dry run and approval; refuses when a readiness row is not green (M-77).</td></tr>
+<tr><td>Fence and drain template</td><td>None.</td><td>Persisted mode and fence, write barrier, drain that stays fenced on failure, flip only on zero diff (M-100).</td></tr>
+<tr><td>Reverse-sync workflow</td><td>None.</td><td>Durable workflow with cursor, dedupe and backlog (M-36).</td></tr>
+<tr><td>Rollback drill on a copy</td><td>None.</td><td>Drill exit condition with a copy guard and dated record (M-78).</td></tr>
+<tr><td>Expand and contract gate</td><td>None.</td><td>Contract step refused while old-shape records exist (M-79).</td></tr>
+<tr><td>Runbook in the plan</td><td>Rollback field only.</td><td>Runbook link, checked by cutover-plan gate (M-75).</td></tr>
+<tr><td>Drill cadence</td><td>None.</td><td>Date, result and versions per capability; amber when stale (M-18).</td></tr>
+</tbody></table></div>
+
+<h3 id="stage6">Stage 6: Decommission</h3>
+<p>Decommission starts when the new system carries all traffic for the capability. It ends when the old system's code, data, credentials and network paths are removed or archived under a defined retention rule. Most of the risk sits in deciding that nothing still calls the old system, in answering audit questions after shutdown, and in disposing of data only when the retention schedule and any legal hold allow it. Teams usually fail at the first step. A router shows zero traffic on the paths it knows, while batch jobs, reports and integrations that bypass the router still read the old database. Specify can gate a decommission on a no-traffic condition, on graduated parity conditions over frozen fixtures, and on sign-offs. It cannot observe the customer's traffic, batch schedules, credentials or retention decisions.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Technique</th><th>What it is</th><th>Use when</th><th>Main failure mode</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>No-caller exit</td><td>Checks that the old capability has no remaining callers, readers, writers or scheduled dependents.</td><td>After the new system ran for an agreed period with no rollback.</td><td>A quarterly or annual job falls outside the window.</td><td>Customer logs and inventories; new system logs.</td></tr>
+<tr><td>Read-only legacy period</td><td>Old system answers reads; writes fenced at one point.</td><td>After cutover, for an agreed observation period.</td><td>A scheduled job or manual fix writes after the fence.</td><td>Customer database grants; shared fence mechanism.</td></tr>
+<tr><td>Archive and retire</td><td>Data and the records needed to read it move to an archive; the old system is removed.</td><td>After read-only, with retention and hold checks done.</td><td>Archive written in a format whose reader is gone.</td><td>Customer archive; records team sets the schedule.</td></tr>
+<tr><td>Audit answers after shutdown</td><td>Frozen request and response pairs, version record and comparison results.</td><td>Any question about past behaviour.</td><td>Fixture set frozen from a test environment.</td><td>Specify fixtures; customer archive.</td></tr>
+<tr><td>Licence and cost tracking</td><td>Ledger from each cost line to the step that stops it.</td><td>Every decommission.</td><td>Licence still billed after the last user leaves.</td><td>Customer finance; service holds the ledger.</td></tr>
+<tr><td>Security decommission</td><td>Remove jobs, accounts, firewall rules, DNS, certificates, secrets, backups, in order.</td><td>After the archive is verified.</td><td>Account deleted before its audit trail is exported.</td><td>Customer security and operations.</td></tr>
+<tr><td>Zombie detection</td><td>Report of systems with no meaningful request and no open item.</td><td>Monthly.</td><td>No owner for retirement.</td><td>Migration service report.</td></tr>
+</tbody></table></div>
+<h4>Key findings</h4>
+<ul>
+<li>A zero-traffic window proves only that the measured paths carried nothing in the window. Quarter-end reports, annual filings, disaster-recovery drills and yearly batch jobs fall outside a short window.</li>
+<li>Three last-caller sources are needed, because each misses something. Router logs show front-door callers. Database session views show live sessions. Network flow logs are the only source that sees callers outside the application.</li>
+<li>Read-only legacy has an end date in the plan. A read-only system still consumes licence, hardware and staff time.</li>
+<li>The order of security removal matters. Revoke grants, then disable the account, then delete it after the audit retention period.</li>
+<li>Replacement projects often close without removing the old application, according to a Gartner abstract (search only). Decommission needs its own owner and its own phase.</li>
+</ul>
+<h4>Specify today and what it needs</h4>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Element</th><th>Specify today</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Zero-traffic exit condition</td><td>None; router logs not wired to an exit condition.</td><td>Probe over a route list and window; declared for read-only (M-11).</td></tr>
+<tr><td>Flow-log last-caller check</td><td>None.</td><td>Per-cloud adapter; unexpected sources named (M-11).</td></tr>
+<tr><td>Graduated parity conditions</td><td>Conditions graduate.</td><td>Stage and retention recorded (M-49); fixture metadata (M-50).</td></tr>
+<tr><td>Archive verification</td><td>Manual.</td><td>Exit-condition kind with checksum and read-back (M-87).</td></tr>
+<tr><td>Legal-hold sign-off</td><td>attest and signoff exist.</td><td>Sign-off on disposal with an approver and a date (M-88).</td></tr>
+<tr><td>Retention schedule in the plan</td><td>None.</td><td>Period, trigger, basis and approver per dataset (M-76).</td></tr>
+<tr><td>Scheduler inventory</td><td>None.</td><td>Inventory with owner and disposition per entry (M-12).</td></tr>
+<tr><td>Credential revocation check</td><td>None.</td><td>Identity and secrets check (M-13).</td></tr>
+<tr><td>Cost ledger</td><td>None.</td><td>Open lines per phase (M-16).</td></tr>
+<tr><td>Zombie report</td><td>None.</td><td>Monthly report with owner and last request (M-17).</td></tr>
+</tbody></table></div>
+
+<section id="discovery">
+<h2>5. Discovery and probes: proportionality</h2>
+<p>Tyler's concern is that discovery must not take long for a simple idea. Today it does. Specify's discovery runs the same sequence for every topic on the modernization track. The system step asks up to five questions, the probe picker lists all 19 built-in probes, and a run has no time estimate and no size gate. A small change to an existing service gets the same question set and the same picker as the whole service. Discovery size follows the system, not the change. Nothing is cached, and every run re-walks the source. The fix is to choose a discovery weight from the change and its declared scope, estimate the run before any probe runs, and select probes from the open questions.</p>
+
+<h3>5.1 Current behaviour on main</h3>
+<p>Sources are origin/main of akka/cli (internal/discovery, the design documents, internal/companion/specify) and akka/ai-marketplace (plugins/akka/commands/discover.md), read on 2026-12-07 (verified).</p>
+<ul>
+<li>Built-in probes are in six groups. Interface: surface, reachability, size, coverage, schema, dependencies. Behaviour: sequence, ordering, clock, concurrency, distribution, adverse, traffic. Comparison: answers and stream-cut, both needing a rebuild. Confidence: mutation, determinism. Surface: appearance, timing. Each has a default at read, run or diff, or none.</li>
+<li>The picker lists every available probe with its one-line answer and a dot for defaults. It has no time estimate, request estimate or cost figure. A missing source or target reads as a property of the system: "needs source" (verified).</li>
+<li>No result caching exists. The run record is written and never read back to skip work.</li>
+<li>The file walk returns silently for any file whose extension has no adapter. The adapters cover Python, Go, Node, Java, .NET and SQL. A MUMPS, COBOL or RPG file produces no element and no gap. A gap is recorded only for a recognised ecosystem that yields no routes, or for a file over 2 MB.</li>
+<li>Live probes speak HTTP only. The only target kind on main is copy. The production kind appears only in a design document.</li>
+<li>Ideation topics run research, scan, landscape and concepts. Modernization topics run research, system, concepts, and then landscape and scan if the person asks. There is no size or risk gate.</li>
+</ul>
+
+<h3>5.2 How competitors keep discovery proportionate</h3>
+<p>The market survey covered legacy assessment, AI coding and spec tools, and runtime and lineage discovery. None of the products measures the size of a change and sizes its discovery to match. Four patterns recur. Products reuse data that already exists: traces, gateway traffic, deployed agents and the repository itself. They scope the work to a unit the person chooses, such as a module, an application, a server or a time window. They offer a quick tier before a full run, as AWS Transform separates a 5 to 30 minute repository analysis from full transformation (vendor figure). They persist the expensive step once: Devin's wiki indexes at onboarding, Cursor reuses an index across clones, and Claude Code and Kiro keep steering files. Products also cap the work with declared limits, such as page counts, graph sizes and upload sizes, and they choose a depth. Vendor figures for speed and savings are not used as evidence for any Specify decision.</p>
+
+<h3>5.3 Discovery weights</h3>
+<p>A topic gets one weight, recorded in topic.md. The weight is set at creation from the track and a scope question. The person can change it. A downgrade from full diff needs a recorded reason, because the cutover plan depends on it.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Weight</th><th>Default when</th><th>What runs</th></tr></thead>
+<tbody>
+<tr><td>skip</td><td>Ideation track, or a modernization change that touches no existing code, data or interface.</td><td>Nothing. The topic records one line: reason and the person who chose it. Findings may not cite a probe for a skipped topic.</td></tr>
+<tr><td>scoped read</td><td>A change limited to named files, modules or tables.</td><td>Passive probes restricted to a slice file: surface, size, schema, dependencies. No live probes.</td></tr>
+<tr><td>targeted run</td><td>A change that alters the behaviour of one capability. This is the default for a modernization.</td><td>Passive probes on the slice, plus only the live probes that answer an open question.</td></tr>
+<tr><td>full diff</td><td>A cutover, a replacement of a whole capability, or a change to data a migration moves.</td><td>All study levels: read, run and diff, with comparison probes against a rebuild.</td></tr>
+</tbody></table></div>
+<p>The weight is chosen by the track and the declared scope. The default for a modernization is targeted, and a cutover defaults to full diff. These defaults are proposals (M-68).</p>
+
+<h3>5.4 Estimates before probes run</h3>
+<p>Before the first probe runs, the command prints a plan with the selected probes and the open question each answers, the estimated time, and the request count for live probes. The time figure comes from the last run of the same probe against a source tree with the same hash. With no prior run, the command says "no prior run" and shows the request count only. The person confirms the plan. A yes flag skips the prompt for scripted runs. A non-interactive run without that flag exits without running probes (M-61).</p>
+
+<h3>5.5 Question-driven probe selection</h3>
+<p>A live probe runs only when an open question names it. Each open Unknown in the discovery record maps to the probe that would answer it, or to "no probe" (M-71). The picker then shows at most five probes by default, each mapped to a question. The other probes sit behind a "more" link. The catalogue does not change, so an existing probe flag keeps working (M-63). Probe selection in the study therefore follows the question. The 19-probe catalogue becomes the fallback. Two probes change defaults. Clock, concurrency and adverse probes change state and need a copy target, so they run only when a question names them. Determinism folds into mutation, and size folds into surface, which takes the catalogue from 19 to 17 (M-65).</p>
+
+<h3>5.6 Caching</h3>
+<p>Passive probes (surface, size, schema, dependencies) are keyed by a hash of the source tree and the probe version. A run reuses a result when both match. A flag forces a re-run. Live probes are not cached, because their results depend on the running system. Traffic fixtures keep their own cache (M-62).</p>
+
+<h3>5.7 Honest gap reporting</h3>
+<p>Unrecognised source files are reported as gaps, with the count by extension and one example path, rather than skipped silently (M-59). The picker names the flag that supplies a missing capability, such as <code>needs --source &lt;path&gt;</code>, rather than <code>needs source</code> (M-60). The console shows the gap list and the plan before a run starts (M-96).</p>
+
+<h3>5.8 Extension packs for legacy languages and protocols</h3>
+<p>Core does not parse MUMPS, COBOL and copybooks, CICS, IMS, JCL, HL7 over MLLP, binary RPC, MQ, 3270 screens or RPG. Each needs a parser that is large and specific. Core reports those files as gaps. A pack is a directory with a manifest and probe programs. The manifest declares markers, which are files whose presence turns the pack on; the extensions it reads; its probes, each with capabilities and an effects tag of passive, read or change; and an optional inventory import. The inventory import lets an existing vendor tool feed the result, such as the Google Mainframe Assessment Tool export, the AWS Transform inventory or IBM ADDI output. A pack loads only when its marker matches the source tree, so a MUMPS pack adds nothing to a Python service. Pack contract: M-66. Signing: M-67, which needs a key process that the files do not describe.</p>
+<p>Probes and auditors are external programs on a JSON stdin and stdout contract, in any language (verified). Company probes carry a SHA-256 digest, which detects change but does not authenticate the publisher (verified).</p>
+</section>
+
+<section id="market">
+<h2>6. Market landscape</h2>
+<p>The landscape covers products that track a migration's lifecycle, detect readiness, gate a change, record evidence or roll back. Each row states what the product controls and what it cannot see. The rows cover only the products read for file 7, and a claim that no other product does a combination is limited to those products.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Product</th><th>Stage or lifecycle model</th><th>Readiness detection</th><th>Gate on a traffic step</th><th>Parity evidence</th><th>Cannot see</th></tr></thead>
+<tbody>
+<tr><td>AWS Transform MGN</td><td>Per server: not ready, test, cutover, complete</td><td>Continuous block replication</td><td>Person starts each launch</td><td>None</td><td>Application behaviour after launch</td></tr>
+<tr><td>AWS DMS validation</td><td>Per table validation state</td><td>Row comparison after load and during CDC</td><td>None; operator decides</td><td>Row match and mismatch</td><td>Business meaning; tables without a key</td></tr>
+<tr><td>Azure Catalyst (formerly Azure Migrate)</td><td>Assess, plan, migrate</td><td>Readiness assessment of inventory</td><td>None documented</td><td>None</td><td>Behaviour on the target</td></tr>
+<tr><td>Google Migration Center</td><td>Discovery, assessment, planning; no status model</td><td>Scanning and manual upload</td><td>None</td><td>None</td><td>Anything after planning</td></tr>
+<tr><td>Google Dual Run</td><td>Batch and online comparison; staged switchover</td><td>Output comparison; online type in preview</td><td>Operator decides equivalence</td><td>Batch outputs, replayed online events</td><td>Thresholds and dashboards not described</td></tr>
+<tr><td>AWS Mainframe Modernization</td><td>Refactor and replatform patterns</td><td>None</td><td>None</td><td>None</td><td>Behaviour equivalence</td></tr>
+<tr><td>IBM Z software migration</td><td>Assess, plan, migrate, skills</td><td>Assessment</td><td>Not documented</td><td>Not documented</td><td>Cutover mechanism undocumented</td></tr>
+<tr><td>Argo Rollouts</td><td>Canary and blue-green steps</td><td>AnalysisRun per metric</td><td>Rollback on failure; pause on inconclusive</td><td>Metric conditions</td><td>Anything the provider does not return</td></tr>
+<tr><td>Flagger</td><td>Weight steps to a maximum</td><td>Metric thresholds and webhooks</td><td>Rollback at threshold count</td><td>Metric thresholds</td><td>Metrics outside configuration</td></tr>
+<tr><td>Kargo</td><td>Stages across environments</td><td>Verification by AnalysisRun</td><td>Freight blocked until verified; soak time</td><td>Analysis result</td><td>Anything outside the stage's analysis</td></tr>
+<tr><td>LaunchDarkly guarded rollouts</td><td>Traffic raised by step</td><td>Attached metrics, sequential testing</td><td>Pause or automatic rollback</td><td>Metric regression</td><td>Unattached metrics; migration flags</td></tr>
+<tr><td>Harness</td><td>Canary and blue-green</td><td>Continuous verification against baseline</td><td>Automatic rollback or human direction</td><td>Baseline metrics</td><td>Thresholds not described</td></tr>
+<tr><td>Spinnaker judge</td><td>Canary analysis</td><td>Mann-Whitney test at 98 percent confidence</td><td>Pass, marginal or fail</td><td>Metric comparison</td><td>Manual judgment</td></tr>
+<tr><td>HCP Terraform, CloudFormation drift</td><td>Declared against observed state</td><td>Scheduled or on-demand drift check</td><td>None; reports only</td><td>None</td><td>Remediation; state drift (HCP)</td></tr>
+<tr><td>Cortex, OpsLevel, Backstage Soundcheck</td><td>Scorecards, rubrics, levels</td><td>Rules per entity; re-evaluated on a window</td><td>None documented (Cortex: explicitly none)</td><td>None</td><td>Enforcement</td></tr>
+<tr><td>Google production readiness review</td><td>Checklist per service</td><td>Manual review</td><td>Not a launch gate per the chapter</td><td>None</td><td>Anything outside the checklist</td></tr>
+<tr><td>ServiceNow change</td><td>Standard, normal, emergency types</td><td>Change record</td><td>Approval steps</td><td>None</td><td>Technical state of the systems</td></tr>
+</tbody></table></div>
+<h3>6.1 The gap</h3>
+<p>No product read for this study combines a per-capability stage model, detection of prerequisites configured outside the platform, parity evidence from the old system, and a gate on the traffic step. The products that gate traffic gate on metrics of one deployment. The products that detect prerequisites detect them for the infrastructure they track and do not gate a traffic step. The products that compare old and new behaviour cover one surface each. That combination is the open design space for the migration management service. The claim is limited to the products read.</p>
+<p>Specify's exit conditions could supply the gate, because they are proved against a copy of the old system and carry their own evidence. That replaces a hand-picked metric set with a parity definition. Specify's parity results cover the fixtures and comparisons Specify runs. They do not prove the old system's full behaviour, and the record should say so.</p>
+
+<h3>6.2 AWS closures and successor services</h3>
+<p>The entries below were read from AWS and Azure pages during the research (file 7).</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Service</th><th>Status as recorded</th><th>Source (read)</th></tr></thead>
+<tbody>
+<tr><td>AWS Migration Hub</td><td>Stopped accepting new customers as of 7 November 2025. No new features. AWS Transform named as the recommended solution.</td><td class="id"><a href="https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html">docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html</a></td></tr>
+<tr><td>AWS Migration Hub Refactor Spaces</td><td>No longer open to new customers as of 7 November 2025. No end-of-support date given. Its strangler routing used API Gateway, a Network Load Balancer and IAM policies, with a default route to the existing system.</td><td class="id"><a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html">docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html</a></td></tr>
+<tr><td>AWS Migration Hub Orchestrator</td><td>Listed on the availability page among features available in AWS Transform with improved functionality. It is not in the closure. The earlier grouping of Orchestrator with the closed services was wrong and is corrected in file 7.</td><td class="id"><a href="https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html">Same page as above</a></td></tr>
+<tr><td>AWS Mainframe Modernization</td><td>Self-managed experience and Managed Runtime Environment experience no longer open to new customers. Points to AWS Transform for mainframe.</td><td class="id"><a href="https://docs.aws.amazon.com/m2/latest/userguide/what-is-m2.html">docs.aws.amazon.com/m2/latest/userguide/what-is-m2.html</a></td></tr>
+<tr><td>Azure Migrate, renamed Azure Catalyst</td><td>The page reads "Azure Catalyst (formerly Azure Migrate)". Movere is listed as retired.</td><td class="id"><a href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview">learn.microsoft.com/en-us/azure/migrate/migrate-services-overview</a></td></tr>
+</tbody></table></div>
+<p>The brief and the user's request describe Orchestrator as moved into AWS Transform. The page says it is available in AWS Transform with improved functionality, and the study uses the page's wording.</p>
+</section>
+
+<section id="backlog">
+<h2>7. Consolidated backlog</h2>
+<p>The 122 research items become 102 consolidated items, identified M-01 to M-102. Items are grouped by where they land, and each group is ordered by horizon. Now means small, or a dependency of most of the rest, or a fix to a known gap. Next and Later follow the dependencies. Sizes are S, M and L, as the files estimated them. Merges combine items that propose the same change. No distinct idea is dropped. Full detail, with problem, proposal, acceptance criteria and dependencies, is in <code>backlog.md</code> in the study folder.</p>
+
+<h3>7.1 Counts by landing and horizon</h3>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Lands in</th><th>Now</th><th>Next</th><th>Later</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Migration service</td><td>3</td><td>15</td><td>10</td><td>28</td></tr>
+<tr><td>Akka platform</td><td>1</td><td>8</td><td>2</td><td>11</td></tr>
+<tr><td>akka/cli</td><td>6</td><td>17</td><td>5</td><td>28</td></tr>
+<tr><td>akka/ai-marketplace plugin</td><td>3</td><td>14</td><td>10</td><td>27</td></tr>
+<tr><td>Local console</td><td>0</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>Akka SDK samples and docs</td><td>0</td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>13</strong></td><td><strong>62</strong></td><td><strong>27</strong></td><td><strong>102</strong></td></tr>
+</tbody></table></div>
+
+<h3>7.2 The ten Now items first</h3>
+<ol>
+<li><span class="id">M-01</span> Lifecycle state machine with entry and exit criteria, and refusal of illegal transitions.</li>
+<li><span class="id">M-40</span> Readiness probe kind and JSON probe contract for prerequisites outside Akka. A probe that writes is rejected.</li>
+<li><span class="id">M-03</span> Readiness catalogue with a per-transition overall answer, and staleness on every check.</li>
+<li><span class="id">M-42</span> Per-capability parity record, including per-output-type comparison and the mismatch budget.</li>
+<li><span class="id">M-41</span> Statistical gate: passes only when the upper bound on the mismatch rate is below threshold.</li>
+<li><span class="id">M-68</span> Discovery weight per topic: skip, scoped read, targeted run, full diff.</li>
+<li><span class="id">M-69</span> Replacement strategy field per capability in the plan.</li>
+<li><span class="id">M-74</span> Plan phases for shadow, canary, drain and decommission.</li>
+<li><span class="id">M-59</span> Unrecognised source files reported as gaps, with extension, count and an example.</li>
+<li><span class="id">M-09</span> Backup and restore-drill readiness: newest backup within RPO and a restore test on record.</li>
+</ol>
+
+<h3>7.3 Full summary table</h3>
+<p>The table lists every consolidated item in landing order. Each row gives the ID, the title, the horizon, the size and the original research IDs it merges. Research IDs are the files' own. Items marked "(no id)" in the files are cited in the backlog.md mapping table.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>ID</th><th>Title</th><th>Horizon</th><th>Size</th><th>Merged from</th></tr></thead>
+<tbody>
+<tr><td class="id" colspan="5"><strong>Lands in: migration service</strong></td></tr>
+<tr><td class="id">M-01</td><td>Lifecycle state machine</td><td>Now</td><td>M</td><td class="id">S7-01, S2-01, S5-07</td></tr>
+<tr><td class="id">M-02</td><td>Data-track state variable</td><td>Next</td><td>M</td><td class="id">S3-01</td></tr>
+<tr><td class="id">M-03</td><td>Readiness catalogue and overall answer</td><td>Now</td><td>M</td><td class="id">S7-02</td></tr>
+<tr><td class="id">M-04</td><td>Evidence record per transition</td><td>Next</td><td>M</td><td class="id">S7-06</td></tr>
+<tr><td class="id">M-05</td><td>CDC readiness detectors</td><td>Next</td><td>M</td><td class="id">S3-02, S3-03</td></tr>
+<tr><td class="id">M-06</td><td>Grant and reverse-sync write-path check</td><td>Next</td><td>M</td><td class="id">S5-05, S3-04</td></tr>
+<tr><td class="id">M-07</td><td>Edge, DNS, TLS and network probes</td><td>Next</td><td>M</td><td class="id">S2-06, S3-05</td></tr>
+<tr><td class="id">M-08</td><td>Protocol handshake probes</td><td>Later</td><td>L</td><td class="id">S2-07</td></tr>
+<tr><td class="id">M-09</td><td>Backup and restore-drill readiness</td><td>Now</td><td>S</td><td class="id">S3-06, S5-06</td></tr>
+<tr><td class="id">M-10</td><td>Outbox backlog check</td><td>Later</td><td>S</td><td class="id">S3-13</td></tr>
+<tr><td class="id">M-11</td><td>Last-caller detection from router and flow logs</td><td>Later</td><td>M</td><td class="id">S6-01, S6-02</td></tr>
+<tr><td class="id">M-12</td><td>Scheduled-job and consumer inventory</td><td>Later</td><td>M</td><td class="id">S6-09</td></tr>
+<tr><td class="id">M-13</td><td>Service-account and credential revocation check</td><td>Later</td><td>S</td><td class="id">S6-08</td></tr>
+<tr><td class="id">M-14</td><td>Canary analysis loop with data-parity metric and no-data handling</td><td>Next</td><td>L</td><td class="id">S7-07, S7-08, S5-11</td></tr>
+<tr><td class="id">M-15</td><td>Cohort mapping with one owner</td><td>Next</td><td>S</td><td class="id">S2-11</td></tr>
+<tr><td class="id">M-16</td><td>Licence and cost ledger</td><td>Later</td><td>S</td><td class="id">S6-11</td></tr>
+<tr><td class="id">M-17</td><td>Stale-capability report</td><td>Later</td><td>M</td><td class="id">S6-12</td></tr>
+<tr><td class="id">M-18</td><td>Drill cadence record</td><td>Next</td><td>S</td><td class="id">S5-14</td></tr>
+<tr><td class="id">M-19</td><td>Roles, two-approver rule and automatic route-flip rule</td><td>Next</td><td>M</td><td class="id">S5-08 (plus F7 section 6)</td></tr>
+<tr><td class="id">M-20</td><td>Row validation summary as readiness evidence</td><td>Next</td><td>M</td><td class="id">S7-09</td></tr>
+<tr><td class="id">M-21</td><td>Freeze-window check</td><td>Next</td><td>S</td><td class="id">S7-11 (plus F2 R2-11)</td></tr>
+<tr><td class="id">M-22</td><td>Scheduled re-check of ready results</td><td>Next</td><td>S</td><td class="id">S7-05</td></tr>
+<tr><td class="id">M-23</td><td>Slice-ordering record with coupling check</td><td>Next</td><td>M</td><td class="id">S1-03</td></tr>
+<tr><td class="id">M-24</td><td>Dependency graph from call and data edges</td><td>Later</td><td>L</td><td class="id">S1-04</td></tr>
+<tr><td class="id">M-25</td><td>Wave plan with pause rule</td><td>Next</td><td>M</td><td class="id">S1-05</td></tr>
+<tr><td class="id">M-26</td><td>Reconciliation runner with drift and wave block</td><td>Next</td><td>L</td><td class="id">S3-07, S1-08</td></tr>
+<tr><td class="id">M-27</td><td>Transitional component register</td><td>Later</td><td>S</td><td class="id">S1-09</td></tr>
+<tr><td class="id">M-28</td><td>Trace validation of router transition log</td><td>Later</td><td>L</td><td class="id">S4-09</td></tr>
+<tr><td class="id" colspan="5"><strong>Lands in: Akka platform</strong></td></tr>
+<tr><td class="id">M-29</td><td>Measure and publish route change propagation time</td><td>Now</td><td>S</td><td class="id">S0-02</td></tr>
+<tr><td class="id">M-30</td><td>Weighted route rules at ingress</td><td>Next</td><td>L</td><td class="id">S0-01, S2-09</td></tr>
+<tr><td class="id">M-31</td><td>Mirror route rule</td><td>Later</td><td>L</td><td class="id">S0-03, S2-09</td></tr>
+<tr><td class="id">M-32</td><td>Per-route metrics</td><td>Next</td><td>M</td><td class="id">S0-04</td></tr>
+<tr><td class="id">M-33</td><td>Read API for migration state</td><td>Next</td><td>M</td><td class="id">S0-05</td></tr>
+<tr><td class="id">M-34</td><td>Service-level fence</td><td>Next</td><td>M</td><td class="id">S0-06</td></tr>
+<tr><td class="id">M-35</td><td>Mode and fence persistence in the capability entity</td><td>Next</td><td>S</td><td class="id">S5-09</td></tr>
+<tr><td class="id">M-36</td><td>Durable reverse-sync workflow with fenced drain</td><td>Next</td><td>L</td><td class="id">S5-03, S3-10</td></tr>
+<tr><td class="id">M-37</td><td>Event-history import for event-sourced entities</td><td>Later</td><td>L</td><td class="id">S3-11</td></tr>
+<tr><td class="id">M-38</td><td>ID mapping table</td><td>Next</td><td>M</td><td class="id">S3-08, S5-02 (mapping part)</td></tr>
+<tr><td class="id">M-39</td><td>External-effect ledger and compensation register</td><td>Next</td><td>M</td><td class="id">S5-10</td></tr>
+<tr><td class="id" colspan="5"><strong>Lands in: akka/cli</strong></td></tr>
+<tr><td class="id">M-40</td><td>Readiness probe kind and probe contract</td><td>Now</td><td>M</td><td class="id">S0-09, S7-03</td></tr>
+<tr><td class="id">M-41</td><td>Statistical gate on mismatch rate</td><td>Now</td><td>S</td><td class="id">S4-02</td></tr>
+<tr><td class="id">M-42</td><td>Per-capability parity record with per-output-type comparison</td><td>Now</td><td>M</td><td class="id">S4-01, S1-06</td></tr>
+<tr><td class="id">M-43</td><td>Attestation with expiry</td><td>Now</td><td>S</td><td class="id">S7-13</td></tr>
+<tr><td class="id">M-44</td><td>Stage-transition exit-condition gate</td><td>Next</td><td>M</td><td class="id">S0-10</td></tr>
+<tr><td class="id">M-45</td><td>Stage argument on ship</td><td>Next</td><td>M</td><td class="id">S0-11</td></tr>
+<tr><td class="id">M-46</td><td>Canary-step exit-condition kind</td><td>Next</td><td>M</td><td class="id">S2-05</td></tr>
+<tr><td class="id">M-47</td><td>Data cutover gate</td><td>Next</td><td>S</td><td class="id">S3-15</td></tr>
+<tr><td class="id">M-48</td><td>Parity readiness reads conform output</td><td>Next</td><td>S</td><td class="id">S7-04</td></tr>
+<tr><td class="id">M-49</td><td>Graduated conditions carry stage and retention</td><td>Next</td><td>S</td><td class="id">S6-03</td></tr>
+<tr><td class="id">M-50</td><td>Fixture metadata for old-system version and configuration</td><td>Next</td><td>S</td><td class="id">S6-07</td></tr>
+<tr><td class="id">M-51</td><td>Held-out split with visibility log</td><td>Next</td><td>M</td><td class="id">S4-03, D-14</td></tr>
+<tr><td class="id">M-52</td><td>Versioned normalization rules and diff classes</td><td>Next</td><td>M</td><td class="id">S4-04</td></tr>
+<tr><td class="id">M-53</td><td>Noise baseline run</td><td>Next</td><td>S</td><td class="id">S4-05</td></tr>
+<tr><td class="id">M-54</td><td>Golden-file characterization with approval record</td><td>Next</td><td>M</td><td class="id">S4-06</td></tr>
+<tr><td class="id">M-55</td><td>Coverage tags on fixtures</td><td>Next</td><td>S</td><td class="id">S4-15</td></tr>
+<tr><td class="id">M-56</td><td>Mutation run against the router</td><td>Next</td><td>S</td><td class="id">S4-14</td></tr>
+<tr><td class="id">M-57</td><td>Fault-injection parity run</td><td>Later</td><td>M</td><td class="id">S4-13</td></tr>
+<tr><td class="id">M-58</td><td>Seeded deterministic replay of the new system</td><td>Later</td><td>M</td><td class="id">S4-11</td></tr>
+<tr><td class="id">M-59</td><td>Unrecognised source files reported as gaps</td><td>Now</td><td>S</td><td class="id">D-01</td></tr>
+<tr><td class="id">M-60</td><td>Picker names the required flag</td><td>Now</td><td>S</td><td class="id">D-02</td></tr>
+<tr><td class="id">M-61</td><td>Plan and estimate before probes run</td><td>Next</td><td>M</td><td class="id">D-03</td></tr>
+<tr><td class="id">M-62</td><td>Passive probe caching by source-tree hash</td><td>Next</td><td>M</td><td class="id">D-05</td></tr>
+<tr><td class="id">M-63</td><td>Question-driven probe selection</td><td>Next</td><td>M</td><td class="id">D-04</td></tr>
+<tr><td class="id">M-64</td><td>Read-only production target kind</td><td>Next</td><td>M</td><td class="id">D-10</td></tr>
+<tr><td class="id">M-65</td><td>Fold size into surface and determinism into mutation</td><td>Later</td><td>M</td><td class="id">D-09</td></tr>
+<tr><td class="id">M-66</td><td>Pack contract for legacy extensions</td><td>Later</td><td>M</td><td class="id">D-12</td></tr>
+<tr><td class="id">M-67</td><td>Sign probe packs</td><td>Later</td><td>L</td><td class="id">D-11</td></tr>
+<tr><td class="id" colspan="5"><strong>Lands in: akka/ai-marketplace plugin</strong></td></tr>
+<tr><td class="id">M-68</td><td>Discovery weight per topic</td><td>Now</td><td>M</td><td class="id">D-06</td></tr>
+<tr><td class="id">M-69</td><td>Replacement strategy field per capability</td><td>Now</td><td>M</td><td class="id">S1-01</td></tr>
+<tr><td class="id">M-70</td><td>Scoped passive probes to a slice</td><td>Next</td><td>M</td><td class="id">D-07</td></tr>
+<tr><td class="id">M-71</td><td>Each Unknown names its probe</td><td>Next</td><td>S</td><td class="id">D-08</td></tr>
+<tr><td class="id">M-72</td><td>Strategy-alternatives review gate</td><td>Next</td><td>S</td><td class="id">S1-02</td></tr>
+<tr><td class="id">M-73</td><td>Facade removal condition</td><td>Next</td><td>S</td><td class="id">S1-07</td></tr>
+<tr><td class="id">M-74</td><td>Plan phases for shadow, canary, drain and decommission</td><td>Now</td><td>S</td><td class="id">S2-15, S6-10</td></tr>
+<tr><td class="id">M-75</td><td>Cutover-plan gate requires route-flip result and runbook link</td><td>Next</td><td>S</td><td class="id">S7-10, S5-13</td></tr>
+<tr><td class="id">M-76</td><td>Retention schedule declared in the plan</td><td>Later</td><td>M</td><td class="id">S6-06</td></tr>
+<tr><td class="id">M-77</td><td>Rollback ship target in /akka:ship</td><td>Next</td><td>M</td><td class="id">S5-01</td></tr>
+<tr><td class="id">M-78</td><td>Rollback drill exit condition on a copy</td><td>Next</td><td>M</td><td class="id">S5-04, S4-10</td></tr>
+<tr><td class="id">M-79</td><td>Expand-and-contract gate</td><td>Next</td><td>S</td><td class="id">S5-12</td></tr>
+<tr><td class="id">M-80</td><td>Rollback model extension for failed drain and restart</td><td>Next</td><td>M</td><td class="id">S5-15</td></tr>
+<tr><td class="id">M-81</td><td>Outbound suppression in shadow</td><td>Next</td><td>M</td><td class="id">S2-03</td></tr>
+<tr><td class="id">M-82</td><td>Diff classification store</td><td>Next</td><td>M</td><td class="id">S2-04</td></tr>
+<tr><td class="id">M-83</td><td>Router contract for modes</td><td>Next</td><td>M</td><td class="id">S2-02</td></tr>
+<tr><td class="id">M-84</td><td>Facade service template</td><td>Later</td><td>L</td><td class="id">S2-10</td></tr>
+<tr><td class="id">M-85</td><td>Feature-flag adapter with LEGACY default</td><td>Later</td><td>M</td><td class="id">S2-14</td></tr>
+<tr><td class="id">M-86</td><td>Attestation conditions for customer traffic steps</td><td>Next</td><td>S</td><td class="id">S2-13</td></tr>
+<tr><td class="id">M-87</td><td>Archive verification exit condition</td><td>Later</td><td>S</td><td class="id">S6-04</td></tr>
+<tr><td class="id">M-88</td><td>Legal-hold sign-off exit condition</td><td>Later</td><td>S</td><td class="id">S6-05</td></tr>
+<tr><td class="id">M-89</td><td>Generated cutover model with negative control</td><td>Later</td><td>L</td><td class="id">S4-07</td></tr>
+<tr><td class="id">M-90</td><td>Liveness properties for generated models</td><td>Later</td><td>M</td><td class="id">S4-08</td></tr>
+<tr><td class="id">M-91</td><td>Property tests from confirmed old-system runs</td><td>Later</td><td>L</td><td class="id">S4-12</td></tr>
+<tr><td class="id">M-92</td><td>Data inventory finding type</td><td>Next</td><td>S</td><td class="id">S3-14</td></tr>
+<tr><td class="id">M-93</td><td>Schema translation round-trip tests</td><td>Later</td><td>M</td><td class="id">S3-12</td></tr>
+<tr><td class="id">M-94</td><td>Migration service scaffold from the plan</td><td>Later</td><td>L</td><td class="id">S0-12</td></tr>
+<tr><td class="id" colspan="5"><strong>Lands in: local console</strong></td></tr>
+<tr><td class="id">M-95</td><td>Migration page: stage, readiness, traffic state, evidence</td><td>Next</td><td>M</td><td class="id">S0-13, S2-12, S7-12</td></tr>
+<tr><td class="id">M-96</td><td>Gap list and plan in the console</td><td>Next</td><td>S to M</td><td class="id">D-13</td></tr>
+<tr><td class="id" colspan="5"><strong>Lands in: Akka SDK samples and docs</strong></td></tr>
+<tr><td class="id">M-97</td><td>Migration router sample</td><td>Next</td><td>M</td><td class="id">S0-07</td></tr>
+<tr><td class="id">M-98</td><td>Idempotent consumer with sequence tracking</td><td>Next</td><td>M</td><td class="id">S3-09</td></tr>
+<tr><td class="id">M-99</td><td>Reverse-sync workflow sample</td><td>Next</td><td>M</td><td class="id">S0-08</td></tr>
+<tr><td class="id">M-100</td><td>Fence and drain template for Akka services</td><td>Next</td><td>L</td><td class="id">S5-02</td></tr>
+<tr><td class="id">M-101</td><td>Session pinning for capabilities that move</td><td>Next</td><td>M</td><td class="id">S2-08</td></tr>
+<tr><td class="id">M-102</td><td>Fence token, per-package lock and idempotency keys</td><td>Next</td><td>S</td><td class="id">S2-16</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="open">
+<h2>8. Open questions for Tyler</h2>
+<p>These questions are collected from all nine files and deduplicated. Defaults marked proposed are the files' own proposals and are not decided.</p>
+<h3>8.1 Decisions</h3>
+<ol>
+<li><strong>Placement.</strong> Option A (same project as the modernized system) or option B (separate project), and whether the router sits in front of the new system (file 0).</li>
+<li><strong>Platform request.</strong> Whether to ask the Akka platform for weighted and mirrored route rules (M-30, M-31), and who owns the request.</li>
+<li><strong>Traffic first.</strong> Whether customer traffic reaches Akka first is a per-deployment fact. The reach of Akka into the customer network needs a check per deployment (file 0; file 2).</li>
+<li><strong>Thresholds.</strong> The mismatch bounds, held-out threshold and class C ranges belong to the customer's risk owner (file 4). Whether Specify ships defaults is open.</li>
+<li><strong>Window values.</strong> Last-caller window 30 days; backup RPO 5 minutes; restore drill within 30 days; drill within 90 days and after any proxy or router change; probe write within 7 days; certificate at least 14 days from expiry. All are proposals (files 3, 5, 6).</li>
+<li><strong>Automatic route flip.</strong> Accept the rule that an automatic flip runs only with zero new-system writes or zero reverse-sync lag (file 5, section 2.12; proposal).</li>
+<li><strong>Two approvers.</strong> Require two distinct approvers for any rollback with new-system writes (file 5, S5-08; proposal).</li>
+<li><strong>Re-cutover.</strong> Does re-cutover after rollback go straight to CUTOVER, as file 5 states, or back through canary steps?</li>
+<li><strong>Data state for SHADOW.</strong> Does SHADOW require a data-track state? The files do not say.</li>
+<li><strong>Held-out split.</strong> Move the held-out split (M-51) to stage 4 as file 8 suggests, or keep it in the parity work?</li>
+<li><strong>Discovery default.</strong> Accept targeted run as the default for a modernization (file 8).</li>
+<li><strong>Pack signing.</strong> M-67 needs a key process. The files do not describe one.</li>
+<li><strong>Hold register.</strong> Should the migration service read the customer's legal hold register directly, or only record a sign-off (file 6)? The study assumes sign-off only.</li>
+<li><strong>Plan enforcement.</strong> Does the plan enforce the rollback field, as file 1 states, or only carry it, as the brief and file 6 state? Verify in the plugin.</li>
+<li><strong>Orchestrator.</strong> Confirm the wording used in Section 6.2, which follows the availability page.</li>
+</ol>
+<h3>8.2 Verification before a claim is made</h3>
+<ol>
+<li>Run TLC on the reference model and its negative control. The brief's "132 states" and "TLC catches it" are unverified (file 4).</li>
+<li>Read the reference shadow path in a local clone. The claim that SHADOW does not suppress outbound effects rests on a summarizing fetch (file 2, section 2.9).</li>
+<li>Confirm whether an Akka metrics query API exists. Dashboards depend on it (file 0; M-33).</li>
+<li>Measure route change propagation time (M-29).</li>
+<li>The customer's model risk and quality groups should confirm current guidance. SR 11-7's status is unresolved, and the FDA 2002 guidance is said to be superseded by a later guidance that was not read (file 4).</li>
+</ol>
+<h3>8.3 Points the files do not reconcile</h3>
+<ol>
+<li><strong>SHADOW write claim.</strong> File 2 read the reference through a summarizing fetch and asks for a local clone before stating line-level claims. File 2's section 2.9 states the claim more firmly. File 5 read the rollback handler through the GitHub API. Treated here as unconfirmed.</li>
+<li><strong>Plan enforcement.</strong> File 1 says the plan "requires" a rollback per delivery phase. The brief and file 6 say the phase "carries" a Rollback field. Enforcement is not stated.</li>
+<li><strong>Plan landing.</strong> File 2 places the plan section (S2-15) in akka/cli. File 0 places the plan command in the plugin. The study assigns it to the plugin (M-74).</li>
+<li><strong>Exit-condition landing.</strong> Files assign exit-condition items to akka/cli (S0-10) and to the plugin (S2-05, S5-04, S6-04, S6-05). The study assigns kinds to akka/cli and library conditions to the plugin.</li>
+<li><strong>Held-out sets.</strong> File 4 rates held-out sets as partial, because fixtures exist. File 8 says Specify has no held-out set. The study reads both: fixtures exist, and no split exists.</li>
+<li><strong>"Unseen patients".</strong> The brief says the held-out set is unseen patients. File 4 found no description of the split and lists scenarios across 69 packages. Unverified.</li>
+<li><strong>"Raw" parity.</strong> The brief calls 97.7 percent "raw." The data file's key is a combined zero-diff figure, and the word raw does not appear.</li>
+<li><strong>Fence states.</strong> File 3 uses FENCED, file 5 uses FENCING and DRAINING, and file 0 uses fenced. File 6 uses "draining" for callers leaving. The study uses FENCING and DRAINING for the rollback and CALLER_DRAIN for the decommission state.</li>
+<li><strong>ROUTE_RESTORED_UNSYNCED.</strong> File 5 describes this state as allowed only with zero writes, and its name says unsynced. The model drops it (Section 2.2.1).</li>
+<li><strong>Decommission ready.</strong> File 7's "decommission ready" maps to CALLER_DRAIN and READ_ONLY here.</li>
+<li><strong>Dependency reference.</strong> S6-01 depends on S6-05, which is a legal-hold sign-off, not a log-based exit-condition kind. The study depends M-11 on M-40 instead.</li>
+<li><strong>Example in S4-02.</strong> The acceptance example, zero of 2,999 at 0.1 percent fails, does not match the exact bound. Corrected in Section 4.3.</li>
+<li><strong>Upper bound for one mismatch.</strong> File 4 gives "near 0.2 percent" for one mismatch in 3,000. Computed here: 0.16 percent one-sided, 0.19 percent two-sided.</li>
+<li><strong>Derived versus stored readiness.</strong> File 5 treats ROLLBACK_READY as derived. File 7 lists READY_FOR_SHADOW and READY_FOR_CANARY as stored states. The study treats all four as derived.</li>
+<li><strong>Route flip and the rollback state.</strong> File 5's ROLLBACK_READY is derived from checks. The study models readiness as checks, not states.</li>
+<li><strong>Reference line numbers.</strong> File 3 cites the rollback handler at lines 631 to 834 and a defer at 670 to 677. File 5 cites line 631 and a defer at 673. Not contradictory, but the line-level read is still open.</li>
+<li><strong>Local console location.</strong> File 0 places the local console pages in akka/cli under internal/companion/specify. File 8 did not read the console repository. D-13 is a proposal.</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2>9. Sources</h2>
+<p>Sources are grouped by the research file that read them. Status follows each file's own marking. The reference implementation's repository is recorded in the research files and is not reproduced here.</p>
+<div class="scroller"><table class="thin">
+<thead><tr><th>Group</th><th>Sources and status</th></tr></thead>
+<tbody>
+<tr><td class="lbl">Akka platform (file 0)</td><td>doc.akka.io route descriptor, service descriptor, multi-region setup and operations, observability exports, routing ruleset, metrics reference, consuming and producing, views, delivery guarantees, invoke-service page: <strong>verified</strong>. Deploy-service and invoke-service .html.md URLs returned 404 and were not read: <strong>unverified</strong>. akka/akka-sdk main, release 3.7.3 (2026-11-23): <strong>verified</strong>. akka/cli origin/main (401a48b, 2026-12-06): <strong>verified</strong>. akka/ai-marketplace origin/main (f81da95, 2026-12-03): <strong>verified</strong>.</td></tr>
+<tr><td class="lbl">Replacement (file 1)</td><td>Fowler, StranglerFigApplication; Patterns of Legacy Displacement hub and eleven sub-articles; BranchByAbstraction: <strong>read</strong>. GAO-25-108091: <strong>read</strong>. GAO-25-106874: <strong>search</strong>. Bank of England TSB notice; ITPro on the Slaughter and May review: <strong>read</strong>. Slaughter and May review, FCA release, CBA newsroom, AWS case study, AWS Prescriptive Guidance, Google Cloud blog, Microsoft Cloud Adoption Framework, Oracle APEX pages, VA FileMan manual, VistaPedia: <strong>search</strong>. Microsoft Azure Architecture Center anti-corruption layer; Oracle FLEXCUBE parallel run; IBM legacy code migration: <strong>read</strong>. Hammant as origin of branch by abstraction; origin of the Gartner Rs: <strong>unverified</strong>.</td></tr>
+<tr><td class="lbl">Traffic (file 2)</td><td>Akka route descriptor and invoke-service: <strong>verified</strong>. Envoy route components (first 100,000 characters): <strong>read</strong>. Istio mirroring task: <strong>read</strong>. Argo Rollouts analysis: <strong>read</strong>. Google SRE release engineering: <strong>read</strong>. AWS VPC Traffic Mirroring: <strong>read</strong>. OpenFeature intro: <strong>read</strong>. GoReplay, Scientist and Diffy READMEs: <strong>read</strong>. hl7v2 crate source (MLLP bytes): <strong>read</strong>. Sun Adapter, IBM HATS and Macro Manager, IBM JMS acknowledgment, APAR PH71769, Envoy mirror sandbox, Flagger and Kayenta: <strong>search</strong> or <strong>unverified</strong>. Summary read of the reference proxy source: <strong>read through a summarizing fetch</strong>.</td></tr>
+<tr><td class="lbl">Data (file 3)</td><td>Azure strangler fig: <strong>read</strong>. Stripe online migrations: <strong>read</strong>. Fowler ParallelChange: <strong>read</strong>. microservices.io outbox: <strong>read</strong>. gh-ost and its cut-over document: <strong>read</strong>. AWS DMS CDC: <strong>read</strong>. Debezium architecture: <strong>read</strong>. Debezium PostgreSQL: <strong>read in part</strong>. Oracle GoldenGate: <strong>read in part</strong>. Percona pt-online-schema-change: <strong>read</strong>. Ghostferry verifiers: <strong>read</strong>. Kleppmann on dual writes: <strong>read</strong>. Akka consuming and producing, views, delivery guarantees, event-sourced entities: <strong>verified</strong>. IBM COBOL variable-length tables and IMS segment: <strong>read</strong>. Precisely, Qlik IMS prerequisites, IBM Classic CDC, HCL IMS help, VA FileMan, GitHub partitioning and MySQL 8 posts: <strong>search</strong>. Reference proxy rollback handler and fence check: <strong>read</strong> through the GitHub API.</td></tr>
+<tr><td class="lbl">Proof (file 4)</td><td>Reference repository parity data files (hybrid parity report, non-deterministic classification, held-out report): <strong>read</strong> through the GitHub API. Reference TLA+ module and configs, Lean file: <strong>read in full</strong>. Newcombe et al., CACM 2015; Brooker and Desai 2025; P case study; MongoDB conformance; eXtreme Modelling; Cosmos DB TLA+; trace validation arXiv 2404.16075; Apalache; Diffy; Scientist 2016; TigerBeetle VOPR and blog; Jepsen index; Antithesis page: <strong>search summary or fetch summary</strong>. FDA 2002 guidance landing page: <strong>read in part</strong>. FDA CSA guidance, FoundationDB paper, SR 11-7: <strong>not read</strong> (SR 11-7 returned 404). Feathers, QuickCheck, NIST SP 800-53, PIT, Stryker, Approval Tests, Clopper-Pearson: <strong>unverified</strong>.</td></tr>
+<tr><td class="lbl">Rollback (file 5)</td><td>Reference rollback handler, drill command, formal files, drill report: <strong>read</strong> through the GitHub API. Google SRE canarying, testing for reliability, error budget policy, alerting on SLOs: <strong>read</strong>. AWS RDS point-in-time restore: <strong>read</strong>. AWS Builders' Library rollback safety: <strong>read</strong>. GitLab 2017 post-mortem: <strong>read</strong>. Atlassian April 2022 update: <strong>read</strong>. Microservices.io saga: <strong>read</strong>. SEC press release 2013-222: <strong>read</strong>. CrowdStrike root cause analysis: <strong>search excerpt</strong>. The Register on Knight Capital: <strong>search</strong>. SEC order PDF: <strong>not readable</strong>.</td></tr>
+<tr><td class="lbl">Decommission (file 6)</td><td>Microsoft Cloud Adoption Framework decommission; Corporate Compliance Insights; SAP ILM retention warehouse and blog; SEC Rule 17a-4 amendments; FINRA amendments; 45 CFR 164.316; GDPR Articles 17 and 89; NARA GRS 3.2; SAP Insider; InfoWorld; O'Reilly, The Software Architect Elevator; CIO.com; Gartner abstract; Enterprise Integration Patterns: <strong>search</strong> or <strong>search excerpt</strong>, with FINRA, InfoWorld and Enterprise Integration Patterns <strong>not read</strong>. Regulatory periods are not set by this study; the records team confirms them.</td></tr>
+<tr><td class="lbl">Landscape (file 7)</td><td>AWS Migration Hub availability, Refactor Spaces, Migration Hub overview, AWS Mainframe Modernization, AWS Transform MGN, AWS DMS validation: <strong>read</strong>. Azure Catalyst overview; Google Migration Center; Google Dual Run overview (current): <strong>read</strong>. Dual Run white paper, IBM Test Accelerator, Rocket brochure, Rundeck activity, Cortex scorecards (search): <strong>search only</strong>. IBM Z software migration page; Kyndryl (paraphrased by the fetch tool): <strong>read</strong> with limits. Argo Rollouts, Flagger, LaunchDarkly, Harness, Spinnaker judge, Octopus, Google production readiness review, Backstage Soundcheck, OpsLevel, PagerDuty, HCP Terraform, CloudFormation drift, Terraform plan, Airbyte, Debezium monitoring, Datafold: <strong>read</strong>. Fivetran: <strong>not verified</strong>. Kargo verification: <strong>read</strong>; Kargo audit trail: <strong>not read</strong>.</td></tr>
+<tr><td class="lbl">Discovery (file 8)</td><td>akka/cli internal/discovery (probe catalogue, picker, surface walk, target), design documents, companion specify directory; akka/ai-marketplace discover.md: <strong>verified</strong>. Competitor and tool documentation (Dynatrace, Datadog, OpenTelemetry servicegraph, Postman Insights, Speedscale, OpenLineage, OpenRewrite, Google Mainframe Assessment Tool, Azure Migrate, AWS Transform, vFunction, CAST Imaging, GitHub Spec Kit, AWS Kiro, Devin DeepWiki, Cursor, Claude Code, Swimm, Factory): <strong>read</strong> in part or in full. IBM ADDI, Rocket, Blu Age, Akto, Salt, GoReplay, Keploy, Manta, IBM Knowledge Catalog, Collibra, Celonis, Tessl: <strong>search only</strong> or <strong>unverified</strong>. The console repository was not read.</td></tr>
+<tr><td class="lbl">Brief (shared)</td><td>Research brief for the study, verified as of 2026-12-07 on current main. Its Akka and Specify facts were checked by files 0 and 8 against source and documentation.</td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+
+<footer>
+<p>Internal study. Source files are in research/ in this folder. The consolidated backlog is in backlog.md in this folder. No claim in this document is a commitment by Akka to a feature. Every item marked proposal is a proposal.</p>
+</footer>
+</div>
+</body>
+</html>

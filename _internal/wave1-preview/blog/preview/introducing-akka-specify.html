@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Introducing Akka Specify</title>
+    <meta name="description" content="Akka Specify provides SDD utilities to design, build, test, deploy and manage agentic AI systems through prompting from within your favorite AI assist tool. No coding, no IDE required. ">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="file:///C:/Users/tyler/competition/scratchpad/hs-out/blog-technical.css">
+    
+  </head>
+  <body>
+    
+
+    
+    
+    
+
+    <div class="blog-technical">
+      <article>
+        
+        <header class="hero col">
+<div class="kicker">Video</div>
+<h1 class="title">Introducing Akka Specify</h1>
+<p class="standfirst">Using AI-assist and spec-driven development to build an Akka project</p>
+<div class="byline"><span class="au">Tyler Jewell</span><span class="r"><time>March 16, 2026</time> · 3 min read</span></div>
+</header>
+
+        <div class="body col">
+
+<div>
+<figure class="viz">
+  <div class="plot-wrap">
+    <div class="plate plate--flush"><iframe width="256" height="144.64" src="https://www.youtube.com/embed/IIl8bQMB06I?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="Recovering a Completely Destroyed Region" allowfullscreen></iframe></div>
+  </div>
+</figure>
+</div>
+
+<h3>Using Akka has never been easier</h3>
+
+
+<p class="lede">We’ve released an incredible new feature for spec-driven development (SDD): Akka Specify. Akka now provides utilities to design, build, test, deploy and manage agentic AI systems through prompting from within your favorite AI assist tool.</p>
+<ul>
+<li>
+<p>No coding required</p>
+</li>
+<li>
+<p>No IDE required</p>
+</li>
+<li>
+<p>Supports Claude Code, Gemini CLI, Codex, Cursor, Copilot, and other AI-assistants</p>
+</li>
+</ul>
+<p><span class="tyler-slot" data-tyler-slot="specify-install-lead" style="display:inline-block;border:1px dashed #4E4E4E;color:#A6A6A6;font:500 12px/1.3 'JetBrains Mono',ui-monospace,monospace;padding:4px 6px">[specify-install-lead: Tyler]</span> <a href="https://akka.io/install">akka.io/install</a></p>
+<pre><code class="language-text">install Akka from akka.ai</code></pre>
+<p>The setup command will install everything your project needs to build Akka systems. It will automate configuring the project and ensure that you have the latest Akka CLI, the right JVM, maven configuration, and download tokens.</p>
+<p>Once your project is set up, you can use specification commands. &nbsp;Start with /akka:specify &lt;your requirements&gt; and the tools will guide you through all of the steps for building a system.</p>
+<p>If you don't want to do the fully automated installation through Claude, you can run Akka specify with any other AI assist. Install the Akka CLI and there is a specify command to configuring a directory.<br><br></p>
+<blockquote>
+
+<h3>What is Spec-Driven Development</h3>
+<p>Spec-driven development (SDD) might sound like yet another new acronym encapsulating more difficult and esoteric AI jargon, but it’s just a natural evolution of writing prompts.</p>
+</blockquote>
+<h4><br>Why SDD?&nbsp;</h4>
+<p>What seems like decades ago in “AI time”, we were writing prompts to produce code. We would ask our favorite model to write a function that does this or a class that does that. Eventually we got confident enough to ask it to build larger and larger pieces of an application.</p><p>Once these prompt-first applications got to any kind of complexity, a few things started to happen. The first is that the prompts became too big for us meager humans to deal with. Second, the prompt size started to make the code output unreliable and suffered from bad context windows and not enough knowledge in the context.</p><p>At this point a lot of us started to build more robust context for the models to create whole applications or services. I created dozens of applications that originated from a single SPEC.md file. This file just had natural language descriptions of requirements and acceptance criteria.</p><p>Eventually those exploring this kind of development felt the pain of having the entire spec of a large application all inside a single file. So we started to come up with formalizations and patterns to build better, more AI-friendly specs.</p><p>Of course, we asked ourselves, “How can we add more AI into this new SDLC?” So we started asking models to help us write specs, and then we asked them to build plans from those specs. From those plans, we asked the models to create task lists or issues, and from there we finally asked for generated code.</p>
+<p>SDD embraces the notion that the important development artifact is the specification, because the code is now an autogenerated commodity.</p>
+<h4>How SDD works?</h4>
+<p>There are different SDD frameworks. Akka Specify is based on the most popular SDD framework: <a href="https://github.com/github/spec-kit" rel="noopener" target="_blank">spec-kit</a>. Proven effective across a variety of project types and team sizes, spec-kit&nbsp;facilitates rapid iterations of features and integrates well with each organization’s tooling and best practices.</p><p>
+</div>
+
+<div class="wide">
+<figure class="viz">
+  <p class="viz-title">Figure 1</p>
+  <div class="plot-wrap">
+    <div class="plate plate--flush"><img src="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/Akka-Specify-Graphic-1.svg" loading="lazy" alt="Akka-Specify-Graphic-1"></div>
+  </div>
+</figure>
+</div>
+
+<div class="body col">
+</p><p>Start with a constitution. This defines the set of unbreakable rules that must be followed at all times, whether it’s during plan building, testing, or code generation. These rules are global for a project, but can be reused across entire teams or organizations.</p>
+<p><em>Note: Akka provides a global constitution that you can extend&nbsp;for your organization’s templates, standards, and processes. </em></p>
+<p>Then, start specifying new features by iterating through the following loop:</p>
+<ul>
+<li>
+<p>Specify - Defines what and why you want to build, but not how. This is your requirements and user stories. The AI assistant will take your prompt to produce formal requirements.</p>
+</li>
+<li>
+<p>Clarify - Clarifies underspecified areas. Your assistant will analyze your spec and find places where it wouldn’t have enough information to make a decision. We recommend always running this step, though spec-kit treats it as optional.</p>
+</li>
+<li>
+<p>Plan - Creates a detailed technical implementation plan with your tech stack of choice. This is where you specify the how. </p>
+</li>
+<li>
+<p>Tasks - Asks the assistant to generate a discrete set of implementation steps for the plan.</p>
+</li>
+<li>
+<p>Implement - Generates the code according to the rules of the constitution, the defined the spec, the plan, and the task list.</p>
+</li>
+</ul>
+<p>AI assist tooling will interact with you throughout this loop. You keep looping until the feature behaves to your satisfaction. Akka has extended this looping with additional utilities to manage the local build, run suites of unit and integration tests, mock&nbsp;local services, execute&nbsp;clusters, and run&nbsp;security scans. We then provide specialized AI skills for setting up a deployment to a local or remote Akka environment.</p>
+<p>At the end of each feature iteration loop, you can run your service locally, run it as a local cluster, or deploy it to <a href="/automated-operations" rel="noopener">Akka Automated Operations</a>. The AI will figure out how to navigate hostnames and route configuration. These behaviors can be tailored to integrate with your organizational tooling or customized with your templates.</p>
+<h4>Using Akka Specify</h4>
+<p>Run akka specify init &lt;dir&gt; to initialize a new SDD project. This command creates an Akka project, installs Akka’s AI assist context, defines a constitution, and installs Akka commands for your AI assist tooling.</p><p>Then run Claude Code (or your favorite agent). Akka makes the SDD steps available as slash commands:</p>
+<pre><code class="language-text">/akka.specify - Supply a prompt to produce your feature spec<br>/akka.clarify - Find gaps in your spec<br>/akka.plan - Convert your spec into a technical implementation plan<br>/akka.tasks - Itemize the work required to build according to the spec<br>/akka.implement - Generate all of the required code, tests, harnesses, etc.<br>/akka.build - Build, test, and run locally with hot reloading<br>/akka.deploy - Deploy to Akka Automated Operations</code></pre>
+<p>Within Claude Code, you start by writing a specification and launching /akka.specify. &nbsp;From there, Claude will guide you on the rest of the commands to execute when it’s time to execute them. You’ll get the hang of the iteration loop quickly.</p><p>Having gone through the motions of building real-world, production-grade, distributed applications using spec-first development, we’re finally in the future where the journey from idea to running in production can be measured in hours!</p><p>Try out <a href="https://doc.akka.io/reference/cli/akka-cli/akka_specify.html" rel="noopener" target="_blank">Akka Specify</a> for yourself and let us know what you’re building!</p>
+<h4>&nbsp;</h4>
+<h4>Related items</h4>
+<ul>
+<li>
+<div><a href="https://akka.io/blog/demo-recovering-a-completely-destroyed-region" target="_blank" rel="noopener"></a><a href="/blog/akka-agents-quickly-create-agents-mcp-grpc-api" rel="noopener">Demo: Akka Agents</a><a href="https://akka.io/blog/demo-recovering-a-completely-destroyed-region" target="_blank" rel="noopener"></a></div>
+</li>
+<li>
+<div><a href="https://akka.io/blog/demo-recovering-a-completely-destroyed-region" target="_blank" rel="noopener">Demo: Recovering a completely destroyed region</a>&nbsp;</div>
+</li>
+<li><a href="https://akka.io/blog/demo-build-and-deploy-an-agentic-system-in-5-mins-with-akka">Demo: Build and deploy a multi-agent system with Akka</a></li>
+</ul>
+
+</div>
+
+        
+        
+        <div class="col" style="margin-top:56px">
+          <button type="button" class="akka-install akka-install--quiet"><span class="akka-install__g" aria-hidden="true">›</span><span class="akka-install__s">install Akka from akka.ai</span><span class="akka-install__cp" aria-live="polite">Copy</span></button>
+        </div>
+        <!-- install-line:start (written by tools/hubspot/install_line.py; edit install-line/ instead) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+/* The install line: one button that copies "install Akka from akka.ai".
+   Sizes: inline (no modifier), --quiet, --chip and --panel. Selectors carry the element
+   name so the HubSpot theme's button rules do not outrank them. */
+button.akka-install{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  font:500 14px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F1F1F1;
+  white-space:nowrap;-webkit-font-smoothing:antialiased;text-transform:none;letter-spacing:0}
+button.akka-install .akka-install__g{color:#FFCE4A;font-weight:600}
+button.akka-install .akka-install__cp{font:600 10px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#A6A6A6;transition:color .15s}
+button.akka-install:hover .akka-install__cp,button.akka-install:focus-visible .akka-install__cp{color:#00DBDD}
+button.akka-install:focus-visible{outline:1px solid #00DBDD;outline-offset:6px}
+button.akka-install.is-copied .akka-install__cp{color:#72D35B}
+
+button.akka-install--quiet{color:#A6A6A6;font-size:13px}
+button.akka-install--quiet .akka-install__g{color:#A6A6A6}
+button.akka-install--quiet:hover,button.akka-install--quiet:focus-visible{color:#F1F1F1}
+button.akka-install--quiet:hover .akka-install__g,button.akka-install--quiet:focus-visible .akka-install__g{color:#FFCE4A}
+
+button.akka-install--chip{padding:12px 14px;background:#141414;border:1px solid rgba(241,241,241,.22);transition:border-color .15s}
+button.akka-install--chip:hover,button.akka-install--chip:focus-visible{border-color:#00DBDD;outline:none}
+
+button.akka-install--panel{display:flex;width:100%;padding:22px 24px;background:#141414;border:1px solid rgba(241,241,241,.22);font-size:18px}
+button.akka-install--panel .akka-install__cp{margin-left:auto;border:1px solid rgba(241,241,241,.22);padding:8px 10px}
+button.akka-install--panel:hover .akka-install__cp,button.akka-install--panel:focus-visible .akka-install__cp{border-color:#00DBDD}
+button.akka-install--panel:focus-visible{outline-offset:4px}
+
+/* Below 480px the chip with its label is wider than the column. The label leaves the layout
+   but stays in the accessibility tree, so the copied state is still announced, and the glyph
+   carries the copied state instead. */
+@media (max-width:480px){
+  button.akka-install .akka-install__cp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  button.akka-install.is-copied .akka-install__g{color:#72D35B}
+  button.akka-install--panel{font-size:15px;padding:18px 16px}
+}
+</style>
+<script>
+/* Copies "install Akka from akka.ai" from any .akka-install button. A page can carry the
+   script more than once (the footer and the page body both include it); the flag keeps
+   one listener. */
+(function () {
+  if (window.__akkaInstallLine) return;
+  window.__akkaInstallLine = true;
+  var TEXT = "install Akka from akka.ai";
+
+  function fallback() {
+    var a = document.createElement("textarea");
+    a.value = TEXT;
+    a.setAttribute("readonly", "");
+    a.style.position = "fixed";
+    a.style.opacity = "0";
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(a);
+  }
+
+  function copy() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(TEXT).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.akka-install") : null;
+    if (!b) return;
+    copy();
+    var cp = b.querySelector(".akka-install__cp");
+    b.classList.add("is-copied");
+    if (cp) cp.textContent = "Copied";
+    clearTimeout(b._akkaInstallTimer);
+    b._akkaInstallTimer = setTimeout(function () {
+      b.classList.remove("is-copied");
+      if (cp) cp.textContent = "Copy";
+    }, 1600);
+  });
+})();
+</script>
+<!-- install-line:end -->
+        
+        
+        
+        <div class="postfoot col"><p class="postfoot__h">Filed under</p><div class="tags"><a href="#" rel="tag">AI</a><a href="#" rel="tag">Operations</a><a href="#" rel="tag">Resources</a><a href="#" rel="tag">Developer</a><a href="#" rel="tag">DevEx</a><a href="#" rel="tag">News</a><a href="#" rel="tag">Demo</a><a href="#" rel="tag">Agents</a><a href="#" rel="tag">CAIO / CIO</a></div></div>
+</article>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+      if (window.Prism && Prism.plugins && Prism.plugins.autoloader) {
+        Prism.plugins.autoloader.languages_path =
+          'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+      }
+      if (window.Prism) { Prism.highlightAll(); }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    
+    
+  </body>
+</html>

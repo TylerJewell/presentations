@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 04: cliff</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A; --green: #72D35B; --cyan: #00DBDD;
+    --line: rgba(241, 241, 241, .28); --mass: #1E1E1E; --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+  svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* The calendar runs left to right at true scale, one year every 180 px. Each step is one system, as tall as its
+     time to production, and it lasts until the next system reached production. */
+  .blk { position: absolute; white-space: nowrap; }
+  .blk .lg { display: block; }
+  .blk .n { margin-top: 26px; font: 700 76px/1 var(--sans); letter-spacing: -.04em; display: flex; align-items: center; gap: 18px; }
+  .blk .s { margin-top: 16px; font: 600 28px/1.1 var(--sans); }
+  .blk .f { margin-top: 8px; font: 500 22px/1.3 var(--sans); color: var(--ink-2); white-space: normal; }
+  .blk.sm .n { margin-top: 0; font-size: 28px; letter-spacing: -.02em; gap: 10px; }
+  .blk.sm .s { margin-top: 9px; font-size: 18.5px; }
+  .blk.sm .f { margin-top: 4px; font-size: 17px; line-height: 1.2; color: var(--ink-3); white-space: nowrap; }
+  .who { position: absolute; left: 190px; top: 812px; width: 462px; margin: 0; font: 500 22px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+  .ph { border: 1.5px dashed var(--ink-3); padding: 0 8px; color: var(--ink-2); font-weight: 500; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--green); flex: none; }
+  .dot.live { background: var(--cyan); }
+  .sq { display: inline-block; width: 13px; height: 13px; background: var(--yellow); }
+
+  .yr { position: absolute; top: 992px; width: 180px; text-align: center; font: 600 19px/1 var(--sans); letter-spacing: .04em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .yr.y { color: var(--yellow); font-weight: 700; }
+  .l12 { position: absolute; right: 150px; top: 1022px; font: 700 17px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); white-space: nowrap; }
+  .zero { position: absolute; right: 150px; top: 936px; font: 700 18px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+
+  /* The steps of 2025 and 2026 are too narrow to label, so their systems are listed in this panel. */
+  .panel { position: absolute; left: 900px; top: 98px; width: 870px; height: 478px; border: 1.5px solid var(--line); }
+  .panel .hd { height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--line);
+    font: 600 17px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .panel .hd b { font: 700 17px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+  .panel .hd span { display: flex; align-items: center; gap: 28px; }
+  .panel .hd span span { gap: 9px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 107.5px; }
+  .ent { padding: 10px 6px 0 18px; white-space: nowrap; overflow: hidden; }
+  .ent .l1 { height: 42px; display: flex; align-items: center; gap: 18px; }
+  .ent .lg { display: block; flex: none; }
+  .bank { font: 600 19px/1.08 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+  .fig { display: flex; align-items: center; gap: 10px; font: 700 26px/1 var(--sans); letter-spacing: -.02em; }
+  .fig.y { color: var(--yellow); }
+  .ent b { display: block; margin-top: 6px; font: 600 18px/1.1 var(--sans); color: var(--ink); }
+  .ent b i { font-style: normal; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+  .ent span.f { display: block; margin-top: 4px; font: 500 16px/1.15 var(--sans); color: var(--ink-3); }
+  .ent span.f em { font-style: normal; font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+
+  <div class="blk" style="left:190px;top:360px">
+    <img class="lg" src="logos/verizon.svg" alt="Verizon" style="height:62px">
+    <div class="n">24 months<i class="dot"></i></div>
+    <div class="s">Commerce platform</div>
+    <div class="f" style="width:440px">Replaced a decade-old Oracle platform. 12,000 orders a minute, up from 1,600.</div>
+  </div>
+  <p class="who">Senior engineers built the Verizon, Swiggy and Coupang systems. College graduates and product managers built the Dojo and John Hancock systems.</p>
+  <div class="blk" style="left:730px;top:628px">
+    <img class="lg" src="logos/swiggy.svg" alt="Swiggy" style="height:66px">
+    <div class="n" style="font-size:60px;margin-top:22px">14 months<i class="dot"></i></div>
+    <div class="s"><span class="ph">[System name]</span></div>
+    <div class="f">P99 latency 71 ms, down from 144 ms.</div>
+  </div>
+  <div class="blk sm" style="left:1247px;top:624px">
+    <div class="n"><img class="lg" src="logos/coupang.svg" alt="Coupang" style="height:35px;margin-right:8px">9 months<i class="dot"></i></div>
+    <div class="s">20-year-old .NET application</div>
+    <div class="f">Over 1 million transactions a second.</div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><b>2025 and 2026</b><span><span><i class="dot"></i>In production</span><span><i class="dot live"></i>Going live now</span><span><i class="sq"></i>The last 12 months</span></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="years"></div>
+  <div class="l12">The last 12 months</div>
+  <div class="zero">Instant</div>
+</div>
+<script>
+// m is the time to production in months, used for step height only. "A few weeks" is drawn as three weeks and
+// "under a week" as one week, the longest each can be. x0 and x1 are calendar positions in years from the start of
+// 2018; a year with more than one system is divided evenly, in the order the systems were built.
+const D = [
+  { m: 24, x0: 0, x1: 3 }, { m: 14, x0: 3, x1: 6 }, { m: 9, x0: 6, x1: 7 },
+  { logo: 'manulife', sys: 'AI agents', yr: 2025, m: 4, fig: '4 months', fact: 'Agents 30 to 50% faster than in Python', x0: 7, x1: 7.5 },
+  { logo: 'dojo', sys: 'Merchant onboarding', yr: 2025, m: 2.76, fig: '12 weeks', fact: 'Built by graduates with no prior enterprise experience', x0: 7.5, x1: 8 },
+  { logo: 'ccsmedical', sys: 'Models and model training', yr: 2026, m: 2, fig: '2 months', fact: 'Migrated from AdaptiveML to Akka Optimize' },
+  { logo: 'bank', sys: 'Cheque-deposit system', yr: 2026, m: 0.69, fig: 'A few weeks', st: 'live', fact: 'Prototype rebuilt in one working day at 99.4% parity' },
+  { logo: 'aircanada', sys: 'RAG chat application', yr: 2026, m: 0.0986, fig: '72-hour rewrite', st: 'rewrite', fact: '210,000 lines became 9,000; evals up from 60% to 99%' },
+  { logo: 'manulife', sys: 'Underwriting calculator', yr: 2026, m: 0.23, fig: 'Under a week', fact: '2,000 of 2,000 underwriting test cases pass' },
+  { logo: 'johnhancock', sys: 'Three mainframe systems', yr: 2026, m: 0.23, fig: 'Under a week', fact: 'About $18,000 in tokens for all three' },
+  { logo: 'johnhancock', sys: 'Licensing and compensation mainframe', yr: 2026, m: 0.1315, fig: '96 hours', st: 'pre', fact: '<em>Pre-production.</em> 895 COBOL programs, 309 batch jobs' },
+];
+D.slice(5).forEach((d, i) => { d.x0 = 8 + i / 6; d.x1 = 8 + (i + 1) / 6; });
+const X = 150, YR = 180, FLOOR = 978, PX = 27.5;
+const x = v => X + v * YR, y = m => FLOOR - m * PX;
+
+// The white steps are one shape with a bright upper edge; the steps of the last 12 months are yellow.
+const old = D.slice(0, 5), now = D.slice(5);
+const edge = old.map(d => `${x(d.x0)},${y(d.m)} ${x(d.x1)},${y(d.m)}`).join(' ');
+const yEdge = now.map(d => `${x(d.x0)},${y(d.m)} ${x(d.x1)},${y(d.m)}`).join(' ');
+document.getElementById('art').innerHTML = `
+  <polygon points="${x(0)},${FLOOR} ${edge} ${x(8)},${FLOOR}" fill="#1E1E1E"/>
+  <polyline points="${x(0)},${FLOOR} ${edge} ${x(8)},${y(now[0].m)}" fill="none" stroke="#F1F1F1" stroke-width="3" stroke-linejoin="miter"/>
+  ${now.map(d => `<rect x="${x(d.x0)}" y="${Math.min(y(d.m), FLOOR - 3)}" width="${YR / 6}" height="${Math.max(d.m * PX, 3)}" fill="#FFCE4A"/>`).join('')}
+  <line x1="${X}" y1="${FLOOR}" x2="1770" y2="${FLOOR}" stroke="#F1F1F1" stroke-width="2"/>
+  ${[...Array(10)].map((_, i) => `<line x1="${x(i)}" y1="${FLOOR}" x2="${x(i)}" y2="${FLOOR + 8}" stroke="rgba(241,241,241,.5)" stroke-width="1.5"/>`).join('')}
+  <path d="M ${x(7)} 858 V 846 H ${x(9)} V 858 M ${x(8)} 846 V 576" fill="none" stroke="rgba(241,241,241,.5)" stroke-width="1.5"/>`;
+
+document.getElementById('years').innerHTML = [...Array(9)].map((_, i) =>
+  `<div class="yr${i === 8 ? ' y' : ''}" style="left:${x(i)}px">${2018 + i}</div>`).join('');
+
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { manulife: .74, johnhancock: 1.2, dojo: .66, ccsmedical: .80, aircanada: .62 };
+const H = 42;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+// A system with no dot is one the slide does not show as in production; its row says what it is.
+const mark = { live: '<i class="dot live"></i>', rewrite: '', pre: '' };
+document.getElementById('grid').innerHTML = D.slice(3).map(d => {
+  const last = d.yr === 2026;
+  return `<div class="ent"><div class="l1">${logo(d)}<div class="fig${last ? ' y' : ''}">${d.fig}${d.st ? mark[d.st] : '<i class="dot"></i>'}</div></div>
+    <b>${d.sys}<i>${d.yr}</i></b><span class="f">${d.fact}</span></div>`;
+}).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Exposure slide, sketch 6: three figures and two lines</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="sketch.css">
+<style>
+  /* The one-slide version held to the word budget. Three figures stand in a row, as the current slide's two do: the
+     patch burden, the average rebuild, and one customer's rebuild. Under them a thin table of two lines names the
+     gains and gives the other token costs. */
+  .col .fig { font-size: 150px; line-height: .8; letter-spacing: -.055em; }
+  .col .say { font-size: 28px; color: var(--ink); }
+  .two { grid-template-columns: 340px 1fr; grid-auto-rows: 88px; }
+  .two .l { padding-right: 40px; }
+  .two .g { gap: 54px; font: 600 29px/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+  .two .g span { display: inline-flex; align-items: center; gap: 14px; }
+  .two .g span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
+  .two .k { gap: 54px; font: 500 25px/1.2 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .two .k span { display: inline-flex; align-items: center; gap: 16px; }
+  .two .k b { font: 600 30px/1 var(--sans); color: var(--yellow); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <!-- settled: the headline of the current slide 16 -->
+  <div class="top"><h1 class="tk-h"><span>Rebuilding costs</span><span class="y">less than patching.</span></h1></div>
+
+  <div class="vrule" style="left:640px;top:350px;height:270px"></div>
+  <div class="vrule" style="left:1210px;top:350px;height:270px"></div>
+
+  <!-- settled: the first two labels, figures and the first sentence under each are the current slide's -->
+  <div class="col">
+    <div class="a lab" style="left:150px;top:350px">Keeping a legacy system</div>
+    <p class="a fig" style="left:150px;top:394px">7x</p>
+    <p class="a say" style="left:150px;top:540px;width:440px">as many vulnerabilities published in 2026 as in 2020.</p>
+
+    <div class="a lab" style="left:692px;top:350px">Rebuilding it</div>
+    <p class="a fig y" style="left:692px;top:394px">&lt;$10K</p>
+    <p class="a say" style="left:692px;top:540px;width:460px">in tokens, on average, to re&#8209;platform an enterprise system.</p>
+
+    <!-- (draft) the sentence. Figure: about $18,000 in tokens for John Hancock's three mainframe systems, rebuilt in
+         under a week (Tyler, 2026-12; memory project_customer_proof_points) -->
+    <div class="a lab" style="left:1262px;top:350px">John Hancock</div>
+    <p class="a fig y" style="left:1262px;top:394px">~$18K</p>
+    <p class="a say" style="left:1262px;top:540px;width:508px">in tokens to rebuild three mainframe systems, in under a week.</p>
+  </div>
+
+  <!-- (draft) both row labels and the four gain names. Figures: $167 = the median of the ten full open-source
+       rebuilds, 1.19B tokens at $0.14 per million (economics article, model-usage table); $94.84 = the recorded
+       loan-servicing rebuild (economics article, note 2). Pending: Manulife's underwriting calculator. -->
+  <div class="tt two end" style="left:150px;top:672px;width:1620px">
+    <div class="l">Rebuilt as event-driven services</div>
+    <div class="g"><span>Instant patching</span><span>Integration</span><span>Reuse</span><span>New features</span></div>
+    <div class="l">Token cost of other rebuilds</div>
+    <div class="k"><span>Open-source median <b>$167</b></span><span>Loan-servicing rebuild <b>$94.84</b></span><span>Manulife calculator <i class="pend">Figure pending</i></span></div>
+  </div>
+
+  <div class="limit"></div>
+  <div class="note"><b>Sketch 6, three figures and two lines.</b> This one-slide version stays within the budget at 68 words. The token table becomes one figure and one line, and the gains become four names that the speaker explains. The figures set in with the headline, and each line follows on its own beat.</div>
+</div>
+</body>
+</html>

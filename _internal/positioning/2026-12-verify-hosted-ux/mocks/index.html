@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify hosted services: mocks, wave 1</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--red:#FF5400;--green:#72D35B;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;--pink:#ff2bd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:48px 16px 96px}
+h1{font-size:32px;font-weight:600;margin:0 0 8px}
+h2{font-size:22px;font-weight:600;margin:48px 0 8px;color:var(--yellow)}
+p{margin:0 0 12px;color:var(--soft-grey)}
+.lead{color:var(--white);max-width:72ch}
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--medium-grey)}
+th{font-size:13px;font-weight:600;color:var(--soft-grey)}
+td{font-size:15px}
+td.id{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--soft-grey);white-space:nowrap}
+td.stories{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--soft-grey)}
+a{color:var(--blue);text-decoration:none;margin-right:12px;white-space:nowrap}
+a:hover{text-decoration:underline}
+.note{border-top:1px solid var(--medium-grey);padding-top:16px;margin-top:24px;color:var(--soft-grey)}
+</style>
+</head>
+<body>
+<main>
+<h1>Akka Verify as hosted services: mocks, wave 1</h1>
+<p class="lead">Sixteen local console screens in the hosted case. The environment is one CLI context, production-eu, at api.example-cloud.com. Each screen is the live local console at demo data, with its shell, navigation and page header kept. Each new or changed part carries a pink label. The clean copy of each screen has the same content without labels.</p>
+<p>Sources: design.md sections 8 and 9 in this folder. Build: mocks/_build/ (zzVerifyMocks.spec.ts, vx.css). The cloud console pages are not built in this wave.</p>
+
+<h2>Screens</h2>
+<div class="scroller">
+<table>
+<thead><tr><th>Screen</th><th>Design screen</th><th>Stories (section 7)</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>Environment menu, Verify row reachable</td><td class="id">S-0A (L)</td><td class="stories">US-26, US-34</td><td><a href="s0a-environment-reachable.html">marked</a><a href="s0a-environment-reachable.clean.html">clean</a><a href="s0a-environment-reachable.png">PNG</a></td></tr>
+<tr><td>Environment menu, Verify row unreachable</td><td class="id">S-0A (L)</td><td class="stories">US-26, US-34</td><td><a href="s0a-environment-unreachable.html">marked</a><a href="s0a-environment-unreachable.clean.html">clean</a><a href="s0a-environment-unreachable.png">PNG</a></td></tr>
+<tr><td>Programs list with the read failure banner</td><td class="id">S-0A (L)</td><td class="stories">US-01, US-26, US-34</td><td><a href="s0a-unreachable-list.html">marked</a><a href="s0a-unreachable-list.clean.html">clean</a><a href="s0a-unreachable-list.png">PNG</a></td></tr>
+<tr><td>Legal holds for a person with no role</td><td class="id">S-0B (L)</td><td class="stories">US-31</td><td><a href="s0b-no-role.html">marked</a><a href="s0b-no-role.clean.html">clean</a><a href="s0b-no-role.png">PNG</a></td></tr>
+<tr><td>Program picker for a system in two programs</td><td class="id">S-0E (L)</td><td class="stories">US-35</td><td><a href="s0e-program-picker.html">marked</a><a href="s0e-program-picker.clean.html">clean</a><a href="s0e-program-picker.png">PNG</a></td></tr>
+<tr><td>Programs list with source column and role filter</td><td class="id">S-A1 (L)</td><td class="stories">US-01</td><td><a href="a1-programs-list.html">marked</a><a href="a1-programs-list.clean.html">clean</a><a href="a1-programs-list.png">PNG</a></td></tr>
+<tr><td>Program home: signatures, open findings, overdue attestations</td><td class="id">S-C1 (L)</td><td class="stories">US-20 (cloud only in section 7), US-30</td><td><a href="c1-program-home.html">marked</a><a href="c1-program-home.clean.html">clean</a><a href="c1-program-home.png">PNG</a></td></tr>
+<tr><td>Bundle signature for the signed-in signer</td><td class="id">S-J1 (L)</td><td class="stories">US-12</td><td><a href="j1-bundle-signature.html">marked</a><a href="j1-bundle-signature.clean.html">clean</a><a href="j1-bundle-signature.png">PNG</a></td></tr>
+<tr><td>Signature records on a bundle</td><td class="id">S-J2 (L)</td><td class="stories">US-12</td><td><a href="j2-signature-records.html">marked</a><a href="j2-signature-records.clean.html">clean</a><a href="j2-signature-records.png">PNG</a></td></tr>
+<tr><td>Legal holds, enforced</td><td class="id">S-K13 (L)</td><td class="stories">US-15</td><td><a href="k13-holds.html">marked</a><a href="k13-holds.clean.html">clean</a><a href="k13-holds.png">PNG</a></td></tr>
+<tr><td>Place a hold</td><td class="id">S-K14 (L)</td><td class="stories">US-32</td><td><a href="k14-hold-place.html">marked</a><a href="k14-hold-place.clean.html">clean</a><a href="k14-hold-place.png">PNG</a></td></tr>
+<tr><td>Hold after the lift, with the lift record</td><td class="id">S-K15 (L)</td><td class="stories">US-15</td><td><a href="k15-hold-lift.html">marked</a><a href="k15-hold-lift.clean.html">clean</a><a href="k15-hold-lift.png">PNG</a></td></tr>
+<tr><td>Oversight queue with the owning service</td><td class="id">S-H2 (L)</td><td class="stories">US-23</td><td><a href="h2-oversight-queue.html">marked</a><a href="h2-oversight-queue.clean.html">clean</a><a href="h2-oversight-queue.png">PNG</a></td></tr>
+<tr><td>Event decision panel with who may decide</td><td class="id">S-H3 (L)</td><td class="stories">US-23</td><td><a href="h3-event-decision.html">marked</a><a href="h3-event-decision.clean.html">clean</a><a href="h3-event-decision.png">PNG</a></td></tr>
+<tr><td>Move a local program to the hosted context, import summary</td><td class="id">S-C-2 (L)</td><td class="stories">none (no story names it)</td><td><a href="c2-move-to-hosted.html">marked</a><a href="c2-move-to-hosted.clean.html">clean</a><a href="c2-move-to-hosted.png">PNG</a></td></tr>
+<tr><td>Folder of a program moved to hosted, read-only (local state)</td><td class="id">S-M3 (L)</td><td class="stories">none (no story names it)</td><td><a href="m3-folder-read-only.html">marked</a><a href="m3-folder-read-only.clean.html">clean</a><a href="m3-folder-read-only.png">PNG</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Notes</h2>
+<p>Programs are hosted in production-eu, except Hiring and HR AI, the one local row. It is the program the move screen takes to hosted. Workplace technology moved to hosted on December 9, 2026. Its folder is shown read-only.</p>
+<p>Each screen signs in as the person who acts on it, and the top bar shows that person. Alex Morgan (program owner) is on the program screens. Jordan Lee (head of compliance) is on the bundle signature, place and lift screens. Priya Shah has no role in Consumer lending AI on the no-role screen. Priya Shah is the owner who runs the move.</p>
+<p>The shared parts in design.md section 8.2 are labelled on the first screen where each appears, and the source line repeats on the other program header lines with the same label, as the mock standard requires.</p>
+<p>Section 7 names no story for S-C-2 or S-M3. It refers to S-N1 and S-N2, which section 8 does not list. US-20 lists S-C1 to S-C8 as cloud pages; section 8 lists S-C1 to S-C5.</p>
+<p>The decision panel on the Template review event reads "events routed to Template review" in these mocks. In the console's own demo data the queue name is blank there, which is a console defect and is not carried into the mocks.</p>
+
+<div class="note">Demo data: one example organisation and example.com addresses. No real customer or person is named.</div>
+</main>
+</body>
+</html>

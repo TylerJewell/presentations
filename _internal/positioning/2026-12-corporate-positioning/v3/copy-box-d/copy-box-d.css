@@ -1,0 +1,71 @@
+/* The copy box of option D on the platform overview: a value statement, three points and a link, set the way the
+   slide beside it sets its own labels. The slide's labels are Instrument Sans 600 in white, in Soft Grey behind a
+   round mark, and in Spark Yellow for "Production"; the box uses those three and River Blue for its link. It has
+   no panel, no border and no rules, because the slide has none.
+
+   A section marked .cbd holds a .cbd-box as the last child of its .inner, after the .track. That is where the box
+   shows without scripts, below 900px, and in a window too small to set it beside the figure.
+
+   copy-box-d.js sets html.cbd-js. With room beside the figure it sets html.cbd-side and moves the box into the
+   section's .stage-wrap. The section takes .cbd-on when the box is to show: beside the figure that is once the
+   reader has scrolled past the slide's whole story, and under the figure it is the first time the box comes on
+   screen.
+   With html.cbd-side and .cbd-on the slide scales to --cbd-k, which the script measures, and the box takes the
+   room it leaves. */
+:root{--cbd-col:clamp(320px,27vw,384px);--cbd-gap:56px}
+@property --cbd-fade{syntax:'<percentage>';inherits:true;initial-value:100%}
+
+/* ---------- the box ---------- */
+.cbd-box{max-width:var(--measure);margin-top:40px}
+.cbd-lead{margin:0;font:600 19px/1.36 var(--sans);letter-spacing:-.015em;color:var(--white);text-wrap:balance}
+.cbd-pts{list-style:none;margin:18px 0 0;padding:0}
+.cbd-pts li{position:relative;padding-left:19px;font:600 15px/1.45 var(--sans);letter-spacing:-.01em;color:var(--soft-grey);text-wrap:pretty}
+.cbd-pts li+li{margin-top:11px}
+/* the round mark the slide puts beside a constraint's name, centred on the first line */
+.cbd-pts li::before{content:'';position:absolute;left:0;top:calc(.725em - 3.5px);width:7px;height:7px;border-radius:50%;background:currentColor}
+.cbd-box .textlink{display:inline-block;margin-top:20px;line-height:1.35}
+@media (max-width:899px){
+  .cbd-box{margin-top:30px}
+  .cbd-lead{font-size:17px}
+  .cbd-pts{margin-top:16px}
+  .cbd-pts li{padding-left:17px;font-size:14.5px}
+  .cbd-pts li::before{top:calc(.725em - 3px);width:6px;height:6px}
+}
+
+/* ---------- showing it ---------- */
+/* each line rises into place after the one above it; --cbd-wait is how long the first one waits */
+.cbd-lead{--i:0}.cbd-pts li:nth-child(1){--i:1}.cbd-pts li:nth-child(2){--i:2}.cbd-pts li:nth-child(3){--i:3}.cbd-box .textlink{--i:4}
+html.cbd-js .cbd-lead,html.cbd-js .cbd-pts li,html.cbd-js .cbd-box .textlink{opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease}
+html.cbd-js .cbd-on .cbd-lead,html.cbd-js .cbd-on .cbd-pts li,html.cbd-js .cbd-on .cbd-box .textlink,
+html.cbd-js .cbd-box:focus-within .cbd-lead,html.cbd-js .cbd-box:focus-within li,html.cbd-js .cbd-box:focus-within .textlink{opacity:1;transform:none;
+  transition:opacity .5s cubic-bezier(.16,1,.3,1) calc(var(--cbd-wait,0s) + var(--i)*70ms),transform .55s cubic-bezier(.16,1,.3,1) calc(var(--cbd-wait,0s) + var(--i)*70ms)}
+
+/* ---------- under the figure ---------- */
+/* a pinned section has no padding of its own, so the box carries the space under it */
+html.dk-on:not(.cbd-side) .cbd .inner>.cbd-box{margin-top:0;padding-bottom:clamp(96px,11vh,136px)}
+html.ph-on .cbd.ph-sec .inner>.cbd-box{margin-top:0;padding-bottom:84px}
+
+/* ---------- beside the figure ---------- */
+/* the pin stays for --hold after the story has played, so the figure moves aside and the box is read in place */
+html.dk-on .cbd .track{height:calc(100vh - var(--head) + var(--scrub) + var(--hold,0vh))}
+html.cbd-side .cbd .track{--hold:71vh}
+html.cbd-side .cbd .stage-wrap{position:relative}
+/* the figure shrinks toward a point above its middle, so the row it shares with the box stays close under the subtitle */
+html.cbd-side .cbd .stage{transform-origin:0 30%;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+html.cbd-side .cbd-on .stage{transform:scale(var(--cbd-k,.645))}
+/* a plain that runs past the column stops short of the box on the right */
+html.cbd-side .cbd .stage.bleed{transition:transform .8s cubic-bezier(.65,0,.35,1),-webkit-clip-path .8s cubic-bezier(.65,0,.35,1),clip-path .8s cubic-bezier(.65,0,.35,1),--cbd-fade .8s cubic-bezier(.65,0,.35,1)}
+html.cbd-side .cbd .stage.bleed>.dk.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent var(--cbd-fade));mask-image:linear-gradient(90deg,transparent,#000 7.8%,#000 92.2%,transparent var(--cbd-fade))}
+html.cbd-side .cbd-on .stage.bleed{--cbd-fade:94.2%;-webkit-clip-path:inset(0 -28px 0 -100vw);clip-path:inset(0 -28px 0 -100vw)}
+/* the box is centred on the middle of the scaled figure */
+html.cbd-side .cbd-box{position:absolute;right:0;top:calc(30% + 20%*var(--cbd-k,.645));width:var(--cbd-col);max-width:none;margin:0;transform:translateY(-50%);--cbd-wait:.45s}
+html.cbd-side .cbd:not(.cbd-on) .cbd-box{pointer-events:none}
+
+/* ---------- no motion ---------- */
+/* html.cbd-still is set for the frame in which a reload, a restored scroll position or a resize sets the state */
+html.cbd-still .cbd .stage,html.cbd-still .cbd-lead,html.cbd-still .cbd-pts li,html.cbd-still .cbd-box .textlink{transition:none!important}
+/* reduced motion: the track has no scroll distance, so the slide shows its last picture, already aside */
+@media (prefers-reduced-motion:reduce){
+  html.dk-on .cbd .track{--scrub:0vh!important;--hold:0vh!important}
+  .cbd .stage,.cbd-lead,.cbd-pts li,.cbd-box .textlink{transition:none!important}
+}

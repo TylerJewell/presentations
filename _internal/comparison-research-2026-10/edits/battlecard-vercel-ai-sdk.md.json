@@ -1,0 +1,215 @@
+{
+  "file": "battlecards/battlecard-vercel-ai-sdk.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI — June 2026**",
+      "new": "**A comparison for teams building agentic AI — October 2026**",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    },
+    {
+      "old": "It is a TypeScript developer SDK with serverless hosting: there is no enterprise durable runtime, no active-active HA/DR with zero-byte RPO, no six-nines availability SLA on the running agent, and no embedded governance.",
+      "new": "It is a TypeScript developer SDK with serverless hosting and the Vercel Workflows durability service: there is no active-active HA/DR with zero-byte RPO, no six-nines availability SLA on the running agent, and no governance beyond AI SDK agents and AI Gateway traffic.",
+      "why": "claims #5, #7",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance"
+      ]
+    },
+    {
+      "old": "| **Durable state** | Stateless serverless functions; durability via event-log replay (Workflow DevKit) into distributed storage |",
+      "new": "| **Durable state** | Stateless serverless functions; durability via event-log replay in Vercel Workflows (Workflow SDK), one home region per run |",
+      "why": "claims #5",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/changelog/configure-where-run-state-lives-in-vercel-workflows"
+      ]
+    },
+    {
+      "old": "| **Governance / EU AI Act** | Security/privacy certifications; no embedded AI-policy enforcement, classification, or sealed audit artifact in the SDK |",
+      "new": "| **Governance / EU AI Act** | Security/privacy certifications; tool approvals in agent code (AI SDK 7) and AI Gateway model and provider rules; no mapping to a named AI regulation |",
+      "why": "claims #7",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/changelog/ai-gateway-routing-rules",
+        "https://vercel.com/docs/security/compliance"
+      ]
+    },
+    {
+      "old": "| **Cost model** | Consumption-metered serverless compute (Active CPU) + provisioned memory, billed with load |",
+      "new": "| **Cost model** | Consumption-metered serverless compute (Active CPU, provisioned memory, invocations) plus Workflows events and storage, billed with load |",
+      "why": "claims #10",
+      "sources": [
+        "https://vercel.com/pricing"
+      ]
+    },
+    {
+      "old": "| **Certifications** | SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, and more (access on request) |",
+      "new": "| **Certifications** | SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, EU-U.S. Data Privacy Framework, TISAX AL2 (reports on request) |",
+      "why": "claims #8",
+      "sources": [
+        "https://vercel.com/docs/security/compliance"
+      ]
+    },
+    {
+      "old": "AI SDK 6 adds first-class agents, loop control, human-in-the-loop tool approval, full MCP support, and DevTools.",
+      "new": "AI SDK 6 added first-class agents, loop control, human-in-the-loop tool approval, full MCP support, and DevTools, and AI SDK 7 (June 2026) adds HarnessAgent for Claude Code, Codex, and Pi, the durable WorkflowAgent, and signed tool approvals.",
+      "why": "claims #1, #13",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://registry.npmjs.org/ai/latest"
+      ]
+    },
+    {
+      "old": "The SDK is a library that runs inside functions you deploy; the durable runtime, the cross-region failover, the availability guarantee on the running agent, and the governance enforcement are not part of it. With the Vercel AI SDK you assemble and operate those concerns.",
+      "new": "The SDK is a library that runs on Vercel Functions or any other Node.js host; durability comes from Vercel Workflows, a separately metered product, and the SDK carries no availability guarantee for the running agent. With the Vercel AI SDK you assemble and operate the failover, the availability, and the governance around the agent.",
+      "why": "claims #2, #5, #7",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/pricing"
+      ]
+    },
+    {
+      "old": "| Native durable runtime for the running agent | Serverless functions + bolt-on durability |",
+      "new": "| Native durable runtime for the running agent | Vercel Workflows, a separate metered product |",
+      "why": "claims #5",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/pricing"
+      ]
+    },
+    {
+      "old": "| Durable in-memory state | Distributed storage, replayed |",
+      "new": "| Durable in-memory state | Managed persistence, replayed; one home region per run |",
+      "why": "claims #5",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/changelog/configure-where-run-state-lives-in-vercel-workflows"
+      ]
+    },
+    {
+      "old": "| Embedded runtime governance | Not in the SDK |",
+      "new": "| Embedded runtime governance | Tool approvals in agent code; AI Gateway model rules |",
+      "why": "claims #7",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/changelog/ai-gateway-routing-rules"
+      ]
+    },
+    {
+      "old": "Durability for long-running agents comes from the Workflow DevKit, which records each step to an event log and replays it into isolated API routes, with production state in distributed storage.",
+      "new": "Durability for long-running agents comes from Vercel Workflows, built on the open-source Workflow SDK and generally available since April 2026, which records each step to an event log and replays it, with each run's state kept in one home region.",
+      "why": "claims #5",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://community.vercel.com/t/vercel-weekly-2026-04-20/38580",
+        "https://vercel.com/changelog/configure-where-run-state-lives-in-vercel-workflows"
+      ]
+    },
+    {
+      "old": "Vercel's serverless model bills consumption: Active CPU while code executes, plus provisioned memory for running instances.",
+      "new": "Vercel's serverless model bills consumption: Active CPU while code executes, provisioned memory for running instances, and invocations, with Vercel Workflows billed per event and per GB written and retained.",
+      "why": "claims #10",
+      "sources": [
+        "https://vercel.com/pricing"
+      ]
+    },
+    {
+      "old": "Vercel holds strong security and privacy certifications — SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, and more — covering the hosting platform. The AI SDK does not provide AI-governance enforcement: no inline policy enforcement against regulations, no decision explainability, no human pause or override of a running process as a runtime guarantee, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact. Those obligations are owned by the customer.",
+      "new": "Vercel holds security and privacy certifications — SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, the EU-U.S. Data Privacy Framework, and TISAX AL2 — covering the hosting platform. AI SDK 7 holds a tool call for human approval, with optional HMAC-signed approvals, and AI Gateway denies requests for unapproved models and providers. Engineers write those approvals into each agent's TypeScript code, and the controls cover AI SDK agents and model calls routed through AI Gateway. AI Gateway logs each request's model, tokens, and cost and deletes prompts and responses after each request by default. Vercel maps its controls to no AI regulation such as the EU AI Act.",
+      "why": "claims #7, #8; BRIEF.md §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://vercel.com/docs/security/compliance",
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/changelog/ai-gateway-routing-rules",
+        "https://vercel.com/docs/ai-gateway"
+      ]
+    },
+    {
+      "old": "Governance a Vercel AI SDK team would bolt on, Akka enforces inline.",
+      "new": "Governance a Vercel AI SDK team writes into each agent, Akka Verify applies to any AI system.",
+      "why": "claims #7; BRIEF.md §3",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7"
+      ]
+    },
+    {
+      "old": "| Certifications & audits | SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR (access on request) |",
+      "new": "| Certifications & audits | SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, EU-U.S. DPF, TISAX AL2 (reports on request) |",
+      "why": "claims #8",
+      "sources": [
+        "https://vercel.com/docs/security/compliance"
+      ]
+    },
+    {
+      "old": "The question is what owns production: the durable runtime, cross-region failover, the availability guarantee on the running agent, and governance enforcement.",
+      "new": "The question is what owns production: cross-region failover, the availability guarantee on the running agent, and governance that reaches beyond each agent.",
+      "why": "claims #5, #7",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://vercel.com/blog/ai-sdk-7"
+      ]
+    },
+    {
+      "old": "**Doesn't Vercel's DurableAgent and Workflow DevKit give me a durable runtime?**\nThe Workflow DevKit adds durability to TypeScript functions by recording each step to an event log and replaying it into isolated serverless routes, with production state in distributed storage.",
+      "new": "**Don't Vercel Workflows and WorkflowAgent give me a durable runtime?**\nVercel Workflows, built on the open-source Workflow SDK, adds durability to TypeScript and Python functions by recording each step to an event log and replaying it, with each run's state kept in one home region.",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://workflow-sdk.dev/docs/ai",
+        "https://vercel.com/changelog/configure-where-run-state-lives-in-vercel-workflows"
+      ]
+    },
+    {
+      "old": "You can add logging and evaluation libraries, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, and authorization captured at execution time. Bolt-on tools cannot gate a deployment or classify a system before it ships.",
+      "new": "AI SDK 7 adds human approval of tool calls and AI Gateway adds model and provider rules, written by the engineers who build each agent. Those controls cover AI SDK agents and AI Gateway traffic and map to no named regulation. The EU AI Act expects immutable records witnessed as they happen and classification before a system ships.",
+      "why": "claims #7; BRIEF.md §3",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/docs/security/compliance"
+      ]
+    },
+    {
+      "old": "- **AI SDK 6 (agents, loop control, MCP, DevTools, tool approval):**",
+      "new": "- **AI SDK 7 (HarnessAgent, WorkflowAgent, signed tool approvals; June 25, 2026):** vercel.com/blog/ai-sdk-7; npm `ai` 7.0.154 (Oct 2026).\n- **AI SDK 6 (agents, loop control, MCP, DevTools, tool approval):**",
+      "why": "claims #1, #13",
+      "sources": [
+        "https://vercel.com/blog/ai-sdk-7",
+        "https://registry.npmjs.org/ai/latest"
+      ]
+    },
+    {
+      "old": "- **Workflow DevKit / DurableAgent:** vercel.com/blog/introducing-workflow, github.com/vercel/workflow — event-log replay into isolated API routes; in-memory locally, distributed storage in production.",
+      "new": "- **Vercel Workflows / Workflow SDK / WorkflowAgent:** vercel.com/docs/workflows, workflow-sdk.dev, Vercel Weekly 2026-04-20 — GA April 2026; event-log replay; one home region per run; Postgres World for self-hosting; metered per event, GB written, and GB retained.",
+      "why": "claims #5, #6, #11",
+      "sources": [
+        "https://vercel.com/docs/workflows",
+        "https://community.vercel.com/t/vercel-weekly-2026-04-20/38580",
+        "https://workflow-sdk.dev/docs/ai",
+        "https://workflow-sdk.dev/worlds/postgres",
+        "https://vercel.com/pricing"
+      ]
+    },
+    {
+      "old": "SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, and more; access on request.",
+      "new": "SOC 2 Type II, ISO 27001:2022, PCI DSS, HIPAA, GDPR, EU-U.S. DPF, TISAX AL2; reports on request.\n- **AI Gateway governance:** vercel.com/docs/ai-gateway/security-and-compliance, vercel.com/changelog/ai-gateway-routing-rules — zero data retention by default, provider and model allowlists, Deny rules (403), budgets, request logs.",
+      "why": "claims #7, #8",
+      "sources": [
+        "https://vercel.com/docs/security/compliance",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance",
+        "https://vercel.com/changelog/ai-gateway-routing-rules"
+      ]
+    },
+    {
+      "old": "*Comparison published June 2026. Akka figures per akka-facts.md (verified 2026-06-19). Vercel figures from Vercel's own documentation and public reporting as of June 2026.*",
+      "new": "*Comparison published June 2026, updated October 2026. Akka figures per akka-facts.md (verified 2026-06-19). Vercel product figures from Vercel's own documentation as of October 2026; funding figures from public reporting as of June 2026.*",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    }
+  ]
+}

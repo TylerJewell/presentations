@@ -1,0 +1,637 @@
+[ {
+  "id" : "531a142c-8a37-dba1-08e6-e7173e77d519",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "9311b730-fdc9-ea9e-fe13-8de432845d9e",
+    "name" : "background_style_group",
+    "label" : "Background Style Group",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "6e481be9-289a-b54d-bb66-2e8d4db74236",
+      "name" : "background_type_choice",
+      "label" : "Background Type Choice",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "choices" : [ [ "color", "Background Color" ], [ "img", "Background Image" ], [ "gradient", "Background Gradient" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "color"
+    }, {
+      "id" : "096d4f16-acf4-b2bd-ed57-d012982233cc",
+      "name" : "background_color",
+      "label" : "Background Color",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "style.background_style_group.background_type_choice",
+        "controlling_value_regex" : "color",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "color",
+      "display_width" : null,
+      "default" : {
+        "color" : null,
+        "opacity" : 100
+      }
+    }, {
+      "id" : "e883b1c5-8b27-a39f-51a7-d84c9e251333",
+      "name" : "backgroundimage_field",
+      "label" : "Background image",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "style.background_style_group.background_type_choice",
+        "controlling_value_regex" : "img",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "backgroundimage",
+      "display_width" : null,
+      "default" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/email/newsletter/infoworld-the-future-of-kubernetes-and-cloud-infrastructure-bg.webp"
+      }
+    }, {
+      "id" : "36c20742-5476-d33f-c3f0-2c4f5578c55d",
+      "name" : "background_overlay",
+      "label" : "Background Overlay?",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "display_width" : null,
+      "default" : false
+    }, {
+      "id" : "16a04a0c-70cc-7049-bf60-70554d9a1084",
+      "name" : "overlay_color",
+      "label" : "Overlay Color",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "style.background_style_group.background_overlay",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "color",
+      "display_width" : null,
+      "default" : {
+        "color" : "#000000",
+        "opacity" : 30
+      }
+    }, {
+      "id" : "71746da7-95d6-ad05-82fe-e996bf0cbc5a",
+      "name" : "background_gradient",
+      "label" : "Background Gradient",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "style.background_style_group.background_type_choice",
+        "controlling_value_regex" : "gradient",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "gradient",
+      "display_width" : null,
+      "default" : { }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : {
+      "background_type_choice" : "color",
+      "background_color" : {
+        "color" : null,
+        "opacity" : 100
+      },
+      "backgroundimage_field" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/email/newsletter/infoworld-the-future-of-kubernetes-and-cloud-infrastructure-bg.webp"
+      },
+      "background_overlay" : false,
+      "overlay_color" : {
+        "color" : "#000000",
+        "opacity" : 30
+      },
+      "background_gradient" : { }
+    }
+  }, {
+    "id" : "ec415220-805f-2cbf-8ba0-202fb2bd4aaa",
+    "name" : "section_spacing",
+    "label" : "Section Spacing",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "61e24f89-0ba0-317e-e3a4-700e48ebb1b5",
+      "name" : "desktop",
+      "label" : "Desktop Spacing",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "be47f559-1746-f0ea-a7dd-e9b66b709966",
+        "name" : "dekstop_spacing",
+        "label" : "Dekstop Spacing",
+        "required" : false,
+        "locked" : false,
+        "type" : "spacing",
+        "display_width" : null,
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 140,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 110,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null,
+      "default" : {
+        "dekstop_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 140,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 110,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    }, {
+      "id" : "3d9e0a33-869a-f838-412f-42826ee09353",
+      "name" : "tablet",
+      "label" : "Tablet Spacing",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "c6528d17-f6e7-da9c-0181-b6af7f4d31f5",
+        "name" : "tablet_spacing",
+        "label" : "Tablet Spacing",
+        "required" : false,
+        "locked" : false,
+        "type" : "spacing",
+        "display_width" : null,
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 80,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null,
+      "default" : {
+        "tablet_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 80,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    }, {
+      "id" : "69066133-243d-4729-bf89-225c03faeeef",
+      "name" : "mb_spacing",
+      "label" : "Mobile Spacing",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "23e90db0-5266-665a-b5bd-185065801b26",
+        "name" : "mobile_spacing",
+        "label" : "Mobile Spacing",
+        "required" : false,
+        "locked" : false,
+        "type" : "spacing",
+        "display_width" : null,
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "display_width" : null,
+      "default" : {
+        "mobile_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : {
+      "desktop" : {
+        "dekstop_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 140,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 110,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      },
+      "tablet" : {
+        "tablet_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 80,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      },
+      "mb_spacing" : {
+        "mobile_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "background_style_group" : {
+      "background_type_choice" : "color",
+      "background_color" : {
+        "color" : null,
+        "opacity" : 100
+      },
+      "backgroundimage_field" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/email/newsletter/infoworld-the-future-of-kubernetes-and-cloud-infrastructure-bg.webp"
+      },
+      "background_overlay" : false,
+      "overlay_color" : {
+        "color" : "#000000",
+        "opacity" : 30
+      },
+      "background_gradient" : { }
+    },
+    "section_spacing" : {
+      "desktop" : {
+        "dekstop_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 140,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 110,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      },
+      "tablet" : {
+        "tablet_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 80,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      },
+      "mb_spacing" : {
+        "mobile_spacing" : {
+          "padding" : {
+            "top" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 50,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    }
+  }
+}, {
+  "picker" : "video",
+  "id" : "4fcf0121-53a3-4299-93c4-d2f46cc25175",
+  "name" : "video_file",
+  "label" : "File",
+  "required" : true,
+  "locked" : false,
+  "type" : "file",
+  "display_width" : null,
+  "default" : "https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/0_Animation_Connection_1920x1080.mp4"
+}, {
+  "id" : "c46276b3-715a-8c05-3521-76430d976862",
+  "name" : "poster_image",
+  "label" : "Poster image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "",
+    "alt" : null,
+    "loading" : "lazy"
+  }
+}, {
+  "id" : "a903ec70-a9c8-63e0-a4aa-79b3bb4a9c34",
+  "name" : "main_title",
+  "label" : "Main title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Scale AI, Efficiently"
+}, {
+  "id" : "ed8a02d3-4b6a-3b38-9c9e-5b4ea99a4f3d",
+  "name" : "sub_content",
+  "label" : "Sub content",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "THE AGENTIC SYSTEMS PLATFORM"
+}, {
+  "id" : "fc859c64-c35f-fe6e-4801-223f95c29b76",
+  "name" : "section_height",
+  "label" : "Section height",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "Small", "small" ], [ "Medium", "medium" ], [ "Large", "large" ], [ "Full screen", "full" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null
+}, {
+  "id" : "bba7c18e-0f19-a29f-8fb7-be02649fbd24",
+  "name" : "overlay_opacity",
+  "label" : "Overlay opacity",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 0,
+  "max" : 100,
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 50
+}, {
+  "id" : "30551528-efa0-38e7-9073-bf5a1005d7ec",
+  "name" : "title_max_width",
+  "label" : "Title max width (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 300,
+  "max" : 1440,
+  "step" : 10,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 940
+}, {
+  "id" : "83424cf4-5328-b287-2559-fbb6b53e0ec0",
+  "name" : "content_max_width",
+  "label" : "Content max width (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 300,
+  "max" : 1440,
+  "step" : 10,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 940
+}, {
+  "id" : "affff38a-09d7-0026-9257-b3c2576c1d23",
+  "name" : "play_button_enabled",
+  "label" : "Enable play button",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "b5101342-2066-e278-7088-47afbc35e4b7",
+  "name" : "mute_on_load",
+  "label" : "Mute video on load",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "39072d7e-09cb-01d7-e297-47eb90c3999e",
+  "name" : "loop_video",
+  "label" : "Loop video",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "793bd8c0-1b20-203c-ff03-ab8f25d430b1",
+  "name" : "autoplay_video",
+  "label" : "Autoplay video",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

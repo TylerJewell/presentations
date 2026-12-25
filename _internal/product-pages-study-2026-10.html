@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>akka.io product pages study, October 2026</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{
+  --black:#000000; --medium-black:#141414; --white:#F1F1F1;
+  --yellow:#FFCE4A; --blue:#00DBDD; --red:#FF5400; --green:#72D35B;
+  --soft-grey:#A6A6A6; --medium-grey:#4E4E4E;
+  --hair:rgba(241,241,241,.12); --hair-hi:rgba(241,241,241,.22);
+  --measure:940px;
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font:400 16px/1.62 var(--sans)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.wrap{max-width:calc(var(--measure) + 64px);margin:0 auto;padding:0 32px}
+
+.mast{padding:84px 0 44px;border-bottom:1px solid var(--hair)}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+h1{font-weight:600;font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.022em;margin:22px 0 22px;text-wrap:balance}
+.standfirst{font-size:19px;line-height:1.55;color:var(--soft-grey);margin:0;max-width:var(--measure)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font:500 11.5px/1.4 var(--mono);color:var(--soft-grey);letter-spacing:.04em}
+.meta b{color:var(--white);font-weight:600}
+
+nav.toc{padding:28px 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+nav.toc li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--hair);font-size:15px}
+nav.toc li span{font:600 11px var(--mono);color:var(--yellow);display:inline-block;width:34px}
+nav.toc a{color:var(--white)}
+nav.toc a:hover{color:var(--blue);text-decoration:none}
+
+section{padding-top:18px}
+h2{font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:84px 0 6px;padding-top:26px;border-top:1px solid var(--hair-hi)}
+h2 .n{display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--yellow);margin-bottom:14px}
+h3{font-weight:600;font-size:19px;line-height:1.3;margin:46px 0 10px}
+p{margin:0 0 14px}
+.lede{font-size:17.5px}
+.sub{color:var(--soft-grey)}
+ul.plain,ol.plain{margin:0 0 16px;padding-left:20px}
+ul.plain li,ol.plain li{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.86em;background:var(--medium-black);padding:1px 5px;color:var(--white)}
+.q{color:var(--soft-grey)}
+.q::before{content:'\201C'}.q::after{content:'\201D'}
+strong{font-weight:600}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--hair-hi);color:var(--soft-grey);white-space:nowrap}
+.tag.y{color:var(--yellow);border-color:rgba(255,206,74,.45)}
+.tag.r{color:var(--red);border-color:rgba(255,84,0,.5)}
+.tag.g{color:var(--green);border-color:rgba(114,211,91,.45)}
+.slot{display:inline;border:1px dashed var(--medium-grey);color:var(--soft-grey);font:500 12.5px/1.7 var(--mono);padding:2px 6px}
+.slot b{color:var(--yellow);font-weight:600}
+
+.scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black);margin:14px 0 22px}
+.scroller::-webkit-scrollbar{height:10px}
+.scroller::-webkit-scrollbar-track{background:var(--medium-black)}
+.scroller::-webkit-scrollbar-thumb{background:var(--medium-grey);border-radius:0}
+.scroller::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.t th{font:600 10.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--soft-grey);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--hair-hi);vertical-align:bottom}
+.t td{padding:12px 14px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.t td.k{font:600 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);white-space:nowrap;padding-right:18px}
+.t td.k.w{white-space:normal;min-width:110px}
+.t td.s{color:var(--soft-grey);font-size:13px}
+.t tr.grp td{padding-top:22px;font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--white);border-bottom:1px solid var(--hair-hi)}
+.t .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.t th.num{text-align:right}
+.wide{min-width:760px}
+
+ol.find{list-style:none;counter-reset:f;margin:18px 0 0;padding:0}
+ol.find li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--hair);font-size:16px}
+ol.find li::before{content:counter(f,decimal-leading-zero);font:600 11px/1.9 var(--mono);color:var(--yellow)}
+
+footer.end{margin:110px 0 70px;padding-top:22px;border-top:1px solid var(--hair);font:500 11.5px/1.6 var(--mono);color:var(--soft-grey)}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  nav.toc ol{columns:1}
+  .mast{padding-top:56px}
+  h2{font-size:25px;margin-top:64px}
+  .standfirst{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Internal · akka.io product pages · 2026-10-26</div>
+  <h1>The akka.io product pages, the Akka console and the competitor survey</h1>
+  <p class="standfirst">The Akka console has 11 pages and 46 views. Most of what it gained after the 2026-10-13 repositioning appears nowhere on akka.io. The nine product pages carry 15,634 words with every tab open. The home hero names the category as The Agentic Systems Platform, and the product name appears on the home page only in metadata. Competitors that present several parts simply give each part one line and name their page sections after the work a reader does.</p>
+  <div class="meta">
+    <span><b>Measured</b> 2026-10-26</span>
+    <span><b>Console</b> ai-console, 372 commits since 2026-09-24</span>
+    <span><b>Site</b> 9 live pages on akka.io</span>
+    <span><b>Competitors</b> 26 vendor sites</span>
+    <span><b>State</b> nothing published, edited or committed</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <ol>
+    <li><span>01</span><a href="#findings">Findings</a></li>
+    <li><span>02</span><a href="#console">Capabilities the console added</a></li>
+    <li><span>03</span><a href="#pages">The product pages as published</a></li>
+    <li><span>04</span><a href="#competitors">How competitors present their offerings</a></li>
+    <li><span>05</span><a href="#proposal">Proposed changes</a></li>
+    <li><span>06</span><a href="#fixes">Corrections under standing rules</a></li>
+    <li><span>07</span><a href="#decisions">Decisions for Tyler</a></li>
+    <li><span>08</span><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ 01 -->
+<section id="findings">
+<h2><span class="n">01</span>Findings</h2>
+<ol class="find">
+  <li><div>The console has 11 pages and 46 views. Akka Specify holds the Build and Test pages. Akka Verify holds Controls, Activity, Human and Evidence. Akka Optimize holds Cost, Inference and Training. The Now and System pages carry no solution label.</div></li>
+  <li><div>After 2026-10-13 the console gained the Controls board with its Adopt, Describe, Plan, Decide and Sign stages, the AI-BOM generated from code, the Code changed flag, Inference › Experiments, and separate Inference and Training pages. Akka SDK 3.7.0, released 2026-10-16, made the governance APIs stable.</div></li>
+  <li><div>The Controls board stages, the AI-BOM, Code changed and Experiments appear on none of the nine live pages and in neither llms file. The llms files and the tour breadcrumbs list the console's sections as they stood before 2026-10-14.</div></li>
+  <li><div>The home hero names the category above the fold: <span class="q">THE AGENTIC SYSTEMS PLATFORM</span>. The product name, Akka Agentic AI Platform, appears on the home page only in the browser title, the meta description and the JSON-LD. The first sentence that defines the platform is on the overview. A visitor who reads the home page and takes its Platform Overview button reaches that sentence after 711 words, in the 15th section.</div></li>
+  <li><div>The nine product pages carry 15,634 words with every tab open and 10,076 at rest. The shared platform slide repeats on five pages at 855 to 860 words a copy, 4,285 words in all. Half or more of the sections on each of the five deck pages exceed the 70-word slide budget.</div></li>
+  <li><div>Each solution has one stable definition sentence and six to nine further statements of what it is. The platform has nine visible statements. The Optimize page says what Akka Optimize is only inside the shared slide.</div></li>
+  <li><div>The first structured block on every cloud vendor page shows three to seven parts. The pages that read most simply give each part one line and move the full list one click down. AWS names no component on the AgentCore overview and lists all 13 on its pricing page and FAQ.</div></li>
+  <li><div>The Arize, Braintrust and Galileo home pages each draw a loop from production through evaluation to improvement. None of the three names the system that produces the improved model. CoreWeave Forge describes its integration as <span class="q">one account and… one navigation</span>. The Akka console shows each handoff in that loop on a named screen.</div></li>
+  <li><div>None of the 16 cloud and framework vendors calls itself an agentic AI platform. Salesforce and IBM use the phrase only in the titles of the IDC MarketScape reports they cite. The full Akka product name contains the category name those reports use.</div></li>
+  <li><div>No surveyed vendor uses Specify or Verify as a product or stage name. IBM sells a security product named Verify. AWS, Salesforce, Google, NVIDIA and CrewAI all use Optimize. LangChain's home title and the Fireworks hero both claim <span class="q">own your intelligence</span>, which is also the Akka Optimize headline.</div></li>
+</ol>
+</section>
+
+<!-- ============================================================ 02 -->
+<section id="console">
+<h2><span class="n">02</span>Capabilities the console added</h2>
+<p class="lede">The console's navigation is the product map. The pages below come from <code>kalix-console/apps/local-console/src/features/nav/nav.ts</code> in nav order, and console terms take precedence over older names on the site.</p>
+
+<h3>Console pages and views</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Solution</th><th>Page</th><th>Views</th><th>What a user does</th><th>On akka.io</th></tr></thead>
+<tbody>
+<tr><td class="k">—</td><td>Now</td><td>Needs attention, Changes, Get started</td><td>Reads one list of everything over a limit, reads what changed since the last visit, and starts from a checklist that asks before scanning the machine for projects</td><td class="s">Absent</td></tr>
+<tr><td class="k">—</td><td>System</td><td>Overview, App, Agents, Services, Permissions</td><td>Sees the system's registry id, owners and regulatory obligations, every agent with its models, tools, cost and gateway use, and the tools each agent may call</td><td class="s">Tour shows System overview and Agents; App, Services and Permissions absent</td></tr>
+<tr><td class="k">Specify</td><td>Build</td><td>Specs, Code, Exit conditions, Diagnose</td><td>Reads specs and the next step, reads generated documentation one diagram at a time, makes an exit condition a gate, inspects a running service</td><td class="s">Tour shows all four</td></tr>
+<tr><td class="k">Specify</td><td>Test</td><td>Integration, Evals, Adversarial</td><td>Runs TestKit tests by component, compares two eval runs with their cost, reads red-team campaigns case by case</td><td class="s">Tour shows them under the old <code>build › tests</code> crumb</td></tr>
+<tr><td class="k">Verify</td><td>Controls</td><td>One board: Adopt, Describe, Plan, Decide, Sign</td><td>Adopts the organization's governance baseline, answers the risk survey with facts read from the AI-BOM, binds each control to the agents, tools or endpoints it governs, and signs a version that records the AI-BOM digest. Code changed reopens a stage when the code moves</td><td class="s">Tour shows the pre-board screens: Risk, Regulation corpus, Controls in force, Controls draft, Signed bundles</td></tr>
+<tr><td class="k">Verify</td><td>Activity</td><td>Traces, Conversations, Replay</td><td>Opens a trace as a waterfall with model calls, tools, guardrail results and memory, reads each conversation with its verdicts, replays an entity, workflow, session or training run</td><td class="s">Tour shows all three</td></tr>
+<tr><td class="k">Verify</td><td>Human</td><td>Waiting, Answered, Standing, Halts, Officers</td><td>Decides a waiting case in its row, pages closed decisions, revokes a standing decision, reads halts and reviewer workload</td><td class="s">Tour shows HITL console, HITL action, Halts and HITL quality; Answered and Standing absent</td></tr>
+<tr><td class="k">Verify</td><td>Evidence</td><td>By control, By regulation, By bundle, All verdicts, Compliance, Packs</td><td>Sees whether each control held in each environment, which regulation each control covers, and downloads an auditor's pack as JSON or Markdown</td><td class="s">By regulation absent</td></tr>
+<tr><td class="k">Optimize</td><td>Cost</td><td>Costs, Efficiency, Budgets, Prices, Changes</td><td>Sees spend by system, model, use case and caller, ranks waste by kind, sets budgets with a backtested forecast, previews a change's cost and quality</td><td class="s">Tour shows Spend, Token efficiency, Budgets, Changes, Savings and Model prices</td></tr>
+<tr><td class="k">Optimize</td><td>Inference</td><td>Models, Serving, Gateway, Routing, Use cases, Experiments, Playground</td><td>Promotes registry models, turns adapters on and off, watches live gateway traffic and the agents that bypass it, carries a routing change through Propose, Evaluate, Shadow, Canary, Decide and Watch</td><td class="s">Model registry, Rulesets, Use cases and Rollouts shown; Serving, Gateway and Experiments absent</td></tr>
+<tr><td class="k">Optimize</td><td>Training</td><td>Runs, Datasets, Base models, GPUs</td><td>Follows a fine-tuning run live, sets up a run with a dry run before GPUs are claimed, registers datasets, sees GPU pools against project quotas</td><td class="s">One tour screen, <span class="q">Training</span></td></tr>
+</tbody></table></div>
+<p class="sub">Ask, the canvas that answers a plain-language question with a screen of tables and charts, opens from the top bar and is not in the page list. The tour shows it as <span class="q">AI explorer</span>.</p>
+
+<h3>Capabilities in released components</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Release</th><th>Date</th><th>Capabilities</th></tr></thead>
+<tbody>
+<tr><td class="k">SDK 3.7.0</td><td class="num">2026-10-16</td><td>Guardrails before a model call, a response and a tool call, including remote MCP tools. Classifiers. Sanitizers scoped to agents or roles. Evaluator components with sampling. Control ids on guardrails, sanitizers and evaluators. LedgerClient. SPIFFE ACLs between components. Agent identity headers on every model request. EvalKit in the TestKit. MCP structured tool output. Library components.</td></tr>
+<tr><td class="k">Runtime 1.7.2</td><td class="num">2026-10-12</td><td>The governance ledger records interactions, tool-call intents, classifications, guardrail decisions, evaluations and sanitizations, and filters them by control id.</td></tr>
+<tr><td class="k">CLI 3.0.78</td><td class="num">2026-10-16</td><td>Embeds Optimize 0.8.1. Component watermarks and check progress. Non-interactive <code>specify init</code>.</td></tr>
+<tr><td class="k">Optimize 0.8.0 to 0.8.3</td><td class="num">2026-10-11 to 10-20</td><td>Versioned registry of datasets, scoring bundles and models. Capture read API. Dataset analysis that refuses rows too long to train. Distillation. Spend by route. Late pricing. Gateway router metrics with a Grafana dashboard.</td></tr>
+</tbody></table></div>
+<p>LedgerClient, MCP structured tool output and library components appear in neither the tour, the capabilities page nor the llms files.</p>
+
+<h3>Release status</h3>
+<p>The console's own pages are built on the <code>unified-console</code> branches and run in demo mode. Decision D7 of 2026-10-13 treats unreleased capabilities as shipping in positioning copy, so release status gates nothing in this study. Two console pages depend on work asked of other teams. Inference › Experiments needs gateway traffic splits and shadow mirroring (Nexus asks 41 to 46), and Human needs runtime support for human decisions (Runtime asks 10 to 15).</p>
+</section>
+
+<!-- ============================================================ 03 -->
+<section id="pages">
+<h2><span class="n">03</span>The product pages as published</h2>
+<p class="lede">The live text of every deck page matches its repo source. The live /efficiency page differs from <code>website/efficiency.html</code> in 8 of 9 sections, and the live page is the one measured here.</p>
+
+<h3>Size of each page</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Page</th><th class="num">Sections</th><th class="num">Words, all panels</th><th class="num">Words, at rest</th><th class="num">Sections over 70 words</th><th class="num">Product terms</th></tr></thead>
+<tbody>
+<tr><td>Home</td><td class="num">11</td><td class="num">325</td><td class="num">325</td><td class="num">0</td><td class="num">26</td></tr>
+<tr><td>/platform/overview</td><td class="num">10</td><td class="num">1,944</td><td class="num">1,203</td><td class="num">5</td><td class="num">73</td></tr>
+<tr><td>/platform/sdk</td><td class="num">7</td><td class="num">2,313</td><td class="num">629</td><td class="num">5</td><td class="num">61</td></tr>
+<tr><td>/platform/specify</td><td class="num">9</td><td class="num">2,023</td><td class="num">933</td><td class="num">5</td><td class="num">75</td></tr>
+<tr><td>/platform/verify</td><td class="num">8</td><td class="num">1,700</td><td class="num">545</td><td class="num">5</td><td class="num">61</td></tr>
+<tr><td>/platform/optimize</td><td class="num">10</td><td class="num">2,677</td><td class="num">1,895</td><td class="num">8</td><td class="num">70</td></tr>
+<tr><td>/platform/capabilities</td><td class="num">18 categories</td><td class="num">2,666</td><td class="num">2,666</td><td class="num">14</td><td class="num">73</td></tr>
+<tr><td>/platform/tour</td><td class="num">55 screens</td><td class="num">121</td><td class="num">15</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>/efficiency</td><td class="num">9</td><td class="num">1,865</td><td class="num">1,865</td><td class="num">8</td><td class="num">34</td></tr>
+<tr><td><strong>All nine</strong></td><td class="num"></td><td class="num"><strong>15,634</strong></td><td class="num"><strong>10,076</strong></td><td class="num"></td><td class="num">112 in the lexicon</td></tr>
+</tbody></table></div>
+<p class="sub">Product terms are counted against a lexicon of 112 product and capability terms read from the pages. The capabilities page lists 413 items under 407 distinct names, has no category for the Akka SDK, and carries the audit date 2026-07-29.</p>
+
+<h3>The path to the first definition</h3>
+<ol class="plain">
+  <li>The home page carries 325 words in 11 sections. Above the fold, the eyebrow names the category, <span class="q">THE AGENTIC SYSTEMS PLATFORM</span>, over the headline <span class="q">Scale AI, Efficiently</span>. No visible text names the Akka Agentic AI Platform. The only sentence with Akka as its subject is a Deloitte quote. The Platform Overview button sits in the last section, after 318 words.</li>
+  <li>The overview opens with the title slide and the 321-word market economics block, then the scale statistics. The first definition is the subtitle of section 4: <span class="q">A platform designed to scale AI efficiently across diverse dev teams, projects, and geographies while lowering token costs and enforcing policies.</span></li>
+  <li>The visitor has read 711 words across 15 sections by that point. The Akka Verify, Akka Optimize and Akka SDK definitions sit behind tabs in section 9.</li>
+  <li>The only sentence of the form <span class="q">Akka has/is…</span> is <span class="q">Akka has one offering, the Akka Agentic AI Platform.</span>, on /efficiency, which only the footer links to. Tyler rejected that wording on 2026-10-26 (section 06).</li>
+  <li>Only the home page's console band links to the tour. Only the footer links to the capabilities page.</li>
+</ol>
+
+<h3>Definitions in use</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Subject</th><th>Stable sentence</th><th class="num">Copies</th><th class="num">Other statements</th></tr></thead>
+<tbody>
+<tr><td class="k">Platform</td><td><span class="q">The platform uses smart shared abstractions to make every AI system as efficient as possible.</span></td><td class="num">5</td><td class="num">8 visible, 5 in metadata</td></tr>
+<tr><td class="k">Akka SDK</td><td><span class="q">Akka SDK is the component model for building agentic systems.</span></td><td class="num">5</td><td class="num">6</td></tr>
+<tr><td class="k">Akka Specify</td><td><span class="q">Akka Specify is spec-driven development tooling that builds an agentic system from plain-language specifications and checks every change against them.</span></td><td class="num">8</td><td class="num">9</td></tr>
+<tr><td class="k">Akka Verify</td><td><span class="q">Akka Verify is runtime-native evaluation, enforcement, evidence and governance for agents built on Akka or elsewhere.</span></td><td class="num">6</td><td class="num">7</td></tr>
+<tr><td class="k">Akka Optimize</td><td><span class="q">Akka Optimize routes traffic to the best open-weight model and trains smaller ones on your data.</span></td><td class="num">5, all inside the shared slide</td><td class="num">9</td></tr>
+</tbody></table></div>
+<p>The audit file lists every other statement verbatim, with the section it sits in. The four solution sentences match the approved definitions word for word wherever they appear.</p>
+
+<h3>Blocks repeated across pages</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Block</th><th>Pages</th><th class="num">Words</th><th>Overlap</th></tr></thead>
+<tbody>
+<tr><td>Shared platform slide: four solutions and 11 SDK components in 15 tabbed panels</td><td>Overview, SDK, Specify, Verify, Optimize</td><td class="num">4,285</td><td>99 to 100% identical; 27% of all words on the nine pages</td></tr>
+<tr><td>Market economics block (Supply, Demand, Constraint)</td><td>Overview, /efficiency</td><td class="num">656</td><td>Every eight-word run of the overview copy recurs on /efficiency</td></tr>
+<tr><td>SDK component descriptions</td><td>SDK page, twice</td><td class="num">1,130 + shared slide</td><td>49% shared with the shared slide on the same page</td></tr>
+<tr><td>Platform architecture diagram</td><td>Overview, Specify (Deployment tab)</td><td class="num">137</td><td>45%</td></tr>
+<tr><td>Customer list of 13 names</td><td>Header and footer of every page</td><td class="num">—</td><td>Same names twice on every page</td></tr>
+</tbody></table></div>
+<p>Counting the shared slide and the economics block once each takes the total from 15,634 to 11,888 words.</p>
+
+<h3>One concept under several names</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Concept</th><th>Names on the live pages</th><th>Console or canon name</th></tr></thead>
+<tbody>
+<tr><td class="k w">Product category</td><td><span class="q">The Agentic Systems Platform</span> (home, overview, efficiency eyebrows), <span class="q">An integrated platform</span>, <span class="q">Built as One</span>, <span class="q">A single system</span></td><td>Akka Agentic AI Platform</td></tr>
+<tr><td class="k w">Build-and-run solution</td><td><span class="q">Platform — A shared AI runtime</span> (home band), Akka SDK (other pages), <span class="q">Development model</span> (capabilities). Akka SDK appears nowhere on the home page</td><td>Akka SDK</td></tr>
+<tr><td class="k w">Specify label</td><td><span class="q">Spec-driven AI delivery</span>, <span class="q">Spec-driven production AI</span>, <span class="q">Spec-driven delivery</span>, <span class="q">Software, delivered.</span></td><td>Tooltip in nav.ts: <span class="q">specs, code, exit conditions, tests and diagnostics for building an AI system</span></td></tr>
+<tr><td class="k w">Human oversight</td><td><span class="q">HITL</span> on six pages and three tour titles, <span class="q">Human</span> on /platform/verify</td><td>Human</td></tr>
+<tr><td class="k w">Signed control set</td><td>Signed bundles, Controls in force, Policy Records, Risk envelope, prohibitions</td><td>Controls › Sign; signed bundles</td></tr>
+<tr><td class="k w">Interaction record</td><td>Traces, Tracing Logs, Trace store, Interaction log, Governance ledger, Evidence log, event journal</td><td>Activity › Traces; the runtime governance ledger</td></tr>
+<tr><td class="k w">Solution order</td><td>Header: Specify, Verify, Optimize, SDK. Efficiency table: SDK, Specify, Optimize, Verify. Capabilities: Optimize, Verify, Specify</td><td>Approved platform statement: Akka SDK, Akka Specify, Akka Verify, Akka Optimize</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section id="competitors">
+<h2><span class="n">04</span>How competitors present their offerings</h2>
+<p class="lede">The survey read the live sites of 26 vendors on 2026-10-26. Seven are cloud and enterprise platforms, nine are agent frameworks and runtimes, and ten compete with a single Akka solution. Quotations are verbatim.</p>
+
+<h3>Vendor changes the battlecards do not reflect</h3>
+<ul class="plain">
+  <li>Google's Vertex AI and Agent Builder URLs redirect to <span class="q">Gemini platform</span>, which the documentation calls Gemini Enterprise Agent Platform. Agent Engine is now Agent Runtime. The Gemini Enterprise page is titled <span class="q">Gemini for business</span>.</li>
+  <li>Palo Alto Networks acquired Portkey and sells it as <span class="q">Prisma AIRS AI Gateway</span>, under the headline <span class="q">The AI Control Plane for the Enterprise</span>. Security now leads that page and cost has moved to the FAQ.</li>
+  <li>OpenPipe now sits inside CoreWeave Forge with Weights &amp; Biases and Marimo.</li>
+  <li>Tessl's home page no longer mentions specifications. It sells an <span class="q">Agent Enablement Platform</span> and a <span class="q">software factory</span>.</li>
+  <li>LlamaIndex lists its own framework only in the footer and no longer uses the name LlamaCloud.</li>
+</ul>
+
+<h3>Hero copy</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Vendor</th><th>H1</th><th>Subhead</th></tr></thead>
+<tbody>
+<tr><td class="k">AWS</td><td>Amazon Bedrock AgentCore</td><td><span class="q">The platform for production AI agents. Any framework. Any model. Secure at scale.</span></td></tr>
+<tr><td class="k">Microsoft</td><td>Microsoft Foundry</td><td><span class="q">Microsoft Foundry is the enterprise AI platform to build, ground, and govern AI apps and agents at scale.</span></td></tr>
+<tr><td class="k">Databricks</td><td>Production AI agents</td><td><span class="q">Unified platform to build and govern AI agents that continuously improve.</span></td></tr>
+<tr><td class="k">Salesforce</td><td>Agentforce</td><td><span class="q">Agentforce is the AI agent platform that delivers 24/7 autonomous support at enterprise scale.</span></td></tr>
+<tr><td class="k">NVIDIA</td><td>NVIDIA NeMo</td><td><span class="q">Accelerate AI agent specialization, optimization, and governance with an open suite of libraries and agent skills.</span></td></tr>
+<tr><td class="k">IBM</td><td>IBM watsonx Orchestrate</td><td><span class="q">A comprehensive agent management platform to build and manage all your AI agents in one control plane.</span></td></tr>
+<tr><td class="k">LangChain</td><td>LangSmith: The Agent Engineering Platform</td><td><span class="q">LangSmith is the framework agnostic agent engineering platform for observing, evaluating, and deploying agents.</span></td></tr>
+<tr><td class="k">CrewAI</td><td>The Enterprise Agent Build &amp; Runtime for the work your business runs on</td><td><span class="q">Enabling business and technical teams to build agents while giving platform teams the control to govern them</span></td></tr>
+<tr><td class="k">Temporal</td><td>The world's best AI runs on Temporal</td><td><span class="q">Build applications the way OpenAI, Lovable, Replit, Cursor, and Retool do with our open-source platform.</span></td></tr>
+<tr><td class="k">Braintrust</td><td>Ship quality agents at scale</td><td><span class="q">Discover patterns in production, turn them into evals, and improve quality with every release.</span></td></tr>
+<tr><td class="k">Galileo</td><td>Don't just monitor AI failures. Stop them.</td><td><span class="q">Galileo is the AI observability and eval engineering platform where offline evals become production guardrails.</span></td></tr>
+<tr><td class="k">CoreWeave</td><td>CoreWeave Model Distillation</td><td><span class="q">Train a smaller model for the task you already run in production. Turn real examples into training data, compare candidates against your current model, and move traffic when the results meet your quality bar.</span></td></tr>
+<tr><td class="k">Fireworks</td><td>Intelligence is power. Own yours.</td><td><span class="q">One platform to run, orchestrate, and train open models with world-class researchers and uncompromising quality.</span></td></tr>
+<tr><td class="k">Kiro</td><td>Move beyond AI coding to agentic engineering</td><td><span class="q">Kiro helps developers and teams do their best work: turn prompts into executable specs, validate code correctness to find bugs unit tests miss…</span></td></tr>
+<tr class="grp"><td colspan="3">For comparison</td></tr>
+<tr><td class="k">Akka home</td><td>Scale AI, Efficiently</td><td>No subhead. Eyebrow <span class="q">THE AGENTIC SYSTEMS PLATFORM</span></td></tr>
+<tr><td class="k">Akka overview</td><td>Akka</td><td><span class="q">Scale AI, Efficiently.</span></td></tr>
+</tbody></table></div>
+<p>Ten of the 14 cloud product pages put the product name in the H1 and a category claim with a list of verbs in the subhead: <span class="q">build, connect and optimize</span> (AWS), <span class="q">build, ground, and govern</span> (Microsoft), <span class="q">build and govern</span> (Databricks). The single-solution vendors carry their message in the subhead's chain of verbs.</p>
+
+<h3>Techniques that keep a multi-part offering simple</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Technique</th><th>Where it appears</th><th>Use on akka.io under the naming rules</th></tr></thead>
+<tbody>
+<tr><td class="k w">Sections named for a job</td><td>The AWS AgentCore overview has four sections, such as <span class="q">Connect across your stack. Control every call.</span>, and none names a component. All 13 components are listed on the pricing page and in the FAQ.</td><td>Solution pages take their section labels from the console's pages. The full capability list moves to /platform/capabilities.</td></tr>
+<tr><td class="k w">One line per part</td><td>The Salesforce home page gives each part a label and one sentence: <span class="q">Agentforce</span> / <span class="q">Digital Workforce</span> / <span class="q">The platform for building and running agents.</span></td><td>One block replaces the shared slide on the solution pages: each solution with its approved definition and its console pages. Salesforce draws its parts as layers on a platform base. The Akka rules forbid that picture, so the block presents the four as the platform's capabilities.</td></tr>
+<tr><td class="k w">Job label paired with the brand</td><td>The NVIDIA menu pairs each product with its job: <span class="q">AI Agents - NeMo</span>, <span class="q">AI Inference - NIM</span>.</td><td>The mega menu pairs each solution with its console pages, for example Akka Verify with Controls, Activity, Human, Evidence.</td></tr>
+<tr><td class="k w">One platform as verb-named stages</td><td>CrewAI's home page presents its platform as Discover, Build, Govern and Optimize, each with one headline, one sentence and four bullets. Its menu has two product entries, and the paid product's own name never appears on the home page.</td><td>Three of the four Akka solution names are already verbs. The overview can present them in the same pattern.</td></tr>
+<tr><td class="k w">One sentence assigns each part its verb</td><td>Pydantic's meta description: <span class="q">Observe with Logfire, evaluate with Pydantic Evals, build type-safe agents with Pydantic AI, and track LLM costs with AI Gateway.</span></td><td>The approved platform statement already pairs each solution with its domain. Pydantic labels parts <span class="q">Optional platform</span>, which the Akka rules forbid.</td></tr>
+<tr><td class="k w">One mechanism, its steps below</td><td>Galileo's subhead names one mechanism, <span class="q">where offline evals become production guardrails</span>. The next three sections are its steps, each with a measured figure.</td><td>The overview's loop section names the handoff between solutions and shows each step as a console screen.</td></tr>
+<tr><td class="k w">One set of labels everywhere</td><td>Braintrust uses Observe, Evaluate and Discover in the subhead, the navigation and the page sections.</td><td>Console page names become the labels in the menu, on the solution pages, in the tour and in the llms files.</td></tr>
+<tr><td class="k w">The procedure with its decision rule</td><td>The CoreWeave Model Distillation subhead states the whole procedure and the rule for moving traffic. The FAQ states a limit: <span class="q">they do not guarantee that the trained model will avoid every error</span>.</td><td>The Optimize page states the Experiments stages and the owner-set cost and quality limits. CoreWeave also prints a GPU-hour price, which the Akka pricing rule excludes.</td></tr>
+<tr><td class="k w">Each step names its artifact</td><td>GitHub Spec Kit's <span class="q">Choose your process</span> table pairs each need with a process and the artifact it produces.</td><td>The Specify page names the artifact each step produces: specification, exit conditions, generated documentation, AI-BOM.</td></tr>
+<tr><td class="k w">Setup through the reader's coding agent</td><td>Pydantic, Temporal, Vercel, Mastra, Orkes, Arize, Braintrust and Tessl address the reader's coding agent on a home or product page.</td><td>The install line does this already on the home band, overview, SDK, Specify and Verify. /platform/optimize has no install line.</td></tr>
+</tbody></table></div>
+
+<h3>Presentations that make the reader work harder</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Vendor</th><th>What the reader meets</th><th>The akka.io counterpart</th></tr></thead>
+<tbody>
+<tr><td class="k">Microsoft</td><td>The Foundry part count reads 5, 7, 9 or 13 depending on the section, and two hero subheads coexist.</td><td>The platform has nine visible statements of what it is.</td></tr>
+<tr><td class="k">Google</td><td>Gemini for business, Gemini Enterprise, Gemini platform and Gemini Enterprise Agent Platform overlap, and Gemini also names the model family.</td><td>Specify carries four short labels. The build-and-run slot is Platform on the home page and Akka SDK elsewhere.</td></tr>
+<tr><td class="k">NVIDIA</td><td>The NeMo page names 20 libraries.</td><td>The capabilities page names 407 items.</td></tr>
+<tr><td class="k">Databricks</td><td>The gateway has four names across two pages.</td><td>The interaction record has at least seven names across the pages.</td></tr>
+</tbody></table></div>
+
+<h3>Category language</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Term</th><th>Where competitors use it</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Terms the vendors share</td></tr>
+<tr><td class="k">platform</td><td>Nearly every vendor in all three groups, always with a qualifier in the H1. NVIDIA says suite and toolkit. Gemini for business says <span class="q">There is no platform to stand up</span>.</td></tr>
+<tr><td class="k">govern</td><td>In the hero or first section at Microsoft, Google, Databricks, NVIDIA and IBM. A named stage at LangChain and CrewAI.</td></tr>
+<tr><td class="k">control plane</td><td>Microsoft (<span class="q">Foundry Control Plane</span>), IBM, Databricks (Unity Catalog) and Palo Alto Networks.</td></tr>
+<tr><td class="k">agent sprawl</td><td>Databricks <span class="q">Manage agent sprawl</span>; IBM <span class="q">More agents shouldn't mean more chaos</span>; Google <span class="q">Don't let more agents make more work for you.</span></td></tr>
+<tr><td class="k">faster than you can govern</td><td>Credo AI <span class="q">AI is Scaling Faster Than You Can Govern It</span>; Palo Alto <span class="q">AI Is Moving Faster Than You Can Govern It</span>; Arize <span class="q">Teams can build agents faster than they can review traces.</span></td></tr>
+<tr><td class="k">durable execution</td><td>Temporal's category name. Also LangSmith, Pydantic AI, Orkes, Vercel and LlamaIndex. Absent from every cloud vendor page, which state long-running work as an outcome: Salesforce <span class="q">Long-Horizon Runtime</span>, Google <span class="q">Lengthy jobs run on their own secure machine</span>.</td></tr>
+<tr><td class="k">gateway</td><td>LangSmith LLM Gateway, Pydantic AI Gateway, Vercel AI Gateway, Prisma AIRS AI Gateway, Databricks Unity AI Gateway.</td></tr>
+<tr class="grp"><td colspan="2">Terms that bear on the Akka names</td></tr>
+<tr><td class="k">agentic AI platform</td><td>No vendor uses it as a self-description. Salesforce cites the IDC MarketScape <span class="q">Worldwide Agentic AI Platforms 2026</span> and IBM the IDC MarketScape for <span class="q">Worldwide Agentic AI Platform Software</span>.</td></tr>
+<tr><td class="k">Specify, Verify</td><td>No vendor uses either as a product or stage name. IBM lists a security product named Verify in its menu.</td></tr>
+<tr><td class="k">Optimize</td><td>AWS (<span class="q">build, connect and optimize</span>), Salesforce (<span class="q">Agent Optimizer</span>), Google, NVIDIA and CrewAI (a stage). At AWS and Salesforce it refers to agent quality and carries no cost meaning.</td></tr>
+<tr><td class="k">own your intelligence</td><td>LangChain's home title, <span class="q">the open agent platform to own your intelligence</span>. Fireworks' hero, <span class="q">Intelligence is power. Own yours.</span>, and its title, <span class="q">Own your specialized intelligence</span>. The Akka Optimize title slide reads <span class="q">Own Your Intelligence.</span></td></tr>
+<tr><td class="k">cost</td><td>No cloud vendor names a cost product. Cost appears as a tab (Bedrock <span class="q">Cost optimization</span>), a feature line (Microsoft, Databricks, IBM <span class="q">Control costs</span>) or a buyer outcome (Google).</td></tr>
+</tbody></table></div>
+
+<h3>Competitor claims that Akka can state as named mechanisms</h3>
+<p>Each competitor claim below depends on a system the vendor does not run. The Akka column names the component that does the same work. Each entry is a fact for copy to draw on and is not proposed copy.</p>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Competitor claim</th><th>What the claim depends on</th><th>Akka mechanism</th></tr></thead>
+<tbody>
+<tr><td>Galileo: <span class="q">Eval scores automatically control agent actions, tool access, and escalation paths.</span></td><td>The application calling Galileo's guardrail product (inferred by the survey)</td><td>Akka SDK guardrails run before a model call, a response and a tool call, including remote MCP tools. Each carries a control id that the runtime governance ledger records. Released in SDK 3.7.0 and runtime 1.7.2.</td></tr>
+<tr><td>Credo AI: evidence <span class="q">flowing back through your monitoring and security stack</span>, across <span class="q">300+ integrations</span></td><td>Other systems' telemetry</td><td>The governance ledger records interactions, tool-call intents, guardrail decisions, evaluations and sanitizations, filtered by control id. Evidence › Packs exports a control's status with its deciding verdict.</td></tr>
+<tr><td>Braintrust: <span class="q">Block bad releases before they hit production</span></td><td>Traces shipped to Brainstore, and a gate outside the runtime</td><td>Specify › Build makes an exit condition a gate. Controls › Code changed reopens the affected stage when the code's AI-BOM no longer matches the signed one.</td></tr>
+<tr><td>CoreWeave Model Distillation: <span class="q">You decide whether it meets your quality bar.</span></td><td>A comparison report separate from production evaluation</td><td>Inference › Experiments carries a routing change or a trained model through Shadow and Canary against cost and quality limits the owner sets, with the judge version pinned.</td></tr>
+<tr><td>CoreWeave Forge: <span class="q">Forge connects your whole loop under one account and makes it accessible via one navigation.</span></td><td>Account-level integration of acquired products</td><td>A signed control version records the corpus, survey and AI-BOM digests. Ledger records name the control row each guardrail, sanitizer and evaluator implements.</td></tr>
+<tr><td>Kiro: a property test that <span class="q">Validates Requirement 1.2</span>; Spec Kit runs until convergence reports <span class="q">Converged</span></td><td>Evidence that ends at the pull request or the repository, with no target runtime named</td><td>Akka Specify builds to the Akka SDK component model. <code>akka bom generate</code> lists every agent, model and tool with its file and line, and the signed controls carry that AI-BOM's digest.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section id="proposal">
+<h2><span class="n">05</span>Proposed changes</h2>
+<p class="lede">The changes below restructure pages and move existing text. Dashed slots mark copy that Tyler writes, and each slot states what the copy has to say. Quoted text comes from the live pages or from the canon approved on 2026-10-13.</p>
+
+<h3>Rules for every product page</h3>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">Definition</td><td>The first section of the home page and of the overview carries the product name beside the category. No page says that Akka has one offering.</td></tr>
+<tr><td class="k">Solutions</td><td>Each solution appears with its approved one-line definition. Every other page links to the solution page and does not restate it.</td></tr>
+<tr><td class="k">Labels</td><td>The console's page names label the solution page sections, the mega menu, the tour breadcrumbs and the llms files.</td></tr>
+<tr><td class="k">Order</td><td>The four solutions appear in the order of the approved platform statement: Akka SDK, Akka Specify, Akka Verify, Akka Optimize.</td></tr>
+<tr><td class="k">Budget</td><td>Every deck section stays within the 70-word slide budget in <code>CLAUDE.md</code>.</td></tr>
+<tr><td class="k">Reference</td><td>The full capability list lives on /platform/capabilities, one click from every solution page.</td></tr>
+</tbody></table></div>
+
+<h3>Home page</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Element</th><th>Now</th><th>Proposed</th></tr></thead>
+<tbody>
+<tr><td class="k w">Hero</td><td>Eyebrow <span class="q">THE AGENTIC SYSTEMS PLATFORM</span>, headline <span class="q">Scale AI, Efficiently</span>, no sentence</td><td>The headline stays. Beneath it, Tyler's sentence of 2026-10-26: <span class="q">We provide a platform for scaling AI, efficiently.</span> The eyebrow question is decision 2.</td></tr>
+<tr><td class="k w">Console band</td><td>Platform, Specify, Verify, Optimize with two- to four-word taglines</td><td>The tour's sections stay. Each tagline is replaced by the console page names under that section, for example Verify · Controls, Activity, Human, Evidence.</td></tr>
+<tr><td class="k w">Akka SDK</td><td>Absent</td><td>Decision 11.</td></tr>
+<tr><td class="k w">Story banners</td><td>Swiggy, John Deere and Tubi send the image and the button to different URLs</td><td>One URL per banner.</td></tr>
+</tbody></table></div>
+
+<h3>The overview states the definition first</h3>
+<p>The proposed order puts the product and its four solutions ahead of the market economics. The economics block is already on /efficiency word for word, so the overview keeps a short version with a link.</p>
+<div class="scroller"><table class="t wide">
+<thead><tr><th class="num">#</th><th>Section</th><th>Content source</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Title</td><td>H1 <span class="q">Akka</span> and tag <span class="q">Scale AI, Efficiently.</span>, kept as Tyler set them on 2026-10-13.</td></tr>
+<tr><td class="num">2</td><td>The four solutions</td><td>One line each in canon order with the approved definition and a link. No customer story and no named cost (Tyler, 2026-10-26). Section 2 replaces both the current <code>#platform</code> grid and <code>#explore</code>.</td></tr>
+<tr><td class="num">3</td><td>The component model</td><td>Akka SDK live text: <span class="q">Create agentic systems from composable parts.</span>, the behaviour, state and endpoints components, and the autonomous-agent code with its delegate, hand-off and team line.</td></tr>
+<tr><td class="num">4</td><td>From specification to system</td><td>Akka Specify live text: <span class="q">Specifications and systems that never drift.</span>, the live terminal script, <code>spec.md</code>, the architecture <code>/akka:design</code> generates, and the harnesses it runs in.</td></tr>
+<tr><td class="num">5</td><td>The gateway</td><td><span class="q">Route to the best model, from any vendor.</span> over the live Gateway view.</td></tr>
+<tr><td class="num">6</td><td>AI governance</td><td>Live Verify text: <span class="q">AI, under control.</span>, the risk survey line, the six mechanisms from the Verify diagram (policies, evaluations, guardrails, sanitizers, Human, audit and attestation), and the evidence-record line, with the Controls, Human and Evidence screens. Tyler, 2026-10-26: evaluations are a fraction of the governance story, so the overview shows the whole of it.</td></tr>
+<tr><td class="num">7</td><td>Resilience</td><td>Existing <code>#architecture</code> and <code>#resilience</code> with the live demo.</td></tr>
+<tr><td class="num">8</td><td>Scale</td><td>Existing <code>#smallest-scale</code> and <code>#largest-scale</code> statistics in one section, pending the source check.</td></tr>
+<tr><td class="num">9</td><td>Economics</td><td>The three column heads of the economics block, linking to /efficiency for the full block.</td></tr>
+<tr><td class="num">10</td><td>Deploy into any cloud</td><td>Existing <code>#deploy</code>, with the possessive corrected (section 06).</td></tr>
+<tr><td class="num">11</td><td>Close</td><td>Existing <code>#contact</code>.</td></tr>
+</tbody></table></div>
+<p class="sub">On 2026-10-13 Tyler kept the <code>#platform</code> subtitle, <span class="q">A platform designed to scale AI efficiently…</span>. Section 2 removes the slide that subtitle sits on, which is decision 4. Sections 3 and 4 follow Tyler's note of 2026-10-26 that the overview glossed over what the Akka SDK and Akka Specify build.</p>
+
+<h3>Solution pages share one structure</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th class="num">#</th><th>Section</th><th>Content source</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Title</td><td>Solution name and its approved definition. /platform/optimize gains its definition here, which today sits only inside the shared slide.</td></tr>
+<tr><td class="num">3+</td><td>One section per console page</td><td>The console page name as the label, one tour screenshot, and <span class="slot"><b>Tyler</b> · one sentence per section stating what the page lets a user do</span>. The existing slides map into these sections in the next table.</td></tr>
+<tr><td class="num">n−1</td><td>The rest of the platform</td><td>The other three solutions, one line each with the approved definition and a link. The four approved definitions total 62 words. This block replaces the 855-word shared slide.</td></tr>
+<tr><td class="num">n</td><td>Close</td><td>The existing closing slide with the install line.</td></tr>
+</tbody></table></div>
+
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Page</th><th>Console page sections</th><th>Existing slides that move into them</th></tr></thead>
+<tbody>
+<tr><td class="k">Akka SDK</td><td>Components, the guarantee</td><td><code>#s2</code> component tabs, <code>#s4</code> <span class="q">If it compiles, it's production-ready.</span>, <code>#s13</code> architecture. <code>#s1</code> and <code>#s2</code> describe the components twice; one copy remains. The governance APIs in SDK 3.7.0 (guardrails, sanitizers, evaluators, control ids) have no slide today.</td></tr>
+<tr><td class="k">Akka Specify</td><td>Build, Test</td><td>Build: <code>#spec</code>, <code>#sdlc</code>, <code>#s5</code>. Test: no slide today; the tour has Integration tests, Evals and Adversarial testing screens. The AI-BOM belongs in Build, since <code>akka bom generate</code> writes it from the code. Tyler's headlines <span class="q">Software, delivered.</span>, <span class="q">Specifications and systems that never drift.</span> and <span class="q">Delivered in weeks.</span> stay.</td></tr>
+<tr><td class="k">Akka Verify</td><td>Controls, Activity, Human, Evidence</td><td>Controls: <code>#s-risk</code> survey demo and the <code>#s3</code> diagram, plus the board stages and Code changed. Activity: <code>#s5</code> <span class="q">Evaluation runs where the agent runs.</span> Human and Evidence: no slide today.</td></tr>
+<tr><td class="k">Akka Optimize</td><td>Cost, Inference, Training</td><td>Cost: <code>#eco</code>. Inference: <code>#ts2</code>, <code>#arc</code>, <code>#ts3</code>, plus Experiments. Training: <code>#ts4</code>. <code>#cog</code> splits across the three. <code>#ts1</code> becomes the page's proof section.</td></tr>
+</tbody></table></div>
+
+<h3 id="loop">The loop across the four solutions</h3>
+<p>Each step in the table is a named console screen or SDK API. Each step's output becomes the next step's input.</p>
+<div class="scroller"><table class="t wide">
+<thead><tr><th class="num">#</th><th>Screen or API</th><th>Output passed on</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Specify › Build: specs and exit conditions. <code>akka bom generate</code> writes a CycloneDX AI-BOM of agents, models, tools, personal data and exposure, each with its file and line</td><td>The AI-BOM and its digest</td><td><span class="tag">Console</span></td></tr>
+<tr><td class="num">2</td><td>Verify › Controls › Describe: the risk survey reads facts from the AI-BOM, and a person confirms each one</td><td>The confirmed risk profile</td><td><span class="tag">Console</span></td></tr>
+<tr><td class="num">3</td><td>Verify › Controls › Plan and Sign: controls bound to agents, tools and endpoints, signed with the corpus, survey and AI-BOM digests</td><td>A signed control version with row ids</td><td><span class="tag">Console</span></td></tr>
+<tr><td class="num">4</td><td>Akka SDK guardrails, sanitizers and evaluators carry a control id; the governance ledger records each decision against it</td><td>Ledger records by control</td><td><span class="tag g">Released</span></td></tr>
+<tr><td class="num">5</td><td>Verify › Evidence: By control, By regulation, Packs</td><td>Whether each control held, per environment</td><td><span class="tag">Console</span></td></tr>
+<tr><td class="num">6</td><td>Optimize › Inference › Experiments: a routing change or trained model goes through Propose, Evaluate, Shadow, Canary, Decide and Watch against owner-set limits, with the judge version pinned. Training uses the evaluations as the grader, per the live Optimize page</td><td>A promoted route version</td><td><span class="tag">Console</span> <span class="tag y">Asked</span></td></tr>
+<tr><td class="num">7</td><td>Verify › Controls › Code changed: the board compares the code's AI-BOM with the signed one and reopens the stage the change touches</td><td>Back to step 2</td><td><span class="tag">Console</span></td></tr>
+</tbody></table></div>
+<p>The Experiments design pins a judge version. The design documents do not state whether that judge is one of the evaluators whose verdicts Verify records. Copy that says one evaluation governs production and gates promotion needs that confirmed first.</p>
+
+<h3>Navigation, tour, capabilities and llms files</h3>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Surface</th><th>Now</th><th>Proposed</th></tr></thead>
+<tbody>
+<tr><td class="k">Mega menu</td><td>PLATFORM column: Overview, Specify, Verify, Optimize, SDK</td><td>Overview, then each solution in canon order with its console pages beneath it, then Tour and Capabilities. Tour and Capabilities are in neither the header nor the footer's Platform column today.</td></tr>
+<tr><td class="k">Tour</td><td>55 screens. Breadcrumbs put the Playground and tests under Build, and models, routing and training under Cost. Training is one screen</td><td>Breadcrumbs from the current nav: Test, Inference, Training. New screens for the Controls board stages, Code changed, Experiments, Serving, Gateway, and Training › Runs, Datasets and GPUs. The four tour sections stay. Screen titles are Tyler's (decision 9).</td></tr>
+<tr><td class="k">Capabilities</td><td>413 items in 18 categories, no Akka SDK category, audited 2026-07-29, linked from the footer only</td><td>Categories regenerated from the Akka SDK plus the console's pages, one link from every solution page, and the post-2026-10-13 capabilities added.</td></tr>
+<tr><td class="k">llms files</td><td>llms.txt line 53 and llms-full line 87 list System, Ask, Build, Controls, Activity, Human, Evidence, Cost</td><td>The nav.ts list, and the post-2026-10-13 capabilities in console terms, through <code>llms-master.txt</code>.</td></tr>
+</tbody></table></div>
+
+<h3>Kept as Tyler set them</h3>
+<ul class="plain">
+  <li>The efficiency thesis and the live /efficiency page.</li>
+  <li>The overview H1 <span class="q">Akka</span>, and the Specify headlines named above.</li>
+  <li>The install line, with its <span class="q">In your AI harness:</span> lead.</li>
+  <li>The tour's Platform, Specify, Verify and Optimize sections.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 06 -->
+<section id="fixes">
+<h2><span class="n">06</span>Corrections under standing rules</h2>
+<p class="lede">Each item below breaks a rule already in force or is a factual error. None needs a positioning decision. Publishing still waits on Tyler's go-ahead.</p>
+<div class="scroller"><table class="t wide">
+<thead><tr><th>Page</th><th>Text or link now</th><th>Rule or error</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>/efficiency, band 3, SDK row</td><td><span class="q">Actor-based concurrency and that shared model drop operating costs up to 90%.</span></td><td>No cost claim for the Akka SDK</td><td>Delete the sentence</td></tr>
+<tr><td>Overview meta description</td><td><span class="q">See how the Akka Agentic AI Platform removes four costs.</span></td><td>Three named costs; no cost claim for the Akka SDK</td><td>Four becomes three, or Tyler rewrites the sentence</td></tr>
+<tr><td>Overview <code>#architecture</code>, <code>#deploy</code></td><td><span class="q">Akka's cloud</span>, four times</td><td>No Akka possessive</td><td><span class="q">the Akka cloud</span></td></tr>
+<tr><td>Specify <code>#sdlc</code></td><td><span class="q">catalog of 1,200 exit conditions</span>; the 18 category counts on the same tab sum to 1,210</td><td>A number that contradicts its own table</td><td>Recount from the catalog and print one figure</td></tr>
+<tr><td>Specify <code>#proof</code></td><td>Three customer results</td><td>Tyler, 2026-10-26: no customer stories on product pages</td><td>Remove the slide</td></tr>
+<tr><td>/efficiency band 3; llms files; blog post agentic-ai-frameworks; Gemini battlecard; overview meta</td><td><span class="q">each remove one named cost</span>, <span class="q">each removes a specific cost</span>, <span class="q">removes four costs</span>, and the cost-per-solution table</td><td>Tyler, 2026-10-26: the framing limits a platform that removes and avoids many costs</td><td>Tyler words the replacement</td></tr>
+<tr><td>/efficiency; llms files; 12 battlecards; Gartner deck</td><td>Manulife <span class="q">2,000 developers in 6 countries under central risk control</span> and <span class="q">2,000 developers across 100 projects</span></td><td>The Manulife announcement of 2026-03-10 states no developer, project, country or risk-control figure</td><td>Remove the figures. The announcement's own words are the CIO's: <span class="q">Akka provides a secure, scalable software foundation to support high volumes of business applications</span></td></tr>
+<tr><td>/efficiency; llms files</td><td>Swiggy <span class="q">144ms to 71ms at 22% fewer tokens</span> as proof for Akka Optimize</td><td>Swiggy's use predates Optimize and LLMs, its story never mentions Optimize-type functionality, and Swiggy no longer actively uses Akka</td><td>Remove it as Optimize proof</td></tr>
+<tr><td>Overview, SDK, Specify and Optimize pages; home banners; the case-study rules</td><td>Figures checked against primary sources on 2026-10-26, in <code>proof-audit.md</code> in the data folder</td><td>Contradicted: sub-1-minute RTO and zero-byte RPO, 4KB actors, since 2007. Unsupported: the overview scale statistics, most SDK figures, Dojo's Akka attribution, the Specify customer results, "up to 12×". <code>case-study-rules.md</code> lines 36 and 86 permit invented ROI figures stated as fact.</td><td>Remove or source each figure, and retire the invented-figures rule (Tyler's decision)</td></tr>
+<tr><td>Verify, overview, /efficiency, capabilities, llms files, battlecards, guides</td><td>Corpus figures 227 regulations and frameworks, 1,354 controls, 145 carrying financial penalties</td><td>Recount on explainability origin/main (95674021, 2026-10-26): 240 regulations and frameworks, 1,714 controls, 700 penalty-bearing controls, 91 regulations with penalties</td><td>Recount again at publish and update every surface</td></tr>
+<tr><td>52 repo files: overview, SDK page, 14 battlecards (md and html), 14 comparisons, llms files, sales and Gartner decks; also the live about-us meta</td><td><span class="q">since 2007</span></td><td>Akka started in 2009</td><td><span class="q">since 2009</span></td></tr>
+<tr><td>Home band, overview, SDK, Specify, Optimize, capabilities</td><td><span class="q">HITL</span></td><td>Console terms</td><td>Human. The three tour titles that say HITL are Tyler's (decision 9)</td></tr>
+<tr><td>/efficiency cost band</td><td>The <span class="q">Fox · Streaming</span> card links to <code>/customer-stories/tubi</code></td><td>Label and link disagree</td><td>Confirm which story the card means</td></tr>
+<tr><td>Header</td><td>Logo links to <code>https://akka.io/old</code>, which 301s to <code>/</code></td><td>Redirect hop on every page</td><td>Link to <code>/</code></td></tr>
+<tr><td>Specify title slide</td><td><code>href=""</code> and <code>href="mailto:"</code></td><td>Empty links</td><td>Remove</td></tr>
+<tr><td>Specify, capabilities, tour</td><td>Three <code>&lt;h1&gt;</code> elements on Specify, none on capabilities, an empty one on the tour until script runs</td><td>One <code>&lt;h1&gt;</code> per page, as set in the 2026-10-14 publishes</td><td>One each</td></tr>
+<tr><td>llms.txt, llms-full.txt</td><td>Console section list as of 2026-10-13</td><td>Console terms</td><td>The nav.ts list</td></tr>
+<tr><td>Home <span class="q">Request a Demo</span></td><td>Links to <code>/get-started/contact</code>; every other contact link goes to <code>/contact-us</code></td><td>Two contact targets</td><td>Confirm the target still resolves after the /get-started archive, then use one</td></tr>
+<tr><td>Repo <code>website/mega-menu.html</code>, <code>mega-footer.html</code></td><td>Older than the live header and footer</td><td>Repo source out of date</td><td>Refresh from live before the next menu change</td></tr>
+<tr><td>/efficiency band 3; llms.txt, llms-full.txt, llms-master.txt; akka.ai page and its llms.txt; Gemini battlecard; agentic-ai-frameworks blog post</td><td><span class="q">Akka has one offering…</span> in each. The battlecard and the blog post add <span class="q">Four solutions run on it</span>.</td><td>Tyler, 2026-10-26: no copy says Akka has one offering. Akka SDK, Specify, Verify and Optimize organize the platform's capabilities. The battlecard and blog wording also breaks the rule against solutions that run on the platform.</td><td>Tyler's sentence, <span class="q">We provide a platform for scaling AI, efficiently.</span> The llms files, battlecard and blog post speak of Akka in the third person, so Tyler confirms whether those read <span class="q">Akka provides…</span></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section id="decisions">
+<h2><span class="n">07</span>Decisions for Tyler</h2>
+<div class="scroller"><table class="t wide">
+<thead><tr><th class="num">#</th><th>Decision</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>The line under the home headline. Tyler set the text on 2026-10-26: <span class="q">We provide a platform for scaling AI, efficiently.</span></td><td>Decided. The mock carries it. The product name still appears on the home page only in metadata.</td></tr>
+<tr><td class="num">2</td><td>The eyebrow <span class="q">The Agentic Systems Platform</span> on home, overview and /efficiency names a second category beside the product name</td><td>One category name. The product name's <span class="q">Agentic AI Platform</span> matches the IDC MarketScape category that Salesforce and IBM cite.</td></tr>
+<tr><td class="num">3</td><td>Replace the shared platform slide on the four solution pages with the 62-word one-line-per-solution block</td><td>Yes. It removes four repeated copies of 855 words.</td></tr>
+<tr><td class="num">4</td><td>Reorder the overview so the definition and the four solutions come before the economics, and retire the <code>#platform</code> slide with its kept subtitle</td><td>Yes, with the economics shortened and linked to /efficiency.</td></tr>
+<tr><td class="num">5</td><td>Use the console's page names as section labels on the solution pages, in the mega menu, in the tour breadcrumbs and in the llms files</td><td>Yes. The console's terms already take precedence over older names.</td></tr>
+<tr><td class="num">6</td><td>Show the four solutions in canon order everywhere: Akka SDK, Akka Specify, Akka Verify, Akka Optimize</td><td>Yes. Five orders are in use today.</td></tr>
+<tr><td class="num">7</td><td>Write the loop subtitle and one sentence per console-page section, after R&amp;D confirms whether the Experiments judge is a Verify evaluator</td><td>Tyler's words. The loop table carries the facts.</td></tr>
+<tr><td class="num">8</td><td>Add the install line to /platform/optimize beside <span class="q">Start the assessment →</span></td><td>Yes. It is the only solution page without one.</td></tr>
+<tr><td class="num">9</td><td>Retitle and reshoot the tour for the current console: new breadcrumbs, Human in place of HITL, and screens for the Controls board, Experiments, Serving, Gateway and Training</td><td>Yes. Screen titles are Tyler's words.</td></tr>
+<tr><td class="num">10</td><td>Regenerate /platform/capabilities from the Akka SDK and the console's pages, and link it and the tour from the header</td><td>Yes.</td></tr>
+<tr><td class="num">11</td><td>Akka SDK on the home page: the console band's first section is Platform and the SDK is not named</td><td>Keep the tour's four sections. The overview's solution section names the SDK one click away.</td></tr>
+<tr><td class="num">12</td><td><span class="q">Own Your Intelligence.</span> on /platform/optimize is also claimed by LangChain's home title and by Fireworks</td><td>Tyler's headline. The finding is recorded for awareness.</td></tr>
+<tr><td class="num">13</td><td>Governance positioning for the overview and the Akka Verify page</td><td>Decided 2026-10-26: <span class="q">Apply any control to any AI system.</span> / <span class="q">Risk teams govern every agentic system without waiting on its developers, and every control they apply is guaranteed to be enforced.</span> The copy states the impact and names no mechanism (configuration, bundles).</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section id="sources">
+<h2><span class="n">08</span>Sources</h2>
+<p>The research files are in <code>_internal/product-pages-study-2026-10-data/</code>. A mock of the proposed pages is at <a href="product-pages-mock/index.html"><code>_internal/product-pages-mock/index.html</code></a>.</p>
+<div class="scroller"><table class="t">
+<tbody>
+<tr><td class="k">Console</td><td><code>ai-console-inventory.md</code>: every capability by solution with status, first date and file reference; the post-2026-10-13 list; the akka.io gaps; the nav.ts structure.</td></tr>
+<tr><td class="k">Pages</td><td><code>akka-pages-audit.md</code>: section outlines with verbatim headlines, word counts, every definition, repeated blocks, the visitor path. The extraction scripts are in the session scratchpad.</td></tr>
+<tr><td class="k">Cloud</td><td><code>competitors-cloud-enterprise.md</code>: AWS, Microsoft, Google, Databricks, Salesforce, NVIDIA, IBM; 22 pages.</td></tr>
+<tr><td class="k">Frameworks</td><td><code>competitors-frameworks.md</code>: LangChain, CrewAI, LlamaIndex, Pydantic, Vercel, Temporal, Orkes, n8n, Mastra; 38 pages.</td></tr>
+<tr><td class="k">Single solution</td><td><code>competitors-point-solutions.md</code>: Arize, Braintrust, Galileo, Credo AI, Portkey and Prisma AIRS, OpenPipe and CoreWeave Forge, Fireworks, Kiro, Tessl, Spec Kit.</td></tr>
+</tbody></table></div>
+<p class="sub">Live pages were read without running JavaScript. Text that a page renders only in the browser, such as animated counters, some logo strips and the tour's screen titles, was recovered from embedded data where possible and is marked in the files where it was not.</p>
+</section>
+
+<footer class="end">Akka · internal · akka.io product pages study · 2026-10-26 · nothing in this study has been published or committed</footer>
+</div>
+</body>
+</html>

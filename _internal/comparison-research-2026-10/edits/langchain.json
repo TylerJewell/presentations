@@ -1,0 +1,166 @@
+{
+  "page": "langchain",
+  "edits": [
+    {
+      "old": "LangChain gets a prototype running quickly, and the work of taking it to production is yours. With a framework you assemble the parts and operate the result — availability, durable state, governance, and the pager are yours.",
+      "new": "LangChain gets a prototype running quickly, and LangSmith Deployment can host it. With a framework you assemble the parts and own the result — application availability, governance, and the pager are yours.",
+      "why": "claims #3 (LangChain operates Cloud and BYOC deployments); claims #5 (LangGraph has checkpoint persistence, so durable state is dropped from the list)",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/shared-responsibility-model"
+      ]
+    },
+    {
+      "old": "<h3>You build and operate it</h3>",
+      "new": "<h3>You build it and own its uptime</h3>",
+      "why": "claims #3 (LangChain operates Cloud and BYOC deployments; no SLA covers the application)",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "LangChain hands you libraries for orchestration and integrations, plus LangSmith for observability. The libraries and LangSmith are components. Your engineers wire them together and build the state, streaming, and governance around them.",
+      "new": "LangChain hands you libraries for orchestration and integrations, plus LangSmith for observability, evaluation, deployment, and a model gateway. LangGraph checkpoints agent state to Postgres or SQLite. Your engineers wire these components together and write the guardrails into application code.",
+      "why": "claims #1, #5, #6",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://docs.langchain.com/oss/python/langchain/guardrails"
+      ]
+    },
+    {
+      "old": "Then your team runs it — scaling it, handling failover and recovery, and carrying the pager. There is no application-level SLA, so the availability of the running system is yours to guarantee.",
+      "new": "LangChain operates LangSmith Cloud deployments and BYOC deployments on AWS. On hybrid and self-hosted deployments your team runs the agent servers and carries the pager. There is no application-level SLA, so the availability of the running system is yours to guarantee.",
+      "why": "claims #3, #11",
+      "sources": [
+        "https://docs.langchain.com/langsmith/deployments",
+        "https://langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+        "https://docs.langchain.com/langsmith/byoc",
+        "https://docs.langchain.com/langsmith/deploy-hybrid",
+        "https://www.langchain.com/support-plans"
+      ]
+    },
+    {
+      "old": "<td>Checkpointed to an external store (Postgres, SQLite) on each step — a serialize-and-round-trip cost you provision, scale, and keep available.</td>",
+      "new": "<td>LangGraph checkpoints state to Postgres or SQLite at each step, before or alongside the next step, so every step adds a serialize-and-write round-trip. LangSmith Deployment runs that database and meters it per vCPU-hour, and self-hosted deployments run their own.</td>",
+      "why": "claims #5, #12",
+      "sources": [
+        "https://reference.langchain.com/python/langgraph/types/Durability",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://www.langchain.com/enterprise-pricing"
+      ]
+    },
+    {
+      "old": "<td>Developers code safeguards inline; evaluators <b style=\"color:var(--muted);font-weight:600\">observe and score</b> after the fact. Blocking, tamper-evident logging, and sign-offs are built per project.</td>",
+      "new": "<td>Developers code guardrails into each agent, and built-in middleware can block PII or pause for approval. The LLM Gateway (beta) applies spend, rate, and PII policies to model calls only. Online evaluators <b style=\"color:var(--muted);font-weight:600\">score production traces</b> after each run.</td>",
+      "why": "claims #6, #7, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://docs.langchain.com/langsmith/online-evaluations"
+      ]
+    },
+    {
+      "old": "<td><b>Risk teams define policies independently</b>; the runtime enforces them on every action — HITL, HOTL, guardrails, evaluations — with no developer code, into tamper-evident storage.</td>",
+      "new": "<td><b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement, including HITL, HOTL, guardrails, and evaluations, and records every call in tamper-evident storage.</td>",
+      "why": "brief §3: Governance row Akka cell",
+      "sources": []
+    },
+    {
+      "old": "          <tr>\n            <td>Runtime track record</td>",
+      "new": "          <tr>\n            <td>Spec-driven delivery</td>\n            <td>LangSmith Fleet builds a no-code agent from a plain-English description; its documentation describes no specifications or acceptance tests. LangSmith Engine drafts code fixes and evaluators from production failures for a human to review.</td>\n            <td><b>Akka Specify builds agentic systems from your specifications</b> and releases only what meets your definition of done.</td>\n          </tr>\n          <tr>\n            <td>Model optimization</td>\n            <td>The LLM Gateway (beta) routes model calls across OpenAI, Anthropic, Fireworks, and compatible endpoints, with fallback rules. LangSmith Fine-Tuning (beta) trains open models on your agent trajectories through Fireworks or Baseten and serves them.</td>\n            <td><b>Akka Optimize puts each request on the best model for the task</b>, including smaller models trained on your data.</td>\n          </tr>\n          <tr>\n            <td>Runtime track record</td>",
+      "why": "new: spec row; new: model optimization row (Equivalents)",
+      "sources": [
+        "https://docs.langchain.com/langsmith/fleet",
+        "https://langchain.com/blog/introducing-langsmith-engine",
+        "https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents",
+        "https://www.langchain.com/blog/langsmith-fine-tuning"
+      ]
+    },
+    {
+      "old": "<td>The application plus separately provisioned state, streaming, vector, and observability services — each sized with its own headroom, metered per trace and run.</td>",
+      "new": "<td>State, streaming, vector, and observability run as separate services beside the application, each sized with its own headroom. LangSmith meters traces per trace, managed deployments per vCPU-hour and GiB-hour, and self-managed deployments per agent run.</td>",
+      "why": "claims #12",
+      "sources": [
+        "https://www.langchain.com/enterprise-pricing"
+      ]
+    },
+    {
+      "old": "<h2 class=\"rv\">Observe, or enforce.</h2>",
+      "new": "<h2 class=\"rv\">Controls on the LangChain stack, or on any AI system.</h2>",
+      "why": "brief §3: heading said LangChain only observes; claims #6, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "The difference is who writes the policy and when the policy takes effect. With LangChain, developers code the safeguards into the agent, and evaluators score the result after the fact. With Akka, risk and compliance write the policies independently of the agents, and the runtime enforces them on every action — with no developer code to customize.",
+      "new": "The difference is who writes the policy and what it covers. With LangChain, developers code guardrails into each agent, and LangSmith policies cover model calls routed through its gateway. Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "brief §3 intro; claims #6, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "<div class=\"vlabel\">LangSmith — Observe</div>",
+      "new": "<div class=\"vlabel\">LangChain — Code &amp; gateway</div>",
+      "why": "brief §3 card labels; claims #6",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "<h3>After the fact</h3>",
+      "new": "<h3>Inside the LangChain stack</h3>",
+      "why": "brief §3 card labels; claims #6, #9",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://docs.langchain.com/langsmith/online-evaluations"
+      ]
+    },
+    {
+      "old": "<p class=\"sub\">Detect &amp; alert</p>",
+      "new": "<p class=\"sub\">Block, pause &amp; score</p>",
+      "why": "brief §3 card labels; claims #6",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails"
+      ]
+    },
+    {
+      "old": "With LangChain, the safeguards live in application code, written by the same engineers who build the agent. LangSmith traces the calls and runs evaluators that score for bias, toxicity, PII leakage, and prompt injection, then alerts you.",
+      "new": "With LangChain, guardrails live in application code, written by the engineers who build the agent, and built-in middleware can block PII or pause tool calls for approval. The LLM Gateway (beta) applies spend caps, rate limits, and PII redaction to model calls only.",
+      "why": "brief §3 card; claims #6",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langchain/guardrails",
+        "https://langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents"
+      ]
+    },
+    {
+      "old": "Because it works on the record of what already happened, the actual blocking, the tamper-evident logging, and the sign-offs are things you wire in yourself, project by project. Evaluation is a job you run against datasets offline, after production has moved on.",
+      "new": "Online evaluators score production traces for bias, toxicity, PII leakage, and prompt injection after each run. LangChain publishes guidance mapping LangSmith features to seven EU AI Act articles. Enterprise audit logs record admin and configuration actions for up to 400 days.",
+      "why": "brief §3 card; claims #7, #8, #9",
+      "sources": [
+        "https://docs.langchain.com/langsmith/online-evaluations",
+        "https://www.langchain.com/blog/langsmith-langchain-oss-eu-ai-act",
+        "https://docs.langchain.com/langsmith/audit-logs"
+      ]
+    },
+    {
+      "old": "own the state, scaling, recovery, and governance that come with running it yourself",
+      "new": "own the application's availability, recovery plan, and governance",
+      "why": "claims #3, #5 (Choose section)",
+      "sources": [
+        "https://docs.langchain.com/langsmith/shared-responsibility-model",
+        "https://www.langchain.com/support-plans"
+      ]
+    }
+  ]
+}

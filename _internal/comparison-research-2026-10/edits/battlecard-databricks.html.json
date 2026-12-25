@@ -1,0 +1,351 @@
+{
+ "file": "battlecards/battlecard-databricks.html",
+ "edits": [
+  {
+   "old": "\"dateModified\":\"2026-06-19\"",
+   "new": "\"dateModified\":\"2026-10-27\"",
+   "why": "dateModified",
+   "sources": []
+  },
+  {
+   "old": "<div class=\"meta\">June 2026</div>",
+   "new": "<div class=\"meta\">October 2026</div>",
+   "why": "date stamp",
+   "sources": []
+  },
+  {
+   "old": "Mosaic AI and Agent Bricks build agents that read your Lakehouse and run on stateless serving endpoints; their governance is <em>data</em> governance (Unity Catalog), not <em>runtime</em> EU AI Act enforcement.",
+   "new": "Agent Bricks builds agents that read your Lakehouse and run on Agent Runtime, a Databricks Apps service that recovers interrupted runs and keeps their state in Lakebase Postgres. Unity Gateway policies (Beta) can block a tool call or hold it for approval, and Databricks leaves EU AI Act risk assessment to the customer.",
+   "why": "claims #2, #3, #12 (one-liner)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts/faq",
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "Agent Bricks, Mosaic AI Agent Framework, Model Serving, Vector Search, Genie</td>",
+   "new": "Agent Bricks, Agent Runtime, Model Serving, AI Search (formerly Vector Search), Genie</td>",
+   "why": "claims #1, #2",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts",
+    "https://docs.databricks.com/aws/en/ai-search/ai-search"
+   ]
+  },
+  {
+   "old": "<td class=\"comp-col\">Stateless serving endpoints; session/long-term memory externalized to Lakebase (managed Postgres), re-read each turn</td>",
+   "new": "<td class=\"comp-col\">Agent Runtime on Databricks Apps recovers interrupted runs; run state, sessions, and long-term memory in Lakebase (managed Postgres), session re-read each turn</td>",
+   "why": "claims #3, #4",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts/faq",
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+   ]
+  },
+  {
+   "old": "<td class=\"comp-col\">Customer-architected; typically active-passive; RTO &lt; 1h, RPO &lt; 15min (critical); Model Serving endpoints not in managed DR</td>",
+   "new": "<td class=\"comp-col\">Customer-architected, or gated managed DR that fails over in minutes; most teams run active-passive; example targets RTO &lt; 1h, RPO &lt; 15min (critical); Model Serving endpoints not in managed DR</td>",
+   "why": "claims #7, #8, #9",
+   "sources": [
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery",
+    "https://docs.databricks.com/aws/en/admin/disaster-recovery",
+    "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/ha-dr"
+   ]
+  },
+  {
+   "old": "<td class=\"comp-col\">Data governance: Unity Catalog lineage, access control, audit; DAGF/DASF frameworks &amp; guidance</td>",
+   "new": "<td class=\"comp-col\">Unity Catalog lineage, access control, audit; Unity Gateway policies (Beta) block a tool call or require approval; DAGF/DASF guidance; EU AI Act assessment left to the customer</td>",
+   "why": "claims #10, #11, #12",
+   "sources": [
+    "https://www.databricks.com/blog/agent-bricks-dais-2026",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/blog/agentic-ai-security-new-risks-and-controls-databricks-ai-security-framework-dasf-v30",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "<td class=\"comp-col\">Agent Bricks beta Jun 2025; Supervisor Agent GA Feb 2026; evolving quickly</td>",
+   "new": "<td class=\"comp-col\">Agent Bricks beta Jun 2025; Supervisor Agent GA Feb 2026, legacy with Knowledge Assistant since Oct 12 2026; agent stack rebuilt around Agent Runtime in Oct 2026</td>",
+   "why": "claims #15 (legacy status)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+    "https://docs.databricks.com/aws/en/agents/concepts/faq"
+   ]
+  },
+  {
+   "old": "Agent Bricks, the Mosaic AI Agent Framework, Vector Search, and Genie build agents that read your governed data; Model Serving runs them. That is the data, feature, and model tier. It is not a runtime engineered to <em>run</em> an agentic system with guarantees.",
+   "new": "Agent Bricks, AI Search (formerly Vector Search), and Genie build agents that read your governed data; Agent Runtime on Databricks Apps runs them and recovers interrupted runs. That is the data, feature, and model tier. Databricks publishes no six-nines availability figure for the tier agents run on.",
+   "why": "claims #1, #2, #3, #6",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts",
+    "https://docs.databricks.com/aws/en/ai-search/ai-search",
+    "https://docs.databricks.com/aws/en/agents/concepts/faq"
+   ]
+  },
+  {
+   "old": "<td class=\"good\">Yes &mdash; Mosaic AI Vector Search</td>",
+   "new": "<td class=\"good\">Yes &mdash; Databricks AI Search (formerly Vector Search)</td>",
+   "why": "claims #1",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-search/ai-search"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Stateless endpoints; state externalized to Postgres</td>",
+   "new": "<td class=\"bad\">Run recovery on Agent Runtime; state in Lakebase Postgres, not in memory</td>",
+   "why": "claims #3, #4",
+   "sources": [
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Customer-architected; serving endpoints excluded from managed DR</td>",
+   "new": "<td class=\"bad\">Customer-architected or gated managed DR; serving endpoints excluded from managed DR</td>",
+   "why": "claims #7",
+   "sources": [
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Data governance + frameworks/guidance</td>",
+   "new": "<td class=\"bad\">Unity Gateway policies (Beta) block tool calls or require approval; EU AI Act assessment left to the customer</td>",
+   "why": "claims #12, #13",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "Disaster recovery is <a href=\"https://docs.databricks.com/aws/en/admin/disaster-recovery\">customer-architected</a> &mdash; the documented pattern is active-passive, with targets of RTO under 1 hour and RPO under 15 minutes for critical workloads &mdash; and Model Serving endpoints are <strong>not replicated in Databricks managed disaster recovery</strong>.",
+   "new": "Disaster recovery is <a href=\"https://docs.databricks.com/aws/en/admin/disaster-recovery\">customer-architected</a> &mdash; most teams run active-passive, with example targets of RTO under 1 hour and RPO under 15 minutes for critical workloads. <a href=\"https://docs.databricks.com/aws/en/admin/managed-disaster-recovery\">Managed disaster recovery</a> requires an access request, fails over in minutes, and does <strong>not replicate Model Serving endpoints</strong>.",
+   "why": "claims #7, #8, #9",
+   "sources": [
+    "https://docs.databricks.com/aws/en/admin/disaster-recovery",
+    "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/ha-dr",
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery"
+   ]
+  },
+  {
+   "old": "Databricks agent runtimes are <a href=\"https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents\">stateless by design</a>: state \"must be externalized to a durable store,\" so the entire session history is retrieved from a central database (Lakebase managed Postgres) at the start of every turn.",
+   "new": "Databricks <a href=\"https://docs.databricks.com/gcp/en/agents/deploy/agent-server\">Agent Runtime</a> recovers interrupted runs from run state kept in a Databricks-managed Lakebase database, and the agent reads its session from Lakebase managed Postgres at the start of every turn.",
+   "why": "claims #3, #4",
+   "sources": [
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Typically active-passive; serving endpoints not in managed DR</td>",
+   "new": "<td class=\"bad\">Mostly active-passive; managed DR gated; serving endpoints not replicated</td>",
+   "why": "claims #7, #9",
+   "sources": [
+    "https://docs.databricks.com/aws/en/admin/disaster-recovery",
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Stateless; externalized to Postgres, re-read each turn</td>",
+   "new": "<td class=\"bad\">Run state and sessions in Lakebase Postgres, session re-read each turn</td>",
+   "why": "claims #3, #4",
+   "sources": [
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+   ]
+  },
+  {
+   "old": "and the lakehouse, Vector Search, and serving each consume separately.",
+   "new": "and the lakehouse, AI Search, and serving each consume separately.",
+   "why": "claims #1, #14",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-search/ai-search"
+   ]
+  },
+  {
+   "old": "<h2>Data Governance vs. Runtime Enforcement</h2>\n    <p>Databricks' governance is <strong>data governance</strong>. Unity Catalog enforces access control, captures column-level lineage, logs activity for audit, and now governs agents, tools, and models as catalog assets with on-behalf-of access controls. Databricks also publishes responsible-AI guidance (the AI Governance Framework: 5 pillars, 43 considerations; the AI Security Framework). These govern the data and access plus best practice &mdash; not inline enforcement on the running agent.</p>",
+   "new": "<h2>Gateway Policies and Data Governance</h2>\n    <p>Unity Catalog enforces access control, captures column-level lineage, logs activity for audit, and governs agents, tools, and models as catalog assets with on-behalf-of access controls. Unity Gateway, GA since August 4, 2026, adds service policies (Beta) that check an MCP tool call before it runs and allow it, block it, or require approval. Those policies cover calls routed through Unity Gateway. Databricks publishes the AI Governance Framework (5 pillars, 43 considerations) and the AI Security Framework, and leaves EU AI Act high-risk assessment to the customer.</p>",
+   "why": "claims #10, #11, #12",
+   "sources": [
+    "https://www.databricks.com/blog/unity-ai-gateway-generally-available",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/blog/agent-bricks-dais-2026",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "Unity Catalog governs the data the agent reads; Akka governs what the agent <em>does</em>.",
+   "new": "Unity Gateway governs the calls routed through it; Akka Verify applies any control to any AI system.",
+   "why": "claims #12",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service"
+   ]
+  },
+  {
+   "old": "<h3>Data governance is not runtime enforcement</h3>\n      <p>Unity Catalog answers <em>who may read which data and where it came from</em>. The EU AI Act asks <em>was a prohibited decision blocked as it happened, was a human able to override the running process, was the system classified before it shipped, and is the evidence sealed and immutable.</em> Frameworks and lineage do not gate a deployment or halt a running agent; Akka enforces that inline.</p>",
+   "new": "<h3>Gateway policies and the EU AI Act</h3>\n      <p>Unity Catalog decides <em>who may read which data and where it came from</em>, and Unity Gateway policies can block or hold a tool call routed through the gateway. The EU AI Act also asks <em>whether the system was classified before it shipped and whether the evidence is sealed and immutable.</em> Databricks leaves that classification to the customer and keeps audit logs, usage tables, and inference tables.</p>",
+   "why": "claims #12, #13",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://docs.databricks.com/gcp/en/ai-gateway/ai-governance",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "deploy to Model Serving, evaluate. Governance runs as a parallel data-governance and guidance track.",
+   "new": "deploy to Agent Runtime on Databricks Apps, evaluate with MLflow judges. Governance runs as a parallel track of Unity Catalog permissions and Unity Gateway policies.",
+   "why": "claims #3, #12",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts/faq",
+    "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service"
+   ]
+  },
+  {
+   "old": "a workflow Databricks runs as data governance plus guidance, not as an enforceable safeguard contract on the running agent.",
+   "new": "a workflow Databricks runs as Unity Catalog permissions and Unity Gateway policies, without a safeguard specification versioned apart from the build.",
+   "why": "claims #12",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service"
+   ]
+  },
+  {
+   "old": "across serving endpoints, Vector Search sync, and Lakebase,",
+   "new": "across Agent Runtime, AI Search sync, and Lakebase,",
+   "why": "claims #1, #3",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-search/ai-search",
+    "https://docs.databricks.com/aws/en/agents/concepts/faq"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Agent Bricks announced beta Jun 2025; Supervisor Agent GA Feb 2026; capabilities and APIs evolving quickly</td>",
+   "new": "<td class=\"bad\">Agent Bricks announced beta Jun 2025; Supervisor Agent GA Feb 2026, then moved to legacy with Knowledge Assistant on Oct 12 2026; agent docs rebuilt around Agent Runtime and DurableAgentServer in Oct 2026</td>",
+   "why": "claims #15 (legacy status)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+    "https://docs.databricks.com/aws/en/agents/concepts/faq"
+   ]
+  },
+  {
+   "old": "<td class=\"bad\">Customer architects HA/DR; serving endpoints excluded from managed DR</td>",
+   "new": "<td class=\"bad\">Customer architects HA/DR or requests gated managed DR; serving endpoints excluded from managed DR</td>",
+   "why": "claims #7",
+   "sources": [
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery"
+   ]
+  },
+  {
+   "old": "Unity Catalog, Vector Search, and Model Serving provide.",
+   "new": "Unity Catalog, AI Search, and Model Serving provide.",
+   "why": "claims #1",
+   "sources": [
+    "https://docs.databricks.com/aws/en/ai-search/ai-search"
+   ]
+  },
+  {
+   "old": "Agent Bricks and the Mosaic AI Agent Framework as the agent runtime and governance layer",
+   "new": "Agent Bricks, Agent Runtime, and Unity Gateway as the agent runtime and governance layer",
+   "why": "claims #2, #3, #12",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts",
+    "https://www.databricks.com/blog/unity-ai-gateway-generally-available"
+   ]
+  },
+  {
+   "old": "<div class=\"a\">Agent Bricks governs agents, tools, and models as Unity Catalog assets &mdash; that is data governance: access control, lineage, and audit, with on-behalf-of permissions. The EU AI Act expects runtime enforcement: prohibited practices blocked inline, immutable records witnessed as decisions happen, human override of running processes, pre-deployment classification, and a sealed evidence trail. Akka enforces these in the runtime; Unity Catalog governs the data the agent reads.</div>",
+   "new": "<div class=\"a\">Agent Bricks governs agents, tools, and models as Unity Catalog assets, and Unity Gateway policies (Beta) can block a tool call or hold it for approval before it runs. Those policies cover calls routed through Unity Gateway, and Databricks leaves EU AI Act high-risk assessment to the customer, with no pre-deployment classification. Akka Verify applies any control to any AI system and guarantees its enforcement, including pre-deployment classification against the regulations that apply.</div>",
+   "why": "claims #10, #12, #13 (FAQ)",
+   "sources": [
+    "https://www.databricks.com/blog/agent-bricks-dais-2026",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "<div class=\"a\">Databricks agents are stateless and externalize state to Lakebase (managed Postgres), re-reading session history from a central database at the start of every turn.",
+   "new": "<div class=\"a\">Databricks offers managed agent sessions and memory in Lakebase (managed Postgres), and Agent Runtime recovers interrupted runs; the agent reads its session from that database at the start of every turn.",
+   "why": "claims #3, #4 (FAQ)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents",
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server"
+   ]
+  },
+  {
+   "old": "<strong>Agent state / memory:</strong> docs.databricks.com/.../agent-framework/stateful-agents; learn.microsoft.com/.../oltp/projects/state-management &mdash; \"agent runtimes are typically stateless\"; state externalized to Lakebase Postgres, session history retrieved each turn<br>",
+   "new": "<strong>Agent runtime / state / memory (checked 2026-10-26):</strong> docs.databricks.com/aws/en/agents/concepts/faq; docs.databricks.com/gcp/en/agents/deploy/agent-server; docs.databricks.com/aws/en/agents/custom-agents/stateful-agents &mdash; Agent Runtime on Databricks Apps; DurableAgentServer recovers interrupted runs; sessions and memory in Lakebase; docs.databricks.com/aws/en/release-notes/product/2026/october &mdash; Knowledge Assistant and Supervisor Agent legacy (Oct 12 2026)<br>\n    <strong>Unity Gateway, AI Search, managed DR (checked 2026-10-26):</strong> databricks.com/blog/unity-ai-gateway-generally-available (GA Aug 4 2026); docs.databricks.com/aws/en/ai-gateway/govern-mcp-service &mdash; service policies (Beta) allow, block, or require approval on MCP tool calls; docs.databricks.com/aws/en/ai-search/ai-search &mdash; AI Search (formerly Vector Search); docs.databricks.com/aws/en/admin/managed-disaster-recovery &mdash; gated managed DR<br>",
+   "why": "sources",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts/faq",
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server",
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents",
+    "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+    "https://www.databricks.com/blog/unity-ai-gateway-generally-available",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://docs.databricks.com/aws/en/ai-search/ai-search",
+    "https://docs.databricks.com/aws/en/admin/managed-disaster-recovery"
+   ]
+  },
+  {
+   "old": "<div>June 2026</div>",
+   "new": "<div>October 2026</div>",
+   "why": "date stamp",
+   "sources": []
+  },
+  {
+   "old": "<strong>Mosaic AI Agent Framework / Model Serving:</strong>",
+   "new": "<strong>Model Serving (earlier agent deployment path):</strong>",
+   "why": "sources",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts/faq"
+   ]
+  },
+  {
+   "old": "Databricks is a lakehouse with an agent layer attached (Mosaic AI, Agent Bricks); its governance is data governance (Unity Catalog), not runtime EU AI Act enforcement.",
+   "new": "Databricks is a lakehouse with an agent layer (Agent Bricks, Agent Runtime); its gateway policies cover calls routed through Unity Gateway, and it leaves EU AI Act assessment to the customer.",
+   "why": "head: meta description (claims #2, #3, #12)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/concepts",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "\"text\":\"Agent Bricks governs agents, tools, and models as Unity Catalog assets — that is data governance: access control, lineage, and audit, with on-behalf-of permissions. The EU AI Act expects runtime enforcement: prohibited practices blocked inline, immutable records witnessed as decisions happen, human override of running processes, pre-deployment classification, and a sealed evidence trail. Akka enforces these in the runtime; Unity Catalog governs the data the agent reads.\"",
+   "new": "\"text\":\"Agent Bricks governs agents, tools, and models as Unity Catalog assets, and Unity Gateway policies (Beta) can block a tool call or hold it for approval before it runs. Those policies cover calls routed through Unity Gateway, and Databricks leaves EU AI Act high-risk assessment to the customer, with no pre-deployment classification. Akka Verify applies any control to any AI system and guarantees its enforcement, including pre-deployment classification against the regulations that apply.\"",
+   "why": "head: JSON-LD FAQ (claims #10, #12, #13)",
+   "sources": [
+    "https://www.databricks.com/blog/agent-bricks-dais-2026",
+    "https://docs.databricks.com/aws/en/ai-gateway/govern-mcp-service",
+    "https://www.databricks.com/trust/responsibleAI"
+   ]
+  },
+  {
+   "old": "\"text\":\"Databricks agents are stateless and externalize state to Lakebase (managed Postgres), re-reading session history from a central database at the start of every turn.",
+   "new": "\"text\":\"Databricks offers managed agent sessions and memory in Lakebase (managed Postgres), and Agent Runtime recovers interrupted runs; the agent reads its session from that database at the start of every turn.",
+   "why": "head: JSON-LD FAQ (claims #3, #4)",
+   "sources": [
+    "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents",
+    "https://docs.databricks.com/gcp/en/agents/deploy/agent-server"
+   ]
+  },
+  {
+   "old": "<td class=\"good\">Yes &mdash; core strength</td><td>Not Akka's layer (complement)</td>",
+   "new": "<td class=\"good\">Yes &mdash; core strength</td><td>Not an Akka layer (complement)</td>",
+   "why": "house rule",
+   "sources": []
+  },
+  {
+   "old": "<td>Not Akka's layer (complement)</td></tr>\n    <tr><td>Native durable agents",
+   "new": "<td>Not an Akka layer (complement)</td></tr>\n    <tr><td>Native durable agents",
+   "why": "house rule",
+   "sources": []
+  },
+  {
+   "old": "<div class=\"label\">Akka Platform SLA</div>",
+   "new": "<div class=\"label\">Akka Agentic AI Platform SLA</div>",
+   "why": "house rule",
+   "sources": []
+  }
+ ]
+}

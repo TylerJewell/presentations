@@ -1,0 +1,339 @@
+{
+  "file": "battlecards/battlecard-google-gemini-enterprise.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI — August 2026**",
+      "new": "**A comparison for teams building agentic AI — October 2026**",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    },
+    {
+      "old": "and a managed runtime (Agent Engine) under a new name.",
+      "new": "and a managed runtime (Agent Runtime, formerly Agent Engine) under a new name.",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://cloud.google.com/terms/gemini-enterprise/sla"
+      ]
+    },
+    {
+      "old": "| Availability SLA | 99.9% online inference (models on 2+ nodes) | 99.9999% — whole platform |",
+      "new": "| Availability SLA | 99.5% online inference (Gemini API; custom models on 2+ nodes) | 99.9999% — whole platform |",
+      "why": "claims #3",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "| State / memory latency | Memory Bank + session storage (metered per memory) |",
+      "new": "| State / memory latency | Memory Bank + session storage (metered per GiB-month stored and per operation) |",
+      "why": "claims #5",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "| **Akka Specify** | ADK and Agent Studio author agent logic; nothing verifies a later change against a written specification |",
+      "new": "| **Akka Specify** | ADK and Agent Studio build agent logic; Conductor, a Gemini CLI extension in preview, keeps specifications and plans in the repository |",
+      "why": "equivalents: spec-driven (unverifiable negative replaced)",
+      "sources": [
+        "https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/",
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"
+      ]
+    },
+    {
+      "old": "| **Akka Optimize** | Model Garden offers 200+ models; grading production traffic, routing between models, and training a smaller one are the customer's to build |",
+      "new": "| **Akka Optimize** | Model Garden offers 200+ models; Smart Routing picks a Gemini or Claude model per job; reinforcement fine-tuning for Gemini and distillation for open models run as customer jobs |",
+      "why": "equivalents: model optimization",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning"
+      ]
+    },
+    {
+      "old": "| **Akka Verify** | IAM, VPC-SC, CMEK, DLP, and audit logs govern the infrastructure; AI policy is not enforced inline to the runtime |",
+      "new": "| **Akka Verify** | Agent Gateway access policies, Model Armor, and semantic governance policies (preview) govern agents on Agent Runtime; no framework maps to the EU AI Act |",
+      "why": "claims #8, #9, #11",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "ADK, Agent Studio, Agent Engine, Agent/Model Garden — for building agents |",
+      "new": "ADK, Agent Studio, Agent Runtime, Agent/Model Garden — for building agents |",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"
+      ]
+    },
+    {
+      "old": "| Availability SLA | 99.9% online inference (custom models on 2+ nodes); 99.5% Pipelines;",
+      "new": "| Availability SLA | 99.5% online inference (Gemini API; custom models on 2+ nodes); 99.5% Pipelines;",
+      "why": "claims #3",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "| Governance / EU AI Act | Infrastructure governance: IAM, VPC-SC, CMEK, DLP, audit logs, data residency — no inline AI-policy enforcement, classification, or sealed audit artifact |",
+      "new": "| Governance / EU AI Act | IAM, VPC-SC, CMEK, DLP, audit logs, data residency; Agent Gateway access policies, Model Armor, and semantic governance policies (preview) for agents on Agent Runtime; no EU AI Act classification |",
+      "why": "claims #8, #9, #11; #12 (unverifiable negative removed)",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "| Model economics | Model Garden supplies the models; improving them on your traffic is customer-built |",
+      "new": "| Model economics | Model Garden supplies the models; Agent Optimizer suggests system instructions from production failures; tuning jobs are run by the customer |",
+      "why": "equivalents: model optimization",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning"
+      ]
+    },
+    {
+      "old": "| Cost model | Pay-as-you-go: $0.0864/vCPU-hour + $0.0090/GB-hour runtime, $0.25 per 1,000 stored memories,",
+      "new": "| Cost model | Pay-as-you-go: $0.085/vCPU-hour + $0.009/GiB-hour runtime, $0.30/GiB-month memory and session storage plus operations,",
+      "why": "claims #5, #6",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "plus a managed **Agent Engine** runtime and a **Model Garden** of 200+ models.",
+      "new": "plus a managed **Agent Runtime** (formerly Agent Engine) and a **Model Garden** of 200+ models.",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://cloud.google.com/terms/gemini-enterprise/sla"
+      ]
+    },
+    {
+      "old": "| Managed agent runtime | Agent Engine (excluded from SLA) |",
+      "new": "| Managed agent runtime | Agent Runtime (excluded from SLA) |",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/terms/gemini-enterprise/sla"
+      ]
+    },
+    {
+      "old": "| Durable memory | Memory Bank, metered per stored memory |",
+      "new": "| Durable memory | Memory Bank, metered per GiB-month and per operation |",
+      "why": "claims #5",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "| Governance / policy enforcement | Infrastructure controls; no inline AI-policy enforcement |",
+      "new": "| Governance / policy enforcement | Agent Gateway access policies, Model Armor, semantic governance policies (preview); agents on Agent Runtime |",
+      "why": "claims #8, #9",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview"
+      ]
+    },
+    {
+      "old": "| Model improvement loop | Customer-built on top of Model Garden |",
+      "new": "| Model improvement loop | Agent Optimizer suggests system instructions; tuning jobs run by the customer |",
+      "why": "equivalents: model optimization",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning"
+      ]
+    },
+    {
+      "old": "| Pre-production governance | None |",
+      "new": "| Pre-production governance | Agent Simulation and Agent Evaluation; no classification against a named regulation |",
+      "why": "claims #11; unverifiable negative replaced",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "Google Cloud publishes a 99.9% monthly-uptime SLA for online inference — and only for custom models deployed across 2 or more nodes, which the customer must architect and pay for.",
+      "new": "Google Cloud publishes a 99.5% monthly-uptime SLA for the Gemini online inference API, and 99.5% for online prediction of custom models deployed across 2 or more nodes, which the customer must architect and pay for.",
+      "why": "claims #3",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "**the Agent Runtime (Agent Engine) is explicitly excluded from the SLA**",
+      "new": "**the Agent Runtime (formerly Agent Engine) is explicitly excluded from the Gemini Enterprise SLA**",
+      "why": "claims #2, #4",
+      "sources": [
+        "https://cloud.google.com/terms/gemini-enterprise/sla"
+      ]
+    },
+    {
+      "old": "| Availability SLA | 99.9% online inference (2+ nodes) | 99.9999% |",
+      "new": "| Availability SLA | 99.5% online inference (2+ nodes) | 99.9999% |",
+      "why": "claims #3",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "| Allowed downtime / year | ~8.8 hours |",
+      "new": "| Allowed downtime / year | ~43.8 hours |",
+      "why": "claims #3 (0.5% of 8,760 hours)",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla"
+      ]
+    },
+    {
+      "old": "the Agent Engine runtime at $0.0864 per vCPU-hour and $0.0090 per GB-hour, stored sessions and memories at $0.25 per 1,000,",
+      "new": "the Agent Runtime at $0.085 per vCPU-hour and $0.009 per GiB-hour, session and memory storage at $0.30 per GiB-month plus read and write operations, Agent Gateway calls,",
+      "why": "claims #5, #6, #13",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "Grading production traffic, routing between models on a policy, and training a smaller model on proprietary data are the customer's to build and operate.",
+      "new": "Agent Optimizer clusters production failures and suggests system instructions. Smart Routing in Gemini Enterprise picks a Gemini or Claude model per job. Tuning jobs for Gemini and open models are run by the customer.",
+      "why": "equivalents: model optimization",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform",
+        "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning"
+      ]
+    },
+    {
+      "old": "The Gemini Enterprise Agent Platform provides strong infrastructure governance: Google Cloud IAM, VPC Service Controls, Customer-Managed Encryption Keys, Data Loss Prevention, Access Transparency, audit logging, and data residency (DRZ). Google Cloud's controls secure the perimeter and the data. The controls enforce vendor-defined safety filters and tool rules. The obligations of a named regulation are not enforced inline to the runtime: there is no real-time guardrail/policy/judge layer woven into the runtime, no decision explainability, no human pause/override of a running agent as a platform primitive, no immutable interaction ledger, no pre-deployment classification against a regulatory corpus, and no sealed audit artifact.",
+      "new": "The Gemini Enterprise Agent Platform provides infrastructure governance: Google Cloud IAM, VPC Service Controls, Customer-Managed Encryption Keys, Data Loss Prevention, Access Transparency, audit logging, and data residency (DRZ). For agents on Agent Runtime, Agent Gateway blocks every connection that no IAM access policy allows, and Model Armor on the gateway blocks prompt injection, jailbreaks, and sensitive-data leaks. Semantic governance policies, in preview since June 2026, check each proposed tool call against plain-language rules and deny calls that break them, with a rationale. Agent Gateway currently covers agents on Agent Runtime, with Cloud Run, GKE, and other clouds listed as coming soon. Compliance Manager offers Google's recommended AI security practices and NIST AI 600-1 privacy controls (preview) as its AI frameworks. None of them maps to the EU AI Act, and there is no pre-deployment classification against a regulatory corpus.",
+      "why": "claims #8, #9, #10, #11; #12 (unverifiable negatives removed)",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "Governance the customer would otherwise assemble around Google Cloud's infrastructure controls, Akka enforces inline.",
+      "new": "Akka Verify applies any control to any AI system and guarantees its enforcement.",
+      "why": "claims #8 (sentence implied Google has only infrastructure controls); BRIEF.md §3 contrast",
+      "sources": []
+    },
+    {
+      "old": "while governance is a set of infrastructure controls a separate team configures around them after the fact.",
+      "new": "while a separate team writes Agent Gateway access policies and semantic governance policies that apply to those agents on Agent Runtime.",
+      "why": "claims #8, #9 (\"after the fact\" no longer holds)",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview"
+      ]
+    },
+    {
+      "old": "The Gemini Enterprise Agent Platform has no equivalent workflow.",
+      "new": "Google's spec tooling is Conductor, a Gemini CLI extension in preview that keeps specifications and plans as Markdown files in the repository.",
+      "why": "equivalents: spec-driven (unverifiable negative replaced)",
+      "sources": [
+        "https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/"
+      ]
+    },
+    {
+      "old": "The buyer integrates and operates ADK, Agent Engine, memory,",
+      "new": "The buyer integrates and operates ADK, Agent Runtime, memory,",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"
+      ]
+    },
+    {
+      "old": "| Availability commitment | 99.9% inference; Agent Runtime excluded from the SLA |",
+      "new": "| Availability commitment | 99.5% inference; Agent Runtime excluded from the SLA |",
+      "why": "claims #3",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "The platform gives you good building blocks — ADK, Agent Studio, Agent Engine, Model Garden.",
+      "new": "The platform gives you good building blocks — ADK, Agent Studio, Agent Runtime, Model Garden.",
+      "why": "claims #2",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"
+      ]
+    },
+    {
+      "old": "You get IAM, VPC-SC, CMEK, DLP, audit logs, and data residency — infrastructure governance. The EU AI Act also expects AI-policy enforcement inline to the runtime: immutable records witnessed as they happen,",
+      "new": "You get IAM, VPC-SC, CMEK, DLP, audit logs, and data residency, plus Agent Gateway access policies, Model Armor, and semantic governance policies (preview) for agents on Agent Runtime. None of the platform's Compliance Manager frameworks maps to the EU AI Act. The EU AI Act also expects immutable records witnessed as they happen,",
+      "why": "claims #8, #9, #11",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "— runtime vCPU/GB-hours, stored memories, per-token model calls, per-query search —",
+      "new": "— runtime vCPU/GiB-hours, memory and session storage and operations, gateway calls, per-token model calls, per-query search —",
+      "why": "claims #5, #13",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "— 99.9% online inference (custom models on 2+ nodes), 99.5% Pipelines, 99% training control plane.",
+      "new": "— 99.5% Gemini online inference API (modified 2026-06-30); 99.5% custom-model online prediction on 2+ nodes, 99.5% Pipelines, 99% training control plane (modified 2026-02-12).",
+      "why": "claims #3 (source)",
+      "sources": [
+        "https://cloud.google.com/vertex-ai/sla",
+        "https://cloud.google.com/vertex-ai/generative-ai/sla"
+      ]
+    },
+    {
+      "old": "- **Pricing (pay-as-you-go):** cloud.google.com/vertex-ai/pricing — Agent Engine $0.0864/vCPU-hour + $0.0090/GB-hour; $0.25 per 1,000 stored memories;",
+      "new": "- **Pricing (pay-as-you-go):** cloud.google.com/products/gemini-enterprise-agent-platform/pricing — Agent Runtime $0.085/vCPU-hour + $0.009/GiB-hour; Memory Bank and Sessions $0.30/GiB-month plus operations (from 2026-09-01); Agent Gateway billed from 2026-07-13;",
+      "why": "claims #5, #6, #13 (source)",
+      "sources": [
+        "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing"
+      ]
+    },
+    {
+      "old": "— IAM, VPC-SC, CMEK, DLP, Access Transparency, audit logging, data residency (DRZ).",
+      "new": "— IAM, VPC-SC, CMEK, DLP, Access Transparency, audit logging, data residency (DRZ); docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview (Agent Gateway); docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration (Model Armor); docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview (semantic governance, preview); docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks (AI frameworks).",
+      "why": "claims #8, #9, #11 (sources)",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+        "https://docs.cloud.google.com/model-armor/model-armor-agent-gateway-integration",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+        "https://docs.cloud.google.com/security-command-center/docs/compliance-manager-frameworks"
+      ]
+    },
+    {
+      "old": "- **Components (ADK / Agent Studio / Agent Engine / Agent Garden / Model Garden):**",
+      "new": "- **Components (ADK / Agent Studio / Agent Runtime / Agent Garden / Model Garden):**",
+      "why": "claims #2 (source label)",
+      "sources": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"
+      ]
+    },
+    {
+      "old": "*Comparison reflects publicly available information as of August 2026.",
+      "new": "*Comparison reflects publicly available information as of October 2026.",
+      "why": "brief §3 (date stamp; facts updated)",
+      "sources": []
+    }
+  ]
+}

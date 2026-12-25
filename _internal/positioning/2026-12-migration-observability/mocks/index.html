@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration support mocks: index</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E;--pink:#ff2bd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:32px;font-weight:600;margin:0 0 8px}
+h2{font-size:22px;font-weight:600;margin:48px 0 8px;color:var(--yellow)}
+p{margin:0 0 12px;color:var(--soft-grey)}
+.lead{color:var(--white);max-width:72ch}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--medium-grey)}
+th{font-size:13px;font-weight:600;color:var(--soft-grey)}
+td{font-size:15px}
+td.t{color:var(--white);width:34%}
+td.s{color:var(--soft-grey);font-family:"JetBrains Mono",monospace;font-size:12px;width:18%}
+a{color:var(--blue);text-decoration:none;margin-right:12px;white-space:nowrap}
+a:hover{text-decoration:underline}
+.pink{display:inline-block;background:var(--pink);color:#fff;font-weight:600;font-size:13px;padding:2px 8px;border-radius:3px;margin-bottom:12px}
+.note{border-top:1px solid var(--medium-grey);padding-top:16px;margin-top:24px;color:var(--soft-grey)}
+.wrap{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Migration support in Akka Specify: mocks</h1>
+<p class="lead">Full local console pages for the migration stories in <span class="wrap">stories.md</span>. Each mock has a marked copy with pink labels describing each new or changed part, a clean copy without labels, and a PNG of the marked copy. The sample is one fictional migration: loan servicing moved off a legacy core, seven capabilities, today 10 December 2026. Every figure shows how it is known and its age.</p>
+<p>Sources: <span class="wrap">design.md</span> and <span class="wrap">stories.md</span> in this folder. Build scripts: <span class="wrap">mocks/_build/</span>.</p>
+
+<h2>Phase 1: migration planning</h2>
+<table>
+<thead><tr><th>Mock</th><th>Stories it covers</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td class="t">Ship › Plan: status, can it start, capabilities, readiness checks, baseline, estimate</td><td class="s">P1-03, P1-05, P1-11, P1-13, P1-14, P1-15, P1-16, P2-17, P2-18, P2-25, P2-32</td><td><a href="p1-01-ship-plan.html">marked</a><a href="p1-01-ship-plan-clean.html">clean</a><a href="p1-01-ship-plan.png">PNG</a></td></tr>
+<tr><td class="t">Ship › Strategy tab, read-only: version, status, six stages, coverage</td><td class="s">P1-05, P1-12, P2-21</td><td><a href="p1-02-ship-strategy-readonly.html">marked</a><a href="p1-02-ship-strategy-readonly-clean.html">clean</a><a href="p1-02-ship-strategy-readonly.png">PNG</a></td></tr>
+<tr><td class="t">Ship › Strategy tab, none defined: message and other tabs</td><td class="s">P1-12</td><td><a href="p1-03-ship-strategy-none.html">marked</a><a href="p1-03-ship-strategy-none-clean.html">clean</a><a href="p1-03-ship-strategy-none.png">PNG</a></td></tr>
+<tr><td class="t">Plan station, strategy overview: migration step, status, six stages, coverage</td><td class="s">P1-05, P1-06, P1-11, P1-17, P2-21</td><td><a href="p1-04-plan-strategy.html">marked</a><a href="p1-04-plan-strategy-clean.html">clean</a><a href="p1-04-plan-strategy.png">PNG</a></td></tr>
+<tr><td class="t">Plan station, data stage: approaches, needs, fit, pre-mortem, export</td><td class="s">P1-05, P1-06, P1-07, P1-09, P1-18</td><td><a href="p1-05-plan-strategy-data.html">marked</a><a href="p1-05-plan-strategy-data-clean.html">clean</a><a href="p1-05-plan-strategy-data.png">PNG</a></td></tr>
+<tr><td class="t">Releases list under Specify</td><td class="s">P1-20, P2-29</td><td><a href="p1-06-releases.html">marked</a><a href="p1-06-releases-clean.html">clean</a><a href="p1-06-releases.png">PNG</a></td></tr>
+<tr><td class="t">Release strategy tab: environment path, batching, window and freeze, rollback</td><td class="s">P1-15, P1-19, P2-28</td><td><a href="p1-07-release-strategy.html">marked</a><a href="p1-07-release-strategy-clean.html">clean</a><a href="p1-07-release-strategy.png">PNG</a></td></tr>
+<tr><td class="t">Design page, User journeys tab (renamed from Capabilities)</td><td class="s">Design §7 decision 3</td><td><a href="p1-08-design-user-journeys.html">marked</a><a href="p1-08-design-user-journeys-clean.html">clean</a><a href="p1-08-design-user-journeys.png">PNG</a></td></tr>
+</tbody></table>
+
+<h2>Phase 2: migration observability</h2>
+<table>
+<thead><tr><th>Mock</th><th>Stories it covers</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td class="t">Ship › Migration, first screen: status, item that needs you, capabilities, traffic share, progress, burn-up, finish</td><td class="s">P2-01, P2-02, P2-04, P2-05, P2-06, P2-07, P2-08, P2-09, P2-22, P2-31, P2-32</td><td><a href="p2-01-ship-migration.html">marked</a><a href="p2-01-ship-migration-clean.html">clean</a><a href="p2-01-ship-migration.png">PNG</a></td></tr>
+<tr><td class="t">Ship › Migration, nothing needs you</td><td class="s">P2-01, P2-03, P2-04, P2-06, P2-07, P2-08, P2-09, P2-22</td><td><a href="p2-02-ship-migration-calm.html">marked</a><a href="p2-02-ship-migration-calm-clean.html">clean</a><a href="p2-02-ship-migration-calm.png">PNG</a></td></tr>
+<tr><td class="t">Capability tray: header, next step and safety, stages, parity, ignored mismatches, drift, rollback, history</td><td class="s">P2-05, P2-10, P2-11, P2-12, P2-13, P2-14, P2-16, P2-23, P2-24</td><td><a href="p2-03-capability-tray.html">marked</a><a href="p2-03-capability-tray-clean.html">clean</a><a href="p2-03-capability-tray.png">PNG</a></td></tr>
+<tr><td class="t">Retirement block: what retiring makes read-only, no-traffic window</td><td class="s">P2-13, P2-15</td><td><a href="p2-04-capability-retire.html">marked</a><a href="p2-04-capability-retire-clean.html">clean</a><a href="p2-04-capability-retire.png">PNG</a></td></tr>
+<tr><td class="t">Release board: status, go or no-go board, environment path, release checks, can it go</td><td class="s">P2-26, P2-27, P2-28, P2-32, P2-25</td><td><a href="p2-05-release.html">marked</a><a href="p2-05-release-clean.html">clean</a><a href="p2-05-release.png">PNG</a></td></tr>
+<tr><td class="t">Now page: migration row and release row</td><td class="s">P2-30</td><td><a href="p2-06-now.html">marked</a><a href="p2-06-now-clean.html">clean</a><a href="p2-06-now.png">PNG</a></td></tr>
+<tr><td class="t">Stage command result: recorded stage and refused stage change</td><td class="s">P2-05, P2-14</td><td><a href="p2-07-stage-command.html">marked</a><a href="p2-07-stage-command-clean.html">clean</a><a href="p2-07-stage-command.png">PNG</a></td></tr>
+</tbody></table>
+
+<h2>Phase 3: managing a migration</h2>
+<p class="note">Placeholder. The phase 3 mocks follow Tyler's phase 3 decisions, which are not yet made. Advancing traffic, pausing, rolling back and retiring are not mocked here.</p>
+</main>
+</body>
+</html>

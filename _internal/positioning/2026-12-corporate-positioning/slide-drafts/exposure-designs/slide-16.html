@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Rebuilding costs less than patching</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="sketch.css">
+<style>
+  /* Two slides, one above the other. 16a keeps the current slide's two columns and puts the token table under the
+     rebuild figure, as its evidence. 16b is one picture of the rebuilt system and a thin table of what it gains, in
+     the arrangement of slide 11. */
+  .s4a .fig { font-size: 120px; line-height: .8; letter-spacing: -.055em; }
+  .s4a .say { font-size: 32px; line-height: 1.32; color: var(--ink); }
+  .s4a .lab { font-size: 22px; }
+  .tok { grid-template-columns: 230px 1fr 210px auto; grid-auto-rows: 54px; }
+  .pic text { font-family: var(--sans); }
+  .pic .box { fill: #0B0B0E; stroke: rgba(241, 241, 241, .5); stroke-width: 1.5; }
+  .pic .svc { font-weight: 600; font-size: 26px; fill: var(--ink); text-anchor: middle; }
+  .pic .tag { font-weight: 600; font-size: 17px; letter-spacing: .14em; fill: var(--soft-grey); }
+  .pic .call { font-weight: 600; font-size: 20px; letter-spacing: .14em; fill: var(--yellow); }
+  .pic .yl { fill: none; stroke: var(--yellow); stroke-width: 2; }
+  .lab, .tt > div, .tt .c { font: 500 27px/1.2 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .lab, .say.g2 { color: var(--soft-grey) !important; }
+  .tt .c { color: var(--yellow) !important; justify-content: flex-end; }
+  .tok3 { grid-template-columns: 560px 1fr auto; grid-auto-rows: 45px; }
+  .gain { grid-template-columns: 340px 1fr; grid-auto-rows: 45px; }
+  html, body { height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  .stage { flex: none; transform: scale(var(--k, 1)); }
+</style>
+<script>
+  const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080));
+  addEventListener('resize', fit); fit();
+</script>
+</head>
+<body>
+
+<!-- ===================== slide 16a ===================== -->
+<div class="stage s4a">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <!-- settled: the headline of the current slide 16 -->
+  <div class="top"><h1 class="tk-h"><span>Rebuilding costs</span><span class="y">less than patching.</span></h1></div>
+
+  <div class="vrule" style="left:960px;top:330px;height:170px"></div>
+
+  <div class="a lab" style="left:150px;top:330px">Keeping a legacy system</div>
+  <p class="a fig" style="left:150px;top:380px">7x</p>
+  <p class="a say" style="left:340px;top:376px;width:540px">as many vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release.</p>
+
+  <div class="a lab" style="left:1030px;top:330px">Rebuilding it</div>
+  <p class="a fig y" style="left:1030px;top:380px">&lt;$10K</p>
+  <p class="a say" style="left:1400px;top:376px;width:370px">in tokens, on average, to re&#8209;platform an enterprise system.</p>
+
+  <!-- Costs: about $18,000 (Tyler, 2026-12; memory project_customer_proof_points); Manulife underwriting calculator
+       $4,700 (Tyler, 2026-12-12); $94.84 = the recorded loan-servicing rebuild, 168.2M tokens (economics article,
+       note 2). Open-source rows: lifetime tokens from scratchpad/every-port.json at $0.14 per million (economics
+       article, model-usage table): Redash 1,740M = $244, Uptime Kuma 1,219M = $171, changedetection.io 1,153M = $161. -->
+  <div class="a say g2" style="left:150px;top:540px">Token cost to pre-production</div>
+  <div class="tt tok3 end" style="left:150px;top:582px;width:1620px">
+    <div>John Hancock</div><div>Three mainframe systems</div><div class="c">$18,000</div>
+    <div>Manulife</div><div>Underwriting calculator</div><div class="c">$4,700</div>
+    <div>Akka</div><div>Loan-servicing system</div><div class="c">$95</div>
+    <div>Redash</div><div>Data dashboards</div><div class="c">$244</div>
+    <div>Uptime Kuma</div><div>Uptime monitoring</div><div class="c">$171</div>
+    <div>changedetection.io</div><div>Website change alerts</div><div class="c">$161</div>
+  </div>
+
+  <div class="limit"></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  label: AKKA 2024 - Blog post
+-->
+{% set template_css = "../../css/templates/blog-2025.css" %}
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
+{% text "eyebrow" label="Blog Eyebrow Text" export_to_template_context=True %}
+{% text "subtitle" label="Blog Subtitle" export_to_template_context=True %}
+{% text "max_title_width" label="Max title width in PX" export_to_template_context=True %}
+{% text "external_url" label="External URL" export_to_template_context=True %}
+{% boolean "new_tab" label="External URL New Tab" export_to_template_context=True %}
+{% boolean "featured_post" label="Featured Post" export_to_template_context=True %}
+{% image "featured_thumnail" label="Panel Thumbnail (overrides Feature Image from page settings for panels)" export_to_template_context=True %}
+{% image "customer_logo" label="Customer Logo for Stories Listing Page" export_to_template_context=True %}
+{% boolean "akka_sdk_tag" label="Tag as Akka SDK" export_to_template_context=True %}
+{% boolean "akka_libraries_tag" label="Tag as Akka Libraries" export_to_template_context=True %}
+{% boolean "hide_from_listing" label="Hide from listing" export_to_template_context=True %}
+{% text "duration_override" label="Video Duration (overrides read time, e.g. 'Duration: 30 minutes')" export_to_template_context=True %}
+
+<div class="body-container body-container--blog-post blog-post">
+
+  {# Blog post #}
+  <section id="kapa-tag-hook" class="blog-post-section {% if content.widgets.akka_sdk_tag and content.widgets.akka_sdk_tag.body.value %}kapa-akka-sdk{% endif %} {% if content.widgets.akka_libraries_tag and content.widgets.akka_libraries_tag.body.value %}kapa-akka-libraries{% endif %}">
+    <div class="container">
+      <div class="content-wrapper">
+        <article class="blog-post">
+          <div class="topline"></div>
+          <div class="blog_banner_section" data-aos="fade-in" data-aos-duration="1000" data-aos-once="true">
+            {% if content.tag_list %}
+            <div class="blog-post__tags d-flex flex-wrap align-items-center" >
+              {# {% icon name="tag", purpose="decorative", style="SOLID" %} #}
+              {% for tag in content.tag_list %}
+<!--               <a class="blog-post__tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}#blog-listing" rel="tag" data-context="Blog Post - Tag - {{ tag.name|escape_html }}">{{ tag.name|escape_html }}</a>{# {% if not loop.last %},{% endif %} #} -->
+              {% endfor %}
+            </div>
+            {% endif %}
+            <div class="blog_title white_h1 h3_small">
+              {% if content.widgets.eyebrow.body.value %}
+                <h4 class="blog-eyebrow">{{ content.widgets.eyebrow.body.value }}</h4>
+              {% endif %}
+              <h1 class="h3" style="{% if content.widgets.max_title_width %}max-width: {{ content.widgets.max_title_width.body.value }};{% endif %}">{{ content.name|striptags }}</h1>
+              {% if content.widgets.subtitle.body.value %}
+                <h2 class="blog-subtitle">{{ content.widgets.subtitle.body.value }}</h2>
+              {% endif %}
+            </div>
+            <div class="blog_meta small_font weight-400">
+              
+              <span class="reading-minutes">
+                {% if content.widgets.duration_override and content.widgets.duration_override.body.value %}
+                  {{ content.widgets.duration_override.body.value }}
+                {% else %}
+                  {{ content.post_body|wordcount|divide(300) }} minute read
+                {% endif %}
+              </span>
+              <time datetime="{{ content.publish_date|escape_attr }}" class="blog-post__timestamp" style="color: #000000;">
+                {{ content.publish_date|datetimeformat('%B %e, %Y') }} 
+              </time>
+            </div>
+          </div>
+          <div class="blog_content_section" data-aos="fade-in" data-aos-duration="1000" data-aos-once="true">
+            <div class="row">
+              <div class="left">
+                <div class="blog_content_div">
+                  {% boolean "show_featured_image" label="Show Featured Image" export_to_template_context=True %}
+           
+
+                  {% if content.widgets.show_featured_image and content.widgets.show_featured_image.body.value %}
+                    {% if content.featured_image|escape_url %}
+                    <div class="blog-posts__image">
+                      <img src="{{ content.featured_image|escape_url }}" loading="lazy" alt="{{ content.featured_image_alt_text|escape_attr }}">
+                    </div>
+                    {% endif %}
+                  {% endif %}
+                  <div class="blog-post__body">
+                    {{ content.post_body }}  
+                  </div>
+                </div>
+                {% if group.allow_comments %}
+                <div class="blog-comments">
+                  {% module "blog_comments" path="@hubspot/blog_comments", label="Blog comments" %}
+                </div>
+                {% endif %}
+              </div>
+              <div class="right">
+                <div class="blog_info_div blog-post__meta">
+                  <div class="bi_card blog_author text-center">
+                    <div class="title exsmall_font weight-400">
+                      <p>
+                        Posted By
+                      </p>
+                    </div>
+                 
+                    <img src="{% if content.blog_post_author.avatar  %}{{ content.blog_post_author.avatar }}{% else %}https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/AKKA-2024/Images/Portrait_Placeholder.png{% endif %}" alt="{{ content.blog_post_author.display_name }}"/>
+                  
+                    <a class="small_font weight-500" href="{{ blog_author_url(group.id, content.blog_post_author.slug)|escape_url }}" rel="author">
+                      {{ content.blog_post_author.display_name|escape_html }}
+                    </a>
+                    <p class="exsmall_font weight-400">
+                      {{ content.blog_post_author.bio }}
+                    </p>
+                    {% if content.blog_post_author.facebook ||  content.blog_post_author.linkedin ||  content.blog_post_author.linkedin || content.blog_post_author.twitter || content.blog_post_author.google_plus  %}
+                    <div class="share_post mt-30">
+                      <ul class="d-flex flex-wrap align-items-center justify-content-center">                       
+                        {% if content.blog_post_author.facebook %}
+                        <li>                          
+                          <a href="{{ content.blog_post_author.facebook }}" target="_blank" class="hs-author-social-link"><i class="fa-brands fa-facebook-square"></i></a>       
+                        </li>
+                        {% endif %}
+                        {% if content.blog_post_author.linkedin %}
+                        <li>                         
+                          <a href="{{ content.blog_post_author.linkedin }}" target="_blank" class="hs-author-social-link"><i class="fa-brands fa-linkedin"></i></a>                          
+                        </li>
+                        {% endif %}
+                        {% if content.blog_post_author.twitter %}
+                        <li>
+                          <a href="{{ content.blog_post_author.twitter }}" target="_blank" class="hs-author-social-link"><i class="fa-brands fa-twitter-square"></i></a>
+                        </li>
+                        {% endif %}
+                        {% if content.blog_post_author.google_plus %}
+                        <li>
+                          <a href="{{ content.blog_post_author.google_plus }}?rel=author" target="_blank" class="hs-author-social-link"><i class="fa-brands fa-google-plus-square"></i></a>
+                        </li>     
+                        {% endif %}
+                         {% if content.blog_post_author.website %}
+                        <li>
+                          <a href="{{ content.blog_post_author.website }}?rel=author" target="_blank" class="hs-author-social-link"> <i class="fas fa-globe"></i></a>
+                        </li>     
+                        {% endif %}
+
+                      </ul>
+                    </div>
+                    {% endif %}
+                  </div>
+                  
+                  {% set author_posts = blog_recent_author_posts("default", content.blog_post_author.slug, 20) %}
+                    <div style="display: none;">
+                      {{ author_posts }}
+                  </div>  
+                  
+                    {% if author_posts|length > 2 %}
+                    <div class="bi_card recent_post_list text-center">
+                      <div class="title exsmall_font weight-400">
+                        <p>
+                          Posts by this author
+                        </p>
+                      </div>
+                      <div class="recent_post exsmall_font weight-400">
+                        <ul>
+                          {% set post_count = 0 %}
+                          {% for author_post in author_posts %}
+                            {% if author_post.absolute_url != content.absolute_url and author_post.widgets.hide_from_listing.body.value != true %}
+                              <li>
+                                <a class="blog-related-posts__title-link" href="{{ author_post.absolute_url|escape_url }}">{{ author_post.name|escape_html }}</a>
+                              </li>
+                              {% set post_count = post_count + 1 %}
+                              {% if post_count == 4 %}{% break %}{% endif %}
+                            {% endif %}
+                          {% endfor %}
+
+                        </ul>
+                       </div>
+                    </div>
+              
+                    {% endif %}
+
+
+                  <div class="bi_card blog_post_share text-center">
+                    <div class="title exsmall_font weight-400">
+                      <p>
+                        Share this article
+                      </p>
+                    </div>
+                    <div class="share_post">
+                      <ul class="d-flex flex-wrap align-items-center justify-content-center">
+                        <li>
+                          <a href="http://www.linkedin.com/shareArticle?mini=true&url={{ content.absolute_url }}&title={{ content.title }}&summary={{ content.meta_description }}" target="_blank" title="Share on LinkedIn" onclick="return !window.open(this.href, 'Facebook', 'width=600,height=500')">
+                            <svg fill="currentColor" width="18" height="19" viewBox="0 0 18 19" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M16 0.626465C16.5304 0.626465 17.0391 0.837178 17.4142 1.21225C17.7893 1.58732 18 2.09603 18 2.62646V16.6265C18 17.1569 17.7893 17.6656 17.4142 18.0407C17.0391 18.4158 16.5304 18.6265 16 18.6265H2C1.46957 18.6265 0.960859 18.4158 0.585786 18.0407C0.210714 17.6656 0 17.1569 0 16.6265V2.62646C0 2.09603 0.210714 1.58732 0.585786 1.21225C0.960859 0.837178 1.46957 0.626465 2 0.626465H16ZM15.5 16.1265V10.8265C15.5 9.96186 15.1565 9.13266 14.5452 8.5213C13.9338 7.90993 13.1046 7.56646 12.24 7.56646C11.39 7.56646 10.4 8.08646 9.92 8.86646V7.75646H7.13V16.1265H9.92V11.1965C9.92 10.4265 10.54 9.79646 11.31 9.79646C11.6813 9.79646 12.0374 9.94396 12.2999 10.2065C12.5625 10.4691 12.71 10.8252 12.71 11.1965V16.1265H15.5ZM3.88 6.18647C4.32556 6.18647 4.75288 6.00947 5.06794 5.6944C5.383 5.37934 5.56 4.95203 5.56 4.50646C5.56 3.57646 4.81 2.81646 3.88 2.81646C3.43178 2.81646 3.00193 2.99452 2.68499 3.31145C2.36805 3.62839 2.19 4.05825 2.19 4.50646C2.19 5.43646 2.95 6.18647 3.88 6.18647ZM5.27 16.1265V7.75646H2.5V16.1265H5.27Z"/>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="https://twitter.com/share?url={{ content.absolute_url }}&hashtags=" target="_blank" title="Share on Twitter">
+                            <svg fill="currentColor" width="20" height="19" viewBox="0 0 20 19" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M19.5859 19.0015L12.0885 8.07361L12.1013 8.08386L18.8613 0.251465H16.6023L11.0954 6.62646L6.72227 0.251465H0.797664L7.79723 10.454L7.79638 10.4532L0.414062 19.0015H2.67309L8.79548 11.9089L13.6613 19.0015H19.5859ZM5.82719 1.956L16.3466 17.2969H14.5564L4.02852 1.956H5.82719Z"/>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>                          
+                          <a href="https://www.facebook.com/sharer/sharer.php?u={{ content.absolute_url }}&title={{ content.title }}&picture={{ content.featured_image }}&description={{ content.meta_description }}" title="Share on Facebook" target="_blank" onclick="return !window.open(this.href, 'Facebook', 'width=600,height=500')">
+                            <svg fill="currentColor" width="20" height="21" viewBox="0 0 20 21" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 10.6265C20 5.10646 15.52 0.626465 10 0.626465C4.48 0.626465 0 5.10646 0 10.6265C0 15.4665 3.44 19.4965 8 20.4265V13.6265H6V10.6265H8V8.12646C8 6.19647 9.57 4.62646 11.5 4.62646H14V7.62646H12C11.45 7.62646 11 8.07646 11 8.62646V10.6265H14V13.6265H11V20.5765C16.05 20.0765 20 15.8165 20 10.6265Z"/>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a  title="Share on Mail"  onclick="return !window.open(this.href, 'Facebook', 'width=600,height=500')" href="mailto:?subject=Check out this blog from Akka&body=Hi,%0D%0A%0D%0A{{ content.title }}:{{ content.absolute_url }}%0D%0A%0D%0ARead more here: https://content.lightbend.com/blog%0D%0A%0D%0AThanks!">
+
+
+
+                            <!--                           <a href="https://plus.google.com/share?url={{ content.absolute_url }}" target="_blank" title="Share on Google+" onclick="return !window.open(this.href, 'Facebook', 'width=600,height=500')"> -->
+                            <svg fill="currentColor" width="20" height="16" viewBox="0 0 20 16" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M10 8.22063L0.0125 0.126465H19.9883L10 8.22063ZM5.47917 6.7023L0 2.26146V12.679L5.47917 6.7023ZM14.5208 6.7023L20 12.679V2.26146L14.5208 6.7023ZM13.2233 7.75313L10 10.3656L6.77667 7.75313L0.0183333 15.1265H19.9817L13.2233 7.75313Z"/>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="javascript:void(0)"  class="btn btn-primary clipboard" title="Copy URL">
+                            <!--                             <svg fill="currentColor" width="18" height="19" viewBox="0 0 18 19" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3.75 5.87646C5.82075 5.87646 7.5 7.55572 7.5 9.62646C7.5 11.6972 5.82075 13.3765 3.75 13.3765C1.67925 13.3765 0 11.6972 0 9.62646C0 7.55572 1.67925 5.87646 3.75 5.87646ZM12.0915 14.9252C12.0367 15.151 12 15.3835 12 15.6265C12 17.2832 13.3433 18.6265 15 18.6265C16.6567 18.6265 18 17.2832 18 15.6265C18 13.9697 16.6567 12.6265 15 12.6265C14.1263 12.6265 13.347 13.006 12.7987 13.6022L8.68275 11.407C8.51025 11.884 8.271 12.3287 7.9755 12.73L12.0915 14.9252ZM18 3.62646C18 1.96971 16.6567 0.626465 15 0.626465C13.3433 0.626465 12 1.96971 12 3.62646C12 3.86946 12.0367 4.10196 12.0915 4.32771L7.9755 6.52296C8.27175 6.92421 8.51025 7.36822 8.68275 7.84597L12.7987 5.65071C13.347 6.24696 14.1263 6.62646 15 6.62646C16.6567 6.62646 18 5.28322 18 3.62646Z"/>
+                            </svg> -->
+                            <i class="fa-solid fa-copy"></i>
+
+
+                            <span class="copied exsmall_font weight-400"></span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="blogListingButton mt-30">
+            <div class="button_1">
+              <a class="btn_arrow d-flex  justify-content-center align-items-center hide-kapa" href="/blog">
+                <span>SEE ALL BLOGS</span>
+
+                <div class="button_arrow">
+                  <div class="arrow_container d-flex align-items-center">
+                    <div class="hide_arrow">
+                      <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                    <div class="visible_arrow">
+                      <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.749023 9.03467H24.249" stroke="currentColor"></path>
+                        <path d="M17.249 17.0347L25.249 9.03467L17.249 1.03466" stroke="currentColor"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  {% module "module_17263764395902" path="/AKKA-2024/modules/Ready To Unleash Cta Module", label="Ready To Unleash Cta Module" %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+
+{% endblock body %}

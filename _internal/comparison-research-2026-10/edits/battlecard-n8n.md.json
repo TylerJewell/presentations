@@ -1,0 +1,327 @@
+{
+  "file": "battlecards/battlecard-n8n.md",
+  "edits": [
+    {
+      "old": "**A comparison for teams building agentic AI — June 2026**",
+      "new": "**A comparison for teams building agentic AI — October 2026**",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    },
+    {
+      "old": "It is not built for production agentic scale, durable execution, or AI governance: the heavy-load, reliability, and compliance burden stays with you.",
+      "new": "It is not built for production agentic scale or durable execution, and its AI guardrails and approvals cover workflows and agents running in n8n: the heavy-load, reliability, and compliance burden stays with you.",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "| Scope | Workflow automation and integrations; agentic scale, durable execution, and AI governance are the customer's burden |",
+      "new": "| Scope | Workflow automation and integrations, plus n8n Agents (Preview); agentic scale and durable execution are the customer's burden |",
+      "why": "claims #5, #8",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/"
+      ]
+    },
+    {
+      "old": "| Durable execution | Execution state persisted to PostgreSQL; in-flight runs on a crashed worker can be marked \"crashed\" — no deterministic replay substrate |",
+      "new": "| Durable execution | Execution state persisted to PostgreSQL; queue-mode docs describe a 30-second graceful worker shutdown and no replay of interrupted runs |",
+      "why": "claims #6 (UNVERIFIABLE negative reworded to the documented behaviour)",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "| AI agents | AI Agent node built on the LangChain JS framework (ReAct / tools agent) |",
+      "new": "| AI agents | AI Agent node built on the LangChain JS framework; n8n Agents (Preview, Aug 2026), not yet supported in queue mode |",
+      "why": "new since 2026-07-26: n8n Agents",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://community.n8n.io/t/introducing-n8n-agents-a-new-way-to-build-agents-you-set-up-once-and-use-anywhere/306323"
+      ]
+    },
+    {
+      "old": "| Memory | Bolt-on memory sub-nodes; external store you provision |",
+      "new": "| Memory | n8n Agents: built-in session memory, opt-in episodic memory; AI Agent node: memory sub-nodes, external store in queue mode |",
+      "why": "claims #5",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/"
+      ]
+    },
+    {
+      "old": "| Governance / EU AI Act | Audit logs and log streaming (Enterprise); no inline policy enforcement, classification, or sealed audit artifact |",
+      "new": "| Governance / EU AI Act | Guardrails node, human approval of tool calls, node and credential policies; audit logs and log streaming (Enterprise); no named AI regulation |",
+      "why": "claims #7, #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/",
+        "https://n8n.io/pricing/",
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "| Cost model | Per-execution metering (€24–€800/mo by plan; Enterprise custom) + infra you operate when self-hosted |",
+      "new": "| Cost model | Per-execution metering (€20–€667/mo billed annually; Enterprise custom) + infra you operate when self-hosted |",
+      "why": "claims #9",
+      "sources": [
+        "https://n8n.io/pricing/"
+      ]
+    },
+    {
+      "old": "| Certifications | SOC 2 Type II, GDPR (trust.n8n.io) |",
+      "new": "| Certifications | SOC 2 (annual independent audit; report for enterprise customers), public SOC 3, GDPR |",
+      "why": "claims #11",
+      "sources": [
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "connects 400+ apps and APIs, with AI Agent nodes added on top.",
+      "new": "connects 2,000+ apps and APIs, with AI Agent nodes and n8n Agents (Preview) added on top.",
+      "why": "claims #1; new: n8n Agents",
+      "sources": [
+        "https://n8n.io/integrations/",
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "durable execution, horizontal agentic scale, durable memory, streaming, and runtime governance — and n8n leaves those to you.",
+      "new": "durable execution, horizontal agentic scale, streaming, and governance across every AI system — and n8n leaves those to you.",
+      "why": "claims #5, #8",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/"
+      ]
+    },
+    {
+      "old": "| Yes (400+ integrations) |",
+      "new": "| Yes (2,000+ integrations) |",
+      "why": "claims #1",
+      "sources": [
+        "https://n8n.io/integrations/"
+      ]
+    },
+    {
+      "old": "| AI agents | AI Agent node on LangChain JS |",
+      "new": "| AI agents | AI Agent node on LangChain JS; n8n Agents (Preview) |",
+      "why": "new since 2026-07-26: n8n Agents",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "| PostgreSQL-persisted; no deterministic replay |",
+      "new": "| PostgreSQL-persisted; no documented replay of interrupted runs |",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "| Durable memory | Bolt-on sub-nodes; external store |",
+      "new": "| Durable memory | Session memory in n8n Agents (Preview); sub-nodes in workflows |",
+      "why": "claims #5",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "| Inline governance / policy enforcement | None |",
+      "new": "| Inline governance / policy enforcement | Guardrails node; human tool approval; node and credential policies |",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "| Pre-production governance | None |",
+      "new": "| Pre-production governance | Workflow review requests; policies that refuse a publish |",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "it is not an agent runtime engineered for unattended, process-attached execution at scale.",
+      "new": "it is not an agent runtime engineered for unattended, process-attached execution at scale. n8n Agents (Preview, August 2026) add standalone agents with session memory, tools, and Slack, Telegram, and Linear channels; they do not yet run in queue mode.",
+      "why": "new since 2026-07-26: n8n Agents",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://community.n8n.io/t/introducing-n8n-agents-a-new-way-to-build-agents-you-set-up-once-and-use-anywhere/306323"
+      ]
+    },
+    {
+      "old": "| PostgreSQL-persisted; crashed-worker runs can be marked \"crashed\" |",
+      "new": "| PostgreSQL-persisted; no documented replay of interrupted runs |",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "This is a capable architecture for automation throughput, but n8n provides no deterministic durable-execution substrate: when a worker dies mid-execution, in-flight runs can be marked \"crashed\" rather than transparently replayed, and recovery is the operator's responsibility.",
+      "new": "This is a capable architecture for automation throughput. On shutdown a worker gets 30 seconds by default to finish its jobs, and the queue-mode documentation describes no replay of a run interrupted mid-step.",
+      "why": "claims #6 (UNVERIFIABLE negative reworded to the documented behaviour)",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "n8n Cloud bills **per execution** (€24/mo Starter / 2,500 executions, up to €800/mo Business / 40,000 executions; Enterprise custom), and that meter covers automation only. The memory store, the streaming tier, the agent infrastructure, and the database all sit outside it — provisioned and operated by you when self-hosted.",
+      "new": "n8n bills **per execution** (€20/mo Starter / 2,500 executions, up to €667/mo Business / 40,000 executions, billed annually; Business is self-hosted only; Enterprise custom), and each agent turn counts as one execution. The streaming tier and the database sit outside the meter — provisioned and operated by you when self-hosted.",
+      "why": "claims #9, #10",
+      "sources": [
+        "https://n8n.io/pricing/",
+        "https://docs.n8n.io/build/build-and-manage-agents"
+      ]
+    },
+    {
+      "old": "n8n Enterprise provides audit logs and log streaming — useful operational telemetry. It does not provide AI governance for production agents: no inline policy enforcement, no decision explainability, no human pause/override of a running agent, no immutable interaction ledger, no pre-deployment classification, and no sealed audit artifact. The compliance burden for an agentic system built on n8n stays with the customer.",
+      "new": "n8n enforces AI controls inside its own workflows. The Guardrails node checks text for jailbreak attempts, PII, secret keys, off-topic requests, and custom rules, and blocks or redacts what fails. An AI Agent can pause a tool call until a person approves or denies it, and instance and project policies refuse a save, publish, or manual run that uses a blocked node or credential type. A builder adds each control to the workflow that needs it, and the controls cover workflows and agents running in n8n. Enterprise adds audit logs and log streaming, and n8n maps its controls to no AI regulation such as the EU AI Act.",
+      "why": "claims #7, #8; BRIEF.md §3 contrast (scope, named regulation, evidence kept)",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/",
+        "https://n8n.io/pricing/",
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "Governance n8n leaves to you, Akka enforces inline.",
+      "new": "Controls n8n applies inside its own workflows, Akka Verify applies to any AI system.",
+      "why": "claims #8; BRIEF.md §3",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/"
+      ]
+    },
+    {
+      "old": "Building on n8n means a workflow author wiring nodes on a canvas; there is no co-equal, independent governance lifecycle and no path for a risk officer to author and version enforceable safeguards.",
+      "new": "Building on n8n means a workflow author wiring nodes on a canvas, with admin policies on node and credential types and review requests before changes publish; there is no co-equal governance lifecycle that risk and compliance author and version independently.",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "| Certifications & audits | SOC 2 Type II, GDPR (trust.n8n.io) |",
+      "new": "| Certifications & audits | SOC 2 (annual independent audit; report for enterprise customers), public SOC 3, GDPR (n8n.io/legal/security) |",
+      "why": "claims #11",
+      "sources": [
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "| The automation layer; you operate scale, durability, and governance |",
+      "new": "| The automation layer; you operate scale, durability, and governance beyond n8n workflows |",
+      "why": "claims #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "| Venture-funded: $180M Series C at a $2.5B valuation (Oct 2025), founded 2019 |",
+      "new": "| Venture-funded: $180M Series C at a $2.5B valuation (Oct 2025); SAP strategic investment at a $5.2B valuation (May 2026), with n8n to be embedded in SAP Joule Studio; founded 2019 |",
+      "why": "claims #13",
+      "sources": [
+        "https://www.bolsamania.com/nota-de-prensa/mercados/n8n-valuation-doubles-to-52bn-as-sap-makes-strategic-investment-and-plans-to-embed-the-ai-platform-into-joule-studio--22470787.html"
+      ]
+    },
+    {
+      "old": "When you move into production agentic AI you also need durable execution, horizontal agentic scale, durable memory, streaming, and runtime governance, which n8n does not provide.",
+      "new": "When you move into production agentic AI you also need durable execution, horizontal agentic scale, streaming, and governance across every AI system, which n8n does not provide.",
+      "why": "claims #5, #8",
+      "sources": [
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/"
+      ]
+    },
+    {
+      "old": "**n8n has AI Agent nodes and raised $180M at a $2.5B valuation. Doesn't that close the gap?**\nn8n's AI Agent node is a LangChain-based step inside a workflow, and strong funding reflects real demand for automation. But agent nodes on an automation engine are not a production agent runtime: there is no durable-execution substrate, no inline governance, and no platform-wide SLA. Capitalization does not add those layers.",
+      "new": "**n8n has AI agents and SAP invested at a $5.2B valuation. Doesn't that close the gap?**\nn8n's AI Agent node is a LangChain-based step inside a workflow, and n8n Agents (Preview) do not yet run in queue mode. Strong funding reflects real demand for automation. n8n guardrails and approvals cover workflows and agents running in n8n, and Enterprise Cloud commits to 99.5% uptime. Capitalization does not add a platform-wide six-nines SLA or governance across every AI system.",
+      "why": "claims #4, #8, #13; claims #6 negative removed",
+      "sources": [
+        "https://www.bolsamania.com/nota-de-prensa/mercados/n8n-valuation-doubles-to-52bn-as-sap-makes-strategic-investment-and-plans-to-embed-the-ai-platform-into-joule-studio--22470787.html",
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+      ]
+    },
+    {
+      "old": "You can add log streaming and audit logs, but the EU AI Act expects enforcement inline to the runtime: immutable records witnessed as they happen, human override on running processes, classification before a system ships, and a sealed audit artifact. Telemetry read after the fact cannot gate a deployment. Akka embeds all of this and covers pre-deployment governance.",
+      "new": "n8n already provides the Guardrails node, human approval of tool calls, admin policies on node and credential types, and audit logs with log streaming on Enterprise. Those controls cover workflows and agents running in n8n and map to no named regulation. The EU AI Act expects immutable records witnessed as they happen, classification before a system ships, and a sealed audit artifact. Akka Verify applies any control to any AI system, guarantees its enforcement, and covers pre-deployment governance.",
+      "why": "claims #7, #8; BRIEF.md §3",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/release-notes/",
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "- **n8n durable execution / worker crash:** community.n8n.io (\"What happens if n8n worker crashes?\") and github.com/n8n-io/n8n issue #22541 — executions on a crashed worker can be marked \"crashed\"; recovery is operator-managed",
+      "new": "- **n8n durable execution:** docs.n8n.io/hosting/scaling/queue-mode — 30-second graceful worker shutdown; no documented replay of interrupted runs. Community reports (community.n8n.io, github.com/n8n-io/n8n issue #22541) describe runs marked \"crashed\" after a worker dies",
+      "why": "claims #6",
+      "sources": [
+        "https://docs.n8n.io/hosting/scaling/queue-mode/"
+      ]
+    },
+    {
+      "old": "- **n8n AI Agent node:**",
+      "new": "- **n8n AI controls and Agents:** docs.n8n.io guardrails node, human-in-the-loop tools, build-and-manage-agents, release notes 2.42–2.44 — inline guardrails, tool approval, node and credential policies, agent session memory, agent budgets\n- **n8n AI Agent node:**",
+      "why": "claims #5, #8",
+      "sources": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.guardrails/",
+        "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+        "https://docs.n8n.io/build/build-and-manage-agents",
+        "https://docs.n8n.io/release-notes/"
+      ]
+    },
+    {
+      "old": "€24/mo Starter (2,500 executions) to €800/mo Business (40,000 executions); Enterprise custom, unlimited executions",
+      "new": "€20/mo Starter (2,500 executions) to €667/mo Business (40,000 executions), billed annually; Business self-hosted only; Enterprise custom",
+      "why": "claims #9",
+      "sources": [
+        "https://n8n.io/pricing/"
+      ]
+    },
+    {
+      "old": "trust.n8n.io (SafeBase) — SOC 2 Type II, GDPR",
+      "new": "trust.n8n.io (SafeBase) — SOC 2 (annual independent audit; report for enterprise customers), public SOC 3, GDPR; no AI regulation named",
+      "why": "claims #11",
+      "sources": [
+        "https://n8n.io/legal/security"
+      ]
+    },
+    {
+      "old": "$180M Series C at $2.5B valuation (Oct 2025, led by Accel; NVentures/Nvidia); founded 2019",
+      "new": "$180M Series C at $2.5B valuation (Oct 2025, led by Accel; NVentures/Nvidia); SAP strategic investment at a $5.2B valuation (May 12, 2026, joint press release); founded 2019",
+      "why": "claims #13",
+      "sources": [
+        "https://www.bolsamania.com/nota-de-prensa/mercados/n8n-valuation-doubles-to-52bn-as-sap-makes-strategic-investment-and-plans-to-embed-the-ai-platform-into-joule-studio--22470787.html"
+      ]
+    },
+    {
+      "old": "- **n8n adoption:** github.com/n8n-io/n8n — 400+ integrations; 150,000+ GitHub stars",
+      "new": "- **n8n adoption:** n8n.io/integrations, github.com/n8n-io/n8n — 2,000+ integrations; 200,000+ GitHub stars (208,729 on 2026-10-27)",
+      "why": "claims #1; GitHub stars re-counted",
+      "sources": [
+        "https://n8n.io/integrations/",
+        "https://api.github.com/repos/n8n-io/n8n"
+      ]
+    },
+    {
+      "old": "publicly available information as of June 2026.",
+      "new": "publicly available information as of October 2026.",
+      "why": "brief §3: date stamp after facts updated",
+      "sources": []
+    }
+  ]
+}

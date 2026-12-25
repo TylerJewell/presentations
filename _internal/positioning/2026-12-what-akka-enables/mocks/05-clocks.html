@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide 2 mock 05: clocks</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="file:///C:/Users/tyler/competition/website/demo/talk/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #F1F1F1; --ink-2: #CFCFCF; --ink-3: #A6A6A6; --yellow: #FFCE4A; --green: #72D35B; --cyan: #00DBDD;
+    --line: rgba(241, 241, 241, .28); --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; background: #000;
+    color: var(--ink); font-family: var(--sans); transform-origin: 50% 50%; overflow: hidden; }
+  #stage * { box-sizing: border-box; }
+  h1 { position: absolute; left: 150px; top: 100px; margin: 0; font: 700 84px/1.02 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  h1 em { display: block; font-style: normal; color: var(--yellow); }
+  .team { position: absolute; left: 1150px; top: 112px; width: 620px; margin: 0; font: 500 24px/1.32 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+  .key { position: absolute; left: 1150px; top: 232px; display: flex; gap: 30px; font: 600 19px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+  .key span { display: flex; align-items: center; gap: 10px; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--green); flex: none; }
+  .dot.live { background: var(--cyan); }
+
+  /* One clock per system. Every face is 24 months; the filled part is the time to production. */
+  .lab { position: absolute; left: 150px; font: 700 20px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .lab.y { color: var(--yellow); }
+  .rowc { position: absolute; left: 150px; width: 1620px; display: flex; }
+  .cell { flex: 1 1 0; min-width: 0; padding-right: 22px; }
+  .top { display: flex; align-items: center; gap: 14px; height: 116px; }
+  .top svg { flex: none; width: 116px; height: 116px; }
+  .n { white-space: nowrap; }
+  .n b { display: block; font: 700 44px/1 var(--sans); letter-spacing: -.04em; }
+  .n span { display: flex; align-items: center; gap: 9px; margin-top: 4px; font: 600 24px/1 var(--sans); letter-spacing: -.01em; }
+  .n.y { color: var(--yellow); }
+  #r2 .top { gap: 11px; }
+  #r2 .cell { padding-right: 12px; }
+  .who { height: 50px; margin-top: 14px; display: flex; align-items: center; }
+  .lg { display: block; }
+  .bank { font: 600 21px/1.08 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+  .cell h3 { margin: 8px 0 0; font: 600 19px/1.15 var(--sans); color: var(--ink); text-wrap: balance; }
+  .cell p { margin: 5px 0 0; font: 500 17px/1.22 var(--sans); color: var(--ink-3); text-wrap: pretty; }
+  .cell p em { display: block; margin-bottom: 4px; font: 700 14px/1 var(--sans); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
+  .cell p em.live { color: var(--cyan); }
+  .ph { border: 1.5px dashed var(--ink-3); padding: 0 8px; color: var(--ink-2); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <h1>AI is accelerating<em>time to production.</em></h1>
+  <p class="team">Senior engineers built the Verizon, Swiggy and Coupang systems. College graduates and product managers built the Dojo and John Hancock systems.</p>
+  <div class="key"><span><i class="dot"></i>In production</span><span><i class="dot live"></i>Going live now</span><span>Every clock face is 24 months</span></div>
+  <div class="lab" style="top:312px">2018 to 2025</div>
+  <div class="rowc" id="r1" style="top:350px"></div>
+  <div class="lab y" style="top:654px">The last 12 months</div>
+  <div class="rowc" id="r2" style="top:692px"></div>
+</div>
+<script>
+// m is the time to production in months, used for the clock only. "A few weeks" is drawn as three weeks and
+// "under a week" as one week, the longest each can be.
+const D = [
+  { logo: 'verizon', sys: 'Commerce platform', m: 24, n: '24', u: 'months', fact: 'Replaced a decade-old Oracle platform; 12,000 orders a minute, up from 1,600' },
+  { logo: 'swiggy', sys: '<span class="ph">[System name]</span>', m: 14, n: '14', u: 'months', fact: 'P99 latency 71 ms, down from 144 ms' },
+  { logo: 'coupang', sys: '20-year-old .NET application', m: 9, n: '9', u: 'months', fact: 'Over 1 million transactions a second' },
+  { logo: 'manulife', sys: 'AI agents', m: 4, n: '4', u: 'months', fact: 'Agents 30 to 50% faster than in Python' },
+  { logo: 'dojo', sys: 'Merchant onboarding', m: 2.76, n: '12', u: 'weeks', fact: 'Built by college graduates with no prior enterprise experience' },
+  { logo: 'ccsmedical', sys: 'Models and model training', m: 2, n: '2', u: 'months', fact: 'Migrated from AdaptiveML to Akka Optimize' },
+  { logo: 'bank', sys: 'Cheque-deposit system', m: 0.69, n: 'A few', u: 'weeks', st: 'live', fact: 'Prototype rebuilt in one working day at 99.4% parity' },
+  { logo: 'aircanada', sys: 'RAG chat application', m: 0.0986, n: '72', u: 'hours', st: 'rewrite', fact: '210,000 lines of code became 9,000; evals rose from 60% to 99%' },
+  { logo: 'manulife', sys: 'Underwriting calculator', m: 0.23, n: 'Under', u: 'a week', fact: 'From spreadsheets and Pega; 2,000 of 2,000 test cases pass' },
+  { logo: 'johnhancock', sys: 'Three mainframe systems', m: 0.23, n: 'Under', u: 'a week', fact: 'About $18,000 in tokens for all three' },
+  { logo: 'johnhancock', sys: 'Licensing and compensation mainframe', m: 0.1315, n: '96', u: 'hours', st: 'pre', fact: '895 COBOL programs, 1,109 copybooks, 309 batch jobs' },
+];
+// Logo heights as a share of one base height, set by eye so the marks carry the same weight.
+const K = { verizon: .80, swiggy: 1.04, coupang: .90, manulife: .74, johnhancock: 1.14, dojo: .68, ccsmedical: .82, aircanada: .60 };
+const H = 46;
+const logo = d => d.logo === 'bank'
+  ? '<span class="bank">The eighth-largest<br>global bank</span>'
+  : `<img class="lg" src="logos/${d.logo}.svg" alt="${d.logo}" style="height:${Math.round(H * K[d.logo])}px">`;
+const chip = { live: '<em class="live">Going live now</em>', rewrite: '<em>Rewrite</em>', pre: '<em>Pre-production</em>' };
+
+// A 24-month face: a ring with a tick every month, and the time to production filled clockwise from the top.
+function clock(m, colour) {
+  const C = 66, R = 56, a = m / 24 * 2 * Math.PI;
+  const ticks = [...Array(24)].map((_, i) => {
+    const t = i / 24 * 2 * Math.PI, r0 = i % 6 ? 61 : 59, r1 = 65;
+    return `<line x1="${C + r0 * Math.sin(t)}" y1="${C - r0 * Math.cos(t)}" x2="${C + r1 * Math.sin(t)}" y2="${C - r1 * Math.cos(t)}" stroke="#8C8C8C" stroke-width="${i % 6 ? 1.5 : 2.5}"/>`;
+  }).join('');
+  let fill;
+  if (m >= 24) fill = `<circle cx="${C}" cy="${C}" r="${R}" fill="${colour}"/>`;
+  else {
+    // A slice narrower than three pixels at the rim is drawn three pixels wide so it stays visible.
+    const s = Math.max(a, 3 / R), x = C + R * Math.sin(s), y = C - R * Math.cos(s);
+    fill = `<path d="M ${C} ${C} L ${C} ${C - R} A ${R} ${R} 0 ${s > Math.PI ? 1 : 0} 1 ${x} ${y} Z" fill="${colour}"/>`;
+  }
+  return `<svg viewBox="0 0 132 132">${ticks}<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#5A5A5A" stroke-width="1.5"/>${fill}</svg>`;
+}
+const cell = (d, last) => `<div class="cell">
+  <div class="top">${clock(d.m, last ? '#FFCE4A' : '#F1F1F1')}
+    <div class="n${last ? ' y' : ''}"><b>${d.n}</b><span>${d.u}${d.st ? '' : '<i class="dot"></i>'}</span></div></div>
+  <div class="who">${logo(d)}</div>
+  <h3>${d.sys}</h3><p>${chip[d.st] || ''}${d.fact}</p></div>`;
+document.getElementById('r1').innerHTML = D.slice(0, 5).map(d => cell(d, false)).join('');
+document.getElementById('r2').innerHTML = D.slice(5).map(d => cell(d, true)).join('');
+// Scale the fixed 1920x1080 stage to the window.
+const fit = () => { document.getElementById('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

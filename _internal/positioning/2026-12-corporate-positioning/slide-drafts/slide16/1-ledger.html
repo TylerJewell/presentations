@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Slide 16, concept 1: ledger</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* The rebuild column runs the full height of the slide, beside the headline. The legacy column is a short stack
+     at the foot of the left half, level with the last rows of the table. */
+  .rows { --cols: 290px 1fr 130px; --row: 54px; }
+  #fig-r { transform-origin: left top; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dotgrid"></div>
+  <div class="mark"><svg width="96.4" height="22" viewBox="0 0 780 178" aria-label="Akka"><g fill="#F1F1F1"><polygon points="324.68 .12 259.49 72.63 259.49 0 216.25 0 216.25 177.95 259.49 177.95 259.49 105.33 324.68 177.83 381.64 177.83 301.75 88.98 381.64 .12"/><polygon points="516.96 .12 451.77 72.63 451.77 0 408.54 0 408.54 177.95 451.77 177.95 451.77 105.33 516.96 177.83 573.93 177.83 494.04 88.98 573.93 .12"/><path d="M114.05.12H81.39L0 177.83h45.97l11.1-25.74h82.39l11.1 25.74h45.97L115.14.12h-1.09zM72.88 115.44l25.39-58.88 25.39 58.88H72.88z"/><path d="M697.68.12h-33.75l-81.39 177.71h45.97l11.1-25.74h82.39l11.1 25.74h45.97L697.68.12zM655.41 115.44l25.39-58.88 25.39 58.88h-50.78z"/></g></svg></div>
+
+  <h1 class="head" data-m="head"><span>Rebuilding costs</span><span class="y">less than patching.</span></h1>
+
+  <div class="a g" id="lab-l" data-m="lab-l" style="left:150px;top:524px">Keeping a legacy system</div>
+  <p class="a fig" id="fig-l" data-m="fig-l" style="left:150px;top:578px">7x</p>
+  <p class="a say" id="say-l" data-m="say-l" style="left:150px;top:722px;width:600px">as many vulnerabilities published in 2026 as in 2020. Each one is a patch to find, test and release.</p>
+
+  <div class="a g" id="lab-r" data-m="lab-r" style="left:1010px;top:110px">Rebuilding it</div>
+  <p class="a fig y" id="fig-r" data-m="fig-r" style="left:1010px;top:166px">&lt;$10K</p>
+  <p class="a say" id="say-r" data-m="say-r" style="left:1010px;top:320px;width:620px">in tokens, on average, to re&#8209;platform an enterprise system.</p>
+
+  <div class="a g" id="lab-t" data-m="lab-t" style="left:1010px;top:466px">Token cost to pre-production</div>
+  <div class="rows" data-m="rows" style="left:1010px;top:516px;width:760px">
+    <div class="row"><span>John Hancock</span><span>Three mainframe systems</span><span class="c" data-v="18000">$18,000</span></div>
+    <div class="row"><span>Manulife</span><span>Underwriting calculator</span><span class="c" data-v="4700">$4,700</span></div>
+    <div class="row"><span>Akka</span><span>Loan-servicing system</span><span class="c" data-v="95">$95</span></div>
+    <div class="row"><span>Redash</span><span>Data dashboards</span><span class="c" data-v="244">$244</span></div>
+    <div class="row"><span>Uptime Kuma</span><span>Uptime monitoring</span><span class="c" data-v="171">$171</span></div>
+    <div class="row"><span>changedetection.io</span><span>Website change alerts</span><span class="c" data-v="161">$161</span></div>
+  </div>
+</div>
+<script src="play.js"></script>
+<script>
+  const rows = $$('.row');
+  play(8.6, (t) => {
+    rise($('#lab-l'), at(t, .3, .6));
+    rise($('#fig-l'), at(t, .5, .7));
+    $('#fig-l').textContent = Math.round(1 + 6 * out(at(t, .6, 1.3))) + 'x';
+    rise($('#say-l'), at(t, 1.2, .7));
+
+    rise($('#lab-r'), at(t, 2.3, .6));
+    /* the figure arrives large in the middle of its column, then settles at the top to make room for the table */
+    const settle = inout(at(t, 3.5, 1.1));
+    $('#fig-r').style.opacity = out(at(t, 2.5, .7));
+    $('#fig-r').style.transform = `translateY(${(1 - settle) * 250}px) scale(${1.5 - .5 * settle})`;
+    rise($('#say-r'), at(t, 4.3, .7));
+
+    rise($('#lab-t'), at(t, 5.0, .6));
+    rows.forEach((row, i) => {
+      const s = 5.3 + i * .32;
+      rise(row, at(t, s, .7), 26);
+      tick(row.querySelector('.c'), at(t, s + .1, .9));
+    });
+  });
+</script>
+</body>
+</html>

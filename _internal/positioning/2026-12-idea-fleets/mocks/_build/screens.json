@@ -1,0 +1,858 @@
+[
+ {
+  "id": "mi-01-my-ideaition",
+  "screen": 1,
+  "title": "My Work",
+  "story_ids": [
+   "S1-01",
+   "S1-04",
+   "S1-05",
+   "S2-04",
+   "S5-01"
+  ],
+  "what_it_shows": "The home: four counts with source and age, every idea the person owns on the machine grouped by state with station, tier, cost and run time against the limit, and the linked pull requests that wait on the person. A row opens the idea on its system's Ideas page.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 0,
+   "band": "<span data-new=\"System: limits the table to one system on this machine.\"><span class=\"mx-select\" style=\"min-width:140px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"mx-input\" style=\"width:140px;color:var(--muted)\" data-new=\"Search: finds an idea by its title across every system.\">Search ideas</span>",
+   "titleLabel": "My Work: a page for the whole machine, opened from My Work in the left nav, the second item, between Now and Services. It summarises every idea you own in every system, so My Work is the only item marked. It holds no page for one idea: an idea opens on its system's Ideas page.",
+   "controlLabel": "View switch: the page's views sit in the title band. Each is a summary across ideas and systems."
+  },
+  "markTop": true
+ },
+ {
+  "id": "mi-02-my-ideaition-system-not-read",
+  "screen": 1,
+  "title": "My Work: one system could not be read",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "A system whose companion call failed is named as not read, and its ideas are missing from the counts and the table, not shown as none.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 0,
+   "band": "<span><span class=\"mx-select\" style=\"min-width:140px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"mx-input\" style=\"width:140px;color:var(--muted)\">Search ideas</span>"
+  }
+ },
+ {
+  "id": "mi-03-my-ideaition-empty",
+  "screen": 1,
+  "title": "My Work: first run, no ideas yet",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The first-run state before the person owns any idea on the machine: a title, one sentence and two commands.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 0
+  }
+ },
+ {
+  "id": "mi-04-my-ideaition-phone",
+  "screen": 1,
+  "title": "My Work on a phone (390 px)",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "The home at 390 px: the counts two to a row and each idea as a block with the same facts as the table row.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 0
+  },
+  "phone": true
+ },
+ {
+  "id": "mi-05-needs-me",
+  "screen": 2,
+  "title": "Needs me",
+  "story_ids": [
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S2-03",
+   "S2-05"
+  ],
+  "what_it_shows": "Every kind of item in one list: waiting (a station end, every decision, a person-only step, a risk rule), stuck by a limit and by a threshold, at risk, informing, damaged and code items, each with its rule, threshold, source and the one action, which opens the idea at that step.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1,
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-06-needs-me-rule",
+  "screen": 2,
+  "title": "Needs me: the rule behind a stop",
+  "story_ids": [
+   "S2-03",
+   "S1-02",
+   "S2-02"
+  ],
+  "what_it_shows": "A waiting item's rule opened in the tray: the named risk rule, the tier in force and where it was set, and the two places to go: the idea, and Defaults.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1,
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-07-needs-me-empty",
+  "screen": 2,
+  "title": "Needs me: nothing needs you",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The empty state of Needs me, which says in words that nothing waits and how many ideas are running.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1
+  }
+ },
+ {
+  "id": "mi-08-needs-me-phone",
+  "screen": 2,
+  "title": "Needs me on a phone (390 px)",
+  "story_ids": [
+   "S1-01",
+   "S1-02",
+   "S2-03"
+  ],
+  "what_it_shows": "Needs me at 390 px: each item as a block with its kind, idea, reason, rule and threshold, source and action.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1
+  },
+  "phone": true
+ },
+ {
+  "id": "mi-09-open-idea-1-row",
+  "screen": 3,
+  "title": "Opening an idea, step 1: a row in My Work",
+  "story_ids": [
+   "S5-01",
+   "S5-02"
+  ],
+  "what_it_shows": "Needs me with the Stuck filter on, while the System selector shows Claims Intake. The marked row belongs to an idea in Loan Origination Assistant.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1,
+   "systemLabel": "System selector, before: Claims Intake is the selected system. My Work covers every system, so the selector does not limit this page.",
+   "system": "Claims Intake",
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-10-open-idea-2-idea-page",
+  "screen": 3,
+  "title": "Opening an idea, step 2: the system's Ideas page with the idea open",
+  "story_ids": [
+   "S5-01",
+   "S5-02",
+   "S5-03"
+  ],
+  "what_it_shows": "The Ideas page of Loan Origination Assistant with the idea open at the station that waits. The System selector has switched to that system, and the title band carries Back to My Work.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=implement&demo=on",
+  "page": {
+   "back": true,
+   "bandLabel": "Back to My Work: shown when the idea was opened from My Work. It returns to the view, filters, scope and scroll position you left, and the System selector goes back to the system it showed before. The browser back arrow does the same.",
+   "cut": 3,
+   "systemLabel": "System selector, after: it switched to Loan Origination Assistant, the idea's system, for every page of the console. The address carries the system and the idea: /ideas?system=loan-origination&open=011-loan-servicing-migration&station=implement"
+  }
+ },
+ {
+  "id": "mi-11-open-idea-3-back",
+  "screen": 3,
+  "title": "Opening an idea, step 3: back in My Work as it was",
+  "story_ids": [
+   "S5-02"
+  ],
+  "what_it_shows": "After Back to My Work or the browser back arrow: Needs me with the Stuck filter still on, the opened row marked, and the System selector back on Claims Intake.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1,
+   "systemLabel": "System selector, restored: back on Claims Intake, the system selected before the idea was opened. If you picked a system yourself while away, that choice is kept instead.",
+   "system": "Claims Intake",
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-12-open-idea-system-not-registered",
+  "screen": 3,
+  "title": "Opening an idea: its system is no longer registered",
+  "story_ids": [
+   "S5-03"
+  ],
+  "what_it_shows": "An address that names a system the console no longer lists: My Work opens with a notice naming the system and the idea, the System selector is unchanged, and the commands add the system again or open Systems.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 0,
+   "band": "<span><span class=\"mx-select\" style=\"min-width:140px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"mx-input\" style=\"width:140px;color:var(--muted)\">Search ideas</span>"
+  }
+ },
+ {
+  "id": "mi-13-run-lanes",
+  "screen": 4,
+  "title": "Run lanes",
+  "story_ids": [
+   "S2-02",
+   "S2-04",
+   "S2-01"
+  ],
+  "what_it_shows": "The open ideas in four columns, one for each autonomy tier, with where each tier was set and station overrides marked, then the named risk rules and the steps only a person can do with their stops. An idea opens on its system's Ideas page, where its tier is set.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 2,
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-14-precedents",
+  "screen": 5,
+  "title": "Precedents",
+  "story_ids": [
+   "S3-02",
+   "S3-03",
+   "S3-06",
+   "S3-01"
+  ],
+  "what_it_shows": "The precedent set: two precedents a run wrote that wait for review, then every precedent with kind, source idea, status and date, and Correct and Exclude on each row.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 3
+  }
+ },
+ {
+  "id": "mi-15-precedent-correct",
+  "screen": 5,
+  "title": "Precedents: correcting a precedent",
+  "story_ids": [
+   "S3-05",
+   "S3-02"
+  ],
+  "what_it_shows": "A fix that failed later, opened in the tray: the original wording and date kept beside the correction, and the status history with the Conform verdict that set each status.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 3
+  }
+ },
+ {
+  "id": "mi-16-precedents-empty",
+  "screen": 5,
+  "title": "Precedents: first run, none yet",
+  "story_ids": [
+   "S3-01"
+  ],
+  "what_it_shows": "The first-run state of Precedents: one sentence saying what creates a precedent.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 3
+  }
+ },
+ {
+  "id": "mi-17-cost",
+  "screen": 6,
+  "title": "Cost and limits",
+  "story_ids": [
+   "S1-04",
+   "S3-03",
+   "S2-05"
+  ],
+  "what_it_shows": "Spend against limits across ideas: the total with its source, the cost that has no price shown as not measured, and each idea against its limit. A row opens the idea, which holds its cost by station and model.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 4,
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-18-defaults",
+  "screen": 7,
+  "title": "My defaults: tier 3, Stop at each station",
+  "story_ids": [
+   "S4-01",
+   "S4-05",
+   "S2-01"
+  ],
+  "what_it_shows": "The autonomy slider at the starting tier, what each tier stops for with the stops each would have made in recorded runs, and the other defaults with applies-to counts, overrides and a trial.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 5
+  }
+ },
+ {
+  "id": "mi-19-defaults-tier-1",
+  "screen": 7,
+  "title": "My defaults: the slider at tier 1, Full autonomy",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Full autonomy: only person-only steps stop the agent, risk rules and station ends inform, and the change waits to be tested.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 5
+  }
+ },
+ {
+  "id": "mi-20-defaults-tier-2",
+  "screen": 7,
+  "title": "My defaults: the slider at tier 2, Stop for risk",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Stop for risk: named risk rules also stop the agent, station ends inform, and the change waits to be tested.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 5
+  }
+ },
+ {
+  "id": "mi-21-defaults-tier-4",
+  "screen": 7,
+  "title": "My defaults: the slider at tier 4, Every decision",
+  "story_ids": [
+   "S2-01",
+   "S4-01"
+  ],
+  "what_it_shows": "The slider moved to Every decision: every decision and question also stops the agent, and the change waits to be tested.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 5
+  }
+ },
+ {
+  "id": "mi-22-test-default",
+  "screen": 8,
+  "title": "Test a default: a spending limit replayed",
+  "story_ids": [
+   "S4-02",
+   "S4-03",
+   "S4-04"
+  ],
+  "what_it_shows": "A lower spending limit replayed over recorded runs: runs replayed and changed, each changed run before and after with its outcome, the No model call qualifier, and Enforce, Keep as a trial and Discard.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "Test a default",
+   "control": [],
+   "active": 0,
+   "band": "<button type=\"button\" class=\"button button--sm button--ghost\">\u2190 Defaults</button>"
+  }
+ },
+ {
+  "id": "mi-23-test-tier",
+  "screen": 8,
+  "title": "Test a default: an autonomy tier replayed",
+  "story_ids": [
+   "S4-02",
+   "S4-03",
+   "S2-01"
+  ],
+  "what_it_shows": "A move from tier 3 to tier 2 replayed over recorded runs: stops removed and added by rule, the runs that change with how long each removed stop waited, and the definition of No model call open as on hover.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "Test a default",
+   "control": [],
+   "active": 0,
+   "band": "<button type=\"button\" class=\"button button--sm button--ghost\">\u2190 Defaults</button>"
+  }
+ },
+ {
+  "id": "mi-24-test-enforced",
+  "screen": 8,
+  "title": "Test a default: enforced, with rollback",
+  "story_ids": [
+   "S4-04",
+   "S4-05",
+   "S4-01"
+  ],
+  "what_it_shows": "After Enforce: the value in force and the prior value with Roll back, the default history, and the existing ideas that keep the value they started with.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "Test a default",
+   "control": [],
+   "active": 0,
+   "band": "<button type=\"button\" class=\"button button--sm button--ghost\">\u2190 Defaults</button>"
+  }
+ },
+ {
+  "id": "mi-25-systems",
+  "screen": 9,
+  "title": "Systems on this machine",
+  "story_ids": [
+   "S1-01",
+   "S1-04"
+  ],
+  "what_it_shows": "Each system the console lists: path, project key, policy version and fetch age, record state, the person's ideas, open runs and last record event, with a stale policy and a damaged record.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 6
+  }
+ },
+ {
+  "id": "mi-26-code-work",
+  "screen": 10,
+  "title": "Code work",
+  "story_ids": [
+   "S1-05"
+  ],
+  "what_it_shows": "Every pull request linked to one of the person's ideas across six repositories, with state, review state, idea, and found or linked by hand; one idea has four rows. A row opens its idea, where pull requests are linked and unlinked.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 7,
+   "band": "<span class=\"src\"><b>robert-mcp</b> \u00b7 6 min ago</span><button type=\"button\" class=\"button button--sm button--outline\">robert-mcp status</button>"
+  }
+ },
+ {
+  "id": "mi-27-code-work-empty",
+  "screen": 10,
+  "title": "Code work: no linked pull requests",
+  "story_ids": [
+   "S1-05"
+  ],
+  "what_it_shows": "The empty state of Code work, which states the one rule that links a pull request to an idea.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 7
+  }
+ },
+ {
+  "id": "mi-28-status-line",
+  "screen": 11,
+  "title": "Status line in Claude Code",
+  "story_ids": [
+   "S1-06"
+  ],
+  "what_it_shows": "The Claude Code status line drawn in a terminal below the console: the Needs me count, the urgent count, the linked pull requests that wait, and robert-mcp's own counts, with counts and names only.",
+  "kind": "page",
+  "url": null,
+  "page": {
+   "title": "My Work",
+   "control": [
+    "Ideas",
+    "Needs me",
+    "Run lanes",
+    "Precedents",
+    "Cost",
+    "Defaults",
+    "Systems",
+    "Code work"
+   ],
+   "active": 1,
+   "band": "<span class=\"mx-select\" style=\"min-width:170px\">All systems<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" style=\"width:12px;height:12px;flex:none\"><path d=\"M4.5 6.5L8 10l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>"
+  }
+ },
+ {
+  "id": "mi-29-system-ideas-link",
+  "screen": 12,
+  "title": "Ideas page of one system: the link to My Work",
+  "story_ids": [
+   "S1-01"
+  ],
+  "what_it_shows": "The existing Ideas page of one system, unchanged except for a link in its title band that opens My Work, and My Work in the left nav, which opens My Work.",
+  "kind": "sysideas",
+  "url": "/ideas?demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": "My Work: opens My Work, which covers every system on this machine. This page keeps to one system. My Work in the left nav, outlined, opens it from every page."
+  },
+  "markTop": true
+ },
+ {
+  "id": "mi-30-idea-autonomy",
+  "screen": 12,
+  "title": "An open idea: its autonomy tier, and a station with its own tier",
+  "story_ids": [
+   "S2-01",
+   "S2-06"
+  ],
+  "what_it_shows": "The existing page of an open idea with two additions: an Autonomy fact with the four tiers, set on this idea, in place of Decisions and After each station; and, in the chosen station's panel, the tier in force at Ship, an override.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null
+  }
+ },
+ {
+  "id": "mi-31-idea-station-tier",
+  "screen": 12,
+  "title": "An open idea: setting the tier for one station",
+  "story_ids": [
+   "S2-06"
+  ],
+  "what_it_shows": "The Set tier command open in the Ship station's panel, with the four tiers, the idea's tier and the tier in force marked.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null
+  }
+ },
+ {
+  "id": "mi-32-idea-stops-and-reads",
+  "screen": 12,
+  "title": "An open idea: the stops at a station and what its run read",
+  "story_ids": [
+   "S2-03",
+   "S3-01",
+   "S3-04"
+  ],
+  "what_it_shows": "The Implement station's panel with two additions below the station's own content: each stop or informing item at the station with the rule behind it, and the precedents run 14 read from the person's other ideas, with the exclude commands.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=implement&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null,
+   "cut": 3
+  }
+ },
+ {
+  "id": "mi-33-idea-pull-requests",
+  "screen": 12,
+  "title": "An open idea: its linked pull requests",
+  "story_ids": [
+   "S1-05",
+   "S1-07"
+  ],
+  "what_it_shows": "The open idea with a Pull requests fact and, at its foot, four pull requests in four repositories: open, merged and draft, three found by the id in their description and one linked by hand, with the id text, Unlink on each row and the unlinked list.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null
+  }
+ },
+ {
+  "id": "mi-34-idea-link-pr",
+  "screen": 12,
+  "title": "An open idea: link a pull request",
+  "story_ids": [
+   "S1-07"
+  ],
+  "what_it_shows": "The Link a pull request dialog: an address, what the console read about it, and that the link is written to ~/.akka/ only.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null
+  }
+ },
+ {
+  "id": "mi-35-idea-unlink-pr",
+  "screen": 12,
+  "title": "An open idea: unlink a pull request",
+  "story_ids": [
+   "S1-07"
+  ],
+  "what_it_shows": "The Unlink confirmation for a found pull request, stating that it will not be found again.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": false,
+   "bandLabel": null
+  }
+ },
+ {
+  "id": "mi-36-idea-phone",
+  "screen": 12,
+  "title": "An open idea on a phone (390 px)",
+  "story_ids": [
+   "S5-02",
+   "S2-01",
+   "S2-06"
+  ],
+  "what_it_shows": "The open idea at 390 px, opened from My Work: Back to My Work in the title band, the Autonomy fact, and the tier at the chosen station.",
+  "kind": "sysidea",
+  "url": "/ideas?open=011-loan-servicing-migration&station=ship&demo=on",
+  "page": {
+   "back": true,
+   "bandLabel": "Back to My Work: shown when the idea was opened from My Work. It returns to the view, filters, scope and scroll position you left, and the System selector goes back to the system it showed before. The browser back arrow does the same."
+  },
+  "phone": true
+ }
+]
