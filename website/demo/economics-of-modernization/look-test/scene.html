@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Economics figures look test</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../talk/fonts/fonts.css">
+<link rel="stylesheet" href="../../mock/tokens.css">
+<link rel="stylesheet" href="../../talk/talk.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; background: #000; overflow: hidden; }
+</style>
+<script src="../../mock/lib/core.js"></script>
+<script src="../../every-idea/lib/drawings.js"></script>
+<script src="../../every-idea/lib/figures.js"></script>
+</head>
+<body><div id="stage"></div>
+<script>
+  // ?f=A, B or C loads that figure's script, which defines window.at(t) and window.DURATION.
+  const f = (new URLSearchParams(location.search).get("f") || "A").toLowerCase();
+  window.ready = new Promise((res) => {
+    const s = document.createElement("script");
+    s.src = `${f}.js`;
+    s.onload = async () => {
+      await document.fonts.load("700 64px 'Instrument Sans'");
+      await document.fonts.load("500 24px 'Instrument Sans'");
+      await document.fonts.load("600 21px 'Instrument Sans'");
+      window.at(0);
+      res(true);
+    };
+    document.body.appendChild(s);
+  });
+</script></body></html>

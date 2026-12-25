@@ -162,7 +162,7 @@
     </div>
     <div class="prose rv">
      <p>Evaluations already decide whether a response was acceptable to serve. Reading those same evaluations as an accounting signal needs no second pipeline, because the grade and the token count are attached to the same interaction record.</p>
-     <p>Akka Optimize reads evaluated production traffic to find work a smaller model can take, trains a candidate on that traffic, and shadows live requests with it before it serves any of them. A candidate that does not hold its grade is not promoted, <b>so the cost figure falls only when quality has been held.</b></p>
+     <p>Akka Optimize reads evaluated production traffic to find work a smaller model can take, trains a candidate on that traffic, and gives it a small share of live traffic before it serves the rest. A candidate that does not hold its grade is not promoted, <b>so the cost figure falls only when quality has been held.</b></p>
      <p>Swiggy cut prediction latency from 144ms to 71ms while reducing token consumption 22%. Specialized models tuned from an open-weight base run on up to 80% fewer tokens than foundry models.</p>
     </div>
    </div>
@@ -176,7 +176,7 @@
     <div class="qa rv">
      <div class="q">
       <h3>How do you compare two models on the same basis?</h3>
-      <p>Run both against the same evaluations on the same traffic. A candidate shadows live requests without serving them, so both figures come from the same work.</p>
+      <p>Run both against the same evaluations on the same traffic. A candidate serves a small share of live requests, so both figures come from the same kind of work.</p>
      </div>
      <div class="q">
       <h3>What if the evaluations are wrong?</h3>

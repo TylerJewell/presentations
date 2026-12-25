@@ -5,7 +5,7 @@
 <link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do you prove a rebuilt system matches the original? | Akka</title>
-<meta name="description" content="The original system becomes the answer key, and the rebuild must give the original's result for every case on every build.">
+<meta name="description" content="The rebuild must give the original's result for every case on every build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,8 +119,8 @@
       <h1 class="q-headline">How do you prove a rebuilt system <span class="accent">matches the original?</span></h1>
       <div class="answer">
         <div class="lab">Answer</div>
-        <p>The original system becomes the answer key. Cases are generated at every boundary and every known conflict. The original's result for each case is recorded, and the rebuild must give the same result for every case on every build.</p>
-        <p><b>Akka Specify runs the answer key on every build of the rebuild.</b> A build fails the moment a result differs from the original, long before acceptance testing.</p>
+        <p>The original system is the reference. Cases are generated at every boundary and every known conflict. The original's result for each case is recorded, and the rebuild must give the same result for every case on every build.</p>
+        <p><b>Akka Specify compares the rebuild with the original on every build.</b> A build fails the moment a result differs from the original, long before acceptance testing.</p>
       </div>
     </div>
   </section>
@@ -132,7 +132,7 @@
     </div>
     <div class="prose rv">
      <p>An existing system often lives in several forms at once: rate tables or rules in a spreadsheet, the code written around them, and the production service that other systems call. What the system does is known only by running it.</p>
-     <p>Discovery reads each of those sources and runs the original. Analysis lines the sources up and lists every place they disagree, and an owner signs a decision for each conflict before any code is written. The original then runs as an oracle: cases are generated at every weight break, every boundary between zones or tiers, every combination of rules and every recorded conflict, and the original's answer to each one is locked as the answer key.</p>
+     <p>Discovery reads each of those sources and runs the original. Analysis lines the sources up and lists every place they disagree, and an owner signs a decision for each conflict before any code is written. The original then runs as an oracle: cases are generated at every weight break, every boundary between zones or tiers, every combination of rules and every recorded conflict, and the original's answer to each one is locked as the expected result.</p>
      <p>The rebuild is correct when it gives the original's answer for every case in the key. Every difference that remains is a decision someone signed, and the record keeps it.</p>
     </div>
    </div>
@@ -154,10 +154,10 @@
    <div class="inner">
     <div class="sec-head">
      <div class="eyebrow">Where the check runs</div>
-     <h2 class="rv">The answer key runs on every build, and the original keeps running in production.</h2>
+     <h2 class="rv">The comparison with the original runs on every build, and the original keeps running in production.</h2>
     </div>
     <div class="prose rv">
-     <p>Integration tests run the rebuilt components on the real runtime, and the answer key runs beside them on every build. A result that drifts from the original fails that build.</p>
+     <p>Integration tests run the rebuilt components on the real runtime, and the comparison with the original runs beside them on every build. A result that drifts from the original fails that build.</p>
      <p>A release that passes its exit conditions goes into pre-production for user acceptance. The original keeps running beside the rebuild until a parallel run on live traffic shows the two agree.</p>
     </div>
    </div>
@@ -179,14 +179,14 @@
      </div>
      <div class="q">
       <h3>Does the rebuild have to run on the same technology?</h3>
-      <p>The answer key compares only results. The rebuild is designed from Akka components, and the check reads what each system returns for each case.</p>
+      <p>The comparison checks only results. The rebuild is designed from Akka components, and the check reads what each system returns for each case.</p>
      </div>
      <div class="q">
       <h3>When is the original retired?</h3>
       <p>The original is retired after the parallel run on live traffic shows the two systems agree.</p>
      </div>
     </div>
-    <div class="sources"><b>On Akka.</b> Discovery, probes, the answer key and exit conditions are capabilities of <a href="/platform/specify" class="accent">Akka Specify</a>.</div>
+    <div class="sources"><b>On Akka.</b> Discovery, probes, the comparison with the original and exit conditions are capabilities of <a href="/platform/specify" class="accent">Akka Specify</a>.</div>
    </div>
   </section>
 
@@ -200,7 +200,7 @@
        <a href="/platform/specify">
         <div class="k">Solution</div>
         <h3>Akka Specify</h3>
-        <p>A software factory for every idea.</p>
+        <p>Akka Specify builds production systems with AI.</p>
        </a>
        <a href="/guides/what-discovery-finds">
         <div class="k">Guide</div>

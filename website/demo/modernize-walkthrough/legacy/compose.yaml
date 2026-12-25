@@ -1,0 +1,53 @@
+# Apache Fineract and its PostgreSQL database, for local testing only.
+# Follows fineract/docker-compose-postgresql.yml and fineract/config/docker/{compose,env}.
+# The image tag is the commit checked out in ./fineract, so the source the probes read is the code that runs.
+#
+#   docker compose -f legacy/compose.yaml up -d
+#
+# Fineract API:  http://127.0.0.1:8080/fineract-provider/api/v1   (tenant "default", user mifos / password)
+# PostgreSQL:    127.0.0.1:5433, database fineract_default, read-only user discovery / discovery
+
+name: fineract-legacy
+
+services:
+  db:
+    image: postgres:18.3
+    restart: unless-stopped
+    env_file:
+      - ./fineract/config/docker/env/postgresql.env
+    volumes:
+      - ./fineract/config/docker/postgresql/docker-entrypoint-initdb.d/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db-init/02-readonly.sh:/docker-entrypoint-initdb.d/02-readonly.sh:ro
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "postgres", "-U", "root"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  fineract:
+    image: apache/fineract:15c65a8959bc67e2871da9cac259598b2186cc2c
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./fineract/config/docker/env/fineract.env
+      - ./fineract/config/docker/env/fineract-common.env
+      - ./fineract/config/docker/env/fineract-postgresql.env
+    environment:
+      # Plain HTTP so probes and the seed script need no certificate handling.
+      FINERACT_SERVER_SSL_ENABLED: "false"
+      FINERACT_SERVER_PORT: "8080"
+      FINERACT_DEFAULT_TENANTDB_TIMEZONE: "UTC"
+      # The repo's options without the remote debugger.
+      JAVA_TOOL_OPTIONS: "-Xmx1G -XX:MinRAMPercentage=25 -XX:MaxRAMPercentage=80 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=256m -XX:+UseContainerSupport --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED"
+    tmpfs:
+      - /tmp:rw,nosuid,size=256m
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  pgdata:

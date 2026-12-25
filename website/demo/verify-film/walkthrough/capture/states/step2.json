@@ -1,0 +1,74 @@
+{
+ "seq": [
+  {
+   "img": "step2/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "step2/0001.jpg",
+   "mark": "note"
+  },
+  {
+   "img": "step2/0002.jpg"
+  },
+  {
+   "img": "step2/0003.jpg"
+  },
+  {
+   "img": "step2/0004.jpg"
+  },
+  {
+   "img": "step2/0005.jpg"
+  },
+  {
+   "img": "step2/0006.jpg"
+  },
+  {
+   "img": "step2/0007.jpg"
+  },
+  {
+   "img": "step2/0008.jpg"
+  },
+  {
+   "img": "step2/0009.jpg"
+  },
+  {
+   "img": "step2/0010.jpg"
+  },
+  {
+   "img": "step2/0011.jpg"
+  },
+  {
+   "img": "step2/0012.jpg"
+  },
+  {
+   "img": "step2/0013.jpg"
+  },
+  {
+   "img": "step2/0014.jpg"
+  },
+  {
+   "img": "step2/0015.jpg"
+  },
+  {
+   "img": "step2/0016.jpg"
+  },
+  {
+   "img": "step2/0017.jpg"
+  }
+ ],
+ "boxes": {
+  "inProgram": {
+   "x": 142,
+   "y": 328,
+   "w": 357,
+   "h": 59
+  },
+  "note": {
+   "x": 176,
+   "y": 760,
+   "w": 1673,
+   "h": 83
+  }
+ }
+}

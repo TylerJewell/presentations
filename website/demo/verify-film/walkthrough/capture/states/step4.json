@@ -1,0 +1,185 @@
+{
+ "seq": [
+  {
+   "img": "step4/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "step4/0001.jpg",
+   "mark": "compliance"
+  },
+  {
+   "img": "step4/0002.jpg"
+  },
+  {
+   "img": "step4/0003.jpg"
+  },
+  {
+   "img": "step4/0004.jpg"
+  },
+  {
+   "img": "step4/0005.jpg"
+  },
+  {
+   "img": "step4/0006.jpg"
+  },
+  {
+   "img": "step4/0007.jpg"
+  },
+  {
+   "img": "step4/0008.jpg"
+  },
+  {
+   "img": "step4/0009.jpg"
+  },
+  {
+   "img": "step4/0010.jpg"
+  },
+  {
+   "img": "step4/0011.jpg"
+  },
+  {
+   "img": "step4/0012.jpg"
+  },
+  {
+   "img": "step4/0013.jpg"
+  },
+  {
+   "img": "step4/0014.jpg"
+  },
+  {
+   "img": "step4/0015.jpg"
+  },
+  {
+   "img": "step4/0016.jpg"
+  },
+  {
+   "img": "step4/0017.jpg"
+  },
+  {
+   "img": "step4/0018.jpg"
+  },
+  {
+   "img": "step4/0019.jpg"
+  },
+  {
+   "img": "step4/0020.jpg"
+  },
+  {
+   "img": "step4/0021.jpg"
+  },
+  {
+   "img": "step4/0022.jpg"
+  },
+  {
+   "img": "step4/0023.jpg"
+  },
+  {
+   "img": "step4/0024.jpg"
+  },
+  {
+   "img": "step4/0025.jpg"
+  },
+  {
+   "img": "step4/0026.jpg"
+  },
+  {
+   "img": "step4/0027.jpg"
+  },
+  {
+   "img": "step4/0028.jpg"
+  },
+  {
+   "img": "step4/0029.jpg"
+  },
+  {
+   "img": "step4/0030.jpg"
+  },
+  {
+   "img": "step4/0031.jpg"
+  },
+  {
+   "img": "step4/0032.jpg"
+  },
+  {
+   "img": "step4/0033.jpg"
+  },
+  {
+   "img": "step4/0034.jpg"
+  },
+  {
+   "img": "step4/0035.jpg"
+  },
+  {
+   "img": "step4/0036.jpg"
+  },
+  {
+   "img": "step4/0037.jpg"
+  },
+  {
+   "img": "step4/0038.jpg"
+  },
+  {
+   "img": "step4/0039.jpg"
+  },
+  {
+   "img": "step4/0040.jpg"
+  },
+  {
+   "img": "step4/0041.jpg"
+  },
+  {
+   "img": "step4/0042.jpg"
+  },
+  {
+   "img": "step4/0043.jpg"
+  },
+  {
+   "img": "step4/0044.jpg"
+  },
+  {
+   "img": "step4/0045.jpg"
+  },
+  {
+   "img": "step4/0046.jpg"
+  },
+  {
+   "img": "step4/0047.jpg"
+  },
+  {
+   "img": "step4/0048.jpg"
+  },
+  {
+   "img": "step4/0049.jpg"
+  },
+  {
+   "img": "step4/0050.jpg"
+  },
+  {
+   "img": "step4/0051.jpg"
+  },
+  {
+   "img": "step4/0052.jpg"
+  },
+  {
+   "img": "step4/0053.jpg"
+  },
+  {
+   "img": "step4/0054.jpg"
+  }
+ ],
+ "boxes": {
+  "owner": {
+   "x": 146,
+   "y": 332,
+   "w": 1733,
+   "h": 514
+  },
+  "compliance": {
+   "x": 146,
+   "y": 341,
+   "w": 1733,
+   "h": 537
+  }
+ }
+}

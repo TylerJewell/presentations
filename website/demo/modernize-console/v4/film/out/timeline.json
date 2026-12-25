@@ -1,0 +1,2020 @@
+{
+ "total": 895.888,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 17.21,
+   "clipAt": 0.35,
+   "file": null,
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 17.21,
+   "anim": 17.21
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 17.21,
+   "len": 16.285,
+   "clipAt": 17.56,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 17.21,
+   "t1": 33.495000000000005,
+   "anim": 16.285
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 33.495,
+   "len": 13.7,
+   "clipAt": 33.845,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 33.495,
+   "t1": 47.19499999999999,
+   "anim": 13.7
+  },
+  {
+   "k": 3,
+   "id": "4",
+   "start": 47.195,
+   "len": 16.21,
+   "clipAt": 47.545,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 47.195,
+   "t1": 63.405,
+   "anim": 16.21
+  },
+  {
+   "k": 4,
+   "id": "5",
+   "start": 63.405,
+   "len": 40.825,
+   "clipAt": 63.755,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 63.405,
+   "t1": 104.23,
+   "anim": 40.825
+  },
+  {
+   "k": 5,
+   "id": "6",
+   "start": 104.23,
+   "len": 15.567,
+   "clipAt": 104.613,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 104.23,
+   "t1": 119.797,
+   "anim": 15.567
+  },
+  {
+   "k": 6,
+   "id": "7",
+   "start": 119.797,
+   "len": 18.967,
+   "clipAt": 120.274,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 119.797,
+   "t1": 138.764,
+   "anim": 18.967
+  },
+  {
+   "k": 7,
+   "id": "8",
+   "start": 138.764,
+   "len": 9.092,
+   "clipAt": 141.461,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 138.764,
+   "t1": 147.85600000000002,
+   "anim": 9.092
+  },
+  {
+   "k": 8,
+   "id": "8a",
+   "start": 147.856,
+   "len": 12.633,
+   "clipAt": 148.218,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 147.856,
+   "t1": 160.489,
+   "anim": 12.633
+  },
+  {
+   "k": 9,
+   "id": "8b",
+   "start": 160.489,
+   "len": 20.57,
+   "clipAt": 160.839,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 160.489,
+   "t1": 181.059,
+   "anim": 20.57
+  },
+  {
+   "k": 10,
+   "id": "9",
+   "start": 181.059,
+   "len": 20.095,
+   "clipAt": 181.409,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 181.059,
+   "t1": 201.154,
+   "anim": 20.095
+  },
+  {
+   "k": 11,
+   "id": "10",
+   "start": 201.154,
+   "len": 10.5,
+   "clipAt": 201.504,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 201.154,
+   "t1": 211.654,
+   "anim": 10.5
+  },
+  {
+   "k": 12,
+   "id": "11",
+   "start": 211.654,
+   "len": 19.125,
+   "clipAt": 212.004,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 211.654,
+   "t1": 230.779,
+   "anim": 19.125
+  },
+  {
+   "k": 13,
+   "id": "11a",
+   "start": 230.779,
+   "len": 16.535,
+   "clipAt": 231.129,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 230.779,
+   "t1": 247.314,
+   "anim": 16.535
+  },
+  {
+   "k": 14,
+   "id": "11b",
+   "start": 247.314,
+   "len": 18.95,
+   "clipAt": 248.002,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 247.314,
+   "t1": 266.264,
+   "anim": 18.95
+  },
+  {
+   "k": 15,
+   "id": "12",
+   "start": 266.264,
+   "len": 14.56,
+   "clipAt": 266.614,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 266.264,
+   "t1": 280.824,
+   "anim": 14.56
+  },
+  {
+   "k": 16,
+   "id": "13",
+   "start": 280.824,
+   "len": 12.125,
+   "clipAt": 281.624,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 280.824,
+   "t1": 292.949,
+   "anim": 12.125
+  },
+  {
+   "k": 17,
+   "id": "14",
+   "start": 292.949,
+   "len": 14.26,
+   "clipAt": 293.299,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 292.949,
+   "t1": 307.209,
+   "anim": 14.26
+  },
+  {
+   "k": 18,
+   "id": "14a",
+   "start": 307.209,
+   "len": 13.465,
+   "clipAt": 307.559,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 307.209,
+   "t1": 320.674,
+   "anim": 13.465
+  },
+  {
+   "k": 19,
+   "id": "15a",
+   "start": 320.674,
+   "len": 12.8,
+   "clipAt": 321.033,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 320.674,
+   "t1": 333.474,
+   "anim": 12.8
+  },
+  {
+   "k": 20,
+   "id": "15b",
+   "start": 333.474,
+   "len": 10.78,
+   "clipAt": 334.049,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 333.474,
+   "t1": 344.25399999999996,
+   "anim": 10.78
+  },
+  {
+   "k": 21,
+   "id": "16",
+   "start": 344.254,
+   "len": 16.915,
+   "clipAt": 344.942,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 344.254,
+   "t1": 361.16900000000004,
+   "anim": 16.915
+  },
+  {
+   "k": 22,
+   "id": "17",
+   "start": 361.169,
+   "len": 11.715,
+   "clipAt": 361.519,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 361.169,
+   "t1": 372.88399999999996,
+   "anim": 11.715
+  },
+  {
+   "k": 23,
+   "id": "18",
+   "start": 372.884,
+   "len": 14.35,
+   "clipAt": 373.234,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 372.884,
+   "t1": 387.23400000000004,
+   "anim": 14.35
+  },
+  {
+   "k": 24,
+   "id": "19",
+   "start": 387.234,
+   "len": 11.667,
+   "clipAt": 387.766,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 387.234,
+   "t1": 398.90099999999995,
+   "anim": 11.667
+  },
+  {
+   "k": 25,
+   "id": "19a",
+   "start": 398.901,
+   "len": 8.933,
+   "clipAt": 400.063,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 398.901,
+   "t1": 407.834,
+   "anim": 8.933
+  },
+  {
+   "k": 26,
+   "id": "20",
+   "start": 407.834,
+   "len": 8.42,
+   "clipAt": 408.184,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 407.834,
+   "t1": 416.254,
+   "anim": 8.42
+  },
+  {
+   "k": 27,
+   "id": "21",
+   "start": 416.254,
+   "len": 13.185,
+   "clipAt": 416.604,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 416.254,
+   "t1": 429.439,
+   "anim": 13.185
+  },
+  {
+   "k": 28,
+   "id": "22",
+   "start": 429.439,
+   "len": 25.455,
+   "clipAt": 429.789,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 429.439,
+   "t1": 454.894,
+   "anim": 25.455
+  },
+  {
+   "k": 29,
+   "id": "23",
+   "start": 454.894,
+   "len": 14.95,
+   "clipAt": 455.942,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 454.894,
+   "t1": 469.844,
+   "anim": 14.95
+  },
+  {
+   "k": 30,
+   "id": "24",
+   "start": 469.844,
+   "len": 9.245,
+   "clipAt": 470.194,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 469.844,
+   "t1": 479.089,
+   "anim": 9.245
+  },
+  {
+   "k": 31,
+   "id": "25",
+   "start": 479.089,
+   "len": 13.08,
+   "clipAt": 479.439,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 479.089,
+   "t1": 492.169,
+   "anim": 13.08
+  },
+  {
+   "k": 32,
+   "id": "26",
+   "start": 492.169,
+   "len": 17.005,
+   "clipAt": 492.744,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 492.169,
+   "t1": 509.174,
+   "anim": 17.005
+  },
+  {
+   "k": 33,
+   "id": "27",
+   "start": 509.174,
+   "len": 8.975,
+   "clipAt": 509.974,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 509.174,
+   "t1": 518.149,
+   "anim": 8.975
+  },
+  {
+   "k": 34,
+   "id": "48",
+   "start": 518.149,
+   "len": 11.33,
+   "clipAt": 518.499,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 518.149,
+   "t1": 529.479,
+   "anim": 11.33
+  },
+  {
+   "k": 35,
+   "id": "28a",
+   "start": 529.479,
+   "len": 18.615,
+   "clipAt": 529.829,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 529.479,
+   "t1": 548.094,
+   "anim": 18.615
+  },
+  {
+   "k": 36,
+   "id": "29",
+   "start": 548.094,
+   "len": 15.095,
+   "clipAt": 548.444,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 548.094,
+   "t1": 563.1890000000001,
+   "anim": 15.095
+  },
+  {
+   "k": 37,
+   "id": "30",
+   "start": 563.189,
+   "len": 18.265,
+   "clipAt": 563.539,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 563.189,
+   "t1": 581.454,
+   "anim": 18.265
+  },
+  {
+   "k": 38,
+   "id": "31",
+   "start": 581.454,
+   "len": 10.24,
+   "clipAt": 581.804,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 581.454,
+   "t1": 591.694,
+   "anim": 10.24
+  },
+  {
+   "k": 39,
+   "id": "32",
+   "start": 591.694,
+   "len": 10.645,
+   "clipAt": 592.044,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 591.694,
+   "t1": 602.3389999999999,
+   "anim": 10.645
+  },
+  {
+   "k": 40,
+   "id": "32a",
+   "start": 602.339,
+   "len": 12.885,
+   "clipAt": 602.689,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 602.339,
+   "t1": 615.224,
+   "anim": 12.885
+  },
+  {
+   "k": 41,
+   "id": "32b",
+   "start": 615.224,
+   "len": 13.175,
+   "clipAt": 615.574,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 615.224,
+   "t1": 628.399,
+   "anim": 13.175
+  },
+  {
+   "k": 42,
+   "id": "32c",
+   "start": 628.399,
+   "len": 7.115,
+   "clipAt": 629.199,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 628.399,
+   "t1": 635.514,
+   "anim": 7.115
+  },
+  {
+   "k": 43,
+   "id": "33",
+   "start": 635.514,
+   "len": 9.92,
+   "clipAt": 635.864,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 635.514,
+   "t1": 645.434,
+   "anim": 9.92
+  },
+  {
+   "k": 44,
+   "id": "34",
+   "start": 645.434,
+   "len": 11.26,
+   "clipAt": 645.784,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 645.434,
+   "t1": 656.694,
+   "anim": 11.26
+  },
+  {
+   "k": 45,
+   "id": "35",
+   "start": 656.694,
+   "len": 11.358,
+   "clipAt": 659.007,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 656.694,
+   "t1": 668.0519999999999,
+   "anim": 11.358
+  },
+  {
+   "k": 46,
+   "id": "36",
+   "start": 668.052,
+   "len": 8.892,
+   "clipAt": 669.551,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 668.052,
+   "t1": 676.9440000000001,
+   "anim": 8.892
+  },
+  {
+   "k": 47,
+   "id": "37",
+   "start": 676.944,
+   "len": 12.917,
+   "clipAt": 677.537,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 676.944,
+   "t1": 689.861,
+   "anim": 12.917
+  },
+  {
+   "k": 48,
+   "id": "38",
+   "start": 689.861,
+   "len": 5.935,
+   "clipAt": 690.661,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 689.861,
+   "t1": 695.7959999999999,
+   "anim": 5.935
+  },
+  {
+   "k": 49,
+   "id": "39",
+   "start": 695.796,
+   "len": 13.29,
+   "clipAt": 696.146,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 695.796,
+   "t1": 709.086,
+   "anim": 13.29
+  },
+  {
+   "k": 50,
+   "id": "39a",
+   "start": 709.086,
+   "len": 15.555,
+   "clipAt": 709.436,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 709.086,
+   "t1": 724.641,
+   "anim": 15.555
+  },
+  {
+   "k": 51,
+   "id": "39b",
+   "start": 724.641,
+   "len": 12.025,
+   "clipAt": 725.216,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 724.641,
+   "t1": 736.6659999999999,
+   "anim": 12.025
+  },
+  {
+   "k": 52,
+   "id": "40",
+   "start": 736.666,
+   "len": 10.17,
+   "clipAt": 737.016,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 736.666,
+   "t1": 746.836,
+   "anim": 10.17
+  },
+  {
+   "k": 53,
+   "id": "41",
+   "start": 746.836,
+   "len": 8.467,
+   "clipAt": 747.227,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 746.836,
+   "t1": 755.303,
+   "anim": 8.467
+  },
+  {
+   "k": 54,
+   "id": "41a",
+   "start": 755.303,
+   "len": 9.635,
+   "clipAt": 755.653,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 755.303,
+   "t1": 764.938,
+   "anim": 9.635
+  },
+  {
+   "k": 55,
+   "id": "42",
+   "start": 764.938,
+   "len": 13.625,
+   "clipAt": 765.288,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 764.938,
+   "t1": 778.563,
+   "anim": 13.625
+  },
+  {
+   "k": 56,
+   "id": "43",
+   "start": 778.563,
+   "len": 13.01,
+   "clipAt": 778.913,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 778.563,
+   "t1": 791.573,
+   "anim": 13.01
+  },
+  {
+   "k": 57,
+   "id": "44",
+   "start": 791.573,
+   "len": 10.315,
+   "clipAt": 791.923,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 791.573,
+   "t1": 801.888,
+   "anim": 10.315
+  },
+  {
+   "k": 58,
+   "id": "45",
+   "start": 801.888,
+   "len": 11.03,
+   "clipAt": 802.238,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 801.888,
+   "t1": 812.918,
+   "anim": 11.03
+  },
+  {
+   "k": 59,
+   "id": "49",
+   "start": 812.918,
+   "len": 23.035,
+   "clipAt": 813.268,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 812.918,
+   "t1": 835.953,
+   "anim": 23.035
+  },
+  {
+   "k": 60,
+   "id": "49a",
+   "start": 835.953,
+   "len": 11.2,
+   "clipAt": 836.528,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 835.953,
+   "t1": 847.153,
+   "anim": 11.2
+  },
+  {
+   "k": 61,
+   "id": "46",
+   "start": 847.153,
+   "len": 9.42,
+   "clipAt": 847.503,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 847.153,
+   "t1": 856.573,
+   "anim": 9.42
+  },
+  {
+   "k": 62,
+   "id": "47",
+   "start": 856.573,
+   "len": 5.705,
+   "clipAt": 857.373,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 856.573,
+   "t1": 862.278,
+   "anim": 5.705
+  },
+  {
+   "k": 63,
+   "id": "50",
+   "start": 862.278,
+   "len": 22.61,
+   "clipAt": 862.628,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 862.278,
+   "t1": 884.888,
+   "anim": 22.61
+  },
+  {
+   "k": 64,
+   "id": "51",
+   "start": 884.888,
+   "len": 11,
+   "clipAt": 885.238,
+   "file": null,
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 884.888,
+   "t1": 895.888,
+   "anim": 11
+  }
+ ],
+ "sentences": [
+  {
+   "id": "1.1",
+   "scene": "1",
+   "text": "The Akka Agentic AI Platform scales AI efficiently.",
+   "from": 0.35,
+   "to": 4.355,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\1.1.wav"
+  },
+  {
+   "id": "1.2",
+   "scene": "1",
+   "text": "It has four solutions: Akka Specify builds systems, the Akka SDK runs them, Akka Verify governs them, and Akka Optimize runs them on the right models.",
+   "from": 5.155,
+   "to": 16.01,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\1.2.wav"
+  },
+  {
+   "id": "2.1",
+   "scene": "2",
+   "text": "Akka Specify runs a software factory for every idea.",
+   "from": 17.56,
+   "to": 21.285,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\2.1.wav"
+  },
+  {
+   "id": "2.2",
+   "scene": "2",
+   "text": "It turns an idea, or an existing system, into a production-ready system.",
+   "from": 22.085,
+   "to": 26.96,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\2.2.wav"
+  },
+  {
+   "id": "2.3",
+   "scene": "2",
+   "text": "An idea is a change that someone wants, described in plain words.",
+   "from": 27.76,
+   "to": 32.295,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\2.3.wav"
+  },
+  {
+   "id": "3.1",
+   "scene": "3",
+   "text": "This film follows one idea through that factory in the Akka console, from the first sentence to a service running on the Akka platform.",
+   "from": 33.845,
+   "to": 41.31,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\3.1.wav"
+  },
+  {
+   "id": "3.2",
+   "scene": "3",
+   "text": "The console is the web page where people watch and direct the work.",
+   "from": 42.11,
+   "to": 45.995,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\3.2.wav"
+  },
+  {
+   "id": "4.1",
+   "scene": "4",
+   "text": "A bank runs its lending on Apache Fineract.",
+   "from": 47.545,
+   "to": 50.535,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\4.1.wav"
+  },
+  {
+   "id": "4.2",
+   "scene": "4",
+   "text": "Fineract is an open-source core banking system, the software that holds a bank's accounts and loans.",
+   "from": 51.335,
+   "to": 57.15,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\4.2.wav"
+  },
+  {
+   "id": "4.3",
+   "scene": "4",
+   "text": "Its owner wants the loan application part rebuilt as a new system on Akka.",
+   "from": 57.95,
+   "to": 62.205,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\4.3.wav"
+  },
+  {
+   "id": "5.1",
+   "scene": "5",
+   "text": "Every change to a system is an idea, and an idea moves through nine stations.",
+   "from": 63.755,
+   "to": 68.885,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.1.wav"
+  },
+  {
+   "id": "5.2",
+   "scene": "5",
+   "text": "A station is one step of the work, done by an AI coding assistant and checked by people.",
+   "from": 69.685,
+   "to": 75.12,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.2.wav"
+  },
+  {
+   "id": "5.3",
+   "scene": "5",
+   "text": "Each station takes what the one before it produced and hands on something new.",
+   "from": 75.92,
+   "to": 80.215,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.3.wav"
+  },
+  {
+   "id": "5.4",
+   "scene": "5",
+   "text": "Discover studies what exists.",
+   "from": 81.015,
+   "to": 83.3,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.4.wav"
+  },
+  {
+   "id": "5.5",
+   "scene": "5",
+   "text": "Specify writes the specification, and Clarify settles what it leaves open.",
+   "from": 84.1,
+   "to": 88.795,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.5.wav"
+  },
+  {
+   "id": "5.6",
+   "scene": "5",
+   "text": "Plan designs the system, and Tasks breaks the plan into work.",
+   "from": 89.595,
+   "to": 93.7,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.6.wav"
+  },
+  {
+   "id": "5.7",
+   "scene": "5",
+   "text": "Implement builds it, and Review reads what was built.",
+   "from": 94.5,
+   "to": 97.925,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.7.wav"
+  },
+  {
+   "id": "5.8",
+   "scene": "5",
+   "text": "Conform checks it against the organization's conditions, and Ship releases it.",
+   "from": 98.725,
+   "to": 103.03,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\5.8.wav"
+  },
+  {
+   "id": "6.1",
+   "scene": "6",
+   "text": "The person who wants the change is its owner, here the owner of lending operations.",
+   "from": 104.613,
+   "to": 109.578,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\6.1.wav"
+  },
+  {
+   "id": "6.2",
+   "scene": "6",
+   "text": "The owner starts with the idea in plain words: analyze our existing loan application system, and help me design and build its replacement.",
+   "from": 110.579,
+   "to": 118.564,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\6.2.wav"
+  },
+  {
+   "id": "7.1",
+   "scene": "7",
+   "text": "The owner adds materials: the written lending policy, the source code, the address of a running test copy, and a read-only database.",
+   "from": 120.274,
+   "to": 128.419,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\7.1.wav"
+  },
+  {
+   "id": "7.2",
+   "scene": "7",
+   "text": "They give Akka the background, the context and the requirements it will use to assess the existing system and to create a plan.",
+   "from": 129.982,
+   "to": 137.437,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\7.2.wav"
+  },
+  {
+   "id": "8.1",
+   "scene": "8",
+   "text": "The owner names the people who know how the work is done today.",
+   "from": 141.461,
+   "to": 144.856,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8.1.wav"
+  },
+  {
+   "id": "8a.1",
+   "scene": "8a",
+   "text": "An experience standard is the bank's written rules for how its screens look, read and behave.",
+   "from": 148.218,
+   "to": 153.803,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8a.1.wav"
+  },
+  {
+   "id": "8a.2",
+   "scene": "8a",
+   "text": "The new system has screens that people use, so the standard applies to this idea.",
+   "from": 154.672,
+   "to": 159.277,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8a.2.wav"
+  },
+  {
+   "id": "8b.1",
+   "scene": "8b",
+   "text": "The first station studies what exists, and that study is called discovery.",
+   "from": 160.839,
+   "to": 165.344,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8b.1.wav"
+  },
+  {
+   "id": "8b.2",
+   "scene": "8b",
+   "text": "A probe is a small program that examines an existing system and reports what it finds.",
+   "from": 166.144,
+   "to": 171.564,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8b.2.wav"
+  },
+  {
+   "id": "8b.3",
+   "scene": "8b",
+   "text": "This idea replaces a system, so discovery will probe it with Akka's probes, the bank's, and any the project adds.",
+   "from": 172.364,
+   "to": 179.859,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\8b.3.wav"
+  },
+  {
+   "id": "9.1",
+   "scene": "9",
+   "text": "The owner chooses the lane, which is where finished work goes: here, Akka runs it in production.",
+   "from": 181.409,
+   "to": 186.944,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\9.1.wav"
+  },
+  {
+   "id": "9.2",
+   "scene": "9",
+   "text": "The owner also limits what the idea may spend and how long one run of the assistant may last before a person is asked.",
+   "from": 187.744,
+   "to": 194.629,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\9.2.wav"
+  },
+  {
+   "id": "9.3",
+   "scene": "9",
+   "text": "The owner keeps the decisions, and asks Akka to stop after each station.",
+   "from": 195.429,
+   "to": 199.954,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\9.3.wav"
+  },
+  {
+   "id": "10.1",
+   "scene": "10",
+   "text": "Discover is the first station.",
+   "from": 201.504,
+   "to": 203.469,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\10.1.wav"
+  },
+  {
+   "id": "10.2",
+   "scene": "10",
+   "text": "Its job is to understand the existing system, and the screens people will need, before anything is written.",
+   "from": 204.269,
+   "to": 210.454,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\10.2.wav"
+  },
+  {
+   "id": "11.1",
+   "scene": "11",
+   "text": "Research is running.",
+   "from": 212.004,
+   "to": 213.289,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11.1.wav"
+  },
+  {
+   "id": "11.2",
+   "scene": "11",
+   "text": "A finding is one fact about the existing system or its rules.",
+   "from": 214.089,
+   "to": 218.284,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11.2.wav"
+  },
+  {
+   "id": "11.3",
+   "scene": "11",
+   "text": "Each finding joins the list as it is written, with the source it came from.",
+   "from": 219.084,
+   "to": 223.274,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11.3.wav"
+  },
+  {
+   "id": "11.4",
+   "scene": "11",
+   "text": "The transcript beside it shows each file the coding assistant reads and each command it runs.",
+   "from": 224.074,
+   "to": 229.579,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11.4.wav"
+  },
+  {
+   "id": "11a.1",
+   "scene": "11a",
+   "text": "The Design page describes a system and the rules it is held to.",
+   "from": 231.129,
+   "to": 234.834,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11a.1.wav"
+  },
+  {
+   "id": "11a.2",
+   "scene": "11a",
+   "text": "Here it lists the probes this project can run.",
+   "from": 235.634,
+   "to": 238.569,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11a.2.wav"
+  },
+  {
+   "id": "11a.3",
+   "scene": "11a",
+   "text": "Two of them were proposed by Akka for this idea: one submits test applications, and one queries the database.",
+   "from": 239.369,
+   "to": 246.114,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11a.3.wav"
+  },
+  {
+   "id": "11b.1",
+   "scene": "11b",
+   "text": "A probe that a project adds runs only after a person reads what it does and approves it.",
+   "from": 248.002,
+   "to": 253.422,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11b.1.wav"
+  },
+  {
+   "id": "11b.2",
+   "scene": "11b",
+   "text": "It reaches only a copy of the system set up for testing, never the one in production.",
+   "from": 255.234,
+   "to": 260.099,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11b.2.wav"
+  },
+  {
+   "id": "11b.3",
+   "scene": "11b",
+   "text": "The owner can try it before discovery uses it.",
+   "from": 261.912,
+   "to": 264.726,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\11b.3.wav"
+  },
+  {
+   "id": "12.1",
+   "scene": "12",
+   "text": "The System step takes an inventory of the existing software.",
+   "from": 266.614,
+   "to": 270.189,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\12.1.wav"
+  },
+  {
+   "id": "12.2",
+   "scene": "12",
+   "text": "It then submits test applications to the copy, using the largest and smallest values that each lending rule allows, and values just beyond them.",
+   "from": 270.989,
+   "to": 279.624,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\12.2.wav"
+  },
+  {
+   "id": "13.1",
+   "scene": "13",
+   "text": "Probing finds where the system and the written policy disagree: the system accepts a small business loan of one hundred fifty thousand, and the policy allows one hundred thousand.",
+   "from": 281.624,
+   "to": 291.299,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\13.1.wav"
+  },
+  {
+   "id": "14.1",
+   "scene": "14",
+   "text": "Concepts writes down what each business term means, so that people and the assistant use the same words.",
+   "from": 293.299,
+   "to": 299.274,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\14.1.wav"
+  },
+  {
+   "id": "14.2",
+   "scene": "14",
+   "text": "The two steps that look at how others solve the problem were skipped for a replacement, and the skip is recorded.",
+   "from": 300.074,
+   "to": 306.009,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\14.2.wav"
+  },
+  {
+   "id": "14a.1",
+   "scene": "14a",
+   "text": "Akka reads each rule of the experience standard and says whether it applies to this idea, and to which screen.",
+   "from": 307.559,
+   "to": 313.839,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\14a.1.wav"
+  },
+  {
+   "id": "14a.2",
+   "scene": "14a",
+   "text": "Where the standard does not decide, Akka asks the owner and recommends an answer.",
+   "from": 314.639,
+   "to": 319.474,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\14a.2.wav"
+  },
+  {
+   "id": "15a.1",
+   "scene": "15a",
+   "text": "A mock is a drawing of a screen, made before the screen is built.",
+   "from": 321.033,
+   "to": 324.958,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\15a.1.wav"
+  },
+  {
+   "id": "15a.2",
+   "scene": "15a",
+   "text": "Akka draws a mock of each screen the new system needs.",
+   "from": 325.787,
+   "to": 329.131,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\15a.2.wav"
+  },
+  {
+   "id": "15a.3",
+   "scene": "15a",
+   "text": "The owner can send one back with a comment.",
+   "from": 329.96,
+   "to": 332.265,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\15a.3.wav"
+  },
+  {
+   "id": "15b.1",
+   "scene": "15b",
+   "text": "Akka draws it again, and the owner accepts it.",
+   "from": 334.049,
+   "to": 336.704,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\15b.1.wav"
+  },
+  {
+   "id": "15b.2",
+   "scene": "15b",
+   "text": "Work on a screen goes further only after its mock is accepted.",
+   "from": 338.854,
+   "to": 342.829,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\15b.2.wav"
+  },
+  {
+   "id": "16.1",
+   "scene": "16",
+   "text": "The last step is Confirm.",
+   "from": 344.942,
+   "to": 346.806,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\16.1.wav"
+  },
+  {
+   "id": "16.2",
+   "scene": "16",
+   "text": "Akka writes its understanding as forty-five statements, and the owner settles each one.",
+   "from": 348.619,
+   "to": 353.819,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\16.2.wav"
+  },
+  {
+   "id": "16.3",
+   "scene": "16",
+   "text": "On the loan limit the owner decided that the rebuild follows the policy.",
+   "from": 355.631,
+   "to": 359.631,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\16.3.wav"
+  },
+  {
+   "id": "17.1",
+   "scene": "17",
+   "text": "Discover hands on one hundred thirteen findings, a map of the existing system, two accepted screens, the experience rules that apply, and the agreed understanding.",
+   "from": 361.519,
+   "to": 371.684,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\17.1.wav"
+  },
+  {
+   "id": "18.1",
+   "scene": "18",
+   "text": "Specify takes the findings and the agreed understanding, and writes the specification: the stories people need and the requirements the system must meet.",
+   "from": 373.234,
+   "to": 381.939,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\18.1.wav"
+  },
+  {
+   "id": "18.2",
+   "scene": "18",
+   "text": "A requirement is one thing the system must do.",
+   "from": 382.739,
+   "to": 386.034,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\18.2.wav"
+  },
+  {
+   "id": "19.1",
+   "scene": "19",
+   "text": "Every requirement traces back to discovery.",
+   "from": 387.766,
+   "to": 390.496,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\19.1.wav"
+  },
+  {
+   "id": "19.2",
+   "scene": "19",
+   "text": "This one rests on a section of the lending policy and on the owner's decision about the limit.",
+   "from": 392.385,
+   "to": 397.519,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\19.2.wav"
+  },
+  {
+   "id": "19a.1",
+   "scene": "19a",
+   "text": "Each experience rule that applies becomes a requirement too, so the screens are built and checked against it.",
+   "from": 400.063,
+   "to": 405.822,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\19a.1.wav"
+  },
+  {
+   "id": "20.1",
+   "scene": "20",
+   "text": "The owner reads the specification and approves it.",
+   "from": 408.184,
+   "to": 410.949,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\20.1.wav"
+  },
+  {
+   "id": "20.2",
+   "scene": "20",
+   "text": "The approved specification is what Clarify receives.",
+   "from": 411.749,
+   "to": 415.054,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\20.2.wav"
+  },
+  {
+   "id": "21.1",
+   "scene": "21",
+   "text": "Clarify looks for what the specification still leaves open and puts each gap to the owner as a question.",
+   "from": 416.604,
+   "to": 422.589,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\21.1.wav"
+  },
+  {
+   "id": "21.2",
+   "scene": "21",
+   "text": "Each answer is recorded as a decision, and the settled specification goes to Plan.",
+   "from": 423.389,
+   "to": 428.239,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\21.2.wav"
+  },
+  {
+   "id": "22.1",
+   "scene": "22",
+   "text": "Plan takes the settled specification and designs the system from the components Akka provides.",
+   "from": 429.789,
+   "to": 435.344,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\22.1.wav"
+  },
+  {
+   "id": "22.2",
+   "scene": "22",
+   "text": "A component is a building block of an Akka system.",
+   "from": 436.144,
+   "to": 439.149,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\22.2.wav"
+  },
+  {
+   "id": "22.3",
+   "scene": "22",
+   "text": "An entity keeps durable state.",
+   "from": 439.949,
+   "to": 442.164,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\22.3.wav"
+  },
+  {
+   "id": "22.4",
+   "scene": "22",
+   "text": "A workflow runs a long process step by step.",
+   "from": 442.964,
+   "to": 446.299,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\22.4.wav"
+  },
+  {
+   "id": "22.5",
+   "scene": "22",
+   "text": "A view answers queries, a consumer reacts to events, and an endpoint serves requests.",
+   "from": 447.099,
+   "to": 453.694,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\22.5.wav"
+  },
+  {
+   "id": "23.1",
+   "scene": "23",
+   "text": "The plan chooses the components for this system and says why.",
+   "from": 455.942,
+   "to": 459.376,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\23.1.wav"
+  },
+  {
+   "id": "23.2",
+   "scene": "23",
+   "text": "Each application is an event sourced entity, because the specification requires its history.",
+   "from": 462.376,
+   "to": 467.946,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\23.2.wav"
+  },
+  {
+   "id": "24.1",
+   "scene": "24",
+   "text": "In this first plan, the eligibility check asks the core banking system for the client's open loans each time an application is submitted.",
+   "from": 470.194,
+   "to": 477.889,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\24.1.wav"
+  },
+  {
+   "id": "25.1",
+   "scene": "25",
+   "text": "The Design page shows the proposed architecture.",
+   "from": 479.439,
+   "to": 482.294,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\25.1.wav"
+  },
+  {
+   "id": "25.2",
+   "scene": "25",
+   "text": "The map lays out every component by type: endpoints, workflows, entities, and the views and consumers that read from them.",
+   "from": 483.094,
+   "to": 490.969,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\25.2.wav"
+  },
+  {
+   "id": "26.1",
+   "scene": "26",
+   "text": "Opening the application entity shows which components call it, the state it holds, and which components read its events.",
+   "from": 492.744,
+   "to": 499.374,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\26.1.wav"
+  },
+  {
+   "id": "26.2",
+   "scene": "26",
+   "text": "Its lifecycle is drawn below: each status an application can be in, and the event that moves it to the next.",
+   "from": 501.524,
+   "to": 507.749,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\26.2.wav"
+  },
+  {
+   "id": "27.1",
+   "scene": "27",
+   "text": "The hand-over workflow opens to its steps in the order they run, with what happens when the core banking system refuses.",
+   "from": 509.974,
+   "to": 516.499,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\27.1.wav"
+  },
+  {
+   "id": "48.1",
+   "scene": "48",
+   "text": "Plan also settles how the screens look.",
+   "from": 518.499,
+   "to": 520.944,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\48.1.wav"
+  },
+  {
+   "id": "48.2",
+   "scene": "48",
+   "text": "The Design page holds the experience standard the new screens follow: its rules, and the bank's colours and type.",
+   "from": 521.744,
+   "to": 528.279,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\48.2.wav"
+  },
+  {
+   "id": "28a.1",
+   "scene": "28a",
+   "text": "A review gate is a point where the work waits until a named person approves something.",
+   "from": 529.829,
+   "to": 534.834,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\28a.1.wav"
+  },
+  {
+   "id": "28a.2",
+   "scene": "28a",
+   "text": "In this plan, the data model, which is the shape of the stored information, waits for the owner.",
+   "from": 535.634,
+   "to": 541.019,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\28a.2.wav"
+  },
+  {
+   "id": "28a.3",
+   "scene": "28a",
+   "text": "The cutover plan, which is how the bank moves to the new system, waits for operations.",
+   "from": 541.819,
+   "to": 546.894,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\28a.3.wav"
+  },
+  {
+   "id": "29.1",
+   "scene": "29",
+   "text": "An exit condition is a check the work must pass before it moves on.",
+   "from": 548.444,
+   "to": 552.589,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\29.1.wav"
+  },
+  {
+   "id": "29.2",
+   "scene": "29",
+   "text": "Exit conditions are the organization's definition of done, grouped by the stage where each is checked.",
+   "from": 553.389,
+   "to": 559.104,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\29.2.wav"
+  },
+  {
+   "id": "29.3",
+   "scene": "29",
+   "text": "Plan hands the design to Tasks.",
+   "from": 559.904,
+   "to": 561.989,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\29.3.wav"
+  },
+  {
+   "id": "30.1",
+   "scene": "30",
+   "text": "Tasks takes the plan and breaks it into sixty two tasks in eight phases.",
+   "from": 563.539,
+   "to": 568.464,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\30.1.wav"
+  },
+  {
+   "id": "30.2",
+   "scene": "30",
+   "text": "Each task names the file it changes, and the model and effort that will do it.",
+   "from": 569.264,
+   "to": 573.889,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\30.2.wav"
+  },
+  {
+   "id": "30.3",
+   "scene": "30",
+   "text": "The model is the AI that does the task, and the effort is how much reasoning it uses.",
+   "from": 574.689,
+   "to": 580.254,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\30.3.wav"
+  },
+  {
+   "id": "31.1",
+   "scene": "31",
+   "text": "The plan band shows the whole idea at once.",
+   "from": 581.804,
+   "to": 584.669,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\31.1.wav"
+  },
+  {
+   "id": "31.2",
+   "scene": "31",
+   "text": "Every task is a box, and tasks that do not depend on each other run in parallel.",
+   "from": 585.469,
+   "to": 590.494,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\31.2.wav"
+  },
+  {
+   "id": "32.1",
+   "scene": "32",
+   "text": "Implement takes the task list, and the coding assistant builds.",
+   "from": 592.044,
+   "to": 595.714,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32.1.wav"
+  },
+  {
+   "id": "32.2",
+   "scene": "32",
+   "text": "Tasks fill phase by phase, and the transcript shows the work as it happens.",
+   "from": 596.514,
+   "to": 601.139,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32.2.wav"
+  },
+  {
+   "id": "32a.1",
+   "scene": "32a",
+   "text": "An agent is one worker of the coding assistant, and several work at once on separate tasks.",
+   "from": 602.689,
+   "to": 608.174,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32a.1.wav"
+  },
+  {
+   "id": "32a.2",
+   "scene": "32a",
+   "text": "Each shows its task and its recent activity, and its transcript opens beside it.",
+   "from": 608.974,
+   "to": 614.024,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32a.2.wav"
+  },
+  {
+   "id": "32b.1",
+   "scene": "32b",
+   "text": "One agent reaches a choice the plan left open.",
+   "from": 615.574,
+   "to": 618.329,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32b.1.wav"
+  },
+  {
+   "id": "32b.2",
+   "scene": "32b",
+   "text": "It asks the owner, with options and a recommendation.",
+   "from": 619.129,
+   "to": 622.644,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32b.2.wav"
+  },
+  {
+   "id": "32b.3",
+   "scene": "32b",
+   "text": "The tasks that depend on the answer wait, and the others go on.",
+   "from": 623.444,
+   "to": 627.199,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32b.3.wav"
+  },
+  {
+   "id": "32c.1",
+   "scene": "32c",
+   "text": "The last phase waits at a review gate until operations approves the cutover plan.",
+   "from": 629.199,
+   "to": 633.864,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\32c.1.wav"
+  },
+  {
+   "id": "33.1",
+   "scene": "33",
+   "text": "Each run shows how long it took, what it cost, and the files it changed.",
+   "from": 635.864,
+   "to": 640.394,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\33.1.wav"
+  },
+  {
+   "id": "33.2",
+   "scene": "33",
+   "text": "Implement hands on a built service with its tests.",
+   "from": 641.194,
+   "to": 644.234,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\33.2.wav"
+  },
+  {
+   "id": "34.1",
+   "scene": "34",
+   "text": "Review takes the build and reads it against the specification and against the practices of the Akka runtime.",
+   "from": 645.784,
+   "to": 651.829,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\34.1.wav"
+  },
+  {
+   "id": "34.2",
+   "scene": "34",
+   "text": "The build is the working software and its tests.",
+   "from": 652.629,
+   "to": 655.494,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\34.2.wav"
+  },
+  {
+   "id": "35.1",
+   "scene": "35",
+   "text": "It finds a design that will be slow: every eligibility check waits on a call to the core banking system.",
+   "from": 659.007,
+   "to": 665.052,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\35.1.wav"
+  },
+  {
+   "id": "36.1",
+   "scene": "36",
+   "text": "This is a design problem, so the owner sends the idea back to Plan, with the reason.",
+   "from": 669.551,
+   "to": 674.595,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\36.1.wav"
+  },
+  {
+   "id": "37.1",
+   "scene": "37",
+   "text": "The plan changes.",
+   "from": 677.537,
+   "to": 678.792,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\37.1.wav"
+  },
+  {
+   "id": "37.2",
+   "scene": "37",
+   "text": "Each client's open loans are kept in an entity of their own, kept current by events from core banking, so the check reads from memory.",
+   "from": 681.053,
+   "to": 688.418,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\37.2.wav"
+  },
+  {
+   "id": "38.1",
+   "scene": "38",
+   "text": "The Design page shows the new component and what now calls it.",
+   "from": 690.661,
+   "to": 694.146,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\38.1.wav"
+  },
+  {
+   "id": "39.1",
+   "scene": "39",
+   "text": "Only the stations after the change run again.",
+   "from": 696.146,
+   "to": 698.876,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39.1.wav"
+  },
+  {
+   "id": "39.2",
+   "scene": "39",
+   "text": "Tasks adds the work, Implement builds it, and Review passes the build.",
+   "from": 699.676,
+   "to": 704.301,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39.2.wav"
+  },
+  {
+   "id": "39.3",
+   "scene": "39",
+   "text": "The earlier visits stay in the idea's record.",
+   "from": 705.101,
+   "to": 707.886,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39.3.wav"
+  },
+  {
+   "id": "39a.1",
+   "scene": "39a",
+   "text": "Discovery found a loan limit that the old system did not keep.",
+   "from": 709.436,
+   "to": 713.051,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39a.1.wav"
+  },
+  {
+   "id": "39a.2",
+   "scene": "39a",
+   "text": "The owner adds it as an exit condition of this project, checked by a test.",
+   "from": 713.851,
+   "to": 718.046,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39a.2.wav"
+  },
+  {
+   "id": "39a.3",
+   "scene": "39a",
+   "text": "A test is a small program that tries a rule and reports whether it holds.",
+   "from": 718.846,
+   "to": 723.441,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39a.3.wav"
+  },
+  {
+   "id": "39b.1",
+   "scene": "39b",
+   "text": "A person approves the exact command the check runs, and can run it at once.",
+   "from": 725.216,
+   "to": 729.856,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39b.1.wav"
+  },
+  {
+   "id": "39b.2",
+   "scene": "39b",
+   "text": "From now on, work in this project is checked against it.",
+   "from": 732.006,
+   "to": 735.241,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\39b.2.wav"
+  },
+  {
+   "id": "40.1",
+   "scene": "40",
+   "text": "Conform takes the reviewed build and checks it against the exit conditions, stage by stage.",
+   "from": 737.016,
+   "to": 742.491,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\40.1.wav"
+  },
+  {
+   "id": "40.2",
+   "scene": "40",
+   "text": "Its answer is called the verdict.",
+   "from": 743.291,
+   "to": 745.636,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\40.2.wav"
+  },
+  {
+   "id": "41.1",
+   "scene": "41",
+   "text": "The first run failed four conditions.",
+   "from": 747.227,
+   "to": 749.522,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\41.1.wav"
+  },
+  {
+   "id": "41.2",
+   "scene": "41",
+   "text": "The failures went back to the build, and the second run met them.",
+   "from": 750.567,
+   "to": 754.062,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\41.2.wav"
+  },
+  {
+   "id": "41a.1",
+   "scene": "41a",
+   "text": "For the screens, Conform lists each experience rule it checks with its result, and each screen the idea added, as the owner accepted it.",
+   "from": 755.653,
+   "to": 763.738,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\41a.1.wav"
+  },
+  {
+   "id": "42.1",
+   "scene": "42",
+   "text": "Some conditions are a person's to sign.",
+   "from": 765.288,
+   "to": 767.653,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\42.1.wav"
+  },
+  {
+   "id": "42.2",
+   "scene": "42",
+   "text": "Signing means that a named person states the condition is met.",
+   "from": 768.453,
+   "to": 772.278,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\42.2.wav"
+  },
+  {
+   "id": "42.3",
+   "scene": "42",
+   "text": "The owner signs, and Conform hands on its verdict: ready to ship.",
+   "from": 773.078,
+   "to": 777.363,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\42.3.wav"
+  },
+  {
+   "id": "43.1",
+   "scene": "43",
+   "text": "Ship takes that verdict and the lane chosen at the start, Deploy to Akka.",
+   "from": 778.913,
+   "to": 783.258,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\43.1.wav"
+  },
+  {
+   "id": "43.2",
+   "scene": "43",
+   "text": "The platform signs the control bundle the release ships under: the security and compliance controls it must run with.",
+   "from": 784.058,
+   "to": 790.373,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\43.2.wav"
+  },
+  {
+   "id": "44.1",
+   "scene": "44",
+   "text": "Akka deploys the service to its project on the platform and activates it.",
+   "from": 791.923,
+   "to": 795.978,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\44.1.wav"
+  },
+  {
+   "id": "44.2",
+   "scene": "44",
+   "text": "A route is set up, so requests to the service's address reach it.",
+   "from": 796.778,
+   "to": 800.688,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\44.2.wav"
+  },
+  {
+   "id": "45.1",
+   "scene": "45",
+   "text": "The controls in the signed bundle are applied to the running service.",
+   "from": 802.238,
+   "to": 805.843,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\45.1.wav"
+  },
+  {
+   "id": "45.2",
+   "scene": "45",
+   "text": "The service is active and serving traffic.",
+   "from": 806.643,
+   "to": 809.118,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\45.2.wav"
+  },
+  {
+   "id": "49.1",
+   "scene": "49",
+   "text": "The service now runs on the Akka platform, and the route leads to it.",
+   "from": 813.268,
+   "to": 817.063,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49.1.wav"
+  },
+  {
+   "id": "49.2",
+   "scene": "49",
+   "text": "A loan officer opens the new application in a browser, in the bank's brand.",
+   "from": 817.863,
+   "to": 822.178,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49.2.wav"
+  },
+  {
+   "id": "49.3",
+   "scene": "49",
+   "text": "A Small Business Loan for one hundred twenty thousand is answered at once: not eligible, with the rule and its limit.",
+   "from": 822.978,
+   "to": 829.703,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49.3.wav"
+  },
+  {
+   "id": "49.4",
+   "scene": "49",
+   "text": "At one hundred thousand it is eligible, and it joins the approvers' queue.",
+   "from": 830.503,
+   "to": 834.753,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49.4.wav"
+  },
+  {
+   "id": "49a.1",
+   "scene": "49a",
+   "text": "The accepted screens are now recorded as the system's screens.",
+   "from": 836.528,
+   "to": 840.283,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49a.1.wav"
+  },
+  {
+   "id": "49a.2",
+   "scene": "49a",
+   "text": "The next idea that changes one starts from them.",
+   "from": 842.433,
+   "to": 845.728,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\49a.2.wav"
+  },
+  {
+   "id": "46.1",
+   "scene": "46",
+   "text": "The idea is shipped.",
+   "from": 847.503,
+   "to": 848.988,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\46.1.wav"
+  },
+  {
+   "id": "46.2",
+   "scene": "46",
+   "text": "Its record holds every station, every visit, every decision, and what the work cost.",
+   "from": 849.788,
+   "to": 855.373,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\46.2.wav"
+  },
+  {
+   "id": "47.1",
+   "scene": "47",
+   "text": "The next idea starts from the system that now exists.",
+   "from": 857.373,
+   "to": 860.628,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\47.1.wav"
+  },
+  {
+   "id": "50.1",
+   "scene": "50",
+   "text": "That is one idea, from a sentence to a service running on the Akka platform.",
+   "from": 862.628,
+   "to": 867.243,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\50.1.wav"
+  },
+  {
+   "id": "50.2",
+   "scene": "50",
+   "text": "Each station took what the one before it produced and handed on something new: findings and screens, a specification, a design, tasks, a build, a verdict, and a release.",
+   "from": 868.043,
+   "to": 879.363,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\50.2.wav"
+  },
+  {
+   "id": "50.3",
+   "scene": "50",
+   "text": "The owner made the decisions, and the record keeps every one.",
+   "from": 880.163,
+   "to": 883.688,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\50.3.wav"
+  },
+  {
+   "id": "51.1",
+   "scene": "51",
+   "text": "Akka Specify runs this software factory for every idea.",
+   "from": 885.238,
+   "to": 889.123,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v4\\audio\\cut\\51.1.wav"
+  }
+ ]
+}

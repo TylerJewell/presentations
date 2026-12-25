@@ -1,14 +1,14 @@
-/* Answered2. The road of p2 again, with Akka Specify under every stage and what it does about each constraint. The
-   road is IX.cables in ix.js, the one file this slide needs beside it.
+/* Answered2. IT solutions delivery as a road, with Akka Specify under every stage and what it does about each
+   constraint. The road is IX.cables in ix.js, the one file this slide needs beside it.
 
-   On the first beat the slide sets in as the picture p2 builds: seven stages in series, held by the four
+   On the first beat the slide sets in as one picture: seven stages in series, held by the four
    constraints, with the production line at the far end. On the second beat a bracket draws under the seven stage
    names and the words Akka Specify rise under it. Every cable then lets go at once and draws back to its anchor,
    the constraints' names turn grey, one short line rises under each name, and the stages slide forward, shorten
-   and turn yellow, as on p2.
+   and turn yellow.
 
-   The road's near edge is higher than on p2, so the stage names, the bracket and its label end at y = 860. The
-   three anchors at the right stand closer to the road than on p2, so each line fits on one row inside the gutter.
+   The road's near edge is at NEAR, so the stage names, the bracket and its label end at y = 860. The three anchors
+   at the right stand at COLX, close enough to the road that each line fits on one row inside the gutter.
    The word Production cannot glide down beside the road past those lines, so it fades at the far end as its line
    leaves and returns beside the line at the near edge.
 
@@ -22,7 +22,7 @@
   const NEAR = 760;            /* the y of the road's near edge */
   const COLX = 1307;           /* the anchors at the right; their text then starts under the P of Production in the final frame */
 
-  /* Each constraint, its anchor and what its cables hold, as on p2, and `how`, the line under its name (draft). */
+  /* Each constraint, its anchor and what its cables hold, and `how`, the line under its name (draft). */
   const FORCES = [
     { name: 'Funding cycles', at: [COLX, 639], stages: [1], how: 'A token budget per idea' },
     { name: 'Scarce experts', at: [COLX, 545], stages: [2, 3], how: 'AI captures how systems work' },
@@ -44,7 +44,7 @@
   registerSlide({
     id: 'answered2', act: 'close', title: 'Akka automates every stage of IT solutions delivery', transition: 'cross',
     beats: [
-      { t: 2.6, say: "Draft. Earlier I showed IT solutions delivery as seven stages in series, held by funding cycles, scarce experts, hand-offs and gated reviews." },
+      { t: 2.6, say: "Draft. IT solutions delivery runs as seven stages in series, held by funding cycles, scarce experts, hand-offs and gated reviews." },
       { t: END + 0.8, say: "Draft. Akka Specify automates every stage of IT solutions delivery, from plan to release. A system makes one pass through every stage, which removes the hand-offs between stages. Akka Optimize gives each idea a token budget, so an idea can start between funding cycles. AI captures how your systems work, so the build no longer depends on a few experts. Every system is built to your policies, and Akka Verify applies AI controls to any system. Every stage shortens, and the stages run at the same time. Release still takes the longest, because data migration and cutover keep calendar time." },
     ],
 

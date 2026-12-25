@@ -1,0 +1,962 @@
+{
+ "1.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\1.1.wav",
+  "seconds": 4.004989,
+  "left": -57.6
+ },
+ "1.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\1.2.wav",
+  "seconds": 10.854989,
+  "left": -62
+ },
+ "2.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\2.1.wav",
+  "seconds": 3.724989,
+  "left": -70.1
+ },
+ "2.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\2.2.wav",
+  "seconds": 4.874989,
+  "left": -60.3
+ },
+ "2.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\2.3.wav",
+  "seconds": 4.534989,
+  "left": -64.6
+ },
+ "4.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\4.1.wav",
+  "seconds": 2.99,
+  "left": -56.9
+ },
+ "4.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\4.2.wav",
+  "seconds": 5.814989,
+  "left": -69.1
+ },
+ "4.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\4.3.wav",
+  "seconds": 4.254989,
+  "left": -53.9
+ },
+ "3.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\3.1.wav",
+  "seconds": 4.184989,
+  "left": -64.6
+ },
+ "3.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\3.2.wav",
+  "seconds": 6.634989,
+  "left": -72.5
+ },
+ "3.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\3.3.wav",
+  "seconds": 3.884989,
+  "left": -58.7
+ },
+ "D0.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D0.1.wav",
+  "seconds": 1.944989,
+  "left": -54.5
+ },
+ "D0.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D0.2.wav",
+  "seconds": 8.094989,
+  "left": -76.6
+ },
+ "D0.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D0.3.wav",
+  "seconds": 2.444989,
+  "left": -40.6
+ },
+ "D1.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D1.1.wav",
+  "seconds": 3.994989,
+  "left": -58
+ },
+ "D1.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D1.2.wav",
+  "seconds": 9.214989,
+  "left": -60.3
+ },
+ "D2.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D2.1.wav",
+  "seconds": 3.544989,
+  "left": -38.2
+ },
+ "D2.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D2.2.wav",
+  "seconds": 6.644989,
+  "left": -52.9
+ },
+ "D3.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D3.1.wav",
+  "seconds": 8.914989,
+  "left": -61.7
+ },
+ "D4.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D4.1.wav",
+  "seconds": 3.284989,
+  "left": -70.9
+ },
+ "D4.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D4.2.wav",
+  "seconds": 2.844989,
+  "left": -61.8
+ },
+ "D5.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D5.1.wav",
+  "seconds": 3.084989,
+  "left": -72.2
+ },
+ "D5.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D5.2.wav",
+  "seconds": 3.004989,
+  "left": -62.3
+ },
+ "D5.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D5.3.wav",
+  "seconds": 7.794989,
+  "left": -71.4
+ },
+ "26.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\26.1.wav",
+  "seconds": 6.63,
+  "left": -65
+ },
+ "26.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\26.2.wav",
+  "seconds": 6.224989,
+  "left": -66.3
+ },
+ "27.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\27.1.wav",
+  "seconds": 6.524989,
+  "left": -62.9
+ },
+ "D8.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D8.1.wav",
+  "seconds": 6.234989,
+  "left": -55.9
+ },
+ "D9.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D9.1.wav",
+  "seconds": 4.144989,
+  "left": -63.9
+ },
+ "D9.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D9.2.wav",
+  "seconds": 9.074989,
+  "left": -70.3
+ },
+ "D10.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D10.1.wav",
+  "seconds": 5.42,
+  "left": -72.6
+ },
+ "D10.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D10.2.wav",
+  "seconds": 5.764989,
+  "left": -37.8
+ },
+ "D11.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D11.1.wav",
+  "seconds": 2.664989,
+  "left": -66.1
+ },
+ "D11.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D11.2.wav",
+  "seconds": 4.894989,
+  "left": -68.9
+ },
+ "D12.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D12.1.wav",
+  "seconds": 3.874989,
+  "left": -58.3
+ },
+ "D12.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D12.2.wav",
+  "seconds": 5.434989,
+  "left": -66.9
+ },
+ "D13.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D13.1.wav",
+  "seconds": 10.294989,
+  "left": -60.1
+ },
+ "D14.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D14.1.wav",
+  "seconds": 3.944989,
+  "left": -54.9
+ },
+ "D14.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D14.2.wav",
+  "seconds": 3.504989,
+  "left": -56.8
+ },
+ "D14.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D14.3.wav",
+  "seconds": 4.314989,
+  "left": -78.2
+ },
+ "D14.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D14.4.wav",
+  "seconds": 2.184989,
+  "left": -66.7
+ },
+ "D15.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D15.1.wav",
+  "seconds": 3.554989,
+  "left": -53.9
+ },
+ "D15.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D15.2.wav",
+  "seconds": 6.644989,
+  "left": -70.1
+ },
+ "D16.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D16.1.wav",
+  "seconds": 3.08,
+  "left": -57.8
+ },
+ "D16.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D16.2.wav",
+  "seconds": 3.304989,
+  "left": -53.6
+ },
+ "D16.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D16.3.wav",
+  "seconds": 6.044989,
+  "left": -64.1
+ },
+ "D16.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\D16.4.wav",
+  "seconds": 5.674989,
+  "left": -64.6
+ },
+ "5.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.1.wav",
+  "seconds": 5.13,
+  "left": -64.5
+ },
+ "5.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.2.wav",
+  "seconds": 5.434989,
+  "left": -70.3
+ },
+ "5.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.3.wav",
+  "seconds": 4.294989,
+  "left": -71
+ },
+ "5.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.4.wav",
+  "seconds": 2.284989,
+  "left": -71.1
+ },
+ "5.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.5.wav",
+  "seconds": 4.694989,
+  "left": -58
+ },
+ "5.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.6.wav",
+  "seconds": 4.104989,
+  "left": -59.3
+ },
+ "5.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.7.wav",
+  "seconds": 3.424989,
+  "left": -60.2
+ },
+ "5.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\5.8.wav",
+  "seconds": 4.304989,
+  "left": -73.6
+ },
+ "6.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\6.1.wav",
+  "seconds": 4.884989,
+  "left": -64.2
+ },
+ "6.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\6.2.wav",
+  "seconds": 8.184989,
+  "left": -49.1
+ },
+ "7.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\7.1.wav",
+  "seconds": 8.224989,
+  "left": -60
+ },
+ "7.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\7.2.wav",
+  "seconds": 7.554989,
+  "left": -69.8
+ },
+ "8.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\8.1.wav",
+  "seconds": 3.314989,
+  "left": -56.6
+ },
+ "8a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\8a.1.wav",
+  "seconds": 5.564989,
+  "left": -60.2
+ },
+ "8a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\8a.2.wav",
+  "seconds": 4.674989,
+  "left": -54.4
+ },
+ "8b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\8b.1.wav",
+  "seconds": 4.554989,
+  "left": -53.5
+ },
+ "8b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\8b.2.wav",
+  "seconds": 7.314989,
+  "left": -67.9
+ },
+ "9.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\9.1.wav",
+  "seconds": 5.444989,
+  "left": -74.6
+ },
+ "9.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\9.2.wav",
+  "seconds": 6.974989,
+  "left": -59.2
+ },
+ "9.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\9.3.wav",
+  "seconds": 4.504989,
+  "left": -70.6
+ },
+ "10.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\10.1.wav",
+  "seconds": 1.944989,
+  "left": -63.6
+ },
+ "10.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\10.2.wav",
+  "seconds": 6.284989,
+  "left": -72.2
+ },
+ "10.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\10.3.wav",
+  "seconds": 4.204989,
+  "left": -55.1
+ },
+ "11.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11.1.wav",
+  "seconds": 1.264989,
+  "left": -47.7
+ },
+ "11.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11.2.wav",
+  "seconds": 4.244989,
+  "left": -71.3
+ },
+ "11.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11.3.wav",
+  "seconds": 4.18,
+  "left": -73.2
+ },
+ "11.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11.4.wav",
+  "seconds": 5.514989,
+  "left": -65.9
+ },
+ "11a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11a.1.wav",
+  "seconds": 6.49,
+  "left": -72.1
+ },
+ "11b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11b.1.wav",
+  "seconds": 5.42,
+  "left": -61.7
+ },
+ "11b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11b.2.wav",
+  "seconds": 4.774989,
+  "left": -70.6
+ },
+ "11b.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\11b.3.wav",
+  "seconds": 2.734989,
+  "left": -59.8
+ },
+ "12.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\12.1.wav",
+  "seconds": 3.564989,
+  "left": -49.9
+ },
+ "12.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\12.2.wav",
+  "seconds": 8.424989,
+  "left": -69
+ },
+ "13.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\13.1.wav",
+  "seconds": 9.974989,
+  "left": -58.2
+ },
+ "14.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\14.1.wav",
+  "seconds": 6.144989,
+  "left": -99
+ },
+ "14.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\14.2.wav",
+  "seconds": 5.994989,
+  "left": -47.1
+ },
+ "14a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\14a.1.wav",
+  "seconds": 6.3,
+  "left": -71.7
+ },
+ "14a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\14a.2.wav",
+  "seconds": 4.744989,
+  "left": -59
+ },
+ "15a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15a.1.wav",
+  "seconds": 3.954989,
+  "left": -57.7
+ },
+ "15a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15a.2.wav",
+  "seconds": 3.344989,
+  "left": -60.3
+ },
+ "15a.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15a.3.wav",
+  "seconds": 2.314989,
+  "left": -57.3
+ },
+ "15b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15b.1.wav",
+  "seconds": 5.804989,
+  "left": -71.1
+ },
+ "15b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15b.2.wav",
+  "seconds": 1.284989,
+  "left": -49
+ },
+ "15b.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\15b.3.wav",
+  "seconds": 3.924989,
+  "left": -59.9
+ },
+ "16.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\16.1.wav",
+  "seconds": 1.964989,
+  "left": -68
+ },
+ "16.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\16.2.wav",
+  "seconds": 5.1,
+  "left": -69.4
+ },
+ "16.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\16.3.wav",
+  "seconds": 3.99,
+  "left": -71.9
+ },
+ "17.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\17.1.wav",
+  "seconds": 9.864989,
+  "left": -70.9
+ },
+ "18.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\18.1.wav",
+  "seconds": 8.634989,
+  "left": -63
+ },
+ "18.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\18.2.wav",
+  "seconds": 3.324989,
+  "left": -69.8
+ },
+ "19.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\19.1.wav",
+  "seconds": 2.81,
+  "left": -58.4
+ },
+ "19.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\19.2.wav",
+  "seconds": 5.184989,
+  "left": -61.2
+ },
+ "20.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\20.1.wav",
+  "seconds": 2.764989,
+  "left": -56.3
+ },
+ "20.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\20.2.wav",
+  "seconds": 3.174989,
+  "left": -68.4
+ },
+ "21.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\21.1.wav",
+  "seconds": 5.984989,
+  "left": -62.1
+ },
+ "21.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\21.2.wav",
+  "seconds": 4.83,
+  "left": -57
+ },
+ "22.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\22.1.wav",
+  "seconds": 5.424989,
+  "left": -59.6
+ },
+ "22.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\22.2.wav",
+  "seconds": 2.274989,
+  "left": -57.1
+ },
+ "22.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\22.3.wav",
+  "seconds": 3.224989,
+  "left": -52.7
+ },
+ "22.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\22.4.wav",
+  "seconds": 6.184989,
+  "left": -69.2
+ },
+ "23.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\23.1.wav",
+  "seconds": 3.554989,
+  "left": -53.9
+ },
+ "23.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\23.2.wav",
+  "seconds": 5.51,
+  "left": -68.6
+ },
+ "24.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\24.1.wav",
+  "seconds": 7.734989,
+  "left": -64.3
+ },
+ "25.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\25.1.wav",
+  "seconds": 4.114989,
+  "left": -52.2
+ },
+ "48.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\48.1.wav",
+  "seconds": 2.414989,
+  "left": -51.1
+ },
+ "48.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\48.2.wav",
+  "seconds": 6.494989,
+  "left": -45.5
+ },
+ "28a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\28a.1.wav",
+  "seconds": 4.914989,
+  "left": -59.2
+ },
+ "28a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\28a.2.wav",
+  "seconds": 4.204989,
+  "left": -70.9
+ },
+ "28b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\28b.1.wav",
+  "seconds": 10.044989,
+  "left": -61.2
+ },
+ "28b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\28b.2.wav",
+  "seconds": 4.254989,
+  "left": -70.4
+ },
+ "28c.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\28c.1.wav",
+  "seconds": 6.14,
+  "left": -69.3
+ },
+ "29.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\29.1.wav",
+  "seconds": 4.104989,
+  "left": -57.5
+ },
+ "30.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\30.1.wav",
+  "seconds": 4.834989,
+  "left": -67.1
+ },
+ "30.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\30.2.wav",
+  "seconds": 4.694989,
+  "left": -55.9
+ },
+ "30.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\30.3.wav",
+  "seconds": 5.374989,
+  "left": -64.6
+ },
+ "31.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\31.1.wav",
+  "seconds": 2.904989,
+  "left": -63.5
+ },
+ "31.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\31.2.wav",
+  "seconds": 5.194989,
+  "left": -69.8
+ },
+ "32.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32.1.wav",
+  "seconds": 3.67,
+  "left": -65.3
+ },
+ "32.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32.2.wav",
+  "seconds": 4.604989,
+  "left": -71.9
+ },
+ "32a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32a.1.wav",
+  "seconds": 5.474989,
+  "left": -64.3
+ },
+ "32a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32a.2.wav",
+  "seconds": 5.01,
+  "left": -59.4
+ },
+ "32b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32b.1.wav",
+  "seconds": 2.844989,
+  "left": -59
+ },
+ "32b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32b.2.wav",
+  "seconds": 3.504989,
+  "left": -70
+ },
+ "32b.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\32b.3.wav",
+  "seconds": 3.774989,
+  "left": -66.7
+ },
+ "33.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\33.1.wav",
+  "seconds": 4.55,
+  "left": -58.7
+ },
+ "33.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\33.2.wav",
+  "seconds": 2.94,
+  "left": -71.8
+ },
+ "34.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\34.1.wav",
+  "seconds": 6.274989,
+  "left": -62.9
+ },
+ "34.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\34.2.wav",
+  "seconds": 3.124989,
+  "left": -63.4
+ },
+ "35.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\35.1.wav",
+  "seconds": 6.124989,
+  "left": -99
+ },
+ "36.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\36.1.wav",
+  "seconds": 5.044989,
+  "left": -69.6
+ },
+ "36.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\36.2.wav",
+  "seconds": 2.914989,
+  "left": -58.9
+ },
+ "37.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\37.1.wav",
+  "seconds": 1.254989,
+  "left": -51.4
+ },
+ "37.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\37.2.wav",
+  "seconds": 7.28,
+  "left": -67.6
+ },
+ "38.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\38.1.wav",
+  "seconds": 3.484989,
+  "left": -52.7
+ },
+ "39.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39.1.wav",
+  "seconds": 2.704989,
+  "left": -52.5
+ },
+ "39.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39.2.wav",
+  "seconds": 4.614989,
+  "left": -48.7
+ },
+ "39.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39.3.wav",
+  "seconds": 2.704989,
+  "left": -45.6
+ },
+ "39a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39a.1.wav",
+  "seconds": 3.674989,
+  "left": -48.1
+ },
+ "39a.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39a.2.wav",
+  "seconds": 4.334989,
+  "left": -61.7
+ },
+ "39a.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39a.3.wav",
+  "seconds": 4.654989,
+  "left": -75.7
+ },
+ "39b.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39b.1.wav",
+  "seconds": 4.564989,
+  "left": -70.1
+ },
+ "39b.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\39b.2.wav",
+  "seconds": 3.384989,
+  "left": -64.1
+ },
+ "40.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\40.1.wav",
+  "seconds": 6.874989,
+  "left": -72.1
+ },
+ "40.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\40.2.wav",
+  "seconds": 2.304989,
+  "left": -58.5
+ },
+ "41.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\41.1.wav",
+  "seconds": 2.364989,
+  "left": -65.5
+ },
+ "41.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\41.2.wav",
+  "seconds": 3.534989,
+  "left": -63.6
+ },
+ "41a.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\41a.1.wav",
+  "seconds": 7.924989,
+  "left": -70.2
+ },
+ "R1.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R1.1.wav",
+  "seconds": 3.464989,
+  "left": -58.7
+ },
+ "R1.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R1.2.wav",
+  "seconds": 4.944989,
+  "left": -67.4
+ },
+ "R1.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R1.3.wav",
+  "seconds": 6.424989,
+  "left": -66.5
+ },
+ "R2.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R2.1.wav",
+  "seconds": 3.284989,
+  "left": -62.8
+ },
+ "R2.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R2.2.wav",
+  "seconds": 8.954989,
+  "left": -71.3
+ },
+ "R3.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R3.1.wav",
+  "seconds": 3.154989,
+  "left": -54.2
+ },
+ "R3.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R3.2.wav",
+  "seconds": 9.094989,
+  "left": -44.2
+ },
+ "R4.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R4.1.wav",
+  "seconds": 8.384989,
+  "left": -42.5
+ },
+ "R5.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\R5.1.wav",
+  "seconds": 7.13,
+  "left": -42.1
+ },
+ "42.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\42.1.wav",
+  "seconds": 4.114989,
+  "left": -63
+ },
+ "42.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\42.2.wav",
+  "seconds": 9.304989,
+  "left": -65.7
+ },
+ "M1.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M1.1.wav",
+  "seconds": 3.504989,
+  "left": -59.1
+ },
+ "M1.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M1.2.wav",
+  "seconds": 4.904989,
+  "left": -54.8
+ },
+ "43.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\43.1.wav",
+  "seconds": 4.304989,
+  "left": -73.3
+ },
+ "43.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\43.2.wav",
+  "seconds": 6.464989,
+  "left": -50.4
+ },
+ "44.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\44.1.wav",
+  "seconds": 3.964989,
+  "left": -59.4
+ },
+ "44.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\44.2.wav",
+  "seconds": 3.974989,
+  "left": -68.1
+ },
+ "45.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\45.1.wav",
+  "seconds": 3.594989,
+  "left": -59.1
+ },
+ "45.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\45.2.wav",
+  "seconds": 2.484989,
+  "left": -51.2
+ },
+ "49.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\49.1.wav",
+  "seconds": 3.874989,
+  "left": -58.3
+ },
+ "49.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\49.2.wav",
+  "seconds": 4.44,
+  "left": -55.1
+ },
+ "49.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\49.3.wav",
+  "seconds": 6.944989,
+  "left": -70.4
+ },
+ "49.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\49.4.wav",
+  "seconds": 4.264989,
+  "left": -72.8
+ },
+ "M2.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M2.1.wav",
+  "seconds": 3.774989,
+  "left": -53.1
+ },
+ "M2.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M2.2.wav",
+  "seconds": 6.25,
+  "left": -51
+ },
+ "M3.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M3.1.wav",
+  "seconds": 3.274989,
+  "left": -55.7
+ },
+ "M3.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M3.2.wav",
+  "seconds": 5.914989,
+  "left": -45.1
+ },
+ "M4.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M4.1.wav",
+  "seconds": 4.304989,
+  "left": -71.9
+ },
+ "M4.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M4.2.wav",
+  "seconds": 7.214989,
+  "left": -62.6
+ },
+ "M5.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M5.1.wav",
+  "seconds": 5.34,
+  "left": -60.4
+ },
+ "M5.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\M5.2.wav",
+  "seconds": 3.614989,
+  "left": -60.9
+ },
+ "46.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\46.1.wav",
+  "seconds": 1.564989,
+  "left": -52.5
+ },
+ "46.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\46.2.wav",
+  "seconds": 5.524989,
+  "left": -42.8
+ },
+ "47.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\47.1.wav",
+  "seconds": 3.274989,
+  "left": -75.2
+ },
+ "50.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\50.1.wav",
+  "seconds": 4.564989,
+  "left": -67.5
+ },
+ "50.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\50.2.wav",
+  "seconds": 12.68,
+  "left": -54
+ },
+ "50.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\50.3.wav",
+  "seconds": 3.634989,
+  "left": -57.7
+ },
+ "51.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v5\\audio\\cut\\51.1.wav",
+  "seconds": 3.834989,
+  "left": -55.8
+ }
+}

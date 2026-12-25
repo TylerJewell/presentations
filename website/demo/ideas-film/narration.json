@@ -1,0 +1,15 @@
+{
+  "1": "This is the Ideas page in the Akka local console. Each card is one idea, and its rail shows how far it has travelled. Four of them are waiting on me.",
+  "2": "An idea starts as a sentence. I choose where it ships, and how much it may spend.",
+  "3": "Opened, the idea becomes a workspace. Its cost runs against the limit, and I choose whether it pauses after each station.",
+  "4": "A station is one step of the work: discover, specify, clarify, plan, tasks, implement, review, conform, and ship. Each one leaves a receipt of what it produced.",
+  "5": "On this idea, the AI has written the specification, and nothing moves on until I approve it.",
+  "6": "Another idea has three open questions, and my answer becomes a recorded decision.",
+  "7": "Back on the first idea, each implementation run is recorded with its tasks, model, tokens, and cost.",
+  "8": "In the transcript beside the work, a test failed on a Friday deadline, and the next turn fixed it.",
+  "9": "Review sent this one back to the plan, and the timeline keeps both visits. I drag back to see the first plan and why it changed.",
+  "10": "Nothing is overwritten: the earlier visit and its failed run stay on the record.",
+  "11": "Conform checks the conditions the organisation set before anything ships. Two need a person's sign-off, and I give mine here.",
+  "12": "The idea is handed to our own delivery pipeline. A shipped idea is read-only; further work starts as a follow-up.",
+  "13": "From a sentence to shipped, every station, decision, and run is on the record."
+}

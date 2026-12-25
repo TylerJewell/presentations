@@ -1,0 +1,2169 @@
+{
+ "gateway": {
+  "lead": 0.3,
+  "at": {
+   "first": [
+    "5.1",
+    -0.3
+   ],
+   "live": [
+    "6.1",
+    0.2
+   ],
+   "moving": [
+    "after",
+    "live",
+    0
+   ]
+  }
+ },
+ "big": {
+  "at": {
+   "first": [
+    "7.1",
+    -0.3
+   ]
+  },
+  "cams": [
+   {
+    "box": "stages",
+    "in": [
+     "8.1",
+     0.2
+    ],
+    "inFor": 2.2,
+    "out": [
+     "8.2",
+     "end",
+     -0.4
+    ],
+    "outFor": 1.8,
+    "zmax": 1.7
+   },
+   {
+    "box": "models",
+    "in": [
+     "9.1",
+     0.2
+    ],
+    "inFor": 2.2,
+    "out": [
+     "9.2",
+     "end",
+     -0.6
+    ],
+    "outFor": 1.8,
+    "zmax": 1.7
+   }
+  ]
+ },
+ "chain": {
+  "at": {
+   "first": [
+    "10.1",
+    -0.3
+   ],
+   "down": [
+    "10.1",
+    0.4
+   ]
+  },
+  "cams": [
+   {
+    "box": "chain",
+    "in": [
+     "10.1",
+     2.6
+    ],
+    "inFor": 2.2,
+    "out": [
+     "10.2",
+     "end",
+     -0.6
+    ],
+    "outFor": 1.8,
+    "zmax": 1.7
+   }
+  ]
+ },
+ "overview": {
+  "at": {
+   "first": [
+    "11.1",
+    -0.3
+   ],
+   "ask": [
+    "13.1",
+    1.2
+   ]
+  },
+  "cams": [
+   {
+    "box": "money",
+    "in": [
+     "11.2",
+     -0.3
+    ],
+    "inFor": 2.0,
+    "out": [
+     "12.2",
+     "end",
+     0.3
+    ],
+    "outFor": 1.8,
+    "zmax": 1.75
+   }
+  ],
+  "spots": [
+   {
+    "box": "spent",
+    "from": [
+     "11.2",
+     1.2
+    ],
+    "to": [
+     "11.2",
+     "end",
+     0.2
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "projected",
+    "from": [
+     "12.1",
+     0.2
+    ],
+    "to": [
+     "12.1",
+     "end",
+     0.1
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "over",
+    "from": [
+     "12.2",
+     0.2
+    ],
+    "to": [
+     "12.2",
+     "end",
+     0.1
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "costs": {
+  "at": {
+   "first": [
+    "13.2",
+    0.1
+   ],
+   "fit": [
+    "13.2",
+    1.0
+   ],
+   "model": [
+    "13.3",
+    -0.2
+   ],
+   "usecase": [
+    "14.1",
+    0.9
+   ],
+   "team": [
+    "14.1",
+    2.6
+   ],
+   "agent": [
+    "14.2",
+    -0.3
+   ],
+   "usecase2": [
+    "14.3",
+    -0.4
+   ],
+   "tokens": [
+    "15.1",
+    0.2
+   ],
+   "compare": [
+    "16.1",
+    0.1
+   ],
+   "bridge": [
+    "16.1",
+    1.6
+   ]
+  },
+  "cams": [
+   {
+    "box": "list",
+    "in": [
+     "16.2",
+     -0.2
+    ],
+    "inFor": 1.8,
+    "out": [
+     "16.2",
+     "end",
+     0.3
+    ],
+    "outFor": 1.6,
+    "zmax": 1.8
+   }
+  ],
+  "spots": [
+   {
+    "box": "large",
+    "from": [
+     "13.3",
+     0.6
+    ],
+    "to": [
+     "13.3",
+     "end",
+     0.2
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "total",
+    "from": [
+     "14.2",
+     0.5
+    ],
+    "to": [
+     "14.2",
+     "end",
+     0.1
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "largest",
+    "from": [
+     "14.3",
+     0.4
+    ],
+    "to": [
+     "14.3",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "tokens",
+    "from": [
+     "15.1",
+     0.6
+    ],
+    "to": [
+     "15.2",
+     "end",
+     0.4
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "causes",
+    "from": [
+     "16.2",
+     1.7
+    ],
+    "to": [
+     "16.2",
+     "end",
+     0.2
+    ],
+    "dim": 0.4
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "large",
+    "parts": [
+     [
+      "large:Model:h",
+      "large:Model"
+     ],
+     [
+      "large:Cost:h",
+      "large:Cost"
+     ],
+     [
+      "large:Share of total:h",
+      "large:Share of total"
+     ]
+    ],
+    "from": [
+     "13.3",
+     0.9
+    ],
+    "to": [
+     "13.3",
+     "end",
+     0.2
+    ]
+   },
+   {
+    "anchor": "total",
+    "parts": [
+     "total:Agent",
+     [
+      "total:Cost:h",
+      "total:Cost"
+     ],
+     [
+      "total:Requests:h",
+      "total:Requests"
+     ]
+    ],
+    "from": [
+     "14.2",
+     0.8
+    ],
+    "to": [
+     "14.2",
+     "end",
+     0.1
+    ]
+   },
+   {
+    "anchor": "largest",
+    "parts": [
+     [
+      "largest:Use case:h",
+      "largest:Use case"
+     ],
+     [
+      "largest:Cost:h",
+      "largest:Cost"
+     ],
+     [
+      "largest:Share of total:h",
+      "largest:Share of total"
+     ]
+    ],
+    "from": [
+     "14.3",
+     0.7
+    ],
+    "to": [
+     "14.3",
+     "end",
+     0.3
+    ]
+   },
+   {
+    "anchor": "tokens",
+    "parts": [
+     [
+      "tokens:Use case:h",
+      "tokens:Use case"
+     ],
+     [
+      "tokens:Input tokens:h",
+      "tokens:Input tokens"
+     ],
+     [
+      "tokens:Cache-read tokens:h",
+      "tokens:Cache-read tokens"
+     ],
+     [
+      "tokens:Cache-write tokens:h",
+      "tokens:Cache-write tokens"
+     ],
+     [
+      "tokens:Output tokens:h",
+      "tokens:Output tokens"
+     ],
+     [
+      "tokens:Reasoning tokens:h",
+      "tokens:Reasoning tokens"
+     ]
+    ],
+    "from": [
+     "15.1",
+     0.9
+    ],
+    "to": [
+     "15.1",
+     "end",
+     0.5
+    ]
+   },
+   {
+    "anchor": "tokens",
+    "parts": [
+     [
+      "tokens:Use case:h",
+      "tokens:Use case"
+     ],
+     [
+      "tokens:Input tokens:h",
+      "tokens:Input tokens"
+     ],
+     [
+      "tokens:Cache-read tokens:h",
+      "tokens:Cache-read tokens"
+     ],
+     [
+      "tokens:Cache-read share:h",
+      "tokens:Cache-read share"
+     ]
+    ],
+    "from": [
+     "15.2",
+     0.2
+    ],
+    "to": [
+     "15.2",
+     "end",
+     0.4
+    ]
+   }
+  ]
+ },
+ "prices": {
+  "at": {
+   "first": [
+    "17.1",
+    -0.3
+   ],
+   "down": [
+    "17.2",
+    0.2
+   ]
+  },
+  "cams": [
+   {
+    "box": "rates",
+    "in": [
+     "17.2",
+     3.0
+    ],
+    "inFor": 1.8,
+    "out": [
+     "17.2",
+     "end",
+     0.7
+    ],
+    "outFor": 1.6,
+    "zmax": 1.6
+   }
+  ]
+ },
+ "row": {
+  "at": {
+   "first": [
+    "18.1",
+    -0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "applicant",
+    "from": [
+     "18.1",
+     0.8
+    ],
+    "to": [
+     "18.1",
+     "end",
+     0.6
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "applicant",
+    "parts": [
+     [
+      "applicant:Use case:h",
+      "applicant:Use case"
+     ],
+     [
+      "applicant:Requests:h",
+      "applicant:Requests"
+     ],
+     [
+      "applicant:Cost per request:h",
+      "applicant:Cost per request"
+     ]
+    ],
+    "from": [
+     "18.1",
+     1.1
+    ],
+    "to": [
+     "18.1",
+     "end",
+     0.6
+    ]
+   }
+  ]
+ },
+ "behind": {
+  "at": {
+   "first": [
+    "19.1",
+    -0.3
+   ],
+   "aim": [
+    "19.1",
+    0.3
+   ],
+   "open": [
+    "after",
+    "aim",
+    0.1
+   ],
+   "list": [
+    "after",
+    "open",
+    0.2
+   ]
+  }
+ },
+ "convs": {
+  "at": {
+   "first": [
+    "19.2",
+    -0.3
+   ],
+   "table": [
+    "19.2",
+    0.9
+   ]
+  },
+  "spots": [
+   {
+    "box": "asked",
+    "from": [
+     "19.2",
+     3.4
+    ],
+    "to": [
+     "19.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "asked",
+    "parts": [
+     [
+      "asked:Conversation:h",
+      "asked:Conversation"
+     ],
+     [
+      "asked:Turns:h",
+      "asked:Turns"
+     ],
+     [
+      "asked:Tokens:h",
+      "asked:Tokens"
+     ],
+     [
+      "asked:Cost:h",
+      "asked:Cost"
+     ],
+     [
+      "asked:Outcome:h",
+      "asked:Outcome"
+     ]
+    ],
+    "from": [
+     "19.2",
+     3.7
+    ],
+    "to": [
+     "19.2",
+     "end",
+     0.3
+    ]
+   }
+  ]
+ },
+ "conv": {
+  "at": {
+   "first": [
+    "20.1",
+    -0.3
+   ],
+   "turn": [
+    "20.1",
+    0.1
+   ]
+  },
+  "spots": [
+   {
+    "box": "question",
+    "from": [
+     "20.1",
+     2.0
+    ],
+    "to": [
+     "20.1",
+     "end",
+     0.5
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "judged",
+    "from": [
+     "20.2",
+     0.5
+    ],
+    "to": [
+     "20.2",
+     "end",
+     0.4
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "question",
+    "parts": [
+     "question"
+    ],
+    "from": [
+     "20.1",
+     2.2
+    ],
+    "to": [
+     "20.1",
+     "end",
+     0.5
+    ]
+   },
+   {
+    "anchor": "judged",
+    "parts": [
+     "answered",
+     "judged"
+    ],
+    "from": [
+     "20.2",
+     0.8
+    ],
+    "to": [
+     "20.2",
+     "end",
+     0.4
+    ]
+   }
+  ]
+ },
+ "trace": {
+  "at": {
+   "first": [
+    "21.1",
+    -0.3
+   ],
+   "steps": [
+    "21.1",
+    0.6
+   ],
+   "card": [
+    "21.2",
+    -0.4
+   ]
+  },
+  "cams": [
+   {
+    "box": "facts",
+    "in": [
+     "21.2",
+     0.1
+    ],
+    "inFor": 1.8,
+    "out": [
+     "21.2",
+     "end",
+     0.4
+    ],
+    "outFor": 1.6,
+    "zmax": 1.8
+   }
+  ],
+  "spots": [
+   {
+    "box": "read",
+    "from": [
+     "21.2",
+     1.8
+    ],
+    "to": [
+     "21.2",
+     "end",
+     0.2
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "agents": {
+  "at": {
+   "first": [
+    "22.1",
+    -0.3
+   ],
+   "table": [
+    "22.1",
+    0.6
+   ]
+  },
+  "spots": [
+   {
+    "box": "support",
+    "from": [
+     "22.1",
+     2.6
+    ],
+    "to": [
+     "22.2",
+     "end",
+     0.5
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "support",
+    "parts": [
+     [
+      "support:Agent:h",
+      "support:Agent"
+     ],
+     [
+      "support:Models:h",
+      "support:Models"
+     ],
+     [
+      "support:Calls:h",
+      "support:Calls"
+     ],
+     [
+      "support:Evaluations:h",
+      "support:Evaluations"
+     ]
+    ],
+    "from": [
+     "22.1",
+     2.9
+    ],
+    "to": [
+     "22.1",
+     "end",
+     0.5
+    ],
+    "z": 2.8
+   },
+   {
+    "anchor": "support",
+    "parts": [
+     [
+      "support:Agent:h",
+      "support:Agent"
+     ],
+     [
+      "support:Models:h",
+      "support:Models"
+     ]
+    ],
+    "from": [
+     "22.2",
+     0.1
+    ],
+    "to": [
+     "22.2",
+     "end",
+     0.6
+    ],
+    "z": 3.2
+   }
+  ]
+ },
+ "savings": {
+  "at": {
+   "first": [
+    "24.1",
+    -0.3
+   ],
+   "kinds": [
+    "25.1",
+    -0.2
+   ],
+   "opps": [
+    "26.1",
+    -0.2
+   ]
+  },
+  "cams": [
+   {
+    "box": "three",
+    "in": [
+     "24.2",
+     -0.2
+    ],
+    "inFor": 1.8,
+    "out": [
+     "24.2",
+     "end",
+     0.2
+    ],
+    "outFor": 1.5,
+    "zmax": 1.6
+   }
+  ],
+  "spots": [
+   {
+    "box": "could",
+    "from": [
+     "24.2",
+     1.3
+    ],
+    "to": [
+     "24.2",
+     2.7
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "flying",
+    "from": [
+     "24.2",
+     2.9
+    ],
+    "to": [
+     "24.2",
+     4.1
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "realized",
+    "from": [
+     "24.2",
+     4.3
+    ],
+    "to": [
+     "24.2",
+     "end",
+     0.1
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "uncached",
+    "from": [
+     "25.2",
+     0.2
+    ],
+    "to": [
+     "25.2",
+     3.4
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "repeats",
+    "from": [
+     "25.2",
+     3.6
+    ],
+    "to": [
+     "25.2",
+     5.6
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "failed",
+    "from": [
+     "25.2",
+     5.8
+    ],
+    "to": [
+     "25.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "cache",
+    "from": [
+     "26.1",
+     2.0
+    ],
+    "to": [
+     "26.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "swap",
+    "from": [
+     "27.1",
+     0.3
+    ],
+    "to": [
+     "27.3",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "uncached",
+    "parts": [
+     [
+      "uncached:Kind:h",
+      "uncached:Kind"
+     ],
+     [
+      "uncached:Current period:h",
+      "uncached:Current period"
+     ]
+    ],
+    "from": [
+     "25.2",
+     0.4
+    ],
+    "to": [
+     "25.2",
+     3.4
+    ]
+   },
+   {
+    "anchor": "repeats",
+    "parts": [
+     [
+      "repeats:Kind:h",
+      "repeats:Kind"
+     ],
+     [
+      "repeats:Current period:h",
+      "repeats:Current period"
+     ]
+    ],
+    "from": [
+     "25.2",
+     3.7
+    ],
+    "to": [
+     "25.2",
+     5.6
+    ]
+   },
+   {
+    "anchor": "failed",
+    "parts": [
+     [
+      "failed:Kind:h",
+      "failed:Kind"
+     ],
+     [
+      "failed:Current period:h",
+      "failed:Current period"
+     ]
+    ],
+    "from": [
+     "25.2",
+     5.9
+    ],
+    "to": [
+     "25.2",
+     "end",
+     0.3
+    ]
+   },
+   {
+    "anchor": "cache",
+    "parts": [
+     [
+      "cache:Opportunity:h",
+      "cache:Opportunity"
+     ],
+     [
+      "cache:Potential saving per day:h",
+      "cache:Potential saving per day"
+     ],
+     [
+      "cache:Quality risk:h",
+      "cache:Quality risk"
+     ]
+    ],
+    "from": [
+     "26.1",
+     2.3
+    ],
+    "to": [
+     "26.1",
+     "end",
+     0.5
+    ]
+   },
+   {
+    "anchor": "cache",
+    "parts": [
+     [
+      "cache:Opportunity:h",
+      "cache:Opportunity"
+     ],
+     [
+      "cache:Quality risk:h",
+      "cache:Quality risk"
+     ]
+    ],
+    "from": [
+     "26.2",
+     0.1
+    ],
+    "to": [
+     "26.2",
+     "end",
+     0.3
+    ]
+   },
+   {
+    "anchor": "swap",
+    "parts": [
+     [
+      "swap:Change:h",
+      "swap:Change"
+     ],
+     [
+      "swap:Potential saving per day when proposed:h",
+      "swap:Potential saving per day when proposed"
+     ]
+    ],
+    "from": [
+     "27.1",
+     0.6
+    ],
+    "to": [
+     "27.2",
+     "end",
+     0.4
+    ]
+   },
+   {
+    "anchor": "swap",
+    "parts": [
+     [
+      "swap:Change:h",
+      "swap:Change"
+     ],
+     [
+      "swap:Quality:h",
+      "swap:Quality"
+     ]
+    ],
+    "from": [
+     "27.3",
+     0.2
+    ],
+    "to": [
+     "27.3",
+     "end",
+     0.3
+    ]
+   }
+  ]
+ },
+ "usecases": {
+  "at": {
+   "first": [
+    "28.1",
+    -0.3
+   ],
+   "named": [
+    "28.2",
+    5.6
+   ]
+  },
+  "spots": [
+   {
+    "box": "found",
+    "from": [
+     "28.2",
+     0.3
+    ],
+    "to": [
+     "28.2",
+     2.6
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "how",
+    "from": [
+     "28.2",
+     2.8
+    ],
+    "to": [
+     "28.2",
+     5.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "names",
+    "from": [
+     "28.2",
+     7.0
+    ],
+    "to": [
+     "28.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "routing": {
+  "at": {
+   "first": [
+    "29.1",
+    -0.3
+   ]
+  },
+  "cams": [
+   {
+    "box": "rules",
+    "in": [
+     "29.2",
+     -0.3
+    ],
+    "inFor": 1.8,
+    "out": [
+     "29.2",
+     "end",
+     0.3
+    ],
+    "outFor": 1.6,
+    "zmax": 1.6
+   }
+  ],
+  "spots": [
+   {
+    "box": "routing",
+    "from": [
+     "29.2",
+     1.2
+    ],
+    "to": [
+     "29.2",
+     3.3
+    ],
+    "dim": 0.5
+   },
+   {
+    "box": "tags",
+    "from": [
+     "29.2",
+     3.6
+    ],
+    "to": [
+     "29.2",
+     "end",
+     0.1
+    ],
+    "dim": 0.5
+   }
+  ]
+ },
+ "draft": {
+  "at": {
+   "first": [
+    "30.1",
+    -0.3
+   ],
+   "aim": [
+    "30.1",
+    0.2
+   ],
+   "open": [
+    "after",
+    "aim",
+    0.1
+   ],
+   "write": [
+    "after",
+    "open",
+    0.5
+   ],
+   "all": [
+    "after",
+    "write",
+    0.3
+   ],
+   "aim2": [
+    "after",
+    "all",
+    0.3
+   ],
+   "run": [
+    "after",
+    "aim2",
+    0.15
+   ],
+   "result": [
+    "31.1",
+    -0.2
+   ]
+  },
+  "cams": [
+   {
+    "box": "counts",
+    "in": [
+     "31.2",
+     0.0
+    ],
+    "inFor": 1.6,
+    "out": [
+     "31.2",
+     "end",
+     0.2
+    ],
+    "outFor": 1.4,
+    "zmax": 1.7
+   }
+  ],
+  "spots": [
+   {
+    "box": "counts",
+    "from": [
+     "31.2",
+     1.4
+    ],
+    "to": [
+     "31.2",
+     "end",
+     0.0
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "move",
+    "from": [
+     "32.1",
+     0.3
+    ],
+    "to": [
+     "32.1",
+     "end",
+     0.5
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "move",
+    "parts": [
+     [
+      "move:From:h",
+      "move:From"
+     ],
+     [
+      "move:To:h",
+      "move:To"
+     ],
+     [
+      "move:Requests:h",
+      "move:Requests"
+     ],
+     [
+      "move:Cost:h",
+      "move:Cost"
+     ],
+     [
+      "move:Cost if routed by the draft:h",
+      "move:Cost if routed by the draft"
+     ]
+    ],
+    "from": [
+     "32.1",
+     0.6
+    ],
+    "to": [
+     "32.1",
+     "end",
+     0.5
+    ]
+   }
+  ]
+ },
+ "tryDraft": {
+  "at": {
+   "first": [
+    "33.1",
+    -0.3
+   ],
+   "made": [
+    "33.2",
+    2.2
+   ],
+   "aim": [
+    "33.3",
+    0.0
+   ],
+   "open": [
+    "after",
+    "aim",
+    0.1
+   ]
+  },
+  "spots": [
+   {
+    "box": "new",
+    "from": [
+     "33.2",
+     2.5
+    ],
+    "to": [
+     "33.2",
+     "end",
+     0.2
+    ],
+    "dim": 0.4
+   },
+   {
+    "box": "candidate",
+    "from": [
+     "33.3",
+     1.3
+    ],
+    "to": [
+     "33.3",
+     2.2
+    ],
+    "dim": 0.5
+   },
+   {
+    "box": "steps",
+    "from": [
+     "33.3",
+     2.4
+    ],
+    "to": [
+     "33.3",
+     3.8
+    ],
+    "dim": 0.5
+   }
+  ]
+ },
+ "tryFive": {
+  "at": {
+   "first": [
+    "34.1",
+    -0.3
+   ],
+   "why": [
+    "34.2",
+    -0.2
+   ],
+   "limits": [
+    "35.1",
+    -0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "started",
+    "from": [
+     "34.1",
+     0.8
+    ],
+    "to": [
+     "34.1",
+     "end",
+     0.2
+    ],
+    "dim": 0.5
+   },
+   {
+    "box": "start",
+    "from": [
+     "34.2",
+     1.6
+    ],
+    "to": [
+     "34.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "cost",
+    "from": [
+     "35.2",
+     0.2
+    ],
+    "to": [
+     "35.2",
+     4.7
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "failed",
+    "from": [
+     "35.2",
+     4.9
+    ],
+    "to": [
+     "35.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "limits",
+    "from": [
+     "35.3",
+     0.3
+    ],
+    "to": [
+     "35.3",
+     "end",
+     0.3
+    ],
+    "dim": 0.45
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "start",
+    "parts": [
+     [
+      "start:Change:h",
+      "start:Change"
+     ],
+     [
+      "start:Share:h",
+      "start:Share"
+     ],
+     [
+      "start:By:h",
+      "start:By"
+     ],
+     [
+      "start:Reason:h",
+      "start:Reason"
+     ]
+    ],
+    "from": [
+     "34.2",
+     1.9
+    ],
+    "to": [
+     "34.2",
+     "end",
+     0.3
+    ]
+   },
+   {
+    "anchor": "cost",
+    "parts": [
+     [
+      "cost:Figure:h",
+      "cost:Figure"
+     ],
+     [
+      "cost:Limit:h",
+      "cost:Limit"
+     ],
+     [
+      "cost:Change:h",
+      "cost:Change"
+     ],
+     [
+      "cost:Compared:h",
+      "cost:Compared"
+     ]
+    ],
+    "from": [
+     "35.2",
+     0.5
+    ],
+    "to": [
+     "35.2",
+     4.7
+    ]
+   },
+   {
+    "anchor": "failed",
+    "parts": [
+     [
+      "failed:Figure:h",
+      "failed:Figure"
+     ],
+     [
+      "failed:Limit:h",
+      "failed:Limit"
+     ],
+     [
+      "failed:Change:h",
+      "failed:Change"
+     ],
+     [
+      "failed:Compared:h",
+      "failed:Compared"
+     ]
+    ],
+    "from": [
+     "35.2",
+     5.1
+    ],
+    "to": [
+     "35.2",
+     "end",
+     0.3
+    ]
+   }
+  ]
+ },
+ "tryAdvance": {
+  "at": {
+   "first": [
+    "36.1",
+    -0.3
+   ],
+   "aim": [
+    "36.1",
+    0.4
+   ],
+   "advanced": [
+    "36.2",
+    1.8
+   ]
+  },
+  "spots": [
+   {
+    "box": "now25",
+    "from": [
+     "36.2",
+     2.2
+    ],
+    "to": [
+     "36.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.5
+   }
+  ]
+ },
+ "trySecond": {
+  "at": {
+   "first": [
+    "37.1",
+    -0.3
+   ],
+   "back": [
+    "37.2",
+    -0.2
+   ],
+   "returned": [
+    "37.3",
+    -0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "second",
+    "from": [
+     "37.1",
+     0.6
+    ],
+    "to": [
+     "37.1",
+     "end",
+     0.2
+    ],
+    "dim": 0.4
+   },
+   {
+    "box": "rolled",
+    "from": [
+     "37.2",
+     2.2
+    ],
+    "to": [
+     "37.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   },
+   {
+    "box": "baseline",
+    "from": [
+     "37.3",
+     1.2
+    ],
+    "to": [
+     "37.3",
+     "end",
+     0.3
+    ],
+    "dim": 0.5
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "rolled",
+    "parts": [
+     [
+      "rolled:Change:h",
+      "rolled:Change"
+     ],
+     [
+      "rolled:By:h",
+      "rolled:By"
+     ],
+     [
+      "rolled:Reason:h",
+      "rolled:Reason"
+     ]
+    ],
+    "from": [
+     "37.2",
+     2.5
+    ],
+    "to": [
+     "37.2",
+     "end",
+     0.3
+    ]
+   }
+  ]
+ },
+ "tryLock": {
+  "at": {
+   "first": [
+    "39.1",
+    -0.3
+   ],
+   "locked": [
+    "39.1",
+    3.0
+   ]
+  },
+  "spots": [
+   {
+    "box": "banner",
+    "from": [
+     "39.2",
+     0.3
+    ],
+    "to": [
+     "39.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   }
+  ]
+ },
+ "tryOn": {
+  "at": {
+   "first": [
+    "40.1",
+    -0.3
+   ],
+   "full": [
+    "40.2",
+    2.9
+   ]
+  },
+  "spots": [
+   {
+    "box": "limits",
+    "from": [
+     "40.2",
+     0.5
+    ],
+    "to": [
+     "40.2",
+     2.6
+    ],
+    "dim": 0.45
+   },
+   {
+    "box": "limits",
+    "from": [
+     "40.2",
+     3.4
+    ],
+    "to": [
+     "40.2",
+     "end",
+     0.3
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "tryPromote": {
+  "at": {
+   "first": [
+    "41.1",
+    -0.3
+   ],
+   "aim": [
+    "41.1",
+    0.1
+   ],
+   "promoted": [
+    "41.1",
+    1.4
+   ]
+  }
+ },
+ "ruleset": {
+  "at": {
+   "first": [
+    "41.2",
+    -0.3
+   ],
+   "aim": [
+    "41.2",
+    0.1
+   ],
+   "open": [
+    "after",
+    "aim",
+    0.1
+   ],
+   "rules": [
+    "after",
+    "open",
+    0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "added",
+    "from": [
+     "41.2",
+     3.3
+    ],
+    "to": [
+     "41.2",
+     "end",
+     0.4
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "added",
+    "parts": [
+     [
+      "added:Rule:h",
+      "added:Rule"
+     ],
+     [
+      "added:Priority:h",
+      "added:Priority"
+     ],
+     [
+      "added:Outcome:h",
+      "added:Outcome"
+     ]
+    ],
+    "from": [
+     "41.2",
+     3.6
+    ],
+    "to": [
+     "41.2",
+     "end",
+     0.4
+    ]
+   }
+  ]
+ },
+ "ledger": {
+  "at": {
+   "first": [
+    "42.1",
+    -0.3
+   ],
+   "entries": [
+    "42.2",
+    -0.2
+   ]
+  },
+  "spots": [
+   {
+    "box": "saved",
+    "from": [
+     "42.2",
+     2.0
+    ],
+    "to": [
+     "42.3",
+     "end",
+     0.3
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "saved",
+    "parts": [
+     [
+      "saved:Change:h",
+      "saved:Change"
+     ],
+     [
+      "saved:Live since:h",
+      "saved:Live since"
+     ]
+    ],
+    "from": [
+     "42.2",
+     2.3
+    ],
+    "to": [
+     "42.2",
+     "end",
+     0.4
+    ]
+   },
+   {
+    "anchor": "saved",
+    "parts": [
+     [
+      "saved:Change:h",
+      "saved:Change"
+     ],
+     [
+      "saved:Potential saving per day:h",
+      "saved:Potential saving per day"
+     ],
+     [
+      "saved:Realized per day:h",
+      "saved:Realized per day"
+     ],
+     [
+      "saved:Status:h",
+      "saved:Status"
+     ]
+    ],
+    "from": [
+     "42.3",
+     0.2
+    ],
+    "to": [
+     "42.3",
+     "end",
+     0.3
+    ]
+   }
+  ]
+ },
+ "mix": {
+  "at": {
+   "first": [
+    "43.1",
+    -0.3
+   ],
+   "bridge": [
+    "43.1",
+    0.3
+   ]
+  },
+  "cams": [
+   {
+    "box": "list",
+    "in": [
+     "43.1",
+     2.4
+    ],
+    "inFor": 1.6,
+    "out": [
+     "43.1",
+     "end",
+     0.5
+    ],
+    "outFor": 1.4,
+    "zmax": 1.8
+   }
+  ],
+  "spots": [
+   {
+    "box": "cause",
+    "from": [
+     "43.1",
+     4.0
+    ],
+    "to": [
+     "43.1",
+     "end",
+     0.3
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "each": {
+  "at": {
+   "first": [
+    "43.2",
+    -0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "now",
+    "from": [
+     "43.2",
+     0.6
+    ],
+    "to": [
+     "43.2",
+     "end",
+     0.5
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "now",
+    "parts": [
+     [
+      "now:Use case:h",
+      "now:Use case"
+     ],
+     [
+      "now:Requests:h",
+      "now:Requests"
+     ],
+     [
+      "now:Cost per request:h",
+      "now:Cost per request"
+     ]
+    ],
+    "from": [
+     "43.2",
+     0.9
+    ],
+    "to": [
+     "43.2",
+     "end",
+     0.5
+    ]
+   }
+  ]
+ },
+ "passes": {
+  "at": {
+   "first": [
+    "44.1",
+    -0.3
+   ],
+   "table": [
+    "44.1",
+    0.2
+   ]
+  },
+  "spots": [
+   {
+    "box": "support",
+    "from": [
+     "44.1",
+     1.3
+    ],
+    "to": [
+     "44.1",
+     4.6
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "support",
+    "parts": [
+     [
+      "support:Agent:h",
+      "support:Agent"
+     ],
+     [
+      "support:Models:h",
+      "support:Models"
+     ],
+     [
+      "support:Evaluations:h",
+      "support:Evaluations"
+     ]
+    ],
+    "from": [
+     "44.1",
+     1.6
+    ],
+    "to": [
+     "44.1",
+     4.6
+    ],
+    "z": 2.8
+   }
+  ]
+ },
+ "sooner": {
+  "at": {
+   "first": [
+    "44.1",
+    5.0
+   ]
+  },
+  "cams": [
+   {
+    "box": "models",
+    "in": [
+     "44.1",
+     5.6
+    ],
+    "inFor": 1.8,
+    "out": [
+     "44.1",
+     "end",
+     0.6
+    ],
+    "outFor": 1.6,
+    "zmax": 1.9
+   }
+  ]
+ },
+ "plan": {
+  "at": {
+   "first": [
+    "45.1",
+    -0.3
+   ]
+  },
+  "cams": [
+   {
+    "box": "money",
+    "in": [
+     "45.1",
+     0.3
+    ],
+    "inFor": 1.8,
+    "out": [
+     "45.1",
+     "end",
+     0.6
+    ],
+    "outFor": 1.6,
+    "zmax": 1.75
+   }
+  ],
+  "spots": [
+   {
+    "box": "projected",
+    "from": [
+     "45.1",
+     1.8
+    ],
+    "to": [
+     "45.1",
+     "end",
+     0.4
+    ],
+    "dim": 0.45
+   }
+  ]
+ },
+ "open": {
+  "at": {
+   "first": [
+    "47.1",
+    -0.3
+   ]
+  },
+  "spots": [
+   {
+    "box": "cache",
+    "from": [
+     "47.1",
+     0.6
+    ],
+    "to": [
+     "47.1",
+     "end",
+     0.4
+    ],
+    "dim": 0.6
+   }
+  ],
+  "lenses": [
+   {
+    "anchor": "cache",
+    "parts": [
+     [
+      "cache:Opportunity:h",
+      "cache:Opportunity"
+     ],
+     [
+      "cache:Potential saving per day:h",
+      "cache:Potential saving per day"
+     ],
+     [
+      "cache:Quality risk:h",
+      "cache:Quality risk"
+     ]
+    ],
+    "from": [
+     "47.1",
+     0.9
+    ],
+    "to": [
+     "47.1",
+     "end",
+     0.4
+    ]
+   }
+  ]
+ },
+ "training": {
+  "at": {
+   "first": [
+    "47.2",
+    -0.3
+   ]
+  }
+ }
+}

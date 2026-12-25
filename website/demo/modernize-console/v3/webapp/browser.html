@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<style>
+  /* A film prop: a browser window around the web app, with the address the platform's route serves it at. */
+  html, body { margin: 0; height: 100%; background: #1b1d21; font: 14px/1 "Segoe UI", system-ui, sans-serif; color: #dfe3e8; overflow: hidden; }
+  .tabs { height: 44px; display: flex; align-items: flex-end; padding: 0 14px; gap: 8px; background: #1b1d21; }
+  .tab { height: 36px; min-width: 300px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 10px 10px 0 0; background: #2b2e34; }
+  .tab i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #7fd1b3; display: block; }
+  .bar { height: 52px; background: #2b2e34; display: flex; align-items: center; gap: 16px; padding: 0 18px; }
+  .nav { display: flex; gap: 16px; color: #9aa3ad; font-size: 20px; }
+  .addr { flex: 1; height: 34px; border-radius: 17px; background: #1b1d21; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; }
+  .addr b { color: #7fd1b3; font-weight: 600; }
+  .addr span { color: #9aa3ad; }
+  iframe { display: block; width: 100%; height: calc(100% - 96px); border: 0; background: #f6f8f6; }
+</style>
+</head>
+<body>
+<div class="tabs"><div class="tab"><i></i><span id="title">Lending · Northmere Bank</span></div></div>
+<div class="bar">
+  <div class="nav"><span>&#8592;</span><span>&#8594;</span><span>&#8635;</span></div>
+  <div class="addr"><b>&#128274;</b><span>https://</span><span id="address" style="color:#dfe3e8"></span></div>
+</div>
+<iframe id="page" src="about:blank" title="The web app"></iframe>
+</body>
+</html>

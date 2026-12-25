@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals · Northmere Bank</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- A film prop: the approver's screen of the rebuilt service, for an invented bank. Its content is that of the
+     rebuild's mock M-LOAN-2: an eligible application, and the reasons an approver may give for rejecting it. -->
+<header>
+  <div class="mark"><i></i>Northmere Bank <small>Lending</small></div>
+  <nav><a class="on">Approvers' queue</a><a>Decided</a></nav>
+  <div class="who">R. Adeyemi, approver · Credit team</div>
+</header>
+<main>
+  <section>
+    <h1>Application LA-000414</h1>
+    <p class="answer ok">Eligible</p>
+    <p class="sub">This application meets the lending rules. The decision is yours.</p>
+    <div class="card">
+      <dl style="margin-top:0">
+        <dt>Client</dt><dd>Brightway Joinery Ltd, client 2217, active</dd>
+        <dt>Loan product</dt><dd>Small Business Loan</dd>
+        <dt>Amount</dt><dd>100,000</dd>
+        <dt>Term</dt><dd>60 months</dd>
+        <dt>Repayments</dt><dd>Monthly</dd>
+        <dt>Open loans</dt><dd>1, counting this application</dd>
+        <dt>Entered by</dt><dd>S. Marlow, loan officer</dd>
+      </dl>
+      <div class="actions"><button class="go" type="button">Approve application</button><button class="alt" type="button">Reject</button></div>
+    </div>
+  </section>
+  <section>
+    <h2>Reject this application</h2>
+    <p class="sub">A rejection needs a reason. The reason is kept with your name and the time.</p>
+    <fieldset>
+      <legend>Reason for rejection</legend>
+      <label><input type="radio" name="reason"> Existing arrears with the bank</label>
+      <label><input type="radio" name="reason"> Income does not support the repayments</label>
+      <label><input type="radio" name="reason"> Debt-to-income ratio above 45%</label>
+      <label><input type="radio" name="reason"> Incomplete financial statements</label>
+      <label><input type="radio" name="reason"> Cash flow does not support the repayments</label>
+      <label><input type="radio" name="reason"> Business trading history under two years</label>
+      <label><input type="radio" name="reason"> Other</label>
+    </fieldset>
+  </section>
+</main>
+</body>
+</html>

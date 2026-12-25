@@ -1,0 +1,359 @@
+{
+ "seq": [
+  {
+   "img": "trace/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "trace/0001.jpg",
+   "mark": "waterfall"
+  },
+  {
+   "img": "trace/0002.jpg"
+  },
+  {
+   "img": "trace/0003.jpg"
+  },
+  {
+   "img": "trace/0004.jpg"
+  },
+  {
+   "img": "trace/0005.jpg"
+  },
+  {
+   "img": "trace/0006.jpg"
+  },
+  {
+   "img": "trace/0007.jpg"
+  },
+  {
+   "img": "trace/0008.jpg"
+  },
+  {
+   "img": "trace/0009.jpg"
+  },
+  {
+   "img": "trace/0010.jpg"
+  },
+  {
+   "img": "trace/0011.jpg"
+  },
+  {
+   "img": "trace/0012.jpg"
+  },
+  {
+   "img": "trace/0013.jpg"
+  },
+  {
+   "img": "trace/0014.jpg"
+  },
+  {
+   "img": "trace/0015.jpg"
+  },
+  {
+   "img": "trace/0016.jpg"
+  },
+  {
+   "img": "trace/0017.jpg"
+  },
+  {
+   "img": "trace/0018.jpg"
+  },
+  {
+   "img": "trace/0019.jpg"
+  },
+  {
+   "img": "trace/0020.jpg"
+  },
+  {
+   "img": "trace/0021.jpg"
+  },
+  {
+   "img": "trace/0022.jpg"
+  },
+  {
+   "img": "trace/0023.jpg"
+  },
+  {
+   "img": "trace/0024.jpg"
+  },
+  {
+   "img": "trace/0025.jpg"
+  },
+  {
+   "img": "trace/0026.jpg"
+  },
+  {
+   "img": "trace/0027.jpg"
+  },
+  {
+   "img": "trace/0028.jpg"
+  },
+  {
+   "img": "trace/0029.jpg"
+  },
+  {
+   "img": "trace/0030.jpg"
+  },
+  {
+   "img": "trace/0031.jpg"
+  },
+  {
+   "img": "trace/0032.jpg"
+  },
+  {
+   "img": "trace/0033.jpg"
+  },
+  {
+   "img": "trace/0034.jpg"
+  },
+  {
+   "img": "trace/0035.jpg"
+  },
+  {
+   "img": "trace/0036.jpg"
+  },
+  {
+   "img": "trace/0037.jpg"
+  },
+  {
+   "img": "trace/0038.jpg"
+  },
+  {
+   "img": "trace/0039.jpg"
+  },
+  {
+   "img": "trace/0040.jpg"
+  },
+  {
+   "img": "trace/0041.jpg"
+  },
+  {
+   "img": "trace/0042.jpg"
+  },
+  {
+   "img": "trace/0043.jpg"
+  },
+  {
+   "img": "trace/0044.jpg"
+  },
+  {
+   "img": "trace/0045.jpg"
+  },
+  {
+   "img": "trace/0046.jpg"
+  },
+  {
+   "img": "trace/0047.jpg"
+  },
+  {
+   "img": "trace/0048.jpg"
+  },
+  {
+   "img": "trace/0049.jpg"
+  },
+  {
+   "img": "trace/0050.jpg"
+  },
+  {
+   "img": "trace/0051.jpg"
+  },
+  {
+   "img": "trace/0052.jpg"
+  },
+  {
+   "img": "trace/0053.jpg"
+  },
+  {
+   "img": "trace/0054.jpg"
+  },
+  {
+   "img": "trace/0055.jpg"
+  },
+  {
+   "img": "trace/0056.jpg"
+  },
+  {
+   "img": "trace/0057.jpg"
+  },
+  {
+   "img": "trace/0058.jpg"
+  },
+  {
+   "img": "trace/0059.jpg"
+  },
+  {
+   "img": "trace/0060.jpg"
+  },
+  {
+   "img": "trace/0061.jpg"
+  },
+  {
+   "img": "trace/0062.jpg"
+  },
+  {
+   "img": "trace/0063.jpg"
+  },
+  {
+   "img": "trace/0064.jpg"
+  },
+  {
+   "img": "trace/0065.jpg"
+  },
+  {
+   "img": "trace/0066.jpg"
+  },
+  {
+   "img": "trace/0067.jpg"
+  },
+  {
+   "img": "trace/0068.jpg"
+  },
+  {
+   "img": "trace/0069.jpg"
+  },
+  {
+   "img": "trace/0070.jpg"
+  },
+  {
+   "img": "trace/0071.jpg"
+  },
+  {
+   "img": "trace/0072.jpg"
+  },
+  {
+   "img": "trace/0073.jpg"
+  },
+  {
+   "img": "trace/0074.jpg"
+  },
+  {
+   "img": "trace/0075.jpg"
+  },
+  {
+   "img": "trace/0076.jpg"
+  },
+  {
+   "img": "trace/0077.jpg"
+  },
+  {
+   "img": "trace/0078.jpg"
+  },
+  {
+   "img": "trace/0079.jpg"
+  },
+  {
+   "img": "trace/0080.jpg"
+  },
+  {
+   "img": "trace/0081.jpg"
+  },
+  {
+   "img": "trace/0082.jpg"
+  },
+  {
+   "img": "trace/0083.jpg"
+  },
+  {
+   "img": "trace/0084.jpg"
+  },
+  {
+   "img": "trace/0085.jpg"
+  },
+  {
+   "img": "trace/0086.jpg"
+  },
+  {
+   "img": "trace/0087.jpg"
+  },
+  {
+   "img": "trace/0088.jpg"
+  },
+  {
+   "img": "trace/0089.jpg"
+  },
+  {
+   "img": "trace/0090.jpg"
+  },
+  {
+   "img": "trace/0091.jpg"
+  },
+  {
+   "img": "trace/0092.jpg"
+  },
+  {
+   "img": "trace/0093.jpg"
+  },
+  {
+   "img": "trace/0094.jpg"
+  },
+  {
+   "img": "trace/0095.jpg"
+  },
+  {
+   "img": "trace/0096.jpg"
+  },
+  {
+   "img": "trace/0097.jpg"
+  },
+  {
+   "img": "trace/0098.jpg"
+  },
+  {
+   "img": "trace/0099.jpg"
+  },
+  {
+   "img": "trace/0100.jpg"
+  },
+  {
+   "img": "trace/0101.jpg"
+  },
+  {
+   "img": "trace/0102.jpg"
+  }
+ ],
+ "boxes": {
+  "facts": {
+   "x": 146,
+   "y": 436,
+   "w": 1733,
+   "h": 623
+  },
+  "request": {
+   "x": 163,
+   "y": 349,
+   "w": 1699,
+   "h": 60
+  },
+  "agent": {
+   "x": 163,
+   "y": 397,
+   "w": 1699,
+   "h": 83
+  },
+  "model": {
+   "x": 163,
+   "y": 469,
+   "w": 1699,
+   "h": 60
+  },
+  "tool1": {
+   "x": 163,
+   "y": 517,
+   "w": 1699,
+   "h": 83
+  },
+  "tool2": {
+   "x": 163,
+   "y": 577,
+   "w": 1699,
+   "h": 83
+  },
+  "waterfall": {
+   "x": 144,
+   "y": 345,
+   "w": 1737,
+   "h": 487
+  }
+ }
+}

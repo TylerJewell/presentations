@@ -5,7 +5,7 @@ Scene titles are for reference.
 
 ## 1.1 The question
 
-AI can write code in minutes. But an enterprise needs a system it trusts before it can go into production. A production system is complete, tested, and adheres to its corporate privacy, security, architecture and risk standards.
+AI can write code in minutes. But an enterprise needs a system it trusts before it can go into production. A production system is complete, tested, and adheres to its corporate privacy, security, architecture, and risk standards.
 
 ## 1.2 A software factory
 
@@ -21,15 +21,15 @@ Akka has delivered factories that work in multiple regulated environments. At a 
 
 ## 1.5 Two ways to start
 
-A factory can start from an idea or from a system that already exists. From an idea, discovery turns user requirements, support history and an analysis of peers and rivals into the specification of a new system, an AI system or any other. From an existing system, the factory ports or modernizes it, and the original becomes the framework for validating and proving that the new system is a behavioral match. Both paths end in the same place: a tested system ready for production.
+A factory can start from an idea or from a system that already exists. From an idea, discovery turns user requirements, support history, and an analysis of peers and rivals into the specification of a new system, an AI system or any other. From an existing system, the factory ports or modernizes it, and the original becomes the framework for validating and proving that the new system is a behavioral match. Both paths end in the same place: a tested system ready for production.
 
 ## 1.6 What this film shows
 
-Let's see how Akka Specify works by following the modernization of an existing system, from what it does today to a verified twin in pre-production. The factory has five stations: discover, decide, specify, build and release.
+Let's see how Akka Specify works by following the modernization of an existing system, from what it does today to a verified twin in pre-production. The factory has five stations: discover, decide, specify, build, and release.
 
 ## 2.1 Modernizing a freight-rating engine
 
-The system is a freight-rating engine. It prices every shipment a logistics company carries, and it is twenty-two years old. It lives in a tariff book, in the code around it and in a production service, and what it does is known only by running it. We'll do this within Claude Code or your favorite IDE or harness with Akka's AI plugins added.
+The system is a freight-rating engine. It prices every shipment a logistics company carries, and it is twenty-two years old. It lives in a tariff book, in the code around it, and in a production service, and what it does is known only by running it. We'll do this within Claude Code or your favorite IDE or harness with Akka's AI plugins added.
 
 ## 3.1 Discover: what goes in
 
@@ -37,7 +37,7 @@ Discovery gathers everything that tells the factory what the system should do. I
 
 ## 3.2 Discover: what it does today
 
-For the freight-rating engine, the sources are the tariff book, the code, production behaviour and the people who run it. Each fact discovery finds is written down with the evidence behind it. A person confirms each fact before anything is built on it, so the rebuild rests only on what is known.
+For the freight-rating engine, the sources are the tariff book, the code, production behaviour, and the people who run it. Each fact discovery finds is written down with the evidence behind it. A person confirms each fact before anything is built on it, so the rebuild rests only on what is known.
 
 ## 3.3 Probes: run the original and watch it
 
@@ -49,11 +49,11 @@ Analysis lines the sources up and lists every place where ambiguity or a conflic
 
 ## 4.1 Decide: the answer key
 
-The original system becomes the answer key. Shipments are generated at every weight break, every zone edge and every conflict, and the original prices each one. Parity means the rebuild gives the same price, to the cent, for every one of them. The rebuild's correctness is then measured, shipment by shipment.
+The original system becomes the answer key. Shipments are generated at every weight break, every zone edge, and every conflict, and the original prices each one. Parity means the rebuild gives the same price, to the cent, for every one of them. The rebuild's correctness is then measured, shipment by shipment.
 
 ## 5.1 Specify: what goes in
 
-The specification holds what the system is for: its user stories, its requirements, its measurable success criteria, the owner's decisions and the exit conditions it must pass. An exit condition is a rule a release must meet before it ships. Every requirement cites the finding it rests on, so every line of the specification rests on evidence.
+The specification holds what the system is for: its user stories, its requirements, its measurable success criteria, the owner's decisions, and the exit conditions it must pass. An exit condition is a rule a release must meet before it ships. Every requirement cites the finding it rests on, so every line of the specification rests on evidence.
 
 ## 5.2 Plan: who builds what, and in what order
 
@@ -61,11 +61,11 @@ The plan breaks the specification into tasks and works out which can run at the 
 
 ## 6.1 Build: designed from Akka's components
 
-The factory designs this system from Akka's components, chosen and composed for what it must do: endpoints for its callers, a workflow, event-sourced entities that keep every change, and views for queries. The rating rules stay in plain code that can be read and tested on its own. Akka's components combine into any enterprise system.
+The factory designs this system from Akka's components, chosen and composed for what it must do: endpoints for its callers, a workflow, event-sourced entities that keep every change, and views for queries. The rating rules stay in plain code that can be read and tested on its own. Akka's other components are agents, key-value entities, consumers, and timed actions. A factory mixes and matches all of them to compose any kind of IT system imaginable.
 
 ## 6.2 The documentation it writes
 
-The factory also writes this system's documentation: its component graph, its domain model, its state lifecycles, an interaction diagram for every flow, and a reference for every API route.
+The factory also writes this system's documentation: a component graph, a domain model, a state lifecycle, an interaction diagram, a flow sequence, and an API reference.
 
 ## 6.3 Integrated testing: every behaviour, every build
 
@@ -73,11 +73,11 @@ Tests are written before the code they test. Integration tests run the component
 
 ## 7.1 Release: exit conditions and auditors
 
-An organization sets its exit conditions once, and they apply to every project's factory. They say what privacy, security, architecture and risk require of every system the organization releases. An auditor is the automatic check behind each condition. It runs a command, probes the running service or reads the code. A system that passes them has passed the reviews the organization defined, before the reviewers meet.
+An organization sets its exit conditions once, and they apply to every project's factory. They say what privacy, security, architecture, and risk require of every system the organization releases. An auditor is the automatic check behind each condition. It runs a command, probes the running service, or reads the code. A system that passes them has passed the reviews the organization defined, before the reviewers meet.
 
 ## 7.2 The record
 
-Every requirement is traced to a task and to a test. Every decision, every recorded difference and every model call is kept with the change. The reviewers read one record, and it is complete.
+Every requirement is traced to a task and to a test. Every decision, every recorded difference, and every model call is kept with the change. The reviewers read one record, and it is complete.
 
 ## 8.1 Into the organization's own network
 
@@ -85,7 +85,7 @@ Akka's platform runs inside the organization's own network. A release that passe
 
 ## 8.2 Many factories, in a loop
 
-Specify also runs factories at scale: each project runs as its own factory, and many run at once. Akka ported sixty-five open-source projects at once this way. Specify assesses each factory's performance, measures its cost and improves the next iteration.
+Specify also runs factories at scale: each project runs as its own factory, and many run at once. Akka ported sixty-five open-source projects at once this way. Specify assesses each factory's performance, measures its cost, and improves the next iteration.
 
 ## 9.1 Beyond modernization
 
@@ -101,4 +101,4 @@ Running a project's factory takes a product owner's judgement: knowing what the 
 
 ## 9.4 Close
 
-Bring one idea from your roadmap, or one system you would like to modernize. We will run it through its own factory with you and show you its specification, its plan and its exit conditions.
+Bring one idea from your roadmap, or one system you would like to modernize. We will run it through its own factory with you and show you its specification, its plan, and its exit conditions.

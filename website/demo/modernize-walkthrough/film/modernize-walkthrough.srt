@@ -1,0 +1,611 @@
+1
+00:00:00,600 --> 00:00:07,800
+This walkthrough follows one modernization, from the first idea to a rebuild that runs beside the original system.
+
+2
+00:00:08,800 --> 00:00:17,600
+Every screen is the Akka local console or a file Akka Specify wrote, and a panel lists each command as it runs.
+
+3
+00:00:18,600 --> 00:00:26,200
+The existing system is the loan application and approval flow of Apache Fineract, an open source core banking platform.
+
+4
+00:00:28,200 --> 00:00:31,800
+The person running the modernization starts with three things.
+
+5
+00:00:32,800 --> 00:00:44,800
+The first is the idea, written as one paragraph: check every loan application against the lending rules the moment it is submitted, and name the rule it did not meet.
+
+6
+00:00:45,800 --> 00:00:53,000
+The second is what they know: who uses the system, what it decides, and where its rules live.
+
+7
+00:00:54,000 --> 00:01:03,600
+The third is access to watch it: the source code, a running copy in a test environment, and a read-only copy of its database.
+
+8
+00:01:05,600 --> 00:01:11,600
+The work runs in the person's own IDE or agent harness, with Akka's plugins added.
+
+9
+00:01:12,600 --> 00:01:21,000
+Each step is a slash command, and the first one, setup, checks the tools and creates the project, called loan applications.
+
+10
+00:01:22,000 --> 00:01:29,600
+It asked one question, whether to set up keys for AI models, and the owner left that for later.
+
+11
+00:01:30,600 --> 00:01:34,600
+Every command writes its results into the project as files.
+
+12
+00:01:35,600 --> 00:01:43,200
+The Akka local console reads those files and the running services, and shows the whole project in one place.
+
+13
+00:01:45,200 --> 00:01:48,800
+Akka Specify runs a software factory for each project.
+
+14
+00:01:49,800 --> 00:01:53,000
+Discovery finds out what the existing system does.
+
+15
+00:01:54,000 --> 00:01:56,800
+The owner decides where the sources disagree.
+
+16
+00:01:57,800 --> 00:02:03,800
+The specification states what the rebuild must do, and the plan breaks it into tasks.
+
+17
+00:02:04,800 --> 00:02:12,400
+The factory builds and tests it, the organization's exit conditions are checked, and the rebuild runs beside the original.
+
+18
+00:02:14,400 --> 00:02:16,400
+Discovery starts from the idea.
+
+19
+00:02:17,400 --> 00:02:27,400
+The discover command took the owner's paragraph, created a topic called loan applications, and asked about its goal, its track and the materials to study.
+
+20
+00:02:28,400 --> 00:02:38,800
+The owner chose the modernization track and added one rule: where today's system disagrees with the written lending policy, the owner sees the difference and decides.
+
+21
+00:02:39,800 --> 00:02:50,600
+The owner approved seven materials: the idea, their notes, the lending policy, the Fineract source, the running test copy, the database copy, and the approvers to ask.
+
+22
+00:02:51,600 --> 00:02:57,600
+Discovery runs six methods in order, and each one writes a file into the topic.
+
+23
+00:02:59,600 --> 00:03:07,200
+Research writes down what is already known: the users and their needs, the outcomes and measures, and the constraints.
+
+24
+00:03:08,200 --> 00:03:19,000
+It read the three documents the owner provided first: the idea, the owner's notes and version seven of the lending policy, and it wrote twenty eight findings.
+
+25
+00:03:20,000 --> 00:03:24,400
+Under Unknowns it lists only the questions those materials leave open.
+
+26
+00:03:25,400 --> 00:03:37,400
+One answer changed the scope: an application that is not eligible stays with the loan officer, who corrects it and submits it again, and only eligible applications reach the approvers.
+
+27
+00:03:39,400 --> 00:03:49,000
+Landscape compares other ways of doing the job, and this topic, which rebuilds a flow the bank already runs, moved from research to concepts.
+
+28
+00:03:50,000 --> 00:03:56,400
+Concepts defines what the words mean, and which things have an identity, a state and rules.
+
+29
+00:03:57,400 --> 00:04:04,200
+Here they are the loan application, the loan product, the client, the eligibility check, and the decision.
+
+30
+00:04:05,200 --> 00:04:11,200
+The glossary also names the words to avoid, such as validation for the eligibility check.
+
+31
+00:04:12,200 --> 00:04:17,000
+Each concept lists its states and the findings that set its rules.
+
+32
+00:04:18,000 --> 00:04:24,400
+These concepts become the key entities of the specification and the chapters of the system's Story.
+
+33
+00:04:26,400 --> 00:04:32,800
+A probe is a check that runs against the existing system and records what it found.
+
+34
+00:04:33,800 --> 00:04:47,400
+Akka Specify ships a catalogue of probes, and each one answers one question, such as which routes the system serves, what its database holds, or how it behaves across the range of an input.
+
+35
+00:04:48,400 --> 00:04:51,200
+Each probe runs at a study level.
+
+36
+00:04:52,200 --> 00:04:54,200
+Read looks at the source.
+
+37
+00:04:55,200 --> 00:04:57,200
+Run drives a running copy.
+
+38
+00:04:58,200 --> 00:05:01,000
+Diff compares the original with its rebuild.
+
+39
+00:05:03,000 --> 00:05:10,600
+The system method studied Fineract through its source, its running test copy, and a read-only copy of its database.
+
+40
+00:05:11,600 --> 00:05:20,400
+Each finding records the evidence behind it and the rung it reached: read from the code, or exercised on the running copy.
+
+41
+00:05:21,400 --> 00:05:32,200
+Discovery wrote a script that submitted forty one test applications at the edge of each product rule, and the test copy accepted twenty eight and refused thirteen.
+
+42
+00:05:33,200 --> 00:05:46,800
+The database copy showed that three of ninety seven approvals were made by the person who entered the application, and that twenty four of twenty seven rejections give reasons the policy does not contain.
+
+43
+00:05:47,800 --> 00:05:55,800
+The built-in behaviour probes sent their requests to a wrong address, and their results are left out of the findings.
+
+44
+00:05:57,800 --> 00:06:08,200
+The system map lists what Fineract is made of: six hundred routes, three hundred twenty four tables, zero scheduled jobs, and one hundred twelve external dependencies.
+
+45
+00:06:09,200 --> 00:06:16,000
+The findings list what the system does, rule by rule, each with its source and its status.
+
+46
+00:06:17,000 --> 00:06:23,000
+Together they are the description of the existing system that the rebuild is held to.
+
+47
+00:06:25,000 --> 00:06:32,600
+Confirm puts every high-impact item in front of the owner, a few at a time, and records each answer.
+
+48
+00:06:33,600 --> 00:06:44,400
+The amended items are reasons approvers give today that the policy leaves unwritten; they stay the approver's judgement, and the bank counts how often each is used.
+
+49
+00:06:45,400 --> 00:06:56,600
+Self-approval is one of the agreed items: today's system lets an approver approve an application they entered, and the new service stops it, as the written policy requires.
+
+50
+00:06:57,600 --> 00:07:00,000
+Only settled items reach the specification.
+
+51
+00:07:02,000 --> 00:07:08,000
+Mock registered two screen mocks for review: the loan officer's answer and the approver's rejection.
+
+52
+00:07:09,000 --> 00:07:17,400
+The owner asked for one change, to show every rule an application did not meet at once, and then approved both.
+
+53
+00:07:18,400 --> 00:07:22,400
+Each approval is recorded with the reviewer's name and date.
+
+54
+00:07:23,400 --> 00:07:34,200
+The topic was settled with ninety five of ninety seven findings confirmed, and discovery wrote the project's Story, with the five concepts and a picture of each.
+
+55
+00:07:36,200 --> 00:07:41,000
+Discovery found six places where today's system and the written policy disagree.
+
+56
+00:07:42,000 --> 00:07:52,800
+Today's system accepts a Small Business Loan of up to one hundred fifty thousand, where the policy allows one hundred thousand, and two larger loans were approved.
+
+57
+00:07:53,800 --> 00:07:58,200
+The owner wrote that those two were approved outside the policy.
+
+58
+00:07:59,200 --> 00:08:04,400
+It accepts a Personal Loan of sixty months against the policy's forty eight.
+
+59
+00:08:05,400 --> 00:08:11,800
+It accepted an application from a client holding eight open loans, where the policy allows two.
+
+60
+00:08:12,800 --> 00:08:25,200
+It applies no account age to an Emergency Loan, where the policy asks for ninety days, it lets an approver approve their own application, and it leaves the repayment frequency unchecked.
+
+61
+00:08:26,200 --> 00:08:32,600
+The owner decided each difference, and each decision records the question, the evidence and the date.
+
+62
+00:08:34,600 --> 00:08:36,600
+The decisions change real outcomes.
+
+63
+00:08:37,600 --> 00:08:55,200
+Under the limit of two open loans, thirty two of the forty active clients in the sample data would be refused another loan, and the owner accepted that: "I know it will refuse applications we approve today; that is the point of the policy."
+
+64
+00:08:56,200 --> 00:09:02,200
+A seventh question, whether the approvers' unwritten reasons become rules, goes to the credit team.
+
+65
+00:09:03,200 --> 00:09:09,200
+These decisions, with the running copy of Fineract, are what the rebuild is checked against.
+
+66
+00:09:10,200 --> 00:09:16,200
+Each decision is carried into the plan's decisions log and into the first decision record.
+
+67
+00:09:18,200 --> 00:09:21,400
+Specify turns the settled topic into a specification.
+
+68
+00:09:22,400 --> 00:09:31,200
+It holds four user stories: submitting an application and getting the answer, correcting it, deciding it, and counting the answers and reasons.
+
+69
+00:09:32,200 --> 00:09:39,000
+Functional requirements follow, and each lending rule cites the policy section or the finding it rests on.
+
+70
+00:09:40,000 --> 00:09:51,600
+Specify asked two questions, and the owner chose to hand an approved loan to core banking automatically and to let the entering officer withdraw an application before a decision.
+
+71
+00:09:52,600 --> 00:09:58,600
+Six success criteria make it measurable, such as an answer within one minute of submission.
+
+72
+00:10:00,600 --> 00:10:03,000
+The specification carries the approved mocks.
+
+73
+00:10:04,000 --> 00:10:17,200
+When an application is not eligible, the officer sees every rule it did not meet, each with its limit and what was asked for, so the officer can correct everything in one go.
+
+74
+00:10:18,200 --> 00:10:24,200
+That is requirement three, and it comes from the owner's one change to the mock.
+
+75
+00:10:26,200 --> 00:10:28,200
+Clarify asked five more questions.
+
+76
+00:10:29,200 --> 00:10:37,200
+Approvers and the owner read the counts, and an officer sees the whole branch but changes only their own applications.
+
+77
+00:10:38,200 --> 00:10:42,200
+Records are kept for seven years after the last event.
+
+78
+00:10:43,200 --> 00:10:48,800
+An approval stands when core banking refuses the loan, and operations restarts the hand-over.
+
+79
+00:10:49,800 --> 00:10:55,400
+Each answer is written back into the specification, which now holds thirty seven requirements.
+
+80
+00:10:56,400 --> 00:11:06,400
+The two new ones delete records at the end of the retention period and run the full check again when an eligible application is changed.
+
+81
+00:11:08,400 --> 00:11:11,600
+Exit conditions are the organization's definition of done.
+
+82
+00:11:12,600 --> 00:11:20,600
+The console lists thirty three of them, from the test suite passing to every requirement declaring where it came from.
+
+83
+00:11:21,600 --> 00:11:30,400
+Each one names how it is checked: a command, a project file, a browser run or a probe of the running service.
+
+84
+00:11:31,400 --> 00:11:37,000
+Some conditions apply to every build, and others apply before review or before release.
+
+85
+00:11:38,000 --> 00:11:40,800
+The release is held to this list.
+
+86
+00:11:42,800 --> 00:11:46,800
+The plan chooses how to build the rebuild on Akka.
+
+87
+00:11:47,800 --> 00:12:01,000
+An event sourced entity keeps each application and its history, a key value entity counts a client's open loans, a workflow hands approved loans to core banking, and a view serves the queues.
+
+88
+00:12:02,000 --> 00:12:09,200
+Consumers run the eligibility check when an application is submitted and start the hand-over when one is approved.
+
+89
+00:12:10,200 --> 00:12:24,200
+The plan raised nineteen decisions, and the owner made the open ones: the service has its own core banking login, staff sign in as they do today, and one branch runs a two week pilot.
+
+90
+00:12:26,200 --> 00:12:35,800
+The tasks command broke the plan into sixty two tasks in seven groups: setup, the foundations, one group for each user story, and polish.
+
+91
+00:12:36,800 --> 00:12:42,000
+Each task names the files it changes and the model that does it.
+
+92
+00:12:43,000 --> 00:12:57,800
+The model policy sets those choices: the largest model for design, research and review, because an error in a lending rule changes the bank's decisions, and a balanced model for most of the code and the tests.
+
+93
+00:12:58,800 --> 00:13:02,800
+The schedule shows which tasks can run side by side.
+
+94
+00:13:04,800 --> 00:13:07,200
+Some decisions set conditions for go-live.
+
+95
+00:13:08,200 --> 00:13:17,800
+The policy's Emergency Loan allows weekly repayments that Fineract's product refuses, and the owner kept the policy: operations raises the product's limit before go-live.
+
+96
+00:13:18,800 --> 00:13:24,000
+If a client cannot be read from core banking, no approval is recorded.
+
+97
+00:13:25,000 --> 00:13:30,600
+Every decision in the log names its owner and the date it was decided.
+
+98
+00:13:32,600 --> 00:13:34,600
+Implement builds the first release.
+
+99
+00:13:35,600 --> 00:13:46,000
+The owner chose its order: submitting and the answer, then deciding and the hand-over to core banking, with correction, the counts, and the screens to follow.
+
+100
+00:13:47,000 --> 00:13:58,200
+The run wrote one hundred forty three unit tests and forty integration tests against a stand-in for Fineract, and thirty five of the sixty two tasks are done.
+
+101
+00:13:59,200 --> 00:14:06,000
+Each finished task is marked done in the tasks file, and the console reads it from there.
+
+102
+00:14:07,000 --> 00:14:17,400
+During the run the owner added one rule: a rejected application releases the client's place, so it stops counting against the limit of two open loans.
+
+103
+00:14:19,400 --> 00:14:26,200
+The change's cards follow its progress: tasks done, requirements traced to a test, and exit conditions met.
+
+104
+00:14:27,200 --> 00:14:36,400
+Eleven of the thirty seven requirements are traced to a test so far, and the others are traced as their tasks are built.
+
+105
+00:14:38,400 --> 00:14:44,400
+A second run tested the service against Fineract's test copy, with the service's own login.
+
+106
+00:14:45,400 --> 00:14:49,800
+All six live tests passed, and the first release was merged.
+
+107
+00:14:50,800 --> 00:14:56,800
+One weekly Emergency Loan was refused by Fineract's repayment limit, which operations raises before go-live.
+
+108
+00:14:57,800 --> 00:15:01,800
+The suite against the stand-in passed again, forty of forty.
+
+109
+00:15:03,800 --> 00:15:13,000
+The build command started the service locally, and it came up with nine routes, served by HTTP endpoints for officers, approvers and operations.
+
+110
+00:15:14,000 --> 00:15:18,000
+The Design page shows the system as it is built.
+
+111
+00:15:19,000 --> 00:15:29,400
+Its diagrams are drawn from the code: the entities, a submission and its eligibility answer, the components of the service, and the states of a hand-over.
+
+112
+00:15:31,400 --> 00:15:35,400
+The vocabulary carries the concepts from discovery into the code.
+
+113
+00:15:36,400 --> 00:15:43,200
+Each term is the one the owner confirmed, such as loan application, eligibility check, and rejection reason.
+
+114
+00:15:45,200 --> 00:15:51,200
+When an approver approves an eligible application, a workflow creates the loan in core banking.
+
+115
+00:15:52,200 --> 00:16:01,400
+Each step of the hand-over is recorded, and a hand-over that fails leaves the application approved and visible, so operations can restart it.
+
+116
+00:16:02,400 --> 00:16:05,200
+Core banking keeps disbursement, repayments, and accounting.
+
+117
+00:16:07,200 --> 00:16:10,000
+Testing holds the rebuild to the original.
+
+118
+00:16:11,000 --> 00:16:19,400
+The inspect command submitted the same twenty three applications to the rebuild and to Fineract's test copy, and compared the answers.
+
+119
+00:16:20,400 --> 00:16:25,600
+Seventeen agree: six are eligible in both and eleven are refused in both.
+
+120
+00:16:26,600 --> 00:16:27,400
+Six differ.
+
+121
+00:16:28,400 --> 00:16:40,800
+The cases sit at the edges of each rule, such as nine hundred ninety nine and thirty thousand for a Personal Loan, whose limits are one thousand and twenty five thousand.
+
+122
+00:16:42,800 --> 00:17:01,600
+Five differences are the written policy at work: a term of forty nine months, weekly repayments on a Personal Loan, a Small Business Loan of one hundred thousand and one, a client with eight open loans, and an Emergency Loan for a client of fifty nine days.
+
+123
+00:17:02,600 --> 00:17:09,800
+In the sixth, the rebuild answers eligible and Fineract refuses nine weekly repayments, because its product allows six.
+
+124
+00:17:10,800 --> 00:17:17,600
+The owner traced all six to the recorded decisions, and operations raises the repayment limit before go-live.
+
+125
+00:17:19,600 --> 00:17:22,800
+This comparison covers the lending rules at submission.
+
+126
+00:17:23,800 --> 00:17:31,000
+Approving, rejecting, and the hand-over are covered by the tests against the stand-in and by the live tests.
+
+127
+00:17:32,000 --> 00:17:39,200
+The run left eleven test applications on the test copy, each marked so that it can be found.
+
+128
+00:17:41,200 --> 00:17:43,600
+Release begins with the project's documents.
+
+129
+00:17:44,600 --> 00:17:48,200
+The docs command keeps them current with the code.
+
+130
+00:17:49,200 --> 00:18:01,600
+The Story explains the system to the people who use it and approve it, and its parity line says what was measured: the lending rules, with the running service to follow.
+
+131
+00:18:02,600 --> 00:18:10,200
+The docs command also checked that the technical documentation matches the code: nine components, nine routes, and one view.
+
+132
+00:18:12,200 --> 00:18:17,400
+The conform command checks every exit condition and answers ready or not ready.
+
+133
+00:18:18,400 --> 00:18:30,800
+Its first full run was not ready, with four failures: no decision records, uncommitted changes, a missing record of the test applications, and requirements whose citations ran onto a second line.
+
+134
+00:18:31,800 --> 00:18:38,200
+The factory wrote eight decision records, committed the work, and put each requirement on one line.
+
+135
+00:18:39,200 --> 00:18:49,600
+The owner signed off five checks the organization has yet to configure, such as coverage and static analysis, and waived the CI check for this project.
+
+136
+00:18:50,600 --> 00:18:55,800
+The next run passed twenty eight of thirty one checks, with three open.
+
+137
+00:18:57,800 --> 00:19:02,200
+The eight decision records explain the choices that shape the system.
+
+138
+00:19:03,200 --> 00:19:10,400
+The first says that the written lending policy governs, and it lists the six differences from today's system.
+
+139
+00:19:11,400 --> 00:19:19,800
+Others record the application as an event sourced entity, the hand-over as a workflow, and records that expire after seven years.
+
+140
+00:19:21,800 --> 00:19:26,200
+The ship command checks the conditions once more for the release.
+
+141
+00:19:27,200 --> 00:19:35,600
+Twenty nine of thirty one pass, and the two open ones need a running service: entity invariants, and refusing unauthorized requests.
+
+142
+00:19:36,600 --> 00:19:43,000
+The release is recorded with the owner's override, and engineering declares the deploy steps before go-live.
+
+143
+00:19:44,000 --> 00:19:50,800
+The change keeps the record of every step with its date, from the constitution to the docs.
+
+144
+00:19:52,800 --> 00:19:55,200
+The rebuild runs beside the original.
+
+145
+00:19:56,200 --> 00:20:03,400
+Fineract keeps disbursement, repayments, and accounting, and the new service takes the entering, checking and deciding of applications.
+
+146
+00:20:04,400 --> 00:20:14,000
+The owner chose a pilot in one branch for two weeks, and every difference from today's answers traces to a decision the owner made.
+
+147
+00:20:15,000 --> 00:20:21,400
+The comparison can be run again whenever the rebuild changes, against the same twenty three cases.
+
+148
+00:20:23,400 --> 00:20:36,200
+What remains is recorded with the project: the screens, correction, and the counts in the open tasks, the two live checks, the Emergency Loan repayment limit, and the deploy steps engineering declares.
+
+149
+00:20:37,200 --> 00:20:42,800
+The change stays in progress on the Changes page until those tasks are done.
+
+150
+00:20:43,800 --> 00:20:48,200
+The next person to change the system starts from this record.
+
+151
+00:20:50,200 --> 00:20:58,200
+From one paragraph to a rebuild running beside the original took fourteen commands and about two hours of factory time.
+
+152
+00:20:59,200 --> 00:21:07,200
+The owner made every decision, and Akka Specify did the reading, the probing, the writing, the building, and the checking.
+
+153
+00:21:08,200 --> 00:21:13,800
+The same factory runs for any project, an existing system or a new idea.

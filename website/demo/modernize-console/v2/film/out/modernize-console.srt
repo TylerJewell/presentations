@@ -1,0 +1,383 @@
+1
+00:00:00,350 --> 00:00:03,259
+The Akka Agentic AI Platform scales AI efficiently.
+
+2
+00:00:03,959 --> 00:00:13,414
+It has four solutions: Akka Specify builds systems, the Akka SDK runs them, Akka Verify governs them, and Akka Optimize runs them on the right models.
+
+3
+00:00:14,764 --> 00:00:18,036
+Akka Specify runs a software factory for every idea.
+
+4
+00:00:18,736 --> 00:00:26,736
+It turns an idea, or an existing system, into a production-ready system, with every behaviour checked and every enterprise review already passed.
+
+5
+00:00:28,086 --> 00:00:32,450
+This film follows one idea through that factory in the Akka console.
+
+6
+00:00:33,150 --> 00:00:41,877
+The idea is a modernization, and the film stops at each station, from the first sentence to a service running on the Akka platform.
+
+7
+00:00:43,227 --> 00:00:46,136
+A bank runs its lending on Apache Fineract.
+
+8
+00:00:46,836 --> 00:00:51,927
+Its owner wants the loan application part rebuilt as a new system on Akka.
+
+9
+00:00:53,277 --> 00:00:55,823
+The work happens in the Akka console.
+
+10
+00:00:56,523 --> 00:01:01,977
+Every change to a system is an idea, and an idea moves through nine stations.
+
+11
+00:01:02,677 --> 00:01:04,132
+Discover studies what exists.
+
+12
+00:01:04,832 --> 00:01:08,832
+Specify writes the specification, and Clarify settles what it leaves open.
+
+13
+00:01:09,532 --> 00:01:13,532
+Plan designs the system, and Tasks breaks the plan into work.
+
+14
+00:01:14,232 --> 00:01:17,505
+Implement builds it, and Review reads what was built.
+
+15
+00:01:18,205 --> 00:01:22,205
+Conform checks it against the organization's conditions, and Ship releases it.
+
+16
+00:01:23,555 --> 00:01:31,918
+The owner starts with the idea in plain words: analyze our existing loan application system, and help me design and build its replacement.
+
+17
+00:01:33,268 --> 00:01:41,268
+The owner adds materials: the written lending policy, the source code, the address of a running test copy, and a read-only database.
+
+18
+00:01:41,968 --> 00:01:50,332
+They give Akka the background, the context and the requirements it will use to assess the existing system and to create a plan.
+
+19
+00:01:51,682 --> 00:02:00,409
+The owner also names the people who know how the work is done today, so discovery can ask for what the documents leave out.
+
+20
+00:02:01,759 --> 00:02:09,759
+Because this idea replaces an existing system, discovery will probe it: its routes, its dependencies, its tests, its schema, and its timing.
+
+21
+00:02:11,109 --> 00:02:19,109
+The owner chooses where the finished work ships, sets what the idea may spend, and asks Akka to stop after each station.
+
+22
+00:02:20,459 --> 00:02:23,005
+With that, the idea is in motion.
+
+23
+00:02:24,355 --> 00:02:27,264
+Discover is the first station and the longest.
+
+24
+00:02:27,964 --> 00:02:34,509
+Its job is to understand the existing system and the people who use it, before anything is written.
+
+25
+00:02:35,859 --> 00:02:40,223
+Inputs lists every source: what the owner provided and what discovery found.
+
+26
+00:02:40,923 --> 00:02:46,014
+Each source shows whether it was read and how many findings rest on it.
+
+27
+00:02:47,364 --> 00:02:56,818
+Research writes findings: single statements about how the work is done today, each marked with how it was established, from an inference to a confirmed fact.
+
+28
+00:02:58,168 --> 00:03:00,714
+The System step probes the existing software.
+
+29
+00:03:01,414 --> 00:03:06,868
+The first probes take an inventory of its routes, its tables and its outside dependencies.
+
+30
+00:03:08,218 --> 00:03:10,400
+Other probes exercise the running copy.
+
+31
+00:03:11,100 --> 00:03:17,282
+Discovery submits test applications at the edge of each lending rule and records how the system answers.
+
+32
+00:03:18,632 --> 00:03:22,268
+Probing finds where the system and the written policy disagree.
+
+33
+00:03:22,968 --> 00:03:29,877
+Today's system accepts a small business loan of one hundred fifty thousand, and the policy allows one hundred thousand.
+
+34
+00:03:31,227 --> 00:03:38,500
+Concepts fixes the vocabulary: what an application is, what open means for a loan, and how a term is measured.
+
+35
+00:03:39,850 --> 00:03:43,486
+Two steps look outward, at how others solve the problem.
+
+36
+00:03:44,186 --> 00:03:48,550
+For a replacement the owner skipped them, and the skip is recorded.
+
+37
+00:03:49,900 --> 00:03:57,536
+Mocks draws the screens the new system needs, for the loan officer and for the approver, and the owner approves them.
+
+38
+00:03:58,886 --> 00:04:03,977
+Discovery also keeps a wish list: sources it wants and who probably has them.
+
+39
+00:04:04,677 --> 00:04:07,223
+The owner adds one or declines it.
+
+40
+00:04:08,573 --> 00:04:10,391
+The last step is Confirm.
+
+41
+00:04:11,091 --> 00:04:15,818
+Akka writes its understanding as forty-five statements, and the owner settles each one.
+
+42
+00:04:17,168 --> 00:04:22,623
+Where the system and the policy disagreed, the owner decided: the rebuild follows the policy.
+
+43
+00:04:23,323 --> 00:04:26,959
+Where Akka had it wrong, the owner amended the statement.
+
+44
+00:04:28,309 --> 00:04:33,764
+Discovery closes with one hundred thirteen findings, and no item of high impact left open.
+
+45
+00:04:35,114 --> 00:04:42,750
+Specify turns the findings and the decisions into a specification: the stories people need, and the requirements the system must meet.
+
+46
+00:04:44,100 --> 00:04:46,282
+Every requirement traces back to discovery.
+
+47
+00:04:46,982 --> 00:04:53,527
+This one rests on a section of the lending policy and on the owner's decision about the limit.
+
+48
+00:04:54,877 --> 00:04:59,605
+The owner reads the specification and approves it, and the idea moves on.
+
+49
+00:05:00,955 --> 00:05:07,864
+Clarify looks for what the specification still leaves open and puts each gap to the owner as a question.
+
+50
+00:05:08,564 --> 00:05:11,109
+Each answer is recorded as a decision.
+
+51
+00:05:12,459 --> 00:05:17,186
+At Plan, the coding assistant designs the system from the components Akka provides.
+
+52
+00:05:17,886 --> 00:05:19,705
+An entity keeps durable state.
+
+53
+00:05:20,405 --> 00:05:23,677
+A workflow runs a long process step by step.
+
+54
+00:05:24,377 --> 00:05:31,650
+A view answers queries, a consumer reacts to events, an endpoint serves requests, and an agent works with a model.
+
+55
+00:05:33,000 --> 00:05:37,000
+The plan chooses the components for this system and says why.
+
+56
+00:05:37,700 --> 00:05:43,155
+Each application is an event sourced entity, because its history is something the specification requires.
+
+57
+00:05:44,505 --> 00:05:52,868
+In this first plan, the eligibility check asks the core banking system for the client's open loans each time an application is submitted.
+
+58
+00:05:54,218 --> 00:05:57,855
+A component named anywhere in the console opens its design.
+
+59
+00:05:58,555 --> 00:06:02,918
+The architecture map shows the components and how they call each other.
+
+60
+00:06:04,268 --> 00:06:10,086
+Opening a component shows a drawing of its kind, what it is for, and its source.
+
+61
+00:06:11,436 --> 00:06:17,255
+Exit conditions are the organization's definition of done, grouped by the stage where each is checked.
+
+62
+00:06:18,605 --> 00:06:24,059
+The Story explains the same design in the owner's terms, one concept at a time.
+
+63
+00:06:25,409 --> 00:06:29,409
+Tasks breaks the plan into sixty two tasks in ten phases.
+
+64
+00:06:30,109 --> 00:06:35,927
+Each task names the file it changes, and the model and effort that will do it.
+
+65
+00:06:37,277 --> 00:06:40,550
+The plan band shows the whole idea at once.
+
+66
+00:06:41,250 --> 00:06:47,795
+Every task is a box, as wide as the time it took and shaded by what it cost.
+
+67
+00:06:49,145 --> 00:06:58,236
+Tasks that do not depend on each other run in parallel, and each task in progress carries the number of the agent working on it.
+
+68
+00:06:59,586 --> 00:07:05,041
+At Implement the coding assistant builds, and the owner follows the work as phases fill.
+
+69
+00:07:06,391 --> 00:07:14,755
+Each run shows how long it took, what it cost, the files it changed, and the techniques that kept its token use down.
+
+70
+00:07:16,105 --> 00:07:22,286
+The tests the build wrote are in Design, and two runs can be compared side by side.
+
+71
+00:07:23,636 --> 00:07:29,091
+Review reads the build against the specification and against the practices of the Akka runtime.
+
+72
+00:07:30,441 --> 00:07:37,714
+It finds a design that will be slow: every eligibility check waits on a call to the core banking system.
+
+73
+00:07:39,064 --> 00:07:43,064
+A problem in the design is not patched in the code.
+
+74
+00:07:43,764 --> 00:07:46,309
+Review sends the idea back to Plan.
+
+75
+00:07:47,659 --> 00:07:48,750
+The plan changes.
+
+76
+00:07:49,450 --> 00:07:58,541
+Each client's open loans are kept in an entity of their own, kept current by events from core banking, so the check reads from memory.
+
+77
+00:07:59,891 --> 00:08:04,255
+The Design page shows the new component and what now calls it.
+
+78
+00:08:05,605 --> 00:08:08,514
+Only the stations after the change run again.
+
+79
+00:08:09,214 --> 00:08:12,123
+Tasks adds the work for the new component.
+
+80
+00:08:13,473 --> 00:08:16,382
+Implement builds it, and Review passes the build.
+
+81
+00:08:17,082 --> 00:08:19,991
+The earlier visits stay in the idea's record.
+
+82
+00:08:21,341 --> 00:08:25,341
+Conform checks the build against the exit conditions, stage by stage.
+
+83
+00:08:26,691 --> 00:08:28,873
+The first run failed four conditions.
+
+84
+00:08:30,223 --> 00:08:34,950
+The failures went back to the build, and the second run met them.
+
+85
+00:08:36,300 --> 00:08:38,845
+Some conditions are a person's to sign.
+
+86
+00:08:39,545 --> 00:08:43,182
+The owner signs, and the idea is ready to ship.
+
+87
+00:08:44,532 --> 00:08:51,441
+The lane chosen at the start was Deploy to Akka, so shipping is a deployment to the Akka platform.
+
+88
+00:08:52,791 --> 00:09:01,882
+Every exit condition is met, and the platform signs the control bundle the release ships under: the security and compliance controls it must run with.
+
+89
+00:09:03,232 --> 00:09:07,959
+Akka deploys the service to its project on the platform and activates it.
+
+90
+00:09:09,309 --> 00:09:14,036
+A route is set up, so requests to the service's address reach it.
+
+91
+00:09:15,386 --> 00:09:19,750
+The controls in the signed bundle are applied to the running service.
+
+92
+00:09:21,100 --> 00:09:25,827
+The service is active and serving traffic, and Activity follows it from here.
+
+93
+00:09:27,177 --> 00:09:28,632
+The idea is shipped.
+
+94
+00:09:29,332 --> 00:09:34,423
+Its record holds every station, every visit, every decision, and what the work cost.
+
+95
+00:09:35,773 --> 00:09:39,409
+The next idea starts from the system that now exists.
+
+96
+00:09:40,109 --> 00:09:43,382
+Each idea becomes the next evolution of the system.

@@ -49,8 +49,8 @@ sentence is about. While it shows, a black backdrop covers the scene's own drawi
 | `redesign-probes.png` | Specify redesign page (`changes-page.html`, dark theme), Changes › Probes | 3.3 | the last sentence; Read, Run and Diff outlined |
 | `changes-spec.png` | Console, Changes › Spec (summary and user stories) | 5.1 | the last sentence; the summary's citations outlined |
 | `changes-schedule.png` | Console, Changes › Plan and tasks › Schedule | 5.2 | the first sentence; the tasks-per-step row outlined |
-| `docs-graph.png` | Generated documentation, component reference › Component graph | 6.1 | the last sentence; the agent outlined |
-| `doc-graph.png`, `doc-entity.png`, `doc-lifecycle.png`, `doc-interaction.png`, `doc-sequence.png`, `doc-api.png` | Generated documentation: component graph, entity diagram (domain model), loan application lifecycle, interaction diagram, the sequence for raising and deciding a human event, and one endpoint's routes | 6.2 | the whole scene, as a labelled mosaic; each tile lifts as its kind is named |
+| `docs-graph.png` | Generated documentation, component reference › Component graph | 6.1 | the last sentence, after the tiles of all eight component kinds; the agent outlined |
+| `doc-graph.png`, `doc-entity.png`, `doc-lifecycle.png`, `doc-interaction.png`, `doc-sequence.png`, `doc-api.png` | Generated documentation: component graph, entity diagram (domain model), loan application lifecycle, interaction diagram, the sequence for raising and deciding a human event, and one endpoint's routes | 6.2 | the whole scene, as a labelled mosaic of close crops; each tile lifts as its kind is named |
 | `design-overview.png` | Console, Design (the integration tests card: 365 of 365 passed) | 6.3 | the first sentence |
 | `changes-exit.png` | Console, Changes › Exit conditions | 7.1 | the last sentence; How it is checked outlined |
 | `changes-spec.png` | Console, Changes header timeline (the same capture as 5.1) | 7.2 | the last sentence; a pan from constitution to ship |

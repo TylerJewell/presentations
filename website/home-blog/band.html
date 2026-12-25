@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home blog band | Akka</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<style>html,body{margin:0}body{background:#040C15}</style>
+</head>
+<body>
+<!-- band:start  (preview.py lifts this block into a copy of the akka.io home page) -->
+<style>
+/* The band matches the blog index's lead bands: a full-width picture, a dark wash on the left, and the text on a
+   1440px measure with a 66px inset, as the home page's customer bands set them. Every class is scoped under .hbb. */
+.hbb{position:relative;overflow:hidden;box-sizing:border-box;margin-top:20px;min-height:520px;display:flex;
+  background:#071223;color:#F1F1F1;font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+.hbb *,.hbb *::before,.hbb *::after{box-sizing:border-box}
+.hbb a,.hbb a:hover,.hbb a:focus{text-decoration:none}
+.hbb img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;z-index:0}
+.hbb__wash{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(7,18,35,.88) 0%,rgba(7,18,35,.72) 30%,rgba(7,18,35,.26) 60%,rgba(7,18,35,.12) 100%)}
+.hbb__inner{position:relative;z-index:2;max-width:1440px;width:100%;margin:0 auto;padding:88px 66px;align-self:center}
+.hbb__eyebrow{font-size:13px;font-weight:400;letter-spacing:.15em;line-height:1;text-transform:uppercase;color:#A6A6A6;margin:0 0 21px}
+.hbb__title{font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:600;letter-spacing:-0.02em;color:#F1F1F1;
+  max-width:760px;margin:0;text-wrap:balance}
+.hbb__title a{color:inherit}
+.hbb__title a:hover{color:#00DBDD}
+.hbb__dek{font-size:18px;line-height:1.5;color:#A6A6A6;max-width:620px;margin:20px 0 0}
+.hbb__arrow{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-size:17px;font-weight:600;color:#00DBDD}
+.hbb__arrow svg{transition:transform .15s ease}
+.hbb__arrow:hover svg{transform:translateX(6px)}
+@media (max-width:860px){
+  .hbb{min-height:420px}
+  .hbb__inner{padding:64px 27px}
+}
+</style>
+<section class="hbb" aria-label="From the blog">
+  <img src="https://45500578.fs1.hubspotusercontent-na1.net/hubfs/45500578/website/blog/images/blog-band-economics-of-modernization.jpg" alt="" loading="lazy">
+  <div class="hbb__wash"></div>
+  <div class="hbb__inner">
+    <p class="hbb__eyebrow">AI &middot; CIO / CFO &middot; Modernization</p>
+    <h2 class="hbb__title"><a href="https://akka.io/blog/the-economics-of-modernization-with-ai">The Economics of Modernization With AI</a></h2>
+    <p class="hbb__dek">A legacy system can now be rebuilt, checked against the original and cleared for production in days.</p>
+    <a class="hbb__arrow" href="https://akka.io/blog/the-economics-of-modernization-with-ai">Read <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true"><path d="M0.75 9.03H24.25" stroke="currentColor"/><path d="M17 2l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<!-- band:end -->
+</body>
+</html>

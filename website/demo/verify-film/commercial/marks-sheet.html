@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Akka Verify: the five kinds of control</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../talk/fonts/fonts.css">
+<style>
+  html, body { margin: 0; background: #000; width: 1920px; height: 1080px; overflow: hidden; }
+  svg text { font-family: 'Instrument Sans', sans-serif; }
+</style>
+<script src="lib/marks.js"></script>
+</head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+  // The five marks alone: at 48 px and at 144 px, as white outlines and filled yellow.
+  const K = window.VMarks, s = [];
+  K.KINDS.forEach((k, i) => {
+    const x = 330 + 315 * i;
+    s.push(K.caps(x, 150, K.NAMES[k], K.INK2, 20, 'middle'));
+    s.push(K.mark(k, x - 50, 250, 48, { needle: 0.75 }));
+    s.push(K.mark(k, x + 50, 250, 48, { on: 1, needle: 0.75 }));
+    s.push(K.mark(k, x, 480, 144, { needle: 0.75 }));
+    s.push(K.mark(k, x, 760, 144, { on: 1, needle: 0.75 }));
+  });
+  s.push(K.caps(150, 255, '48 px', K.INK3, 18), K.caps(150, 485, '144 px', K.INK3, 18), K.caps(150, 752, '144 px,', K.INK3, 18), K.caps(150, 778, 'in force', K.INK3, 18));
+  document.getElementById('s').innerHTML = s.join('');
+</script>
+</body>
+</html>

@@ -428,10 +428,10 @@
    </div>
    <div class="prose rv">
     <p><b>Infrastructure:</b> Hyperscalers price compute, storage and network close to cost and take their margin on the metered managed services above that layer. Akka runs the whole stack on compute, storage and network. Each session runs as a small actor, so one node holds many waiting sessions. Everything that runs as an actor draws on one pool of compute.</p>
-    <p><b>Licences:</b> Akka charges a flat annual fee, known in advance, and extra use adds only the hardware it runs on. No separate licences are needed for event streaming, a cache, messaging, workflow orchestration, a gateway, AI governance, observability, evaluation or red teaming.</p>
+    <p><b>Licences:</b> No separate licences are needed for event streaming, a cache, messaging, workflow orchestration, a gateway, AI governance, observability, evaluation or red teaming.</p>
     <p><b>Integration:</b> Hyperscalers sell these functions as separate products, and the customer pays to wire them together. Akka ships the whole stack as one piece, already joined, including training, agent execution and memory.</p>
     <p><b>People:</b> Akka Specify accepts requirements in the form they already exist, and engineers, product managers, analysts and executives all write into the same specification. Every system is built on a standard architecture, so an engineer who has never seen a system finds its purpose in the specification.</p>
-    <p><b>Model spend:</b> Akka Optimize finds avoidable cost: prompts that skip the cache, failed attempts, duplicate requests and answers longer than needed. A cheaper model is proposed only when it meets the owner's quality threshold.</p>
+    <p><b>Model spend:</b> Akka Optimize records the token spend of every request and shows avoidable cost: prompts that skip the cache, failed attempts, duplicate requests and answers longer than needed. A cheaper model is proposed only when it meets the owner's quality threshold.</p>
     <p><a href="https://akka.io/roi">Watch the cost film &rarr;</a></p>
    </div>
   </div>
@@ -453,7 +453,8 @@
  <div class="ba-row is-after"><span class="ba-lab">After</span><div class="ba-track"><div class="ba-bar ba-after" style="width:14.7%"></div></div><span class="ba-val">22,000 cores</span></div>
  <div class="ba-delta">85%<span>fewer cores after porting to Akka</span></div>
  </div>
- <p>Real-time recommendations across a catalog of 30,000 titles, applying AI to live streams of viewing data.</p>
+ <p>Real-time recommendations across a catalog of 30,000 titles, applying AI to live streams of viewing data.</p>
+
  <a href="https://akka.io/customer-stories/tubi">Read the story &rarr;</a>
 </div>
 <div class="proof-card">

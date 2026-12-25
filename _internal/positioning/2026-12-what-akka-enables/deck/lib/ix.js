@@ -1,6 +1,6 @@
 /* Shared by the impact drafts p1..p3 and by answered2: the wording, the headline block, a full-stage canvas, small
    numeric helpers, and two pictures. road() is the picture p1 and p3 are drawn on, and registers the slide itself.
-   cables() is the picture p2 and answered2 are drawn on, and leaves the timeline to the slide. The headline and the
+   cables() is the picture answered2 is drawn on, and leaves the timeline to the slide. The headline and the
    subtitle of the impact drafts are settled. The stage names in STAGES, the constraint names as labels and the
    word Production are drafts. */
 (function () {
@@ -320,7 +320,7 @@
       });
     },
 
-    /* The road with its stages held by cables: the picture p2 and answered2 are drawn on. Seven lanes lie on the
+    /* The road with its stages held by cables: the picture answered2 is drawn on. Seven lanes lie on the
        plain and run away from the viewer, one lane for each stage, and distance along a lane is calendar time; no
        scale is drawn. The view is a long one from high up, so the far stages stay near the size of the near ones.
        Built in series, each stage starts where the stage before it ended, so the seven step away to the yellow

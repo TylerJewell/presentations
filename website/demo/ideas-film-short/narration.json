@@ -1,0 +1,10 @@
+{
+  "1": "This idea, regulatory reporting for every credit decision, has been in motion for 143 days.",
+  "2": "A new idea starts as a sentence. I choose where it ships, and how much it may spend.",
+  "3": "Opened, this one's timeline shows all 120 station visits. The line steps back each time review or conform sent the work to an earlier station, eight times in all.",
+  "4": "I drag back along the timeline to any earlier visit, and the station below shows what happened then. In August, review sent the work back to the specification, because the Netherlands now requires a fifth report.",
+  "5": "Implement alone took 84 visits, and each one is recorded with its tasks, model, tokens, and cost.",
+  "6": "Every run has its transcript beside the work. In the latest run, a test caught a Dutch amount rounded to one decimal, and the next turn fixed it before the build passed.",
+  "7": "Across all of them, the idea has used nearly two billion tokens, and 1,847 dollars of its 2,500 dollar limit.",
+  "8": "However long an idea takes, every station, decision, and run stays on the record."
+}

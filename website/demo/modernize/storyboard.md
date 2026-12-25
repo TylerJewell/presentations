@@ -54,7 +54,7 @@ shows for that step; the narrative system stays freight rating.
 
 | | |
 |---|---|
-| Length | about 10:15 designed; 8:48 voiced (see the running total) |
+| Length | about 10:26 designed; 8:53 voiced (see the running total) |
 | Talk track | at 2.6 words a second |
 | Pauses | 1.0 s between sentences, 1.6 s tail per beat, so each idea lands before the next begins |
 | Scene durations | The narration estimate rounded up, or the time the animation needs, whichever is longer |
@@ -71,7 +71,7 @@ screen's name.
 
 **1.1 The question (19 s, 37 words).**
 - **Visual:** black. Lines of code stream in fast from the left, a blur of plausible-looking text. Most of them dim and fall away. At the centre, one sentence rises: "An enterprise needs a system it trusts before it goes into production."
-- **Narration:** "AI can write code in minutes. But an enterprise needs a system it trusts before it can go into production. A production system is complete, tested, and adheres to its corporate privacy, security, architecture and risk standards."
+- **Narration:** "AI can write code in minutes. But an enterprise needs a system it trusts before it can go into production. A production system is complete, tested, and adheres to its corporate privacy, security, architecture, and risk standards."
 
 **1.2 A software factory (30 s, 67 words).**
 - **Visual:**
@@ -101,11 +101,11 @@ screen's name.
   - Two entry paths into a factory that end at the same place. Above, "An idea": user requirements, support history, and peers and rivals; discovery turns them into the specification of a new system.
   - Below, "An existing system": the factory ports or modernizes it, and the original is the framework for proving behavioural parity.
   - Both paths arrive at one card: "A tested system ready for production".
-- **Narration:** "A factory can start from an idea or from a system that already exists. From an idea, discovery turns user requirements, support history and an analysis of peers and rivals into the specification of a new system, an AI system or any other. From an existing system, the factory ports or modernizes it, and the original becomes the framework for validating and proving that the new system is a behavioral match. Both paths end in the same place: a tested system ready for production."
+- **Narration:** "A factory can start from an idea or from a system that already exists. From an idea, discovery turns user requirements, support history, and an analysis of peers and rivals into the specification of a new system, an AI system or any other. From an existing system, the factory ports or modernizes it, and the original becomes the framework for validating and proving that the new system is a behavioral match. Both paths end in the same place: a tested system ready for production."
 
 **1.6 What this film shows (17 s, 36 words).**
 - **Visual:** the factory line from 1.2 returns. The five stations name themselves in turn: Discover, Decide, Specify, Build, Release.
-- **Narration:** "Let's see how Akka Specify works by following the modernization of an existing system, from what it does today to a verified twin in pre-production. The factory has five stations: discover, decide, specify, build and release."
+- **Narration:** "Let's see how Akka Specify works by following the modernization of an existing system, from what it does today to a verified twin in pre-production. The factory has five stations: discover, decide, specify, build, and release."
 
 **2.1 Modernizing a freight-rating engine (30 s, 63 words).**
 - **Visual:**
@@ -113,7 +113,7 @@ screen's name.
   - The card then slides onto the left of the rail, and a twin card outlines at the far right, empty, with "Pre-production" above it.
   - As the last sentence names where the work happens, a terminal panel rises above the rail. Its tabs are plain labels for the places the factory runs ("Claude Code", "Your IDE", "Other agent harnesses"), marked "With Akka's AI plugins", and `/akka:discover`, `/akka:specify` and `/akka:plan` run in turn with their results. It is drawn in the film's own style; it shows no third-party product's interface and no logos.
   - Below the rail, the people at the factory's decision points line up, each joined to the station where they decide: an operations lead (confirms how it runs today), a business analyst (resolves ambiguity), a product owner (decides what it is for), an engineer (reviews what is built) and a risk and compliance officer (approves what must pass). Engineers are one group among several. The narration does not yet say this; a sentence is proposed to the owner.
-- **Narration:** "The system is a freight-rating engine. It prices every shipment a logistics company carries, and it is twenty-two years old. It lives in a tariff book, in the code around it and in a production service, and what it does is known only by running it. We'll do this within Claude Code or your favorite IDE or harness with Akka's AI plugins added."
+- **Narration:** "The system is a freight-rating engine. It prices every shipment a logistics company carries, and it is twenty-two years old. It lives in a tariff book, in the code around it, and in a production service, and what it does is known only by running it. We'll do this within Claude Code or your favorite IDE or harness with Akka's AI plugins added."
 
 **3.1 Discover: what goes in (24 s, 51 words). Discover.**
 - **Visual:**
@@ -125,7 +125,7 @@ screen's name.
 - **Visual:**
   - The three sources from 2.1 feed findings into a column. Each finding is a short line with an evidence chip: "tariff book · Zones!D7", "code · Surcharge.java", "production · rate request sample".
   - Each finding's status chip moves from *observed* to *confirmed* as a person confirms it.
-- **Narration:** "For the freight-rating engine, the sources are the tariff book, the code, production behaviour and the people who run it. Each fact discovery finds is written down with the evidence behind it. A person confirms each fact before anything is built on it, so the rebuild rests only on what is known."
+- **Narration:** "For the freight-rating engine, the sources are the tariff book, the code, production behaviour, and the people who run it. Each fact discovery finds is written down with the evidence behind it. A person confirms each fact before anything is built on it, so the rebuild rests only on what is known."
 
 **3.3 Probes: run the original and watch it (32 s, 71 words). Discover.**
 - **Visual:**
@@ -146,14 +146,14 @@ screen's name.
   - The original system runs as an oracle. Generated shipments stream into it: one at every weight break, every zone edge, every surcharge combination and every conflict.
   - Its answers fill a ledger, "1,500 shipments · 400,000 values", which locks with a key icon.
   - One plain line explains the term: "Parity: the rebuild gives the original's answer for every case."
-- **Narration:** "The original system becomes the answer key. Shipments are generated at every weight break, every zone edge and every conflict, and the original prices each one. Parity means the rebuild gives the same price, to the cent, for every one of them. The rebuild's correctness is then measured, shipment by shipment."
+- **Narration:** "The original system becomes the answer key. Shipments are generated at every weight break, every zone edge, and every conflict, and the original prices each one. Parity means the rebuild gives the same price, to the cent, for every one of them. The rebuild's correctness is then measured, shipment by shipment."
 
 **5.1 Specify: what goes in (26 s, 57 words). Specify.**
 - **Visual:**
   - A specification opens. Its parts light as named: the user stories with their priorities, the functional requirements, the measurable success criteria, the decisions and the exit conditions.
   - Rails run into it from the findings, the decisions and the answer key.
   - Under the last sentence, the console's Spec view shows, its summary citing the findings outlined.
-- **Narration:** "The specification holds what the system is for: its user stories, its requirements, its measurable success criteria, the owner's decisions and the exit conditions it must pass. An exit condition is a rule a release must meet before it ships. Every requirement cites the finding it rests on, so every line of the specification rests on evidence."
+- **Narration:** "The specification holds what the system is for: its user stories, its requirements, its measurable success criteria, the owner's decisions, and the exit conditions it must pass. An exit condition is a rule a release must meet before it ships. Every requirement cites the finding it rests on, so every line of the specification rests on evidence."
 
 **5.2 Plan: who builds what, and in what order (24 s, 50 words). Specify.**
 - **Visual:**
@@ -162,18 +162,19 @@ screen's name.
   - Under the first sentence, the console's Schedule shows, the row of how many tasks can run at each step outlined.
 - **Narration:** "The plan breaks the specification into tasks and works out which can run at the same time. Tasks that can run together do, across user stories. Each task is matched to a model by risk: the rating rules go to the most capable model, routine components to a faster one."
 
-**6.1 Build: designed from Akka's components (26 s, 55 words). Build.**
+**6.1 Build: designed from Akka's components (37 s, 76 words). Build.**
 - **Visual:**
   - This system's own composition draws: its endpoints, its workflow, its entities and its views.
   - Each component lights as the narration names its kind. A pure domain block sits apart, labelled "Rating rules · plain code".
-  - Under the last sentence, the generated documentation's component graph for Akka's sample system shows a real composition, its agent outlined.
-- **Narration:** "The factory designs this system from Akka's components, chosen and composed for what it must do: endpoints for its callers, a workflow, event-sourced entities that keep every change, and views for queries. The rating rules stay in plain code that can be read and tested on its own. Akka's components combine into any enterprise system."
+  - As the third sentence begins, the system's map gives way to all eight kinds of Akka component as tiles. The four this system uses sit in the first row, and agents, key-value entities, consumers, and timed actions light in the second row as each is named.
+  - Under the last sentence all eight tiles light, and then the generated documentation's component graph for Akka's sample system shows a different composition of the same components, its agent outlined.
+- **Narration:** "The factory designs this system from Akka's components, chosen and composed for what it must do: endpoints for its callers, a workflow, event-sourced entities that keep every change, and views for queries. The rating rules stay in plain code that can be read and tested on its own. Akka's other components are agents, key-value entities, consumers, and timed actions. A factory mixes and matches all of them to compose any kind of IT system imaginable."
 
-**6.2 The documentation it writes (15 s, 29 words). Build.**
+**6.2 The documentation it writes (15 s, 26 words). Build.**
 - **Visual:**
-  - A mosaic of six framed graphics from the sample's generated documentation, each labelled with its kind: "Component graph", "Domain model", "State lifecycle", "Interaction diagram", "Flow sequence", "API reference".
+  - A mosaic of six framed graphics from the sample's generated documentation, each labelled with its kind: "Component graph", "Domain model", "State lifecycle", "Interaction diagram", "Flow sequence", "API reference". Each tile shows a close crop of its graphic, large enough for its lines and labels to stay sharp. The narration names the six kinds in the tiles' order.
   - The tiles rise in one after another; the one being spoken about lifts and grows while the others step back.
-- **Narration:** "The factory also writes this system's documentation: its component graph, its domain model, its state lifecycles, an interaction diagram for every flow, and a reference for every API route."
+- **Narration:** "The factory also writes this system's documentation: a component graph, a domain model, a state lifecycle, an interaction diagram, a flow sequence, and an API reference."
 
 **6.3 Integrated testing: every behaviour, every build (25 s, 51 words). Build.**
 - **Visual:**
@@ -188,11 +189,11 @@ screen's name.
   - Each row shows how it is checked: "runs a command", "probes the running service", "reads project files", "tests that cite it".
   - An auditor icon moves down each band, and each row turns green. One row asks for a person's sign-off, which is given.
   - Under the last sentence, the console's Exit conditions table shows, its "How it is checked" column outlined.
-- **Narration:** "An organization sets its exit conditions once, and they apply to every project's factory. They say what privacy, security, architecture and risk require of every system the organization releases. An auditor is the automatic check behind each condition. It runs a command, probes the running service or reads the code. A system that passes them has passed the reviews the organization defined, before the reviewers meet."
+- **Narration:** "An organization sets its exit conditions once, and they apply to every project's factory. They say what privacy, security, architecture, and risk require of every system the organization releases. An auditor is the automatic check behind each condition. It runs a command, probes the running service, or reads the code. A system that passes them has passed the reviews the organization defined, before the reviewers meet."
 
 **7.2 The record (18 s, 34 words). Release.**
 - **Visual:** the Changes header: requirements traced, tasks done, exit conditions met, and the timeline from constitution to ship. A short trace draws from one requirement to its task to its test. Under the last sentence, the console's own timeline pans from constitution to ship.
-- **Narration:** "Every requirement is traced to a task and to a test. Every decision, every recorded difference and every model call is kept with the change. The reviewers read one record, and it is complete."
+- **Narration:** "Every requirement is traced to a task and to a test. Every decision, every recorded difference, and every model call is kept with the change. The reviewers read one record, and it is complete."
 
 **8.1 Into the organization's own network (24 s, 50 words). Release.**
 - **Visual:**
@@ -205,7 +206,7 @@ screen's name.
   - Each project runs as its own factory: sixty-five small factory lines run in parallel at the left, under "65 · open-source projects, ported at once".
   - At the right a cycle: the factories feed "Performance" (assessed), then "Cost" (measured), then "Improvements" (for the next iteration), and an arrow returns to the factories, labelled "Next iteration".
   - The only figure is 65; performance and cost are labels. No console screen shows run records or cost for the sample yet, so the scene is drawn.
-- **Narration:** "Specify also runs factories at scale: each project runs as its own factory, and many run at once. Akka ported sixty-five open-source projects at once this way. Specify assesses each factory's performance, measures its cost and improves the next iteration."
+- **Narration:** "Specify also runs factories at scale: each project runs as its own factory, and many run at once. Akka ported sixty-five open-source projects at once this way. Specify assesses each factory's performance, measures its cost, and improves the next iteration."
 
 **9.1 Beyond modernization (20 s, 40 words).**
 - **Visual:** black. "AI platform" rises first, in white. "Innovation engine" follows in yellow, below it. A card, "Modernization", lights as one use of it; "A new AI system", "A new service" and "Any other IT system" join it in a row.
@@ -223,7 +224,7 @@ screen's name.
 
 **9.4 Close (17 s, 35 words).**
 - **Visual:** the AKKA mark, large and centred. The call to action sits under it, held to be read.
-- **Narration:** "Bring one idea from your roadmap, or one system you would like to modernize. We will run it through its own factory with you and show you its specification, its plan and its exit conditions."
+- **Narration:** "Bring one idea from your roadmap, or one system you would like to modernize. We will run it through its own factory with you and show you its specification, its plan, and its exit conditions."
 
 ## Running total
 
@@ -234,13 +235,13 @@ screen's name.
 | 3.1–3.4 | 103 | 223 |
 | 4.1 | 25 | 51 |
 | 5.1–5.2 | 50 | 107 |
-| 6.1–6.3 | 66 | 135 |
+| 6.1–6.3 | 77 | 153 |
 | 7.1–7.2 | 50 | 100 |
 | 8.1–8.2 | 45 | 90 |
 | 9.1–9.4 | 81 | 166 |
-| **Total** | **615 s** | **1,288 words** |
+| **Total** | **626 s** | **1,306 words** |
 
-The designed film runs 10:15. Each duration is the narration at 2.6 words a second, with 1.0 s between sentences and
+The designed film runs 10:26. Each duration is the narration at 2.6 words a second, with 1.0 s between sentences and
 a 1.6 s tail, rounded up. The voiced render times each scene to its recorded clip. The narration is the owner's script, `script.md`.
 
 ## Built from

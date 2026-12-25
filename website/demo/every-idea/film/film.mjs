@@ -1,8 +1,18 @@
-// Which film a script works on: the one-minute film, or the four-minute film when run with --film=4min.
+// Which film a script works on: the one-minute film, the four-minute film when run with --film=4min, or the
+// Akka Optimize commercial, which lives in ../../optimize-film, with --film=dollar, or the Akka Verify commercial, which
+// lives in ../../verify-film/commercial, with --film=verify.
 // Each film has its own deck page, voice folder, measured line lengths, timeline, stills folder and score.
+// out: where a film's renders go, when that is not this folder's out.
 // stretch: a beat's animation slows to fill the whole beat, so no beat ends on a held frame (see clock).
-const four = process.argv.includes("--film=4min");
-export const FILM = four
+const four = process.argv.includes("--film=4min"), dollar = process.argv.includes("--film=dollar"), verify = process.argv.includes("--film=verify");
+export const FILM = verify
+  ? { page: "../verify-film/commercial/index.html", name: "verify-commercial", voice: "../../verify-film/commercial/sentences",
+      durations: "../../verify-film/commercial/durations.json", timeline: "timeline.json", stills: "stills", wav: "sound.wav",
+      score: "../../verify-film/commercial/score.mjs", stretch: true, out: "../../verify-film/commercial/out" }
+  : dollar
+  ? { page: "../optimize-film/commercial.html", name: "every-ai-dollar", voice: "../../optimize-film/voice", durations: "../../optimize-film/durations.json",
+      timeline: "timeline.json", stills: "stills", wav: "sound.wav", score: "../../optimize-film/score.mjs", stretch: true, out: "../../optimize-film/out" }
+  : four
   ? { page: "four-minute.html", name: "every-idea-4min", voice: "voice-4min", durations: "durations-4min.json", timeline: "timeline-4min.json",
       stills: "stills-4min", wav: "sound-4min.wav", score: "./score-4min.mjs", stretch: true }
   : { page: "index.html", name: "every-idea-1min", voice: "voice", durations: "durations.json", timeline: "timeline.json",

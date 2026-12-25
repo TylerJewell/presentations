@@ -1,0 +1,14 @@
+# Nested git checkouts: Fineract's source, the ai-marketplace PR branch, and the rebuild's own repository.
+legacy/fineract/
+tools/ai-marketplace-pr46/
+# The akka CLI built from akka/cli main, and its source.
+tools/akka-cli/
+project/
+# Recordings and raw streams.
+capture/runs/
+# The Fineract gateway's runtime files.
+legacy/gateway.log
+legacy/gateway.err.log
+legacy/gateway.pid
+# The film renderer's pages and per-shot segments.
+film/build/

@@ -1,0 +1,16 @@
+{
+ "seq": [
+  {
+   "img": "step1/0000.jpg",
+   "mark": "first"
+  }
+ ],
+ "boxes": {
+  "namePurpose": {
+   "x": 140,
+   "y": 326,
+   "w": 1745,
+   "h": 395
+  }
+ }
+}

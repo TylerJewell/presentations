@@ -20,6 +20,8 @@ Every URL in the tables returned HTTP 200 on 2026-11-14.
 | `/calculator`, `/sovereign` | `physical.html` and `sovereign.html` in the `~/calculator` working tree | `port_calculator.py --push` |
 | `/demo` | `website/demo/page.html`; the film is uploaded by `port_home_video.py --video` | `port_demo_page.py --push` |
 | `/roi` | `website/roi/page.html`; the film is `website/demo/roi/out/akka-total-roi.mp4` | `port_roi_page.py --video PATH`, then `--push` |
+| `/modernize` | `website/modernize/page.html`; the film is `website/demo/modernize-console/v3/film/out/modernize-console.mp4`, and the page's chapter times are that cut's | `port_modernize_page.py --video PATH`, then `--push` |
+| `/tco/google`, `/tco/aws` and `/tco/azure`, and the `#tco` band on `/compare/akka-vs-google-gemini-enterprise`, `/compare/akka-vs-aws-bedrock` and `/compare/akka-vs-azure-ai-foundry` | `out/tco-<provider>.html`, built in the calculator repository by `node prospects/tco/build.js all` from the rates in `providers.js`; the band's text is in `port_tco.py` | `port_tco.py <provider> --push` |
 | Technical blog posts | `blog-technical/posts/<slug>.html` | `tools/blog-technical/port.py <slug>` |
 | Site header and footer | `tools/hubspot/chrome/` | `port_chrome.py --push` |
 | Install button on every page | `tools/hubspot/install-line/` | `install_line.py --push` |

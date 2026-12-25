@@ -1,0 +1,87 @@
+{
+  "total": 82.749911,
+  "segs": [
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\1.wav",
+      "clipAt": 0.95
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\2.wav",
+      "clipAt": 9.284989
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\3.wav",
+      "clipAt": 16.919978
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\4.wav",
+      "clipAt": 29.814967
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\5.wav",
+      "clipAt": 43.784944
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\6.wav",
+      "clipAt": 52.26494400000001
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\7.wav",
+      "clipAt": 64.049933
+    },
+    {
+      "file": "C:\\Users\\tyler\\competition\\website\\demo\\ideas-film-short\\audio\\paced\\8.wav",
+      "clipAt": 74.644922
+    }
+  ],
+  "sentences": [
+    {
+      "from": 0.95,
+      "to": 7.9350000000000005
+    },
+    {
+      "from": 9.284989,
+      "to": 11.829989
+    },
+    {
+      "from": 12.529989,
+      "to": 15.569989
+    },
+    {
+      "from": 16.919978,
+      "to": 21.389978
+    },
+    {
+      "from": 22.089978000000002,
+      "to": 28.464978000000002
+    },
+    {
+      "from": 29.814967,
+      "to": 35.499967
+    },
+    {
+      "from": 36.199967,
+      "to": 42.434967
+    },
+    {
+      "from": 43.784944,
+      "to": 50.914944000000006
+    },
+    {
+      "from": 52.26494400000001,
+      "to": 55.08494400000001
+    },
+    {
+      "from": 55.78494400000001,
+      "to": 62.69994400000001
+    },
+    {
+      "from": 64.049933,
+      "to": 73.294933
+    },
+    {
+      "from": 74.644922,
+      "to": 80.249922
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<title>Band art D: stems</title>
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><div id="s"></div>
+<script src="band.js"></script>
+<script>
+// The same seven stages in the marks of the economics banner: a stem for each stage, and height is calendar time.
+// In series each stage ends later than the one before it, so the hollow heads climb, and a thin line carries each
+// stage's end across to the start of the next. Run together, every stage ends at the yellow line, which is 5% of
+// the height of the last hollow head.
+const base = 940, peak = 270, x0 = 2090, step = 198, full = base - peak, yl = base - 0.05 * full;
+const X = (k) => x0 + k * step, Y = (k) => base - (full * k) / N;
+let g = "";
+for (let k = 0; k < N; k++) {
+  g += line([X(k), base], [X(k), Y(k)], DIM, 3);
+  g += line([X(k), Y(k)], [X(k), Y(k + 1)], WHITE, 4);
+  if (k < N - 1) g += line([X(k), Y(k + 1)], [X(k + 1), Y(k + 1)], DIM, 3, ' stroke-dasharray="3 11" stroke-linecap="round"');
+}
+g += line([x0 - 80, base], [X(N - 1) + 80, base], DIM, 3);
+g += line([x0 - 80, yl], [X(N - 1) + 80, yl], YELLOW, 5);
+for (let k = 0; k < N; k++) {
+  g += line([X(k), base], [X(k), yl], YELLOW, 4) + dot([X(k), yl], 15, YELLOW);
+  g += dot([X(k), Y(k + 1)], 14, GROUND, ` stroke="${WHITE}" stroke-width="3.5"`);
+}
+mount(g);
+</script></body></html>

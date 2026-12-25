@@ -1,0 +1,708 @@
+{
+ "total": 322.455,
+ "voiced": true,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 9.73,
+   "clipAt": 0.35,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\1.wav",
+   "headline": "A modernization starts as a system.",
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 9.73,
+   "anim": 9.73
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 9.73,
+   "len": 25.205,
+   "clipAt": 10.08,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\2.wav",
+   "headline": "The idea is to rebuild an existing system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 9.73,
+   "t1": 34.935,
+   "anim": 25.205
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 34.935,
+   "len": 5.505,
+   "clipAt": 35.285,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\3.wav",
+   "headline": "An idea moves through nine stations.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 34.935,
+   "t1": 40.440000000000005,
+   "anim": 5.505
+  },
+  {
+   "k": 3,
+   "id": "4",
+   "start": 40.44,
+   "len": 9.925,
+   "clipAt": 40.79,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\4.wav",
+   "headline": "Discovery studies the existing system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 40.44,
+   "t1": 50.364999999999995,
+   "anim": 9.925
+  },
+  {
+   "k": 4,
+   "id": "5",
+   "start": 50.365,
+   "len": 13.89,
+   "clipAt": 50.715,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\5.wav",
+   "headline": "Each probe answers one question.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 50.365,
+   "t1": 64.255,
+   "anim": 13.89
+  },
+  {
+   "k": 5,
+   "id": "6",
+   "start": 64.255,
+   "len": 9.215,
+   "clipAt": 64.605,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\6.wav",
+   "headline": "The first probes take an inventory.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 64.255,
+   "t1": 73.47,
+   "anim": 9.215
+  },
+  {
+   "k": 6,
+   "id": "7",
+   "start": 73.47,
+   "len": 10.715,
+   "clipAt": 73.82,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\7.wav",
+   "headline": "Other probes run the system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 73.47,
+   "t1": 84.185,
+   "anim": 10.715
+  },
+  {
+   "k": 7,
+   "id": "8",
+   "start": 84.185,
+   "len": 6.705,
+   "clipAt": 84.535,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\8.wav",
+   "headline": "Discovery writes its findings.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 84.185,
+   "t1": 90.89,
+   "anim": 6.705
+  },
+  {
+   "k": 8,
+   "id": "9",
+   "start": 90.89,
+   "len": 11.39,
+   "clipAt": 91.24,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\9.wav",
+   "headline": "The owner settles each difference.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 90.89,
+   "t1": 102.28,
+   "anim": 11.39
+  },
+  {
+   "k": 9,
+   "id": "10",
+   "start": 102.28,
+   "len": 7.485,
+   "clipAt": 102.63,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\10.wav",
+   "headline": "Findings become the specification.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 102.28,
+   "t1": 109.765,
+   "anim": 7.485
+  },
+  {
+   "k": 10,
+   "id": "11",
+   "start": 109.765,
+   "len": 8.365,
+   "clipAt": 110.115,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\11.wav",
+   "headline": "The probes came from sixty five ports.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 109.765,
+   "t1": 118.13,
+   "anim": 8.365
+  },
+  {
+   "k": 11,
+   "id": "12",
+   "start": 118.13,
+   "len": 13.02,
+   "clipAt": 118.48,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\12.wav",
+   "headline": "The original system is the answer key.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 118.13,
+   "t1": 131.15,
+   "anim": 13.02
+  },
+  {
+   "k": 12,
+   "id": "13",
+   "start": 131.15,
+   "len": 26.72,
+   "clipAt": 131.5,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\13.wav",
+   "headline": "A system is designed from Akka's components.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 131.15,
+   "t1": 157.87,
+   "anim": 26.72
+  },
+  {
+   "k": 13,
+   "id": "14",
+   "start": 157.87,
+   "len": 32.47,
+   "clipAt": 158.22,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\14.wav",
+   "headline": "The plan says why each component was chosen.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 157.87,
+   "t1": 190.34,
+   "anim": 32.47
+  },
+  {
+   "k": 14,
+   "id": "15",
+   "start": 190.34,
+   "len": 13.46,
+   "clipAt": 190.69,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\15.wav",
+   "headline": "The architecture map shows the components.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 190.34,
+   "t1": 203.8,
+   "anim": 13.46
+  },
+  {
+   "k": 15,
+   "id": "16",
+   "start": 203.8,
+   "len": 8.625,
+   "clipAt": 204.15,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\16.wav",
+   "headline": "The diagrams show how it works.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 203.8,
+   "t1": 212.425,
+   "anim": 8.625
+  },
+  {
+   "k": 16,
+   "id": "17",
+   "start": 212.425,
+   "len": 13.885,
+   "clipAt": 212.775,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\17.wav",
+   "headline": "The runtime guarantees its behaviour.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 212.425,
+   "t1": 226.31,
+   "anim": 13.885
+  },
+  {
+   "k": 17,
+   "id": "18",
+   "start": 226.31,
+   "len": 6.295,
+   "clipAt": 226.66,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\18.wav",
+   "headline": "The Story explains the system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 226.31,
+   "t1": 232.605,
+   "anim": 6.295
+  },
+  {
+   "k": 18,
+   "id": "19",
+   "start": 232.605,
+   "len": 11.265,
+   "clipAt": 232.955,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\19.wav",
+   "headline": "The plan becomes tasks.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 232.605,
+   "t1": 243.87,
+   "anim": 11.265
+  },
+  {
+   "k": 19,
+   "id": "20",
+   "start": 243.87,
+   "len": 23.295,
+   "clipAt": 244.22,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\20.wav",
+   "headline": "Every task is a box on the plan.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 243.87,
+   "t1": 267.165,
+   "anim": 23.295
+  },
+  {
+   "k": 20,
+   "id": "21",
+   "start": 267.165,
+   "len": 16.95,
+   "clipAt": 267.515,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\21.wav",
+   "headline": "The owner follows the work.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 267.165,
+   "t1": 284.115,
+   "anim": 16.95
+  },
+  {
+   "k": 21,
+   "id": "22",
+   "start": 284.115,
+   "len": 9.67,
+   "clipAt": 284.465,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\22.wav",
+   "headline": "Conform checks the exit conditions.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 284.115,
+   "t1": 293.785,
+   "anim": 9.67
+  },
+  {
+   "k": 22,
+   "id": "23",
+   "start": 293.785,
+   "len": 5.245,
+   "clipAt": 294.135,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\23.wav",
+   "headline": "Replay plays the idea back.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 293.785,
+   "t1": 299.03000000000003,
+   "anim": 5.245
+  },
+  {
+   "k": 23,
+   "id": "24",
+   "start": 299.03,
+   "len": 6.705,
+   "clipAt": 299.38,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\24.wav",
+   "headline": "The owner steers the idea.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 299.03,
+   "t1": 305.73499999999996,
+   "anim": 6.705
+  },
+  {
+   "k": 24,
+   "id": "25",
+   "start": 305.735,
+   "len": 4.835,
+   "clipAt": 306.085,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\25.wav",
+   "headline": "The system is there to build on.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 305.735,
+   "t1": 310.57,
+   "anim": 4.835
+  },
+  {
+   "k": 25,
+   "id": "26",
+   "start": 310.57,
+   "len": 11.885,
+   "clipAt": 310.92,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\audio\\paced\\26.wav",
+   "headline": "Each idea is an evolution of the system.",
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 310.57,
+   "t1": 322.455,
+   "anim": 11.885
+  }
+ ],
+ "sentences": [
+  {
+   "id": "1.1",
+   "scene": "1",
+   "text": "A modernization starts with a new system in the Akka console.",
+   "from": 0.35,
+   "to": 4.045
+  },
+  {
+   "id": "1.2",
+   "scene": "1",
+   "text": "The owner names it, and Akka prepares a coding assistant to work in it.",
+   "from": 4.745,
+   "to": 8.73
+  },
+  {
+   "id": "2.1",
+   "scene": "2",
+   "text": "The owner starts with the idea, in plain words: analyze our existing loan application system, and help me design and implement a duplicate system.",
+   "from": 10.08,
+   "to": 18.935
+  },
+  {
+   "id": "2.2",
+   "scene": "2",
+   "text": "The idea says where to find the existing system: its source code, a test copy that runs, a read-only copy of its database, and the written lending policy.",
+   "from": 19.635,
+   "to": 29.1
+  },
+  {
+   "id": "2.3",
+   "scene": "2",
+   "text": "It also sets where the finished work ships, and how much it may spend.",
+   "from": 29.8,
+   "to": 33.935
+  },
+  {
+   "id": "3.1",
+   "scene": "3",
+   "text": "The idea then moves through nine stations, from discover to ship.",
+   "from": 35.285,
+   "to": 39.44
+  },
+  {
+   "id": "4.1",
+   "scene": "4",
+   "text": "Discovery is the first station, and it studies the existing system through its source code, a running test copy, and a read-only copy of its database.",
+   "from": 40.79,
+   "to": 49.365
+  },
+  {
+   "id": "5.1",
+   "scene": "5",
+   "text": "A probe is a check that runs against the existing system to answer one question.",
+   "from": 50.715,
+   "to": 55.43
+  },
+  {
+   "id": "5.2",
+   "scene": "5",
+   "text": "The nineteen probes ask things such as which routes the system serves, and how it behaves when events arrive out of order.",
+   "from": 56.13,
+   "to": 63.255
+  },
+  {
+   "id": "6.1",
+   "scene": "6",
+   "text": "The first probes take an inventory: six hundred routes, three hundred twenty four tables, and one hundred twelve external dependencies.",
+   "from": 64.605,
+   "to": 72.47
+  },
+  {
+   "id": "7.1",
+   "scene": "7",
+   "text": "Other probes exercise the running copy.",
+   "from": 73.82,
+   "to": 76.23
+  },
+  {
+   "id": "7.2",
+   "scene": "7",
+   "text": "Discovery submitted forty one test applications at the edge of each lending rule, to see how the system applies it.",
+   "from": 76.93,
+   "to": 83.185
+  },
+  {
+   "id": "8.1",
+   "scene": "8",
+   "text": "Discovery wrote one hundred thirteen findings, and some conflict with the written policy.",
+   "from": 84.535,
+   "to": 89.89
+  },
+  {
+   "id": "9.1",
+   "scene": "9",
+   "text": "Today's system accepts a small business loan of one hundred fifty thousand, and the policy allows one hundred thousand.",
+   "from": 91.24,
+   "to": 97.735
+  },
+  {
+   "id": "9.2",
+   "scene": "9",
+   "text": "The owner decides which one the rebuild follows.",
+   "from": 98.435,
+   "to": 101.28
+  },
+  {
+   "id": "10.1",
+   "scene": "10",
+   "text": "The findings and the decisions become the specification, and every requirement traces back to one of them.",
+   "from": 102.63,
+   "to": 108.765
+  },
+  {
+   "id": "11.1",
+   "scene": "11",
+   "text": "Akka developed these probes while porting sixty five open source projects, and compared each port with the answers its original gave.",
+   "from": 110.115,
+   "to": 117.13
+  },
+  {
+   "id": "12.1",
+   "scene": "12",
+   "text": "For a global insurer, the same method rebuilt an underwriting calculator.",
+   "from": 118.48,
+   "to": 122.635
+  },
+  {
+   "id": "12.2",
+   "scene": "12",
+   "text": "The original answered two thousand test cases, and the rebuild matched all four hundred ninety two thousand values.",
+   "from": 123.335,
+   "to": 130.15
+  },
+  {
+   "id": "13.1",
+   "scene": "13",
+   "text": "At the Plan station, the coding assistant designs the system from the components Akka provides.",
+   "from": 131.5,
+   "to": 136.855
+  },
+  {
+   "id": "13.2",
+   "scene": "13",
+   "text": "An entity keeps durable state, as a history of events or as a single value.",
+   "from": 137.555,
+   "to": 142.64
+  },
+  {
+   "id": "13.3",
+   "scene": "13",
+   "text": "A workflow runs a long process one step at a time, and resumes where it stopped.",
+   "from": 143.34,
+   "to": 148.19
+  },
+  {
+   "id": "13.4",
+   "scene": "13",
+   "text": "A view answers queries, a consumer reacts to events, an endpoint serves requests, and an agent works with a model.",
+   "from": 148.89,
+   "to": 156.87
+  },
+  {
+   "id": "14.1",
+   "scene": "14",
+   "text": "The plan chooses the components for this system, and says why.",
+   "from": 158.22,
+   "to": 161.925
+  },
+  {
+   "id": "14.2",
+   "scene": "14",
+   "text": "Each application is an event sourced entity, because its answers and its decision are a history the specification requires.",
+   "from": 162.625,
+   "to": 170.005
+  },
+  {
+   "id": "14.3",
+   "scene": "14",
+   "text": "The eligibility check runs in a consumer, so a crash cannot leave a client blocked.",
+   "from": 170.705,
+   "to": 175.95
+  },
+  {
+   "id": "14.4",
+   "scene": "14",
+   "text": "The hand-over to core banking is a workflow, which pauses and tries again when the other system is out of reach.",
+   "from": 176.65,
+   "to": 182.775
+  },
+  {
+   "id": "14.5",
+   "scene": "14",
+   "text": "The owner's own choices are recorded beside them, such as piloting in one branch for two weeks.",
+   "from": 183.475,
+   "to": 189.34
+  },
+  {
+   "id": "15.1",
+   "scene": "15",
+   "text": "The Design page documents the design.",
+   "from": 190.69,
+   "to": 193.045
+  },
+  {
+   "id": "15.2",
+   "scene": "15",
+   "text": "Its architecture map shows the nine components and how they call each other: three endpoints, two entities, two consumers, a view, and a workflow.",
+   "from": 193.745,
+   "to": 202.8
+  },
+  {
+   "id": "16.1",
+   "scene": "16",
+   "text": "Its diagrams follow an application from submission to its answer, and each component opens to its purpose and its source.",
+   "from": 204.15,
+   "to": 211.425
+  },
+  {
+   "id": "17.1",
+   "scene": "17",
+   "text": "The plan is checked against Akka's rules for building on its runtime, and the runtime guarantees the rest: entities recover their state after a failure, state is spread across the cluster, and every component emits traces.",
+   "from": 212.775,
+   "to": 225.31
+  },
+  {
+   "id": "18.1",
+   "scene": "18",
+   "text": "The Story explains the same design in the owner's terms, one concept at a time.",
+   "from": 226.66,
+   "to": 231.605
+  },
+  {
+   "id": "19.1",
+   "scene": "19",
+   "text": "The Tasks station breaks the plan into sixty two tasks in ten phases.",
+   "from": 232.955,
+   "to": 237.59
+  },
+  {
+   "id": "19.2",
+   "scene": "19",
+   "text": "Each task names the file it changes, and the model and effort that will do it.",
+   "from": 238.29,
+   "to": 242.87
+  },
+  {
+   "id": "20.1",
+   "scene": "20",
+   "text": "On a larger modernization, the plan band shows every task of the idea as a box.",
+   "from": 244.22,
+   "to": 249.435
+  },
+  {
+   "id": "20.2",
+   "scene": "20",
+   "text": "A box is as wide as the time the task took, and its shade is what it cost.",
+   "from": 250.135,
+   "to": 255.15
+  },
+  {
+   "id": "20.3",
+   "scene": "20",
+   "text": "Twelve agents are working in parallel here, and each task in progress carries its agent's number.",
+   "from": 255.85,
+   "to": 261.315
+  },
+  {
+   "id": "20.4",
+   "scene": "20",
+   "text": "A task that waits on the owner turns amber, with the decision beside it.",
+   "from": 262.015,
+   "to": 266.165
+  },
+  {
+   "id": "21.1",
+   "scene": "21",
+   "text": "At Implement, the owner follows the work: thirty five of sixty two tasks are done, with a bar for each phase.",
+   "from": 267.515,
+   "to": 274.665
+  },
+  {
+   "id": "21.2",
+   "scene": "21",
+   "text": "Each run shows how long it took, its cost, its tokens, and the files it changed, and its transcript opens beside the work.",
+   "from": 275.365,
+   "to": 283.115
+  },
+  {
+   "id": "22.1",
+   "scene": "22",
+   "text": "Conform checks the build against the organization's exit conditions.",
+   "from": 284.465,
+   "to": 288.2
+  },
+  {
+   "id": "22.2",
+   "scene": "22",
+   "text": "The first run failed four, and the timeline shows both visits.",
+   "from": 288.9,
+   "to": 292.785
+  },
+  {
+   "id": "23.1",
+   "scene": "23",
+   "text": "Replay plays the idea back from its first station to its last.",
+   "from": 294.135,
+   "to": 298.03
+  },
+  {
+   "id": "24.1",
+   "scene": "24",
+   "text": "The owner can pause an idea, split it into smaller ideas, or change its spending limit.",
+   "from": 299.38,
+   "to": 304.735
+  },
+  {
+   "id": "25.1",
+   "scene": "25",
+   "text": "With the first release built, the system is there to extend.",
+   "from": 306.085,
+   "to": 309.57
+  },
+  {
+   "id": "26.1",
+   "scene": "26",
+   "text": "A new idea adds a capability to the system that now exists.",
+   "from": 310.92,
+   "to": 314.915
+  },
+  {
+   "id": "26.2",
+   "scene": "26",
+   "text": "Each idea becomes the next evolution of the system.",
+   "from": 315.615,
+   "to": 318.955
+  }
+ ]
+}

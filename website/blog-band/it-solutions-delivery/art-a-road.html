@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<title>Band art A: the road, run together</title>
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><div id="s"></div>
+<script src="band.js"></script>
+<script>
+// The second drawing of the post's Figure 1. A dashed outline stays where each stage stood in series, and where
+// production was. Every stage is a yellow slab at the near edge, and the production line is just behind them.
+const r = road({ VX: 2655, Y0: 910, HC: 1850, LANE0: -665, LANEW: 190, PAD: 16, HB: 20, HA: 9, dot: 3 });
+mount(fadeIn(1500, 2000, r.plain()) + r.lanes() + r.ghosts() + r.together());
+</script></body></html>

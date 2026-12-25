@@ -1,0 +1,12 @@
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join } from "node:path";
+const require = createRequire("C:/Users/tyler/ai-console/kalix-console/apps/stories/package.json");
+const { chromium } = require("playwright");
+const HERE = dirname(fileURLToPath(import.meta.url));
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 3584, height: 1184 } });
+await p.goto(pathToFileURL(join(HERE, "art.html")).href);
+await p.waitForTimeout(300);
+await p.screenshot({ path: join(HERE, "blog-band-economics-of-modernization.jpg"), type: "jpeg", quality: 88 });
+await b.close();

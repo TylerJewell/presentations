@@ -1,0 +1,208 @@
+{
+ "1": {
+  "still": "1.png"
+ },
+ "2": {
+  "seq": [
+   {
+    "img": "2/000.png",
+    "mark": "aim"
+   },
+   {
+    "img": "2/001.png",
+    "mark": "open"
+   },
+   {
+    "img": "2/002.png",
+    "mark": null
+   },
+   {
+    "img": "2/003.png",
+    "mark": null
+   },
+   {
+    "img": "2/004.png",
+    "mark": null
+   },
+   {
+    "img": "2/005.png",
+    "mark": null
+   },
+   {
+    "img": "2/006.png",
+    "mark": null
+   },
+   {
+    "img": "2/007.png",
+    "mark": null
+   },
+   {
+    "img": "2/008.png",
+    "mark": null
+   },
+   {
+    "img": "2/009.png",
+    "mark": "typed"
+   },
+   {
+    "img": "2/010.png",
+    "mark": "toLane"
+   },
+   {
+    "img": "2/011.png",
+    "mark": "lane"
+   },
+   {
+    "img": "2/012.png",
+    "mark": "toLimit"
+   },
+   {
+    "img": "2/013.png",
+    "mark": null
+   },
+   {
+    "img": "2/014.png",
+    "mark": null
+   },
+   {
+    "img": "2/015.png",
+    "mark": null
+   },
+   {
+    "img": "2/016.png",
+    "mark": "limit"
+   }
+  ]
+ },
+ "3": {
+  "still": "3.png"
+ },
+ "4": {
+  "seq": [
+   {
+    "img": "4/000.png",
+    "mark": "rest"
+   },
+   {
+    "img": "4/001.png",
+    "mark": "down"
+   },
+   {
+    "img": "4/002.png",
+    "mark": null
+   },
+   {
+    "img": "4/003.png",
+    "mark": null
+   },
+   {
+    "img": "4/004.png",
+    "mark": null
+   },
+   {
+    "img": "4/005.png",
+    "mark": null
+   },
+   {
+    "img": "4/006.png",
+    "mark": null
+   },
+   {
+    "img": "4/007.png",
+    "mark": null
+   },
+   {
+    "img": "4/008.png",
+    "mark": null
+   },
+   {
+    "img": "4/009.png",
+    "mark": null
+   },
+   {
+    "img": "4/010.png",
+    "mark": null
+   },
+   {
+    "img": "4/011.png",
+    "mark": null
+   },
+   {
+    "img": "4/012.png",
+    "mark": null
+   },
+   {
+    "img": "4/013.png",
+    "mark": null
+   },
+   {
+    "img": "4/014.png",
+    "mark": null
+   },
+   {
+    "img": "4/015.png",
+    "mark": null
+   },
+   {
+    "img": "4/016.png",
+    "mark": null
+   },
+   {
+    "img": "4/017.png",
+    "mark": null
+   },
+   {
+    "img": "4/018.png",
+    "mark": null
+   },
+   {
+    "img": "4/019.png",
+    "mark": null
+   },
+   {
+    "img": "4/020.png",
+    "mark": null
+   },
+   {
+    "img": "4/021.png",
+    "mark": null
+   },
+   {
+    "img": "4/022.png",
+    "mark": null
+   },
+   {
+    "img": "4/023.png",
+    "mark": null
+   },
+   {
+    "img": "4/024.png",
+    "mark": null
+   },
+   {
+    "img": "4/025.png",
+    "mark": null
+   },
+   {
+    "img": "4/026.png",
+    "mark": "landed"
+   },
+   {
+    "img": "4/027.png",
+    "mark": "reason"
+   }
+  ]
+ },
+ "5": {
+  "still": "5.png"
+ },
+ "6": {
+  "still": "6.png"
+ },
+ "7": {
+  "still": "7.png"
+ },
+ "8": {
+  "still": "8.png"
+ }
+}

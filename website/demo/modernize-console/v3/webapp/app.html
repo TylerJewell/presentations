@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lending · Northmere Bank</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- A film prop: the loan officer's screen of the rebuilt service, for an invented bank. Its two answers, their
+     wording and the rule shown are those of the rebuild's mock M-LOAN-1. The lending rule checked here is the one the
+     owner settled in discovery: a Small Business Loan may be at most 100,000 and run for at most 60 months. -->
+<header>
+  <div class="mark"><i></i>Northmere Bank <small>Lending</small></div>
+  <nav><a class="on">New application</a><a>My applications</a></nav>
+  <div class="who">S. Marlow, loan officer · Harbour Street branch</div>
+</header>
+<main>
+  <section>
+    <h1>New loan application</h1>
+    <p class="sub">The application is checked against the lending rules when you submit it.</p>
+    <form class="card" id="form">
+      <label class="f"><span>Client</span><input class="t" id="client" value="Brightway Joinery Ltd, client 2217"></label>
+      <label class="f"><span>Loan product</span><select class="t" id="product"><option>Small Business Loan</option><option>Personal Loan</option><option>Emergency Loan</option></select></label>
+      <div class="row2">
+        <label class="f"><span>Amount</span><input class="t" id="amount" inputmode="numeric" placeholder="Amount"></label>
+        <label class="f"><span>Term, in months</span><input class="t" id="term" inputmode="numeric" placeholder="Months"></label>
+      </div>
+      <label class="f"><span>Repayments</span><select class="t"><option>Monthly</option></select></label>
+      <div class="actions"><button class="go" type="submit" id="submit">Submit application</button></div>
+    </form>
+  </section>
+  <section>
+    <h2>Answer</h2>
+    <div id="answer"><div class="empty">The answer appears here as soon as the application is submitted.</div></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), fmt = (n) => Number(n).toLocaleString("en-US");
+  let number = 413;
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const amount = Number($("amount").value.replace(/[^0-9]/g, "")), term = Number($("term").value), id = "LA-000" + number++;
+    $("answer").innerHTML = '<div class="card"><p class="checking"><i></i>Checking the application against the lending rules.</p></div>';
+    const rules = [];
+    if (amount > 100000) rules.push(["Amount is above the largest allowed for this product", `A Small Business Loan may be at most 100,000. This application asks for ${fmt(amount)}.`]);
+    if (term > 60) rules.push(["Term is longer than the longest allowed for this product", `A Small Business Loan may run for at most 60 months. This application asks for ${term} months.`]);
+    const details = `<dl><dt>Client</dt><dd>${$("client").value}, active</dd><dt>Loan product</dt><dd>${$("product").value}</dd><dt>Amount</dt><dd>${fmt(amount)}</dd><dt>Term</dt><dd>${term} months</dd><dt>Submitted</dt><dd>12 November 2026, by you</dd></dl>`;
+    setTimeout(() => {
+      $("answer").innerHTML = rules.length
+        ? `<div class="card"><h2>Application ${id}</h2><p class="answer no">Not eligible</p><p>This application did not meet ${rules.length === 1 ? "1 lending rule" : rules.length + " lending rules"}. It has not been sent to the approvers.</p>` +
+          rules.map(([a, b]) => `<div class="rule"><strong>${a}</strong>${b}<br><small>Lending policy, section 2: Products</small></div>`).join("") + details +
+          `<div class="actions"><button class="alt" type="button">Correct and submit again</button></div></div>`
+        : `<div class="card"><h2>Application ${id}</h2><p class="answer ok">Eligible</p><p>This application meets the lending rules. It is now in the approvers' queue.</p>${details}` +
+          `<dl><dt>Next</dt><dd>An approver in the credit team approves or rejects it.</dd></dl></div>`;
+    }, 420);
+  });
+</script>
+</body>
+</html>

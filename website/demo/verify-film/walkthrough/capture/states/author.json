@@ -1,0 +1,230 @@
+{
+ "seq": [
+  {
+   "img": "author/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "author/0001.jpg",
+   "mark": "form"
+  },
+  {
+   "img": "author/0002.jpg"
+  },
+  {
+   "img": "author/0003.jpg"
+  },
+  {
+   "img": "author/0004.jpg"
+  },
+  {
+   "img": "author/0005.jpg"
+  },
+  {
+   "img": "author/0006.jpg"
+  },
+  {
+   "img": "author/0007.jpg"
+  },
+  {
+   "img": "author/0008.jpg"
+  },
+  {
+   "img": "author/0009.jpg"
+  },
+  {
+   "img": "author/0010.jpg"
+  },
+  {
+   "img": "author/0011.jpg"
+  },
+  {
+   "img": "author/0012.jpg"
+  },
+  {
+   "img": "author/0013.jpg"
+  },
+  {
+   "img": "author/0014.jpg"
+  },
+  {
+   "img": "author/0015.jpg"
+  },
+  {
+   "img": "author/0016.jpg"
+  },
+  {
+   "img": "author/0017.jpg"
+  },
+  {
+   "img": "author/0018.jpg"
+  },
+  {
+   "img": "author/0019.jpg"
+  },
+  {
+   "img": "author/0020.jpg"
+  },
+  {
+   "img": "author/0021.jpg"
+  },
+  {
+   "img": "author/0022.jpg"
+  },
+  {
+   "img": "author/0023.jpg"
+  },
+  {
+   "img": "author/0024.jpg"
+  },
+  {
+   "img": "author/0025.jpg"
+  },
+  {
+   "img": "author/0026.jpg"
+  },
+  {
+   "img": "author/0027.jpg"
+  },
+  {
+   "img": "author/0028.jpg"
+  },
+  {
+   "img": "author/0029.jpg"
+  },
+  {
+   "img": "author/0030.jpg"
+  },
+  {
+   "img": "author/0031.jpg"
+  },
+  {
+   "img": "author/0032.jpg"
+  },
+  {
+   "img": "author/0033.jpg"
+  },
+  {
+   "img": "author/0034.jpg"
+  },
+  {
+   "img": "author/0035.jpg"
+  },
+  {
+   "img": "author/0036.jpg"
+  },
+  {
+   "img": "author/0037.jpg"
+  },
+  {
+   "img": "author/0038.jpg"
+  },
+  {
+   "img": "author/0039.jpg"
+  },
+  {
+   "img": "author/0040.jpg"
+  },
+  {
+   "img": "author/0041.jpg"
+  },
+  {
+   "img": "author/0042.jpg"
+  },
+  {
+   "img": "author/0043.jpg"
+  },
+  {
+   "img": "author/0044.jpg"
+  },
+  {
+   "img": "author/0045.jpg"
+  },
+  {
+   "img": "author/0046.jpg"
+  },
+  {
+   "img": "author/0047.jpg"
+  },
+  {
+   "img": "author/0048.jpg"
+  },
+  {
+   "img": "author/0049.jpg"
+  },
+  {
+   "img": "author/0050.jpg"
+  },
+  {
+   "img": "author/0051.jpg"
+  },
+  {
+   "img": "author/0052.jpg"
+  },
+  {
+   "img": "author/0053.jpg"
+  },
+  {
+   "img": "author/0054.jpg"
+  },
+  {
+   "img": "author/0055.jpg"
+  },
+  {
+   "img": "author/0056.jpg"
+  },
+  {
+   "img": "author/0057.jpg"
+  },
+  {
+   "img": "author/0058.jpg"
+  },
+  {
+   "img": "author/0059.jpg"
+  },
+  {
+   "img": "author/0060.jpg"
+  },
+  {
+   "img": "author/0061.jpg"
+  },
+  {
+   "img": "author/0062.jpg"
+  },
+  {
+   "img": "author/0063.jpg"
+  },
+  {
+   "img": "author/0064.jpg"
+  },
+  {
+   "img": "author/0065.jpg"
+  },
+  {
+   "img": "author/0066.jpg"
+  },
+  {
+   "img": "author/0067.jpg"
+  },
+  {
+   "img": "author/0068.jpg"
+  },
+  {
+   "img": "author/0069.jpg"
+  }
+ ],
+ "boxes": {
+  "risk": {
+   "x": 129,
+   "y": 542,
+   "w": 1767,
+   "h": 400
+  },
+  "form": {
+   "x": 142,
+   "y": 273,
+   "w": 1741,
+   "h": 605
+  }
+ }
+}

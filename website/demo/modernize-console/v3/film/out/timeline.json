@@ -1,0 +1,1317 @@
+{
+ "total": 621.694,
+ "voiced": true,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 17.51,
+   "clipAt": 0.35,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\1.wav",
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 17.51,
+   "anim": 17.51
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 17.51,
+   "len": 11.25,
+   "clipAt": 17.86,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\2.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 17.51,
+   "t1": 28.76,
+   "anim": 11.25
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 28.76,
+   "len": 9.115,
+   "clipAt": 29.11,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\3.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 28.76,
+   "t1": 37.875,
+   "anim": 9.115
+  },
+  {
+   "k": 3,
+   "id": "4",
+   "start": 37.875,
+   "len": 9.895,
+   "clipAt": 38.225,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\4.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 37.875,
+   "t1": 47.769999999999996,
+   "anim": 9.895
+  },
+  {
+   "k": 4,
+   "id": "5",
+   "start": 47.77,
+   "len": 35.89,
+   "clipAt": 48.12,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\5.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 47.77,
+   "t1": 83.66,
+   "anim": 35.89
+  },
+  {
+   "k": 5,
+   "id": "6",
+   "start": 83.66,
+   "len": 9.635,
+   "clipAt": 84.01,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\6.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 83.66,
+   "t1": 93.295,
+   "anim": 9.635
+  },
+  {
+   "k": 6,
+   "id": "7",
+   "start": 93.295,
+   "len": 18.25,
+   "clipAt": 93.645,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\7.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 93.295,
+   "t1": 111.545,
+   "anim": 18.25
+  },
+  {
+   "k": 7,
+   "id": "8",
+   "start": 111.545,
+   "len": 11.55,
+   "clipAt": 111.895,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\8.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 111.545,
+   "t1": 123.095,
+   "anim": 11.55
+  },
+  {
+   "k": 8,
+   "id": "9",
+   "start": 123.095,
+   "len": 12.44,
+   "clipAt": 123.445,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\9.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 123.095,
+   "t1": 135.535,
+   "anim": 12.44
+  },
+  {
+   "k": 9,
+   "id": "10",
+   "start": 135.535,
+   "len": 13.21,
+   "clipAt": 135.885,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\10.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 135.535,
+   "t1": 148.745,
+   "anim": 13.21
+  },
+  {
+   "k": 10,
+   "id": "11",
+   "start": 148.745,
+   "len": 12.725,
+   "clipAt": 149.095,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\11.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 148.745,
+   "t1": 161.47,
+   "anim": 12.725
+  },
+  {
+   "k": 11,
+   "id": "12",
+   "start": 161.47,
+   "len": 11.68,
+   "clipAt": 161.82,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\12.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 161.47,
+   "t1": 173.15,
+   "anim": 11.68
+  },
+  {
+   "k": 12,
+   "id": "13",
+   "start": 173.15,
+   "len": 12.825,
+   "clipAt": 173.5,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\13.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 173.15,
+   "t1": 185.975,
+   "anim": 12.825
+  },
+  {
+   "k": 13,
+   "id": "14",
+   "start": 185.975,
+   "len": 10.87,
+   "clipAt": 186.325,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\14.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 185.975,
+   "t1": 196.845,
+   "anim": 10.87
+  },
+  {
+   "k": 14,
+   "id": "15",
+   "start": 196.845,
+   "len": 10.52,
+   "clipAt": 197.195,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\15.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 196.845,
+   "t1": 207.365,
+   "anim": 10.52
+  },
+  {
+   "k": 15,
+   "id": "16",
+   "start": 207.365,
+   "len": 17.215,
+   "clipAt": 207.715,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\16.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 207.365,
+   "t1": 224.58,
+   "anim": 17.215
+  },
+  {
+   "k": 16,
+   "id": "17",
+   "start": 224.58,
+   "len": 10.285,
+   "clipAt": 224.93,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\17.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 224.58,
+   "t1": 234.865,
+   "anim": 10.285
+  },
+  {
+   "k": 17,
+   "id": "18",
+   "start": 234.865,
+   "len": 10.355,
+   "clipAt": 235.215,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\18.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 234.865,
+   "t1": 245.22,
+   "anim": 10.355
+  },
+  {
+   "k": 18,
+   "id": "19",
+   "start": 245.22,
+   "len": 12.515,
+   "clipAt": 245.57,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\19.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 245.22,
+   "t1": 257.735,
+   "anim": 12.515
+  },
+  {
+   "k": 19,
+   "id": "20",
+   "start": 257.735,
+   "len": 10.22,
+   "clipAt": 258.085,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\20.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 257.735,
+   "t1": 267.95500000000004,
+   "anim": 10.22
+  },
+  {
+   "k": 20,
+   "id": "21",
+   "start": 267.955,
+   "len": 13.485,
+   "clipAt": 268.305,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\21.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 267.955,
+   "t1": 281.44,
+   "anim": 13.485
+  },
+  {
+   "k": 21,
+   "id": "22",
+   "start": 281.44,
+   "len": 22.35,
+   "clipAt": 281.79,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\22.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 281.44,
+   "t1": 303.79,
+   "anim": 22.35
+  },
+  {
+   "k": 22,
+   "id": "23",
+   "start": 303.79,
+   "len": 16.155,
+   "clipAt": 307.14,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\23.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 303.79,
+   "t1": 319.94500000000005,
+   "anim": 16.155
+  },
+  {
+   "k": 23,
+   "id": "24",
+   "start": 319.945,
+   "len": 9.345,
+   "clipAt": 320.295,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\24.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 319.945,
+   "t1": 329.29,
+   "anim": 9.345
+  },
+  {
+   "k": 24,
+   "id": "25",
+   "start": 329.29,
+   "len": 13.38,
+   "clipAt": 329.64,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\25.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 329.29,
+   "t1": 342.67,
+   "anim": 13.38
+  },
+  {
+   "k": 25,
+   "id": "26",
+   "start": 342.67,
+   "len": 17.505,
+   "clipAt": 343.02,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\26.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 342.67,
+   "t1": 360.175,
+   "anim": 17.505
+  },
+  {
+   "k": 26,
+   "id": "27",
+   "start": 360.174,
+   "len": 10.175,
+   "clipAt": 360.524,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\27.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 360.174,
+   "t1": 370.349,
+   "anim": 10.175
+  },
+  {
+   "k": 27,
+   "id": "48",
+   "start": 370.349,
+   "len": 12.655,
+   "clipAt": 370.699,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\48.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 370.349,
+   "t1": 383.00399999999996,
+   "anim": 12.655
+  },
+  {
+   "k": 28,
+   "id": "29",
+   "start": 383.004,
+   "len": 11.45,
+   "clipAt": 383.354,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\29.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 383.004,
+   "t1": 394.454,
+   "anim": 11.45
+  },
+  {
+   "k": 29,
+   "id": "30",
+   "start": 394.454,
+   "len": 13.92,
+   "clipAt": 394.804,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\30.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 394.454,
+   "t1": 408.374,
+   "anim": 13.92
+  },
+  {
+   "k": 30,
+   "id": "32",
+   "start": 408.374,
+   "len": 10.945,
+   "clipAt": 408.724,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\32.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 408.374,
+   "t1": 419.319,
+   "anim": 10.945
+  },
+  {
+   "k": 31,
+   "id": "33",
+   "start": 419.319,
+   "len": 10.22,
+   "clipAt": 419.669,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\33.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 419.319,
+   "t1": 429.53900000000004,
+   "anim": 10.22
+  },
+  {
+   "k": 32,
+   "id": "34",
+   "start": 429.539,
+   "len": 7.695,
+   "clipAt": 429.889,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\34.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 429.539,
+   "t1": 437.234,
+   "anim": 7.695
+  },
+  {
+   "k": 33,
+   "id": "35",
+   "start": 437.234,
+   "len": 9.295,
+   "clipAt": 437.584,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\35.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 437.234,
+   "t1": 446.529,
+   "anim": 9.295
+  },
+  {
+   "k": 34,
+   "id": "36",
+   "start": 446.529,
+   "len": 7.715,
+   "clipAt": 446.879,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\36.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 446.529,
+   "t1": 454.24399999999997,
+   "anim": 7.715
+  },
+  {
+   "k": 35,
+   "id": "37",
+   "start": 454.244,
+   "len": 13.67,
+   "clipAt": 454.594,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\37.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 454.244,
+   "t1": 467.91400000000004,
+   "anim": 13.67
+  },
+  {
+   "k": 36,
+   "id": "38",
+   "start": 467.914,
+   "len": 8.535,
+   "clipAt": 468.264,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\38.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 467.914,
+   "t1": 476.449,
+   "anim": 8.535
+  },
+  {
+   "k": 37,
+   "id": "39",
+   "start": 476.449,
+   "len": 13.79,
+   "clipAt": 476.799,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\39.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 476.449,
+   "t1": 490.23900000000003,
+   "anim": 13.79
+  },
+  {
+   "k": 38,
+   "id": "40",
+   "start": 490.239,
+   "len": 7.125,
+   "clipAt": 490.589,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\40.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 490.239,
+   "t1": 497.364,
+   "anim": 7.125
+  },
+  {
+   "k": 39,
+   "id": "41",
+   "start": 497.364,
+   "len": 8.44,
+   "clipAt": 497.714,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\41.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 497.364,
+   "t1": 505.804,
+   "anim": 8.44
+  },
+  {
+   "k": 40,
+   "id": "42",
+   "start": 505.804,
+   "len": 9.3,
+   "clipAt": 506.154,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\42.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 505.804,
+   "t1": 515.1039999999999,
+   "anim": 9.3
+  },
+  {
+   "k": 41,
+   "id": "43",
+   "start": 515.104,
+   "len": 13.31,
+   "clipAt": 515.454,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\43.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 515.104,
+   "t1": 528.414,
+   "anim": 13.31
+  },
+  {
+   "k": 42,
+   "id": "44",
+   "start": 528.414,
+   "len": 10.615,
+   "clipAt": 528.764,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\44.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 528.414,
+   "t1": 539.029,
+   "anim": 10.615
+  },
+  {
+   "k": 43,
+   "id": "45",
+   "start": 539.029,
+   "len": 8.73,
+   "clipAt": 539.379,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\45.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 539.029,
+   "t1": 547.759,
+   "anim": 8.73
+  },
+  {
+   "k": 44,
+   "id": "49",
+   "start": 547.759,
+   "len": 25.535,
+   "clipAt": 548.109,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\49.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 547.759,
+   "t1": 573.294,
+   "anim": 25.535
+  },
+  {
+   "k": 45,
+   "id": "46",
+   "start": 573.294,
+   "len": 9.72,
+   "clipAt": 573.644,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\46.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 573.294,
+   "t1": 583.014,
+   "anim": 9.72
+  },
+  {
+   "k": 46,
+   "id": "47",
+   "start": 583.014,
+   "len": 4.905,
+   "clipAt": 583.364,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\47.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 583.014,
+   "t1": 587.919,
+   "anim": 4.905
+  },
+  {
+   "k": 47,
+   "id": "50",
+   "start": 587.919,
+   "len": 23.54,
+   "clipAt": 588.269,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\50.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 587.919,
+   "t1": 611.459,
+   "anim": 23.54
+  },
+  {
+   "k": 48,
+   "id": "51",
+   "start": 611.459,
+   "len": 10.235,
+   "clipAt": 611.809,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\modernize-console\\v3\\audio\\paced\\51.wav",
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 611.459,
+   "t1": 621.694,
+   "anim": 10.235
+  }
+ ],
+ "sentences": [
+  {
+   "id": "1.1",
+   "scene": "1",
+   "text": "The Akka Agentic AI Platform scales AI efficiently.",
+   "from": 0.35,
+   "to": 4.355
+  },
+  {
+   "id": "1.2",
+   "scene": "1",
+   "text": "It has four solutions: Akka Specify builds systems, the Akka SDK runs them, Akka Verify governs them, and Akka Optimize runs them on the right models.",
+   "from": 5.355,
+   "to": 16.21
+  },
+  {
+   "id": "2.1",
+   "scene": "2",
+   "text": "Akka Specify runs a software factory for every idea.",
+   "from": 17.86,
+   "to": 21.585
+  },
+  {
+   "id": "2.2",
+   "scene": "2",
+   "text": "It turns an idea, or an existing system, into a production-ready system.",
+   "from": 22.585,
+   "to": 27.46
+  },
+  {
+   "id": "3.1",
+   "scene": "3",
+   "text": "This film follows one idea through that factory in the Akka console, from the first sentence to a service running on the Akka platform.",
+   "from": 29.11,
+   "to": 36.575
+  },
+  {
+   "id": "4.1",
+   "scene": "4",
+   "text": "A bank runs its lending on Apache Fineract.",
+   "from": 38.225,
+   "to": 41.215
+  },
+  {
+   "id": "4.2",
+   "scene": "4",
+   "text": "Its owner wants the loan application part rebuilt as a new system on Akka.",
+   "from": 42.215,
+   "to": 46.47
+  },
+  {
+   "id": "5.1",
+   "scene": "5",
+   "text": "Every change to a system is an idea, and an idea moves through nine stations.",
+   "from": 48.12,
+   "to": 53.25
+  },
+  {
+   "id": "5.2",
+   "scene": "5",
+   "text": "Each station takes what the one before it produced and hands on something new.",
+   "from": 54.25,
+   "to": 58.545
+  },
+  {
+   "id": "5.3",
+   "scene": "5",
+   "text": "Discover studies what exists.",
+   "from": 59.545,
+   "to": 61.83
+  },
+  {
+   "id": "5.4",
+   "scene": "5",
+   "text": "Specify writes the specification, and Clarify settles what it leaves open.",
+   "from": 62.83,
+   "to": 67.525
+  },
+  {
+   "id": "5.5",
+   "scene": "5",
+   "text": "Plan designs the system, and Tasks breaks the plan into work.",
+   "from": 68.525,
+   "to": 72.63
+  },
+  {
+   "id": "5.6",
+   "scene": "5",
+   "text": "Implement builds it, and Review reads what was built.",
+   "from": 73.63,
+   "to": 77.055
+  },
+  {
+   "id": "5.7",
+   "scene": "5",
+   "text": "Conform checks it against the organization's conditions, and Ship releases it.",
+   "from": 78.055,
+   "to": 82.36
+  },
+  {
+   "id": "6.1",
+   "scene": "6",
+   "text": "The owner starts with the idea in plain words: analyze our existing loan application system, and help me design and build its replacement.",
+   "from": 84.01,
+   "to": 91.995
+  },
+  {
+   "id": "7.1",
+   "scene": "7",
+   "text": "The owner adds materials: the written lending policy, the source code, the address of a running test copy, and a read-only database.",
+   "from": 93.645,
+   "to": 101.79
+  },
+  {
+   "id": "7.2",
+   "scene": "7",
+   "text": "They give Akka the background, the context and the requirements it will use to assess the existing system and to create a plan.",
+   "from": 102.79,
+   "to": 110.245
+  },
+  {
+   "id": "8.1",
+   "scene": "8",
+   "text": "The owner names the people who know how the work is done today.",
+   "from": 111.895,
+   "to": 115.29
+  },
+  {
+   "id": "8.2",
+   "scene": "8",
+   "text": "Because this idea replaces an existing system, discovery will also probe that system.",
+   "from": 116.29,
+   "to": 121.795
+  },
+  {
+   "id": "9.1",
+   "scene": "9",
+   "text": "The owner chooses where the finished work ships, sets what the idea may spend, and asks Akka to stop after each station.",
+   "from": 123.445,
+   "to": 130.88
+  },
+  {
+   "id": "9.2",
+   "scene": "9",
+   "text": "With that, the idea is in motion.",
+   "from": 131.88,
+   "to": 134.235
+  },
+  {
+   "id": "10.1",
+   "scene": "10",
+   "text": "Discover is the first station.",
+   "from": 135.885,
+   "to": 137.85
+  },
+  {
+   "id": "10.2",
+   "scene": "10",
+   "text": "It takes in the idea, the materials and the people the owner named, and its job is to understand the existing system before anything is written.",
+   "from": 138.85,
+   "to": 147.445
+  },
+  {
+   "id": "11.1",
+   "scene": "11",
+   "text": "Research is running.",
+   "from": 149.095,
+   "to": 150.38
+  },
+  {
+   "id": "11.2",
+   "scene": "11",
+   "text": "Each finding joins the list as it is written, with the source it came from, and the transcript shows each file the coding assistant reads and each command it runs.",
+   "from": 151.38,
+   "to": 160.17
+  },
+  {
+   "id": "12.1",
+   "scene": "12",
+   "text": "The System step probes the existing software.",
+   "from": 161.82,
+   "to": 164.625
+  },
+  {
+   "id": "12.2",
+   "scene": "12",
+   "text": "It takes an inventory, then submits test applications to the running copy at the edge of each lending rule.",
+   "from": 165.625,
+   "to": 171.85
+  },
+  {
+   "id": "13.1",
+   "scene": "13",
+   "text": "Probing finds where the system and the written policy disagree: the system accepts a small business loan of one hundred fifty thousand, and the policy allows one hundred thousand.",
+   "from": 173.5,
+   "to": 183.175
+  },
+  {
+   "id": "14.1",
+   "scene": "14",
+   "text": "Concepts fixes the vocabulary.",
+   "from": 186.325,
+   "to": 188.61
+  },
+  {
+   "id": "14.2",
+   "scene": "14",
+   "text": "The two steps that look at how others solve the problem were skipped for a replacement, and the skip is recorded.",
+   "from": 189.61,
+   "to": 195.545
+  },
+  {
+   "id": "15.1",
+   "scene": "15",
+   "text": "Mocks draws the screens the new system needs, and the owner approves them.",
+   "from": 197.195,
+   "to": 201.38
+  },
+  {
+   "id": "15.2",
+   "scene": "15",
+   "text": "Discovery also keeps a wish list of sources it still wants.",
+   "from": 202.38,
+   "to": 206.065
+  },
+  {
+   "id": "16.1",
+   "scene": "16",
+   "text": "The last step is Confirm.",
+   "from": 207.715,
+   "to": 209.58
+  },
+  {
+   "id": "16.2",
+   "scene": "16",
+   "text": "Akka writes its understanding as forty-five statements, and the owner settles each one.",
+   "from": 210.58,
+   "to": 215.78
+  },
+  {
+   "id": "16.3",
+   "scene": "16",
+   "text": "On the loan limit the owner decided that the rebuild follows the policy.",
+   "from": 216.78,
+   "to": 220.78
+  },
+  {
+   "id": "17.1",
+   "scene": "17",
+   "text": "Discover hands on one hundred thirteen findings, a map of the existing system, two approved screens, and the understanding the owner agreed.",
+   "from": 224.93,
+   "to": 233.565
+  },
+  {
+   "id": "18.1",
+   "scene": "18",
+   "text": "Specify takes the findings and the agreed understanding, and writes the specification: the stories people need and the requirements the system must meet.",
+   "from": 235.215,
+   "to": 243.92
+  },
+  {
+   "id": "19.1",
+   "scene": "19",
+   "text": "Every requirement traces back to discovery.",
+   "from": 245.57,
+   "to": 248.3
+  },
+  {
+   "id": "19.2",
+   "scene": "19",
+   "text": "This one rests on a section of the lending policy and on the owner's decision about the limit.",
+   "from": 249.3,
+   "to": 254.435
+  },
+  {
+   "id": "20.1",
+   "scene": "20",
+   "text": "The owner reads the specification and approves it.",
+   "from": 258.085,
+   "to": 260.85
+  },
+  {
+   "id": "20.2",
+   "scene": "20",
+   "text": "The approved specification is what Clarify receives.",
+   "from": 261.85,
+   "to": 265.155
+  },
+  {
+   "id": "21.1",
+   "scene": "21",
+   "text": "Clarify looks for what the specification still leaves open and puts each gap to the owner as a question.",
+   "from": 268.305,
+   "to": 274.29
+  },
+  {
+   "id": "21.2",
+   "scene": "21",
+   "text": "Each answer is recorded as a decision, and the settled specification goes to Plan.",
+   "from": 275.29,
+   "to": 280.14
+  },
+  {
+   "id": "22.1",
+   "scene": "22",
+   "text": "Plan takes the settled specification and designs the system from the components Akka provides.",
+   "from": 281.79,
+   "to": 287.345
+  },
+  {
+   "id": "22.2",
+   "scene": "22",
+   "text": "An entity keeps durable state.",
+   "from": 288.345,
+   "to": 290.56
+  },
+  {
+   "id": "22.3",
+   "scene": "22",
+   "text": "A workflow runs a long process step by step.",
+   "from": 291.56,
+   "to": 294.895
+  },
+  {
+   "id": "22.4",
+   "scene": "22",
+   "text": "A view answers queries, a consumer reacts to events, and an endpoint serves requests.",
+   "from": 295.895,
+   "to": 302.49
+  },
+  {
+   "id": "23.1",
+   "scene": "23",
+   "text": "The plan chooses the components for this system and says why.",
+   "from": 307.14,
+   "to": 310.575
+  },
+  {
+   "id": "23.2",
+   "scene": "23",
+   "text": "Each application is an event sourced entity, because the specification requires its history.",
+   "from": 311.575,
+   "to": 317.145
+  },
+  {
+   "id": "24.1",
+   "scene": "24",
+   "text": "In this first plan, the eligibility check asks the core banking system for the client's open loans each time an application is submitted.",
+   "from": 320.295,
+   "to": 327.99
+  },
+  {
+   "id": "25.1",
+   "scene": "25",
+   "text": "The Design page shows the proposed architecture.",
+   "from": 329.64,
+   "to": 332.495
+  },
+  {
+   "id": "25.2",
+   "scene": "25",
+   "text": "The map lays out every component by type: endpoints, workflows, entities, and the views and consumers that read from them.",
+   "from": 333.495,
+   "to": 341.37
+  },
+  {
+   "id": "26.1",
+   "scene": "26",
+   "text": "Opening the application entity shows which components call it, the state it holds, and which components read its events.",
+   "from": 343.02,
+   "to": 349.65
+  },
+  {
+   "id": "26.2",
+   "scene": "26",
+   "text": "Its lifecycle is drawn below: each status an application can be in, and the event that moves it to the next.",
+   "from": 350.65,
+   "to": 356.875
+  },
+  {
+   "id": "27.1",
+   "scene": "27",
+   "text": "The hand-over workflow opens to its steps in the order they run, with what happens when the core banking system refuses.",
+   "from": 360.524,
+   "to": 367.049
+  },
+  {
+   "id": "48.1",
+   "scene": "48",
+   "text": "Plan also settles the user experience.",
+   "from": 370.699,
+   "to": 373.304
+  },
+  {
+   "id": "48.2",
+   "scene": "48",
+   "text": "Each person who uses the system gets a screen designed for the work they do, and Akka draws those screens in the bank's own brand.",
+   "from": 374.304,
+   "to": 381.704
+  },
+  {
+   "id": "29.1",
+   "scene": "29",
+   "text": "Exit conditions are the organization's definition of done, grouped by the stage where each is checked.",
+   "from": 383.354,
+   "to": 389.069
+  },
+  {
+   "id": "29.2",
+   "scene": "29",
+   "text": "Plan hands the design to Tasks.",
+   "from": 390.069,
+   "to": 392.154
+  },
+  {
+   "id": "30.1",
+   "scene": "30",
+   "text": "Tasks takes the plan and breaks it into sixty two tasks in ten phases.",
+   "from": 394.804,
+   "to": 399.649
+  },
+  {
+   "id": "30.2",
+   "scene": "30",
+   "text": "Each task names the file it changes, and the model and effort that will do it.",
+   "from": 400.649,
+   "to": 405.274
+  },
+  {
+   "id": "32.1",
+   "scene": "32",
+   "text": "Implement takes the task list, and the coding assistant builds.",
+   "from": 408.724,
+   "to": 412.394
+  },
+  {
+   "id": "32.2",
+   "scene": "32",
+   "text": "Tasks fill phase by phase, and the transcript shows the work as it happens.",
+   "from": 413.394,
+   "to": 418.019
+  },
+  {
+   "id": "33.1",
+   "scene": "33",
+   "text": "Each run shows how long it took, what it cost, and the files it changed.",
+   "from": 419.669,
+   "to": 424.199
+  },
+  {
+   "id": "33.2",
+   "scene": "33",
+   "text": "Implement hands on a built service with its tests.",
+   "from": 425.199,
+   "to": 428.239
+  },
+  {
+   "id": "34.1",
+   "scene": "34",
+   "text": "Review takes the build and reads it against the specification and against the practices of the Akka runtime.",
+   "from": 429.889,
+   "to": 435.934
+  },
+  {
+   "id": "35.1",
+   "scene": "35",
+   "text": "It finds a design that will be slow: every eligibility check waits on a call to the core banking system.",
+   "from": 437.584,
+   "to": 443.629
+  },
+  {
+   "id": "36.1",
+   "scene": "36",
+   "text": "Review sends a design problem back to the station that owns the design, so the idea returns to Plan.",
+   "from": 446.879,
+   "to": 452.944
+  },
+  {
+   "id": "37.1",
+   "scene": "37",
+   "text": "The plan changes.",
+   "from": 454.594,
+   "to": 455.849
+  },
+  {
+   "id": "37.2",
+   "scene": "37",
+   "text": "Each client's open loans are kept in an entity of their own, kept current by events from core banking, so the check reads from memory.",
+   "from": 456.849,
+   "to": 464.214
+  },
+  {
+   "id": "38.1",
+   "scene": "38",
+   "text": "The Design page shows the new component and what now calls it.",
+   "from": 468.264,
+   "to": 471.749
+  },
+  {
+   "id": "39.1",
+   "scene": "39",
+   "text": "Only the stations after the change run again.",
+   "from": 476.799,
+   "to": 479.529
+  },
+  {
+   "id": "39.2",
+   "scene": "39",
+   "text": "Tasks adds the work, Implement builds it, and Review passes the build.",
+   "from": 480.529,
+   "to": 485.154
+  },
+  {
+   "id": "39.3",
+   "scene": "39",
+   "text": "The earlier visits stay in the idea's record.",
+   "from": 486.154,
+   "to": 488.939
+  },
+  {
+   "id": "40.1",
+   "scene": "40",
+   "text": "Conform takes the reviewed build and checks it against the exit conditions, stage by stage.",
+   "from": 490.589,
+   "to": 496.064
+  },
+  {
+   "id": "41.1",
+   "scene": "41",
+   "text": "The first run failed four conditions.",
+   "from": 497.714,
+   "to": 500.009
+  },
+  {
+   "id": "41.2",
+   "scene": "41",
+   "text": "The failures went back to the build, and the second run met them.",
+   "from": 501.009,
+   "to": 504.504
+  },
+  {
+   "id": "42.1",
+   "scene": "42",
+   "text": "Some conditions are a person's to sign.",
+   "from": 506.154,
+   "to": 508.519
+  },
+  {
+   "id": "42.2",
+   "scene": "42",
+   "text": "The owner signs, and Conform hands on its verdict: ready to ship.",
+   "from": 509.519,
+   "to": 513.804
+  },
+  {
+   "id": "43.1",
+   "scene": "43",
+   "text": "Ship takes that verdict and the lane chosen at the start, Deploy to Akka.",
+   "from": 515.454,
+   "to": 519.799
+  },
+  {
+   "id": "43.2",
+   "scene": "43",
+   "text": "The platform signs the control bundle the release ships under: the security and compliance controls it must run with.",
+   "from": 520.799,
+   "to": 527.114
+  },
+  {
+   "id": "44.1",
+   "scene": "44",
+   "text": "Akka deploys the service to its project on the platform and activates it.",
+   "from": 528.764,
+   "to": 532.819
+  },
+  {
+   "id": "44.2",
+   "scene": "44",
+   "text": "A route is set up, so requests to the service's address reach it.",
+   "from": 533.819,
+   "to": 537.729
+  },
+  {
+   "id": "45.1",
+   "scene": "45",
+   "text": "The controls in the signed bundle are applied to the running service.",
+   "from": 539.379,
+   "to": 542.984
+  },
+  {
+   "id": "45.2",
+   "scene": "45",
+   "text": "The service is active and serving traffic.",
+   "from": 543.984,
+   "to": 546.459
+  },
+  {
+   "id": "49.1",
+   "scene": "49",
+   "text": "The service now runs on the Akka platform, and the route leads to it.",
+   "from": 548.109,
+   "to": 551.904
+  },
+  {
+   "id": "49.2",
+   "scene": "49",
+   "text": "A loan officer opens the new application in a browser, in the bank's brand.",
+   "from": 552.904,
+   "to": 557.219
+  },
+  {
+   "id": "49.3",
+   "scene": "49",
+   "text": "A Small Business Loan for one hundred twenty thousand is answered at once: not eligible, with the rule and its limit.",
+   "from": 558.219,
+   "to": 564.944
+  },
+  {
+   "id": "49.4",
+   "scene": "49",
+   "text": "At one hundred thousand it is eligible, and it joins the approvers' queue.",
+   "from": 565.944,
+   "to": 570.194
+  },
+  {
+   "id": "46.1",
+   "scene": "46",
+   "text": "The idea is shipped.",
+   "from": 573.644,
+   "to": 575.129
+  },
+  {
+   "id": "46.2",
+   "scene": "46",
+   "text": "Its record holds every station, every visit, every decision, and what the work cost.",
+   "from": 576.129,
+   "to": 581.714
+  },
+  {
+   "id": "47.1",
+   "scene": "47",
+   "text": "The next idea starts from the system that now exists.",
+   "from": 583.364,
+   "to": 586.619
+  },
+  {
+   "id": "50.1",
+   "scene": "50",
+   "text": "That is one idea, from a sentence to a service running on the Akka platform.",
+   "from": 588.269,
+   "to": 592.884
+  },
+  {
+   "id": "50.2",
+   "scene": "50",
+   "text": "Each station took what the one before it produced and handed on something new: findings, a specification, a design, tasks, a build, a verdict, and a release.",
+   "from": 593.884,
+   "to": 604.634
+  },
+  {
+   "id": "50.3",
+   "scene": "50",
+   "text": "The owner made the decisions, and the record keeps every one.",
+   "from": 605.634,
+   "to": 609.159
+  },
+  {
+   "id": "51.1",
+   "scene": "51",
+   "text": "Akka Specify runs this software factory for every idea.",
+   "from": 611.809,
+   "to": 615.694
+  }
+ ]
+}

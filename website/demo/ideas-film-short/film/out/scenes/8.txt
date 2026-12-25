@@ -1,0 +1,3 @@
+file 'C:/Users/tyler/competition/website/demo/ideas-film-short/capture/img/8.png'
+duration 8.955
+file 'C:/Users/tyler/competition/website/demo/ideas-film-short/capture/img/8.png'

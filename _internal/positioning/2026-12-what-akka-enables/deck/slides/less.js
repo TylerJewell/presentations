@@ -1,4 +1,4 @@
-/* AI writes less, and reviewers review less. One picture in the perspective of slide 5: slabs seen from above and to
+/* AI writes less, and reviewers review less. One picture in the perspective of slide 4: slabs seen from above and to
    one side. On top lies one bright plane, outlined in yellow, with the component architecture drawn on it: the
    endpoint starts a workflow, the workflow calls an agent, which keeps its memory, and updates an entity; the entity's
    events build a view and reach a consumer; the endpoint queries the view. That plane is what AI writes and your team

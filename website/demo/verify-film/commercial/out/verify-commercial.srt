@@ -1,0 +1,151 @@
+1
+00:00:00,700 --> 00:00:06,275
+Every AI system you run in production carries regulatory, policy, and security risk.
+
+2
+00:00:08,300 --> 00:00:11,915
+Today a committee reviews each system on a fixed schedule.
+
+3
+00:00:14,000 --> 00:00:21,340
+Every week brings new security issues and new model configurations to test, and the board asks how governance keeps pace.
+
+4
+00:00:23,400 --> 00:00:36,005
+Akka Verify turns each control your risk officers describe into one that is tested before release, enforced inside every running AI system, and kept current as systems, regulations, and threats change.
+
+5
+00:00:38,100 --> 00:00:43,115
+AI reads the code of a bank's lending system, and identifies the risks it carries.
+
+6
+00:00:45,500 --> 00:00:53,605
+Each risk needs a control, drawn from two hundred forty-one regulations and frameworks, the bank's own policies, and the threat landscape.
+
+7
+00:00:55,700 --> 00:00:58,865
+Every identified risk is governed by a control.
+
+8
+00:01:00,900 --> 00:01:03,575
+Risk officers have five kinds of control.
+
+9
+00:01:05,600 --> 00:01:09,535
+A guardrail stops a hidden instruction from changing a credit decision.
+
+10
+00:01:11,600 --> 00:01:16,005
+A sanitizer removes an applicant's personal details before a log is written.
+
+11
+00:01:18,100 --> 00:01:22,715
+An evaluation scores every decline on whether it gives the specific reasons.
+
+12
+00:01:24,800 --> 00:01:28,825
+A testing gate holds a release until its red-team tests pass.
+
+13
+00:01:30,900 --> 00:01:34,485
+Human oversight puts a large loan in front of a credit officer.
+
+14
+00:01:36,800 --> 00:01:41,230
+A risk officer describes what each control requires, in their own words.
+
+15
+00:01:43,300 --> 00:01:49,765
+Through Akka Specify, AI creates the implementation of each control, then validates it and tests it.
+
+16
+00:01:51,800 --> 00:01:57,195
+In staging, Akka runs tests and red-team attacks against the system for every control.
+
+17
+00:01:59,700 --> 00:02:02,725
+The release waits until every control passes.
+
+18
+00:02:04,800 --> 00:02:09,075
+The risk team then hands each control to the engineering team, ready to run.
+
+19
+00:02:11,100 --> 00:02:17,695
+The Akka Agentic AI Platform places each control inside the running system, on the traffic it governs.
+
+20
+00:02:19,700 --> 00:02:27,925
+Controls sit between the system and its users, the people who oversee it, its tools, its models, its memory, and other agents.
+
+21
+00:02:30,000 --> 00:02:33,255
+A hidden instruction in an uploaded document is stopped.
+
+22
+00:02:35,300 --> 00:02:37,995
+No applicant's personal details reach a log.
+
+23
+00:02:40,000 --> 00:02:43,250
+A loan above the bank's limit waits for a credit officer.
+
+24
+00:02:45,900 --> 00:02:47,800
+Akka records every check.
+
+25
+00:02:49,800 --> 00:02:56,695
+Akka Verify traces every AI interaction, from the user through the agents to every tool and model they call.
+
+26
+00:02:58,700 --> 00:03:03,995
+Every time a control runs, its result is kept as evidence in a tamper-resistant record.
+
+27
+00:03:07,100 --> 00:03:12,265
+The same evidence serves compliance, internal audit, regulators, and legal holds.
+
+28
+00:03:14,300 --> 00:03:19,345
+The same controls apply to the models and agents you already run that were not built on Akka.
+
+29
+00:03:22,700 --> 00:03:28,265
+The Akka gateway intercepts model traffic from any AI system, and applies controls to it.
+
+30
+00:03:30,300 --> 00:03:33,795
+Akka evaluates agents built elsewhere from their logs.
+
+31
+00:03:35,800 --> 00:03:39,555
+Akka guardrails are added to other agents through the Akka SDK.
+
+32
+00:03:42,200 --> 00:03:46,165
+The lending team changes the system, and Akka detects the change.
+
+33
+00:03:48,200 --> 00:03:54,135
+Akka lists every difference from the controls in force, tests version two, and puts it into force.
+
+34
+00:03:56,200 --> 00:04:01,250
+A new regulation or a new threat is reviewed the same way, automatically.
+
+35
+00:04:03,300 --> 00:04:08,475
+Every AI system you run carries its own controls, built on Akka or elsewhere.
+
+36
+00:04:10,500 --> 00:04:15,815
+With Akka Verify, governance is continuous, and it moves at the speed of your AI.
+
+37
+00:04:17,900 --> 00:04:20,875
+Apply any control to any AI system.
+
+38
+00:04:22,900 --> 00:04:27,275
+Contact us, and we will show you the controls your AI systems need.

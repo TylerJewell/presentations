@@ -1,0 +1,43 @@
+1
+00:00:00,350 --> 00:00:05,077
+Discover has read the owner's materials and is now researching the existing system.
+
+2
+00:00:06,277 --> 00:00:11,732
+Each finding joins the list as it is written, with the source it came from.
+
+3
+00:00:12,932 --> 00:00:17,295
+The count of sources read rises as the coding assistant opens them.
+
+4
+00:00:18,495 --> 00:00:23,950
+The transcript on the right shows each file it reads and each command it runs.
+
+5
+00:00:28,800 --> 00:00:32,073
+The Design page describes the system the plan proposes.
+
+6
+00:00:33,273 --> 00:00:35,818
+Below its overview is the architecture map.
+
+7
+00:00:37,018 --> 00:00:45,018
+The map lays out every component by type: endpoints, agents and workflows, entities, and the views and consumers that read from them.
+
+8
+00:00:46,218 --> 00:00:52,764
+Opening an entity shows which components call it, the state it holds, and which components read its events.
+
+9
+00:00:53,964 --> 00:01:01,600
+Its lifecycle is drawn below: each status an application can be in, and the event that moves it to the next.
+
+10
+00:01:02,800 --> 00:01:06,436
+On the map, the entity's callers and readers stay lit.
+
+11
+00:01:07,636 --> 00:01:14,182
+A workflow opens to its steps in the order they run, with the point where a person decides.

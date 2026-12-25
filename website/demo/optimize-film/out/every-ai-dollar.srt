@@ -1,0 +1,127 @@
+1
+00:00:00,700 --> 00:00:04,720
+Every AI system you put into production adds to your AI bill.
+
+2
+00:00:06,600 --> 00:00:10,605
+The bill arrives once a month, as one total from each model vendor.
+
+3
+00:00:12,500 --> 00:00:17,705
+A chief financial officer asks who spent it, on what work, and whether it was worth it.
+
+4
+00:00:19,400 --> 00:00:25,955
+A chief AI officer asks whether each job is on the right model, and whether the company could own that model.
+
+5
+00:00:28,300 --> 00:00:34,220
+Akka Optimize shows where every AI dollar goes, and sends each task to the best model for it.
+
+6
+00:00:36,700 --> 00:00:41,635
+Here is one request: a loan applicant asks which documents are still needed.
+
+7
+00:00:43,100 --> 00:00:50,985
+The AI system sends that question to a model, and the model charges by the token, a piece of a word, for everything it reads and writes.
+
+8
+00:00:54,500 --> 00:01:00,495
+Every request passes through one gateway, where Akka records it and prices it: three and a half cents.
+
+9
+00:01:02,400 --> 00:01:08,655
+Questions like it arrive sixty-two thousand times a week, and Akka groups them into one use case.
+
+10
+00:01:10,005 --> 00:01:17,830
+That accounting is called tokenomics, and it divides the whole bill by team, by AI agent, by use case, and by model.
+
+11
+00:01:19,405 --> 00:01:22,835
+Every budget has an owner, and shows where the month will end.
+
+12
+00:01:24,805 --> 00:01:31,190
+Akka also lists the spending that was avoidable, such as paying full price to read the same instructions again.
+
+13
+00:01:33,205 --> 00:01:37,560
+Past the gateway are the models, from any vendor, each at its own price.
+
+14
+00:01:39,605 --> 00:01:43,390
+Today the most expensive one answers the applicant's question.
+
+15
+00:01:44,740 --> 00:01:53,025
+A routing rule sends each kind of work to the model that fits it, and Akka first replays last week's requests to show what the rule would change.
+
+16
+00:01:55,140 --> 00:01:58,165
+The questions Akka recorded can also teach a model.
+
+17
+00:02:00,040 --> 00:02:06,145
+Akka trains a small model on them, with a large model as the teacher and your own evaluations as the grader.
+
+18
+00:02:08,940 --> 00:02:12,895
+The owner sets a quality bar, and the small model has to clear it.
+
+19
+00:02:15,340 --> 00:02:21,245
+Akka runs the model on your own GPUs, and prices each answer from what those GPUs cost.
+
+20
+00:02:22,740 --> 00:02:26,185
+The new model starts with five percent of the applicant questions.
+
+21
+00:02:28,140 --> 00:02:33,475
+The owner sets the limits it must stay within: what it costs, and how often it fails.
+
+22
+00:02:35,540 --> 00:02:40,005
+When a new model crosses a limit, Akka returns the work to the proven model.
+
+23
+00:02:41,940 --> 00:02:46,805
+A person approves each step, until the new model answers every applicant question.
+
+24
+00:02:48,155 --> 00:02:51,420
+The applicant's question now costs under half a cent.
+
+25
+00:02:53,055 --> 00:02:57,975
+A ledger shows what the change saved each day, beside what it was estimated to save.
+
+26
+00:03:00,455 --> 00:03:05,360
+The answers pass the same evaluations at the same rate, and they arrive sooner.
+
+27
+00:03:06,855 --> 00:03:08,630
+The budget is back on plan.
+
+28
+00:03:10,755 --> 00:03:14,600
+The new model's answers are recorded too, and they train the next one.
+
+29
+00:03:16,655 --> 00:03:19,830
+The same loop runs on every AI system you own.
+
+30
+00:03:21,555 --> 00:03:25,455
+Akka Optimize gives you full control over what your AI costs.
+
+31
+00:03:26,955 --> 00:03:28,455
+Own your intelligence.
+
+32
+00:03:30,355 --> 00:03:34,440
+Contact us, and we will show you where your AI dollars go.

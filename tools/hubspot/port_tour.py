@@ -67,6 +67,7 @@ HOME_ORDER = [
     "widget_1775685320626",     # John Deere
     "widget_1775685145617",     # Tubi
     "widget_home_content_band", # content band (port_home_content.py)
+    "widget_home_blog_band",    # lead blog post (port_home_blog.py)
 ]
 
 # Bands that are instances of a module built in this repo, by widget name: the module's path
@@ -76,6 +77,7 @@ HOME_MODULES = {
     "widget_home_idea_band": ("AKKA-2024/modules/Home Idea Band.module", "Home Idea Band"),
     "widget_home_video_band": ("AKKA-2024/modules/Home Video Band.module", "Home Video Band"),
     "widget_home_content_band": ("AKKA-2024/modules/Home Content Band.module", "Home Content Band"),
+    "widget_home_blog_band": ("AKKA-2024/modules/Home Blog Band.module", "Home Blog Band"),
 }
 
 # The sections the content band replaced: the four tiles and the three buttons.

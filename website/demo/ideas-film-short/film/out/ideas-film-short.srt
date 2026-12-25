@@ -1,0 +1,47 @@
+1
+00:00:00,950 --> 00:00:07,935
+This idea, regulatory reporting for every credit decision, has been in motion for 143 days.
+
+2
+00:00:09,285 --> 00:00:11,830
+A new idea starts as a sentence.
+
+3
+00:00:12,530 --> 00:00:15,570
+I choose where it ships, and how much it may spend.
+
+4
+00:00:16,920 --> 00:00:21,390
+Opened, this one's timeline shows all 120 station visits.
+
+5
+00:00:22,090 --> 00:00:28,465
+The line steps back each time review or conform sent the work to an earlier station, eight times in all.
+
+6
+00:00:29,815 --> 00:00:35,500
+I drag back along the timeline to any earlier visit, and the station below shows what happened then.
+
+7
+00:00:36,200 --> 00:00:42,435
+In August, review sent the work back to the specification, because the Netherlands now requires a fifth report.
+
+8
+00:00:43,785 --> 00:00:50,915
+Implement alone took 84 visits, and each one is recorded with its tasks, model, tokens, and cost.
+
+9
+00:00:52,265 --> 00:00:55,085
+Every run has its transcript beside the work.
+
+10
+00:00:55,785 --> 00:01:02,700
+In the latest run, a test caught a Dutch amount rounded to one decimal, and the next turn fixed it before the build passed.
+
+11
+00:01:04,050 --> 00:01:13,295
+Across all of them, the idea has used nearly two billion tokens, and 1,847 dollars of its 2,500 dollar limit.
+
+12
+00:01:14,645 --> 00:01:20,250
+However long an idea takes, every station, decision, and run stays on the record.

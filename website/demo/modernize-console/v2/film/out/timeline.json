@@ -1,0 +1,1520 @@
+{
+ "total": 586.882,
+ "voiced": false,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 14.414,
+   "clipAt": 0.35,
+   "file": null,
+   "headline": "The Akka Agentic AI Platform scales AI efficiently.",
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 14.414,
+   "anim": 14.414
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 14.414,
+   "len": 13.323,
+   "clipAt": 14.764,
+   "file": null,
+   "headline": "Akka Specify runs a software factory for every idea.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 14.414,
+   "t1": 27.737000000000002,
+   "anim": 13.323
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 27.736,
+   "len": 15.141,
+   "clipAt": 28.086,
+   "file": null,
+   "headline": "This film follows one idea to production.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 27.736,
+   "t1": 42.877,
+   "anim": 15.141
+  },
+  {
+   "k": 3,
+   "id": "4",
+   "start": 42.877,
+   "len": 10.05,
+   "clipAt": 43.227,
+   "file": null,
+   "headline": "The loan application part is rebuilt on Akka.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 42.877,
+   "t1": 52.92700000000001,
+   "anim": 10.05
+  },
+  {
+   "k": 4,
+   "id": "5",
+   "start": 52.927,
+   "len": 30.277,
+   "clipAt": 53.277,
+   "file": null,
+   "headline": "An idea moves through nine stations.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 52.927,
+   "t1": 83.20400000000001,
+   "anim": 30.277
+  },
+  {
+   "k": 5,
+   "id": "6",
+   "start": 83.205,
+   "len": 9.714,
+   "clipAt": 83.555,
+   "file": null,
+   "headline": "The idea starts as a sentence.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 83.205,
+   "t1": 92.919,
+   "anim": 9.714
+  },
+  {
+   "k": 6,
+   "id": "7",
+   "start": 92.918,
+   "len": 18.414,
+   "clipAt": 93.268,
+   "file": null,
+   "headline": "Materials give background, context and requirements.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 92.918,
+   "t1": 111.33200000000001,
+   "anim": 18.414
+  },
+  {
+   "k": 7,
+   "id": "8",
+   "start": 111.332,
+   "len": 10.077,
+   "clipAt": 111.682,
+   "file": null,
+   "headline": "The owner names the people who know.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 111.332,
+   "t1": 121.40899999999999,
+   "anim": 10.077
+  },
+  {
+   "k": 8,
+   "id": "9",
+   "start": 121.409,
+   "len": 9.35,
+   "clipAt": 121.759,
+   "file": null,
+   "headline": "A replacement is probed.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 121.409,
+   "t1": 130.75900000000001,
+   "anim": 9.35
+  },
+  {
+   "k": 9,
+   "id": "10",
+   "start": 130.759,
+   "len": 9.35,
+   "clipAt": 131.109,
+   "file": null,
+   "headline": "The owner sets the lane and the limit.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 130.759,
+   "t1": 140.10899999999998,
+   "anim": 9.35
+  },
+  {
+   "k": 10,
+   "id": "11",
+   "start": 140.109,
+   "len": 3.895,
+   "clipAt": 140.459,
+   "file": null,
+   "headline": "The idea is in motion.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 140.109,
+   "t1": 144.00400000000002,
+   "anim": 3.895
+  },
+  {
+   "k": 11,
+   "id": "12",
+   "start": 144.005,
+   "len": 11.505,
+   "clipAt": 144.355,
+   "file": null,
+   "headline": "Discover studies the existing system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 144.005,
+   "t1": 155.51,
+   "anim": 11.505
+  },
+  {
+   "k": 12,
+   "id": "13",
+   "start": 155.509,
+   "len": 11.505,
+   "clipAt": 155.859,
+   "file": null,
+   "headline": "Inputs lists every source.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 155.509,
+   "t1": 167.01399999999998,
+   "anim": 11.505
+  },
+  {
+   "k": 13,
+   "id": "14",
+   "start": 167.014,
+   "len": 10.805,
+   "clipAt": 167.364,
+   "file": null,
+   "headline": "Research writes findings.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 167.014,
+   "t1": 177.81900000000002,
+   "anim": 10.805
+  },
+  {
+   "k": 14,
+   "id": "15",
+   "start": 177.818,
+   "len": 10.05,
+   "clipAt": 178.168,
+   "file": null,
+   "headline": "The System step takes an inventory.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 177.818,
+   "t1": 187.86800000000002,
+   "anim": 10.05
+  },
+  {
+   "k": 15,
+   "id": "16",
+   "start": 187.868,
+   "len": 10.414,
+   "clipAt": 188.218,
+   "file": null,
+   "headline": "Probes exercise the running copy.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 187.868,
+   "t1": 198.28199999999998,
+   "anim": 10.414
+  },
+  {
+   "k": 16,
+   "id": "17",
+   "start": 198.282,
+   "len": 12.595,
+   "clipAt": 198.632,
+   "file": null,
+   "headline": "The system and the policy disagree.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 198.282,
+   "t1": 210.877,
+   "anim": 12.595
+  },
+  {
+   "k": 17,
+   "id": "18",
+   "start": 210.877,
+   "len": 8.623,
+   "clipAt": 211.227,
+   "file": null,
+   "headline": "Concepts fixes the vocabulary.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 210.877,
+   "t1": 219.5,
+   "anim": 8.623
+  },
+  {
+   "k": 18,
+   "id": "19",
+   "start": 219.5,
+   "len": 10.05,
+   "clipAt": 219.85,
+   "file": null,
+   "headline": "The outward steps were skipped.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 219.5,
+   "t1": 229.55,
+   "anim": 10.05
+  },
+  {
+   "k": 19,
+   "id": "20",
+   "start": 229.55,
+   "len": 8.986,
+   "clipAt": 229.9,
+   "file": null,
+   "headline": "Mocks draws the screens.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 229.55,
+   "t1": 238.536,
+   "anim": 8.986
+  },
+  {
+   "k": 20,
+   "id": "21",
+   "start": 238.536,
+   "len": 9.686,
+   "clipAt": 238.886,
+   "file": null,
+   "headline": "The wish list asks for more sources.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 238.536,
+   "t1": 248.222,
+   "anim": 9.686
+  },
+  {
+   "k": 21,
+   "id": "22",
+   "start": 248.223,
+   "len": 8.595,
+   "clipAt": 248.573,
+   "file": null,
+   "headline": "The owner confirms the understanding.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 248.223,
+   "t1": 256.81800000000004,
+   "anim": 8.595
+  },
+  {
+   "k": 22,
+   "id": "23",
+   "start": 256.818,
+   "len": 11.141,
+   "clipAt": 257.168,
+   "file": null,
+   "headline": "The owner decides and amends.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 256.818,
+   "t1": 267.959,
+   "anim": 11.141
+  },
+  {
+   "k": 23,
+   "id": "24",
+   "start": 267.959,
+   "len": 6.805,
+   "clipAt": 268.309,
+   "file": null,
+   "headline": "Discovery closes with no item open.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 267.959,
+   "t1": 274.764,
+   "anim": 6.805
+  },
+  {
+   "k": 24,
+   "id": "25",
+   "start": 274.764,
+   "len": 8.986,
+   "clipAt": 275.114,
+   "file": null,
+   "headline": "Specify writes the specification.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 274.764,
+   "t1": 283.75,
+   "anim": 8.986
+  },
+  {
+   "k": 25,
+   "id": "26",
+   "start": 283.75,
+   "len": 10.777,
+   "clipAt": 284.1,
+   "file": null,
+   "headline": "Requirements trace to discovery.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 283.75,
+   "t1": 294.527,
+   "anim": 10.777
+  },
+  {
+   "k": 26,
+   "id": "27",
+   "start": 294.527,
+   "len": 6.077,
+   "clipAt": 294.877,
+   "file": null,
+   "headline": "The owner approves the specification.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 294.527,
+   "t1": 300.604,
+   "anim": 6.077
+  },
+  {
+   "k": 27,
+   "id": "28",
+   "start": 300.605,
+   "len": 11.505,
+   "clipAt": 300.955,
+   "file": null,
+   "headline": "Clarify asks what is still open.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 300.605,
+   "t1": 312.11,
+   "anim": 11.505
+  },
+  {
+   "k": 28,
+   "id": "29",
+   "start": 312.109,
+   "len": 20.541,
+   "clipAt": 312.459,
+   "file": null,
+   "headline": "A system is designed from Akka components.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 312.109,
+   "t1": 332.65,
+   "anim": 20.541
+  },
+  {
+   "k": 29,
+   "id": "30",
+   "start": 332.65,
+   "len": 11.505,
+   "clipAt": 333,
+   "file": null,
+   "headline": "The plan says why each component was chosen.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 332.65,
+   "t1": 344.155,
+   "anim": 11.505
+  },
+  {
+   "k": 30,
+   "id": "31",
+   "start": 344.155,
+   "len": 9.714,
+   "clipAt": 344.505,
+   "file": null,
+   "headline": "The first plan calls core banking on every check.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 344.155,
+   "t1": 353.86899999999997,
+   "anim": 9.714
+  },
+  {
+   "k": 31,
+   "id": "32",
+   "start": 353.868,
+   "len": 10.05,
+   "clipAt": 354.218,
+   "file": null,
+   "headline": "The architecture map shows the components.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 353.868,
+   "t1": 363.918,
+   "anim": 10.05
+  },
+  {
+   "k": 32,
+   "id": "33",
+   "start": 363.918,
+   "len": 7.168,
+   "clipAt": 364.268,
+   "file": null,
+   "headline": "A component opens to its kind and its source.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 363.918,
+   "t1": 371.086,
+   "anim": 7.168
+  },
+  {
+   "k": 33,
+   "id": "34",
+   "start": 371.086,
+   "len": 7.168,
+   "clipAt": 371.436,
+   "file": null,
+   "headline": "Exit conditions define done.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 371.086,
+   "t1": 378.254,
+   "anim": 7.168
+  },
+  {
+   "k": 34,
+   "id": "35",
+   "start": 378.255,
+   "len": 6.805,
+   "clipAt": 378.605,
+   "file": null,
+   "headline": "The Story explains the system.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 378.255,
+   "t1": 385.06,
+   "anim": 6.805
+  },
+  {
+   "k": 35,
+   "id": "36",
+   "start": 385.059,
+   "len": 11.868,
+   "clipAt": 385.409,
+   "file": null,
+   "headline": "The plan becomes tasks.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 385.059,
+   "t1": 396.927,
+   "anim": 11.868
+  },
+  {
+   "k": 36,
+   "id": "37",
+   "start": 396.927,
+   "len": 11.868,
+   "clipAt": 397.277,
+   "file": null,
+   "headline": "Every task is a box on the plan.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 396.927,
+   "t1": 408.795,
+   "anim": 11.868
+  },
+  {
+   "k": 37,
+   "id": "38",
+   "start": 408.795,
+   "len": 10.441,
+   "clipAt": 409.145,
+   "file": null,
+   "headline": "Independent tasks run in parallel.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 408.795,
+   "t1": 419.236,
+   "anim": 10.441
+  },
+  {
+   "k": 38,
+   "id": "39",
+   "start": 419.236,
+   "len": 6.805,
+   "clipAt": 419.586,
+   "file": null,
+   "headline": "The owner follows the build.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 419.236,
+   "t1": 426.041,
+   "anim": 6.805
+  },
+  {
+   "k": 39,
+   "id": "40",
+   "start": 426.041,
+   "len": 9.714,
+   "clipAt": 426.391,
+   "file": null,
+   "headline": "Each run shows its time and its cost.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 426.041,
+   "t1": 435.755,
+   "anim": 9.714
+  },
+  {
+   "k": 40,
+   "id": "41",
+   "start": 435.755,
+   "len": 7.532,
+   "clipAt": 436.105,
+   "file": null,
+   "headline": "Test runs can be compared.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 435.755,
+   "t1": 443.287,
+   "anim": 7.532
+  },
+  {
+   "k": 41,
+   "id": "42",
+   "start": 443.286,
+   "len": 6.805,
+   "clipAt": 443.636,
+   "file": null,
+   "headline": "Review reads the build.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 443.286,
+   "t1": 450.091,
+   "anim": 6.805
+  },
+  {
+   "k": 42,
+   "id": "43",
+   "start": 450.091,
+   "len": 8.623,
+   "clipAt": 450.441,
+   "file": null,
+   "headline": "Review finds a slow design.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 450.091,
+   "t1": 458.714,
+   "anim": 8.623
+  },
+  {
+   "k": 43,
+   "id": "44",
+   "start": 458.714,
+   "len": 8.595,
+   "clipAt": 459.064,
+   "file": null,
+   "headline": "The idea goes back to Plan.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 458.714,
+   "t1": 467.309,
+   "anim": 8.595
+  },
+  {
+   "k": 44,
+   "id": "45",
+   "start": 467.309,
+   "len": 12.232,
+   "clipAt": 467.659,
+   "file": null,
+   "headline": "The plan changes.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 467.309,
+   "t1": 479.54100000000005,
+   "anim": 12.232
+  },
+  {
+   "k": 45,
+   "id": "46",
+   "start": 479.541,
+   "len": 5.714,
+   "clipAt": 479.891,
+   "file": null,
+   "headline": "The design shows the new component.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 479.541,
+   "t1": 485.255,
+   "anim": 5.714
+  },
+  {
+   "k": 46,
+   "id": "47",
+   "start": 485.255,
+   "len": 7.868,
+   "clipAt": 485.605,
+   "file": null,
+   "headline": "The later stations run again.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 485.255,
+   "t1": 493.123,
+   "anim": 7.868
+  },
+  {
+   "k": 47,
+   "id": "48",
+   "start": 493.123,
+   "len": 7.868,
+   "clipAt": 493.473,
+   "file": null,
+   "headline": "The earlier visits stay in the record.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 493.123,
+   "t1": 500.991,
+   "anim": 7.868
+  },
+  {
+   "k": 48,
+   "id": "49",
+   "start": 500.991,
+   "len": 5.35,
+   "clipAt": 501.341,
+   "file": null,
+   "headline": "Conform checks the exit conditions.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 500.991,
+   "t1": 506.341,
+   "anim": 5.35
+  },
+  {
+   "k": 49,
+   "id": "50",
+   "start": 506.341,
+   "len": 3.532,
+   "clipAt": 506.691,
+   "file": null,
+   "headline": "The first run failed four conditions.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 506.341,
+   "t1": 509.873,
+   "anim": 3.532
+  },
+  {
+   "k": 50,
+   "id": "51",
+   "start": 509.873,
+   "len": 6.077,
+   "clipAt": 510.223,
+   "file": null,
+   "headline": "The second run met them.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 509.873,
+   "t1": 515.95,
+   "anim": 6.077
+  },
+  {
+   "k": 51,
+   "id": "52",
+   "start": 515.95,
+   "len": 8.232,
+   "clipAt": 516.3,
+   "file": null,
+   "headline": "The owner signs off.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 515.95,
+   "t1": 524.182,
+   "anim": 8.232
+  },
+  {
+   "k": 52,
+   "id": "53",
+   "start": 524.182,
+   "len": 8.259,
+   "clipAt": 524.532,
+   "file": null,
+   "headline": "Shipping is a deployment to Akka.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 524.182,
+   "t1": 532.441,
+   "anim": 8.259
+  },
+  {
+   "k": 53,
+   "id": "54",
+   "start": 532.441,
+   "len": 10.441,
+   "clipAt": 532.791,
+   "file": null,
+   "headline": "The platform signs the control bundle.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 532.441,
+   "t1": 542.8820000000001,
+   "anim": 10.441
+  },
+  {
+   "k": 54,
+   "id": "55",
+   "start": 542.882,
+   "len": 6.077,
+   "clipAt": 543.232,
+   "file": null,
+   "headline": "The service is deployed and activated.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 542.882,
+   "t1": 548.959,
+   "anim": 6.077
+  },
+  {
+   "k": 55,
+   "id": "56",
+   "start": 548.959,
+   "len": 6.077,
+   "clipAt": 549.309,
+   "file": null,
+   "headline": "Its route is set up.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 548.959,
+   "t1": 555.036,
+   "anim": 6.077
+  },
+  {
+   "k": 56,
+   "id": "57",
+   "start": 555.036,
+   "len": 5.714,
+   "clipAt": 555.386,
+   "file": null,
+   "headline": "The security controls are applied.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 555.036,
+   "t1": 560.75,
+   "anim": 5.714
+  },
+  {
+   "k": 57,
+   "id": "58",
+   "start": 560.75,
+   "len": 6.077,
+   "clipAt": 561.1,
+   "file": null,
+   "headline": "The service is active.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 560.75,
+   "t1": 566.827,
+   "anim": 6.077
+  },
+  {
+   "k": 58,
+   "id": "59",
+   "start": 566.827,
+   "len": 8.595,
+   "clipAt": 567.177,
+   "file": null,
+   "headline": "The idea is shipped.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 566.827,
+   "t1": 575.422,
+   "anim": 8.595
+  },
+  {
+   "k": 59,
+   "id": "60",
+   "start": 575.423,
+   "len": 11.459,
+   "clipAt": 575.773,
+   "file": null,
+   "headline": "Each idea is an evolution of the system.",
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 575.423,
+   "t1": 586.882,
+   "anim": 11.459
+  }
+ ],
+ "sentences": [
+  {
+   "id": "1.1",
+   "scene": "1",
+   "text": "The Akka Agentic AI Platform scales AI efficiently.",
+   "from": 0.35,
+   "to": 3.259
+  },
+  {
+   "id": "1.2",
+   "scene": "1",
+   "text": "It has four solutions: Akka Specify builds systems, the Akka SDK runs them, Akka Verify governs them, and Akka Optimize runs them on the right models.",
+   "from": 3.959,
+   "to": 13.414
+  },
+  {
+   "id": "2.1",
+   "scene": "2",
+   "text": "Akka Specify runs a software factory for every idea.",
+   "from": 14.764,
+   "to": 18.036
+  },
+  {
+   "id": "2.2",
+   "scene": "2",
+   "text": "It turns an idea, or an existing system, into a production-ready system, with every behaviour checked and every enterprise review already passed.",
+   "from": 18.736,
+   "to": 26.736
+  },
+  {
+   "id": "3.1",
+   "scene": "3",
+   "text": "This film follows one idea through that factory in the Akka console.",
+   "from": 28.086,
+   "to": 32.45
+  },
+  {
+   "id": "3.2",
+   "scene": "3",
+   "text": "The idea is a modernization, and the film stops at each station, from the first sentence to a service running on the Akka platform.",
+   "from": 33.15,
+   "to": 41.877
+  },
+  {
+   "id": "4.1",
+   "scene": "4",
+   "text": "A bank runs its lending on Apache Fineract.",
+   "from": 43.227,
+   "to": 46.136
+  },
+  {
+   "id": "4.2",
+   "scene": "4",
+   "text": "Its owner wants the loan application part rebuilt as a new system on Akka.",
+   "from": 46.836,
+   "to": 51.927
+  },
+  {
+   "id": "5.1",
+   "scene": "5",
+   "text": "The work happens in the Akka console.",
+   "from": 53.277,
+   "to": 55.823
+  },
+  {
+   "id": "5.2",
+   "scene": "5",
+   "text": "Every change to a system is an idea, and an idea moves through nine stations.",
+   "from": 56.523,
+   "to": 61.977
+  },
+  {
+   "id": "5.3",
+   "scene": "5",
+   "text": "Discover studies what exists.",
+   "from": 62.677,
+   "to": 64.132
+  },
+  {
+   "id": "5.4",
+   "scene": "5",
+   "text": "Specify writes the specification, and Clarify settles what it leaves open.",
+   "from": 64.832,
+   "to": 68.832
+  },
+  {
+   "id": "5.5",
+   "scene": "5",
+   "text": "Plan designs the system, and Tasks breaks the plan into work.",
+   "from": 69.532,
+   "to": 73.532
+  },
+  {
+   "id": "5.6",
+   "scene": "5",
+   "text": "Implement builds it, and Review reads what was built.",
+   "from": 74.232,
+   "to": 77.505
+  },
+  {
+   "id": "5.7",
+   "scene": "5",
+   "text": "Conform checks it against the organization's conditions, and Ship releases it.",
+   "from": 78.205,
+   "to": 82.205
+  },
+  {
+   "id": "6.1",
+   "scene": "6",
+   "text": "The owner starts with the idea in plain words: analyze our existing loan application system, and help me design and build its replacement.",
+   "from": 83.555,
+   "to": 91.918
+  },
+  {
+   "id": "7.1",
+   "scene": "7",
+   "text": "The owner adds materials: the written lending policy, the source code, the address of a running test copy, and a read-only database.",
+   "from": 93.268,
+   "to": 101.268
+  },
+  {
+   "id": "7.2",
+   "scene": "7",
+   "text": "They give Akka the background, the context and the requirements it will use to assess the existing system and to create a plan.",
+   "from": 101.968,
+   "to": 110.332
+  },
+  {
+   "id": "8.1",
+   "scene": "8",
+   "text": "The owner also names the people who know how the work is done today, so discovery can ask for what the documents leave out.",
+   "from": 111.682,
+   "to": 120.409
+  },
+  {
+   "id": "9.1",
+   "scene": "9",
+   "text": "Because this idea replaces an existing system, discovery will probe it: its routes, its dependencies, its tests, its schema, and its timing.",
+   "from": 121.759,
+   "to": 129.759
+  },
+  {
+   "id": "10.1",
+   "scene": "10",
+   "text": "The owner chooses where the finished work ships, sets what the idea may spend, and asks Akka to stop after each station.",
+   "from": 131.109,
+   "to": 139.109
+  },
+  {
+   "id": "11.1",
+   "scene": "11",
+   "text": "With that, the idea is in motion.",
+   "from": 140.459,
+   "to": 143.005
+  },
+  {
+   "id": "12.1",
+   "scene": "12",
+   "text": "Discover is the first station and the longest.",
+   "from": 144.355,
+   "to": 147.264
+  },
+  {
+   "id": "12.2",
+   "scene": "12",
+   "text": "Its job is to understand the existing system and the people who use it, before anything is written.",
+   "from": 147.964,
+   "to": 154.509
+  },
+  {
+   "id": "13.1",
+   "scene": "13",
+   "text": "Inputs lists every source: what the owner provided and what discovery found.",
+   "from": 155.859,
+   "to": 160.223
+  },
+  {
+   "id": "13.2",
+   "scene": "13",
+   "text": "Each source shows whether it was read and how many findings rest on it.",
+   "from": 160.923,
+   "to": 166.014
+  },
+  {
+   "id": "14.1",
+   "scene": "14",
+   "text": "Research writes findings: single statements about how the work is done today, each marked with how it was established, from an inference to a confirmed fact.",
+   "from": 167.364,
+   "to": 176.818
+  },
+  {
+   "id": "15.1",
+   "scene": "15",
+   "text": "The System step probes the existing software.",
+   "from": 178.168,
+   "to": 180.714
+  },
+  {
+   "id": "15.2",
+   "scene": "15",
+   "text": "The first probes take an inventory of its routes, its tables and its outside dependencies.",
+   "from": 181.414,
+   "to": 186.868
+  },
+  {
+   "id": "16.1",
+   "scene": "16",
+   "text": "Other probes exercise the running copy.",
+   "from": 188.218,
+   "to": 190.4
+  },
+  {
+   "id": "16.2",
+   "scene": "16",
+   "text": "Discovery submits test applications at the edge of each lending rule and records how the system answers.",
+   "from": 191.1,
+   "to": 197.282
+  },
+  {
+   "id": "17.1",
+   "scene": "17",
+   "text": "Probing finds where the system and the written policy disagree.",
+   "from": 198.632,
+   "to": 202.268
+  },
+  {
+   "id": "17.2",
+   "scene": "17",
+   "text": "Today's system accepts a small business loan of one hundred fifty thousand, and the policy allows one hundred thousand.",
+   "from": 202.968,
+   "to": 209.877
+  },
+  {
+   "id": "18.1",
+   "scene": "18",
+   "text": "Concepts fixes the vocabulary: what an application is, what open means for a loan, and how a term is measured.",
+   "from": 211.227,
+   "to": 218.5
+  },
+  {
+   "id": "19.1",
+   "scene": "19",
+   "text": "Two steps look outward, at how others solve the problem.",
+   "from": 219.85,
+   "to": 223.486
+  },
+  {
+   "id": "19.2",
+   "scene": "19",
+   "text": "For a replacement the owner skipped them, and the skip is recorded.",
+   "from": 224.186,
+   "to": 228.55
+  },
+  {
+   "id": "20.1",
+   "scene": "20",
+   "text": "Mocks draws the screens the new system needs, for the loan officer and for the approver, and the owner approves them.",
+   "from": 229.9,
+   "to": 237.536
+  },
+  {
+   "id": "21.1",
+   "scene": "21",
+   "text": "Discovery also keeps a wish list: sources it wants and who probably has them.",
+   "from": 238.886,
+   "to": 243.977
+  },
+  {
+   "id": "21.2",
+   "scene": "21",
+   "text": "The owner adds one or declines it.",
+   "from": 244.677,
+   "to": 247.223
+  },
+  {
+   "id": "22.1",
+   "scene": "22",
+   "text": "The last step is Confirm.",
+   "from": 248.573,
+   "to": 250.391
+  },
+  {
+   "id": "22.2",
+   "scene": "22",
+   "text": "Akka writes its understanding as forty-five statements, and the owner settles each one.",
+   "from": 251.091,
+   "to": 255.818
+  },
+  {
+   "id": "23.1",
+   "scene": "23",
+   "text": "Where the system and the policy disagreed, the owner decided: the rebuild follows the policy.",
+   "from": 257.168,
+   "to": 262.623
+  },
+  {
+   "id": "23.2",
+   "scene": "23",
+   "text": "Where Akka had it wrong, the owner amended the statement.",
+   "from": 263.323,
+   "to": 266.959
+  },
+  {
+   "id": "24.1",
+   "scene": "24",
+   "text": "Discovery closes with one hundred thirteen findings, and no item of high impact left open.",
+   "from": 268.309,
+   "to": 273.764
+  },
+  {
+   "id": "25.1",
+   "scene": "25",
+   "text": "Specify turns the findings and the decisions into a specification: the stories people need, and the requirements the system must meet.",
+   "from": 275.114,
+   "to": 282.75
+  },
+  {
+   "id": "26.1",
+   "scene": "26",
+   "text": "Every requirement traces back to discovery.",
+   "from": 284.1,
+   "to": 286.282
+  },
+  {
+   "id": "26.2",
+   "scene": "26",
+   "text": "This one rests on a section of the lending policy and on the owner's decision about the limit.",
+   "from": 286.982,
+   "to": 293.527
+  },
+  {
+   "id": "27.1",
+   "scene": "27",
+   "text": "The owner reads the specification and approves it, and the idea moves on.",
+   "from": 294.877,
+   "to": 299.605
+  },
+  {
+   "id": "28.1",
+   "scene": "28",
+   "text": "Clarify looks for what the specification still leaves open and puts each gap to the owner as a question.",
+   "from": 300.955,
+   "to": 307.864
+  },
+  {
+   "id": "28.2",
+   "scene": "28",
+   "text": "Each answer is recorded as a decision.",
+   "from": 308.564,
+   "to": 311.109
+  },
+  {
+   "id": "29.1",
+   "scene": "29",
+   "text": "At Plan, the coding assistant designs the system from the components Akka provides.",
+   "from": 312.459,
+   "to": 317.186
+  },
+  {
+   "id": "29.2",
+   "scene": "29",
+   "text": "An entity keeps durable state.",
+   "from": 317.886,
+   "to": 319.705
+  },
+  {
+   "id": "29.3",
+   "scene": "29",
+   "text": "A workflow runs a long process step by step.",
+   "from": 320.405,
+   "to": 323.677
+  },
+  {
+   "id": "29.4",
+   "scene": "29",
+   "text": "A view answers queries, a consumer reacts to events, an endpoint serves requests, and an agent works with a model.",
+   "from": 324.377,
+   "to": 331.65
+  },
+  {
+   "id": "30.1",
+   "scene": "30",
+   "text": "The plan chooses the components for this system and says why.",
+   "from": 333,
+   "to": 337
+  },
+  {
+   "id": "30.2",
+   "scene": "30",
+   "text": "Each application is an event sourced entity, because its history is something the specification requires.",
+   "from": 337.7,
+   "to": 343.155
+  },
+  {
+   "id": "31.1",
+   "scene": "31",
+   "text": "In this first plan, the eligibility check asks the core banking system for the client's open loans each time an application is submitted.",
+   "from": 344.505,
+   "to": 352.868
+  },
+  {
+   "id": "32.1",
+   "scene": "32",
+   "text": "A component named anywhere in the console opens its design.",
+   "from": 354.218,
+   "to": 357.855
+  },
+  {
+   "id": "32.2",
+   "scene": "32",
+   "text": "The architecture map shows the components and how they call each other.",
+   "from": 358.555,
+   "to": 362.918
+  },
+  {
+   "id": "33.1",
+   "scene": "33",
+   "text": "Opening a component shows a drawing of its kind, what it is for, and its source.",
+   "from": 364.268,
+   "to": 370.086
+  },
+  {
+   "id": "34.1",
+   "scene": "34",
+   "text": "Exit conditions are the organization's definition of done, grouped by the stage where each is checked.",
+   "from": 371.436,
+   "to": 377.255
+  },
+  {
+   "id": "35.1",
+   "scene": "35",
+   "text": "The Story explains the same design in the owner's terms, one concept at a time.",
+   "from": 378.605,
+   "to": 384.059
+  },
+  {
+   "id": "36.1",
+   "scene": "36",
+   "text": "Tasks breaks the plan into sixty two tasks in ten phases.",
+   "from": 385.409,
+   "to": 389.409
+  },
+  {
+   "id": "36.2",
+   "scene": "36",
+   "text": "Each task names the file it changes, and the model and effort that will do it.",
+   "from": 390.109,
+   "to": 395.927
+  },
+  {
+   "id": "37.1",
+   "scene": "37",
+   "text": "The plan band shows the whole idea at once.",
+   "from": 397.277,
+   "to": 400.55
+  },
+  {
+   "id": "37.2",
+   "scene": "37",
+   "text": "Every task is a box, as wide as the time it took and shaded by what it cost.",
+   "from": 401.25,
+   "to": 407.795
+  },
+  {
+   "id": "38.1",
+   "scene": "38",
+   "text": "Tasks that do not depend on each other run in parallel, and each task in progress carries the number of the agent working on it.",
+   "from": 409.145,
+   "to": 418.236
+  },
+  {
+   "id": "39.1",
+   "scene": "39",
+   "text": "At Implement the coding assistant builds, and the owner follows the work as phases fill.",
+   "from": 419.586,
+   "to": 425.041
+  },
+  {
+   "id": "40.1",
+   "scene": "40",
+   "text": "Each run shows how long it took, what it cost, the files it changed, and the techniques that kept its token use down.",
+   "from": 426.391,
+   "to": 434.755
+  },
+  {
+   "id": "41.1",
+   "scene": "41",
+   "text": "The tests the build wrote are in Design, and two runs can be compared side by side.",
+   "from": 436.105,
+   "to": 442.286
+  },
+  {
+   "id": "42.1",
+   "scene": "42",
+   "text": "Review reads the build against the specification and against the practices of the Akka runtime.",
+   "from": 443.636,
+   "to": 449.091
+  },
+  {
+   "id": "43.1",
+   "scene": "43",
+   "text": "It finds a design that will be slow: every eligibility check waits on a call to the core banking system.",
+   "from": 450.441,
+   "to": 457.714
+  },
+  {
+   "id": "44.1",
+   "scene": "44",
+   "text": "A problem in the design is not patched in the code.",
+   "from": 459.064,
+   "to": 463.064
+  },
+  {
+   "id": "44.2",
+   "scene": "44",
+   "text": "Review sends the idea back to Plan.",
+   "from": 463.764,
+   "to": 466.309
+  },
+  {
+   "id": "45.1",
+   "scene": "45",
+   "text": "The plan changes.",
+   "from": 467.659,
+   "to": 468.75
+  },
+  {
+   "id": "45.2",
+   "scene": "45",
+   "text": "Each client's open loans are kept in an entity of their own, kept current by events from core banking, so the check reads from memory.",
+   "from": 469.45,
+   "to": 478.541
+  },
+  {
+   "id": "46.1",
+   "scene": "46",
+   "text": "The Design page shows the new component and what now calls it.",
+   "from": 479.891,
+   "to": 484.255
+  },
+  {
+   "id": "47.1",
+   "scene": "47",
+   "text": "Only the stations after the change run again.",
+   "from": 485.605,
+   "to": 488.514
+  },
+  {
+   "id": "47.2",
+   "scene": "47",
+   "text": "Tasks adds the work for the new component.",
+   "from": 489.214,
+   "to": 492.123
+  },
+  {
+   "id": "48.1",
+   "scene": "48",
+   "text": "Implement builds it, and Review passes the build.",
+   "from": 493.473,
+   "to": 496.382
+  },
+  {
+   "id": "48.2",
+   "scene": "48",
+   "text": "The earlier visits stay in the idea's record.",
+   "from": 497.082,
+   "to": 499.991
+  },
+  {
+   "id": "49.1",
+   "scene": "49",
+   "text": "Conform checks the build against the exit conditions, stage by stage.",
+   "from": 501.341,
+   "to": 505.341
+  },
+  {
+   "id": "50.1",
+   "scene": "50",
+   "text": "The first run failed four conditions.",
+   "from": 506.691,
+   "to": 508.873
+  },
+  {
+   "id": "51.1",
+   "scene": "51",
+   "text": "The failures went back to the build, and the second run met them.",
+   "from": 510.223,
+   "to": 514.95
+  },
+  {
+   "id": "52.1",
+   "scene": "52",
+   "text": "Some conditions are a person's to sign.",
+   "from": 516.3,
+   "to": 518.845
+  },
+  {
+   "id": "52.2",
+   "scene": "52",
+   "text": "The owner signs, and the idea is ready to ship.",
+   "from": 519.545,
+   "to": 523.182
+  },
+  {
+   "id": "53.1",
+   "scene": "53",
+   "text": "The lane chosen at the start was Deploy to Akka, so shipping is a deployment to the Akka platform.",
+   "from": 524.532,
+   "to": 531.441
+  },
+  {
+   "id": "54.1",
+   "scene": "54",
+   "text": "Every exit condition is met, and the platform signs the control bundle the release ships under: the security and compliance controls it must run with.",
+   "from": 532.791,
+   "to": 541.882
+  },
+  {
+   "id": "55.1",
+   "scene": "55",
+   "text": "Akka deploys the service to its project on the platform and activates it.",
+   "from": 543.232,
+   "to": 547.959
+  },
+  {
+   "id": "56.1",
+   "scene": "56",
+   "text": "A route is set up, so requests to the service's address reach it.",
+   "from": 549.309,
+   "to": 554.036
+  },
+  {
+   "id": "57.1",
+   "scene": "57",
+   "text": "The controls in the signed bundle are applied to the running service.",
+   "from": 555.386,
+   "to": 559.75
+  },
+  {
+   "id": "58.1",
+   "scene": "58",
+   "text": "The service is active and serving traffic, and Activity follows it from here.",
+   "from": 561.1,
+   "to": 565.827
+  },
+  {
+   "id": "59.1",
+   "scene": "59",
+   "text": "The idea is shipped.",
+   "from": 567.177,
+   "to": 568.632
+  },
+  {
+   "id": "59.2",
+   "scene": "59",
+   "text": "Its record holds every station, every visit, every decision, and what the work cost.",
+   "from": 569.332,
+   "to": 574.423
+  },
+  {
+   "id": "60.1",
+   "scene": "60",
+   "text": "The next idea starts from the system that now exists.",
+   "from": 575.773,
+   "to": 579.409
+  },
+  {
+   "id": "60.2",
+   "scene": "60",
+   "text": "Each idea becomes the next evolution of the system.",
+   "from": 580.109,
+   "to": 583.382
+  }
+ ]
+}

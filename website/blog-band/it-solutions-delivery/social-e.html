@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<title>Social image: IT solutions delivery schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}svg{display:block}text{font-family:'Instrument Sans',sans-serif}</style></head>
+<body>
+<!-- The share image for the post: option E's schedule filling a 1200x630 frame. Each row is a stage; the dashed
+     outlines are the stages in series, the yellow bars are the stages automated, and the yellow line is production. -->
+<svg id="s" width="1200" height="630" viewBox="0 0 1200 630"></svg>
+<script>
+const STAGES = ['Plan', 'Budget', 'Allocate', 'Build', 'Test', 'Review', 'Release'];
+const x0 = 250, x1 = 1110, y0 = 92, pitch = 62, h = 34, seg = (x1 - x0) / STAGES.length;
+const xProd = x0 + 58;
+let g = '';
+STAGES.forEach((s, k) => {
+  const y = y0 + k * pitch;
+  g += `<text x="${x0 - 28}" y="${y + h / 2 + 11}" font-size="30" font-weight="600" fill="#F1F1F1" text-anchor="end">${s}</text>`;
+  g += `<rect x="${x0 + k * seg + 6}" y="${y}" width="${seg - 12}" height="${h}" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="10 7"/>`;
+  g += `<rect x="${x0}" y="${y}" width="${k === STAGES.length - 1 ? 52 : 20}" height="${h}" fill="#FFCE4A"/>`;
+});
+const yEnd = y0 + (STAGES.length - 1) * pitch + h;
+g += `<line x1="${x1 + 4}" y1="${y0 - 18}" x2="${x1 + 4}" y2="${yEnd + 18}" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="10 7"/>`;
+g += `<line x1="${xProd}" y1="${y0 - 18}" x2="${xProd}" y2="${yEnd + 18}" stroke="#FFCE4A" stroke-width="5"/>`;
+g += `<text x="${xProd}" y="${yEnd + 64}" font-size="34" font-weight="700" fill="#FFCE4A" text-anchor="middle">Production</text>`;
+document.getElementById('s').innerHTML = g;
+</script>
+</body></html>

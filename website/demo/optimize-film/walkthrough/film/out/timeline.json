@@ -1,0 +1,1389 @@
+{
+ "total": 622.544,
+ "voiced": true,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 17.505,
+   "clipAt": 0.35,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\1.wav",
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 17.505,
+   "anim": 17.505
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 17.505,
+   "len": 12.535,
+   "clipAt": 17.855,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\2.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 17.505,
+   "t1": 30.04,
+   "anim": 12.535
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 30.04,
+   "len": 15.66,
+   "clipAt": 30.39,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\3.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 30.04,
+   "t1": 45.7,
+   "anim": 15.66
+  },
+  {
+   "k": 3,
+   "id": "4",
+   "start": 45.7,
+   "len": 27.325,
+   "clipAt": 46.05,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\4.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 45.7,
+   "t1": 73.025,
+   "anim": 27.325
+  },
+  {
+   "k": 4,
+   "id": "5",
+   "start": 73.025,
+   "len": 13.69,
+   "clipAt": 73.375,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\5.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 73.025,
+   "t1": 86.715,
+   "anim": 13.69
+  },
+  {
+   "k": 5,
+   "id": "6",
+   "start": 86.715,
+   "len": 9.455,
+   "clipAt": 87.065,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\6.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 86.715,
+   "t1": 96.17,
+   "anim": 9.455
+  },
+  {
+   "k": 6,
+   "id": "7",
+   "start": 96.17,
+   "len": 15.785,
+   "clipAt": 96.52,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\7.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 96.17,
+   "t1": 111.955,
+   "anim": 15.785
+  },
+  {
+   "k": 7,
+   "id": "8",
+   "start": 111.955,
+   "len": 14.25,
+   "clipAt": 112.305,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\8.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 111.955,
+   "t1": 126.205,
+   "anim": 14.25
+  },
+  {
+   "k": 8,
+   "id": "9",
+   "start": 126.205,
+   "len": 13.025,
+   "clipAt": 126.555,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\9.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 126.205,
+   "t1": 139.23,
+   "anim": 13.025
+  },
+  {
+   "k": 9,
+   "id": "10",
+   "start": 139.23,
+   "len": 12.2,
+   "clipAt": 139.58,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\10.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 139.23,
+   "t1": 151.42999999999998,
+   "anim": 12.2
+  },
+  {
+   "k": 10,
+   "id": "11",
+   "start": 151.43,
+   "len": 10.86,
+   "clipAt": 151.78,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\11.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 151.43,
+   "t1": 162.29000000000002,
+   "anim": 10.86
+  },
+  {
+   "k": 11,
+   "id": "12",
+   "start": 162.29,
+   "len": 12.05,
+   "clipAt": 162.64,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\12.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 162.29,
+   "t1": 174.34,
+   "anim": 12.05
+  },
+  {
+   "k": 12,
+   "id": "13",
+   "start": 174.34,
+   "len": 15.775,
+   "clipAt": 174.69,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\13.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 174.34,
+   "t1": 190.115,
+   "anim": 15.775
+  },
+  {
+   "k": 13,
+   "id": "14",
+   "start": 190.115,
+   "len": 15.815,
+   "clipAt": 190.465,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\14.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 190.115,
+   "t1": 205.93,
+   "anim": 15.815
+  },
+  {
+   "k": 14,
+   "id": "15",
+   "start": 205.93,
+   "len": 11.46,
+   "clipAt": 206.28,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\15.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 205.93,
+   "t1": 217.39000000000001,
+   "anim": 11.46
+  },
+  {
+   "k": 15,
+   "id": "16",
+   "start": 217.39,
+   "len": 11.755,
+   "clipAt": 217.74,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\16.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 217.39,
+   "t1": 229.14499999999998,
+   "anim": 11.755
+  },
+  {
+   "k": 16,
+   "id": "17",
+   "start": 229.145,
+   "len": 10.665,
+   "clipAt": 229.495,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\17.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 229.145,
+   "t1": 239.81,
+   "anim": 10.665
+  },
+  {
+   "k": 17,
+   "id": "18",
+   "start": 239.81,
+   "len": 10.555,
+   "clipAt": 240.16,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\18.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 239.81,
+   "t1": 250.365,
+   "anim": 10.555
+  },
+  {
+   "k": 18,
+   "id": "19",
+   "start": 250.365,
+   "len": 12.795,
+   "clipAt": 250.715,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\19.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 250.365,
+   "t1": 263.16,
+   "anim": 12.795
+  },
+  {
+   "k": 19,
+   "id": "20",
+   "start": 263.16,
+   "len": 10.2,
+   "clipAt": 263.51,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\20.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 263.16,
+   "t1": 273.36,
+   "anim": 10.2
+  },
+  {
+   "k": 20,
+   "id": "21",
+   "start": 273.36,
+   "len": 11.61,
+   "clipAt": 273.71,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\21.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 273.36,
+   "t1": 284.97,
+   "anim": 11.61
+  },
+  {
+   "k": 21,
+   "id": "22",
+   "start": 284.97,
+   "len": 11.32,
+   "clipAt": 285.32,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\22.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 284.97,
+   "t1": 296.29,
+   "anim": 11.32
+  },
+  {
+   "k": 22,
+   "id": "23",
+   "start": 296.29,
+   "len": 11.015,
+   "clipAt": 296.64,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\23.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 296.29,
+   "t1": 307.305,
+   "anim": 11.015
+  },
+  {
+   "k": 23,
+   "id": "24",
+   "start": 307.304,
+   "len": 11.43,
+   "clipAt": 307.654,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\24.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 307.304,
+   "t1": 318.734,
+   "anim": 11.43
+  },
+  {
+   "k": 24,
+   "id": "25",
+   "start": 318.734,
+   "len": 13.64,
+   "clipAt": 319.084,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\25.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 318.734,
+   "t1": 332.37399999999997,
+   "anim": 13.64
+  },
+  {
+   "k": 25,
+   "id": "26",
+   "start": 332.374,
+   "len": 11.56,
+   "clipAt": 332.724,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\26.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 332.374,
+   "t1": 343.934,
+   "anim": 11.56
+  },
+  {
+   "k": 26,
+   "id": "27",
+   "start": 343.934,
+   "len": 20.395,
+   "clipAt": 344.284,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\27.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 343.934,
+   "t1": 364.329,
+   "anim": 20.395
+  },
+  {
+   "k": 27,
+   "id": "28",
+   "start": 364.329,
+   "len": 12.64,
+   "clipAt": 364.679,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\28.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 364.329,
+   "t1": 376.969,
+   "anim": 12.64
+  },
+  {
+   "k": 28,
+   "id": "29",
+   "start": 376.969,
+   "len": 12.75,
+   "clipAt": 377.319,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\29.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 376.969,
+   "t1": 389.719,
+   "anim": 12.75
+  },
+  {
+   "k": 29,
+   "id": "30",
+   "start": 389.719,
+   "len": 9.32,
+   "clipAt": 390.069,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\30.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 389.719,
+   "t1": 399.039,
+   "anim": 9.32
+  },
+  {
+   "k": 30,
+   "id": "31",
+   "start": 399.039,
+   "len": 12.79,
+   "clipAt": 399.389,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\31.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 399.039,
+   "t1": 411.829,
+   "anim": 12.79
+  },
+  {
+   "k": 31,
+   "id": "32",
+   "start": 411.829,
+   "len": 11.34,
+   "clipAt": 412.179,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\32.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 411.829,
+   "t1": 423.169,
+   "anim": 11.34
+  },
+  {
+   "k": 32,
+   "id": "33",
+   "start": 423.169,
+   "len": 14.105,
+   "clipAt": 423.519,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\33.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 423.169,
+   "t1": 437.274,
+   "anim": 14.105
+  },
+  {
+   "k": 33,
+   "id": "34",
+   "start": 437.274,
+   "len": 10.93,
+   "clipAt": 437.624,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\34.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 437.274,
+   "t1": 448.204,
+   "anim": 10.93
+  },
+  {
+   "k": 34,
+   "id": "35",
+   "start": 448.204,
+   "len": 16.725,
+   "clipAt": 448.554,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\35.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 448.204,
+   "t1": 464.92900000000003,
+   "anim": 16.725
+  },
+  {
+   "k": 35,
+   "id": "36",
+   "start": 464.929,
+   "len": 8.725,
+   "clipAt": 465.279,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\36.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 464.929,
+   "t1": 473.654,
+   "anim": 8.725
+  },
+  {
+   "k": 36,
+   "id": "37",
+   "start": 473.654,
+   "len": 16.335,
+   "clipAt": 474.004,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\37.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 473.654,
+   "t1": 489.989,
+   "anim": 16.335
+  },
+  {
+   "k": 37,
+   "id": "39",
+   "start": 489.989,
+   "len": 12.12,
+   "clipAt": 490.339,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\39.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 489.989,
+   "t1": 502.109,
+   "anim": 12.12
+  },
+  {
+   "k": 38,
+   "id": "40",
+   "start": 502.109,
+   "len": 8.695,
+   "clipAt": 502.459,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\40.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 502.109,
+   "t1": 510.804,
+   "anim": 8.695
+  },
+  {
+   "k": 39,
+   "id": "41",
+   "start": 510.804,
+   "len": 12.185,
+   "clipAt": 511.154,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\41.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 510.804,
+   "t1": 522.9889999999999,
+   "anim": 12.185
+  },
+  {
+   "k": 40,
+   "id": "42",
+   "start": 522.989,
+   "len": 16.985,
+   "clipAt": 523.339,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\42.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 522.989,
+   "t1": 539.974,
+   "anim": 16.985
+  },
+  {
+   "k": 41,
+   "id": "43",
+   "start": 539.974,
+   "len": 10.61,
+   "clipAt": 540.324,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\43.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 539.974,
+   "t1": 550.5840000000001,
+   "anim": 10.61
+  },
+  {
+   "k": 42,
+   "id": "44",
+   "start": 550.584,
+   "len": 12.195,
+   "clipAt": 550.934,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\44.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 550.584,
+   "t1": 562.779,
+   "anim": 12.195
+  },
+  {
+   "k": 43,
+   "id": "45",
+   "start": 562.779,
+   "len": 11.91,
+   "clipAt": 563.129,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\45.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 562.779,
+   "t1": 574.689,
+   "anim": 11.91
+  },
+  {
+   "k": 44,
+   "id": "46",
+   "start": 574.689,
+   "len": 22.355,
+   "clipAt": 575.039,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\46.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 574.689,
+   "t1": 597.044,
+   "anim": 22.355
+  },
+  {
+   "k": 45,
+   "id": "47",
+   "start": 597.044,
+   "len": 17.365,
+   "clipAt": 597.394,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\47.wav",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 597.044,
+   "t1": 614.409,
+   "anim": 17.365
+  },
+  {
+   "k": 46,
+   "id": "48",
+   "start": 614.409,
+   "len": 8.135,
+   "clipAt": 614.759,
+   "file": "C:\\Users\\tyler\\competition\\website\\demo\\optimize-film\\walkthrough\\audio\\paced\\48.wav",
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 614.409,
+   "t1": 622.544,
+   "anim": 8.135
+  }
+ ],
+ "sentences": [
+  {
+   "id": "1.1",
+   "scene": "1",
+   "text": "The Akka Agentic AI Platform scales AI efficiently.",
+   "from": 0.35,
+   "to": 4.425
+  },
+  {
+   "id": "1.2",
+   "scene": "1",
+   "text": "It has four solutions: Akka Specify builds systems, the Akka SDK runs them, Akka Verify governs them, and Akka Optimize runs them on the right models.",
+   "from": 5.425,
+   "to": 16.205
+  },
+  {
+   "id": "2.1",
+   "scene": "2",
+   "text": "This film follows one week of one system's AI spend in the Akka console: from the total, to the requests behind it, to a change that lowers it, and to the record of what the change saved.",
+   "from": 17.855,
+   "to": 28.74
+  },
+  {
+   "id": "3.1",
+   "scene": "3",
+   "text": "The system is a lending assistant.",
+   "from": 30.39,
+   "to": 32.495
+  },
+  {
+   "id": "3.2",
+   "scene": "3",
+   "text": "Five agents answer applicants, assess eligibility, and write notices.",
+   "from": 33.495,
+   "to": 37.93
+  },
+  {
+   "id": "3.3",
+   "scene": "3",
+   "text": "Every one of them sends requests to a model, and every request passes through the Akka gateway.",
+   "from": 38.93,
+   "to": 44.4
+  },
+  {
+   "id": "4.1",
+   "scene": "4",
+   "text": "The film takes seven steps.",
+   "from": 46.05,
+   "to": 48.055
+  },
+  {
+   "id": "4.2",
+   "scene": "4",
+   "text": "Record keeps every request.",
+   "from": 49.055,
+   "to": 50.94
+  },
+  {
+   "id": "4.3",
+   "scene": "4",
+   "text": "Divide shows where the money went.",
+   "from": 51.94,
+   "to": 54.145
+  },
+  {
+   "id": "4.4",
+   "scene": "4",
+   "text": "Inspect opens the requests behind one figure.",
+   "from": 55.145,
+   "to": 58.125
+  },
+  {
+   "id": "4.5",
+   "scene": "4",
+   "text": "Find lists what could cost less.",
+   "from": 59.125,
+   "to": 61.48
+  },
+  {
+   "id": "4.6",
+   "scene": "4",
+   "text": "Preview tests a change on last week's traffic.",
+   "from": 62.48,
+   "to": 65.245
+  },
+  {
+   "id": "4.7",
+   "scene": "4",
+   "text": "Try runs it on real traffic within limits.",
+   "from": 66.245,
+   "to": 68.9
+  },
+  {
+   "id": "4.8",
+   "scene": "4",
+   "text": "Prove records what it saved.",
+   "from": 69.9,
+   "to": 71.725
+  },
+  {
+   "id": "5.1",
+   "scene": "5",
+   "text": "Record is the first step.",
+   "from": 73.375,
+   "to": 75.06
+  },
+  {
+   "id": "5.2",
+   "scene": "5",
+   "text": "The Gateway page shows which agents send their requests through the gateway.",
+   "from": 76.06,
+   "to": 79.945
+  },
+  {
+   "id": "5.3",
+   "scene": "5",
+   "text": "All five do, so no request to a model is missing from what follows.",
+   "from": 80.945,
+   "to": 85.415
+  },
+  {
+   "id": "6.1",
+   "scene": "6",
+   "text": "Live traffic shows the requests as they happen: seven exchanges a second, the tokens going in to the models, and the tokens coming back.",
+   "from": 87.065,
+   "to": 94.87
+  },
+  {
+   "id": "7.1",
+   "scene": "7",
+   "text": "This is the same traffic as a picture.",
+   "from": 96.52,
+   "to": 98.715
+  },
+  {
+   "id": "7.2",
+   "scene": "7",
+   "text": "The agents are on the left and the models are on the right.",
+   "from": 99.715,
+   "to": 102.87
+  },
+  {
+   "id": "7.3",
+   "scene": "7",
+   "text": "Between them, the gateway authorizes each request, recognizes its use case, and decides which model answers it.",
+   "from": 103.87,
+   "to": 110.655
+  },
+  {
+   "id": "8.1",
+   "scene": "8",
+   "text": "The gateway lowers cost before any model is called.",
+   "from": 112.305,
+   "to": 115.52
+  },
+  {
+   "id": "8.2",
+   "scene": "8",
+   "text": "It answers a repeated request from an answer it kept, and it keeps each conversation on one model, so the provider's prompt cache keeps working.",
+   "from": 116.52,
+   "to": 124.905
+  },
+  {
+   "id": "9.1",
+   "scene": "9",
+   "text": "Each model shows the tokens it takes in, the tokens it sends out, and how long its answers take.",
+   "from": 126.555,
+   "to": 132.415
+  },
+  {
+   "id": "9.2",
+   "scene": "9",
+   "text": "The gateway itself adds sixteen milliseconds at the ninety-fifth percentile.",
+   "from": 133.415,
+   "to": 137.93
+  },
+  {
+   "id": "10.1",
+   "scene": "10",
+   "text": "A second stage writes every exchange to storage.",
+   "from": 139.58,
+   "to": 142.785
+  },
+  {
+   "id": "10.2",
+   "scene": "10",
+   "text": "Record hands on one record for each request: its tokens, its model, its caller, and its route.",
+   "from": 143.785,
+   "to": 150.13
+  },
+  {
+   "id": "11.1",
+   "scene": "11",
+   "text": "Divide takes those records and prices them.",
+   "from": 151.78,
+   "to": 154.525
+  },
+  {
+   "id": "11.2",
+   "scene": "11",
+   "text": "The week cost four thousand eight hundred twelve dollars, up eighteen percent on the week before.",
+   "from": 155.525,
+   "to": 160.99
+  },
+  {
+   "id": "12.1",
+   "scene": "12",
+   "text": "The month is projected to end at twenty thousand nine hundred thirty dollars, against a budget of twenty thousand.",
+   "from": 162.64,
+   "to": 168.575
+  },
+  {
+   "id": "12.2",
+   "scene": "12",
+   "text": "The console raises that as the one thing that needs attention.",
+   "from": 169.575,
+   "to": 173.04
+  },
+  {
+   "id": "13.1",
+   "scene": "13",
+   "text": "The Overview lists the questions an owner asks, and each one opens the view that answers it.",
+   "from": 174.69,
+   "to": 180.015
+  },
+  {
+   "id": "13.2",
+   "scene": "13",
+   "text": "Where did the money go opens Costs.",
+   "from": 181.015,
+   "to": 183.77
+  },
+  {
+   "id": "13.3",
+   "scene": "13",
+   "text": "By model, frontier-large took seventy percent of the week's cost.",
+   "from": 184.77,
+   "to": 188.815
+  },
+  {
+   "id": "14.1",
+   "scene": "14",
+   "text": "The same week divides by use case, by team, and by agent.",
+   "from": 190.465,
+   "to": 194.6
+  },
+  {
+   "id": "14.2",
+   "scene": "14",
+   "text": "The rows always add up to the same total.",
+   "from": 195.6,
+   "to": 198.325
+  },
+  {
+   "id": "14.3",
+   "scene": "14",
+   "text": "Applicant questions are the largest use case, at two thousand one hundred sixty-five dollars.",
+   "from": 199.325,
+   "to": 204.63
+  },
+  {
+   "id": "15.1",
+   "scene": "15",
+   "text": "Cost comes from tokens, and the gateway counts them in five classes.",
+   "from": 206.28,
+   "to": 210.545
+  },
+  {
+   "id": "15.2",
+   "scene": "15",
+   "text": "For applicant questions almost none of the prompt was read from the provider's cache.",
+   "from": 211.545,
+   "to": 216.09
+  },
+  {
+   "id": "16.1",
+   "scene": "16",
+   "text": "Against the prior week, the increase has two causes.",
+   "from": 217.74,
+   "to": 221.09
+  },
+  {
+   "id": "16.2",
+   "scene": "16",
+   "text": "More requests added five hundred twelve dollars, and longer prompts added two hundred thirty-six.",
+   "from": 222.09,
+   "to": 227.845
+  },
+  {
+   "id": "17.1",
+   "scene": "17",
+   "text": "Every figure rests on the price catalog.",
+   "from": 229.495,
+   "to": 232.07
+  },
+  {
+   "id": "17.2",
+   "scene": "17",
+   "text": "Each price is kept with its source and its date, and a new version is published when a price changes.",
+   "from": 233.07,
+   "to": 238.51
+  },
+  {
+   "id": "18.1",
+   "scene": "18",
+   "text": "Divide hands on one row: applicant questions, answered by frontier-large, sixty-one thousand nine hundred requests at three and a half cents each.",
+   "from": 240.16,
+   "to": 249.065
+  },
+  {
+   "id": "19.1",
+   "scene": "19",
+   "text": "Inspect opens what is behind that row.",
+   "from": 250.715,
+   "to": 253.285
+  },
+  {
+   "id": "19.2",
+   "scene": "19",
+   "text": "These are the applicant questions of the week as conversations, each with its turns, its tokens, its cost, and its outcome.",
+   "from": 254.285,
+   "to": 261.86
+  },
+  {
+   "id": "20.1",
+   "scene": "20",
+   "text": "This applicant asked which documents were still needed.",
+   "from": 263.51,
+   "to": 266.585
+  },
+  {
+   "id": "20.2",
+   "scene": "20",
+   "text": "The agent answered in one turn, and an evaluation marked the answer correct.",
+   "from": 267.585,
+   "to": 272.06
+  },
+  {
+   "id": "21.1",
+   "scene": "21",
+   "text": "The trace shows each step of that request.",
+   "from": 273.71,
+   "to": 276.505
+  },
+  {
+   "id": "21.2",
+   "scene": "21",
+   "text": "The model read eleven thousand tokens of prompt to write a short answer, and none of the prompt came from the cache.",
+   "from": 277.505,
+   "to": 283.67
+  },
+  {
+   "id": "22.1",
+   "scene": "22",
+   "text": "The Agents view lists every agent with its model, its requests, and its evaluation results.",
+   "from": 285.32,
+   "to": 291.125
+  },
+  {
+   "id": "22.2",
+   "scene": "22",
+   "text": "Applicant support answers on frontier-large.",
+   "from": 292.125,
+   "to": 294.99
+  },
+  {
+   "id": "23.1",
+   "scene": "23",
+   "text": "Inspect hands on a finding: a short, common question is being answered by the most expensive model, with a long prompt that is paid for in full each time.",
+   "from": 296.64,
+   "to": 306.005
+  },
+  {
+   "id": "24.1",
+   "scene": "24",
+   "text": "Find reads the same records for cost that was avoidable.",
+   "from": 307.654,
+   "to": 311.249
+  },
+  {
+   "id": "24.2",
+   "scene": "24",
+   "text": "The Savings page states what could be saved, what is in flight, and what has been realized.",
+   "from": 312.249,
+   "to": 317.434
+  },
+  {
+   "id": "25.1",
+   "scene": "25",
+   "text": "Avoidable cost is listed by kind.",
+   "from": 319.084,
+   "to": 321.459
+  },
+  {
+   "id": "25.2",
+   "scene": "25",
+   "text": "Prompts sent without the cache cost six hundred twelve dollars this week, repeated requests two hundred three, and failed attempts one hundred forty-eight.",
+   "from": 322.459,
+   "to": 331.074
+  },
+  {
+   "id": "26.1",
+   "scene": "26",
+   "text": "Each opportunity states its saving per day as a range, and whether it carries a risk to quality.",
+   "from": 332.724,
+   "to": 338.309
+  },
+  {
+   "id": "26.2",
+   "scene": "26",
+   "text": "Caching the stable part of the applicant prompt carries none.",
+   "from": 339.309,
+   "to": 342.634
+  },
+  {
+   "id": "27.1",
+   "scene": "27",
+   "text": "A second change would save more.",
+   "from": 344.284,
+   "to": 346.274
+  },
+  {
+   "id": "27.2",
+   "scene": "27",
+   "text": "The console prices the week's applicant questions as if a smaller model had answered them.",
+   "from": 347.274,
+   "to": 351.909
+  },
+  {
+   "id": "27.3",
+   "scene": "27",
+   "text": "An offline evaluation then scored that model on recorded questions, and it meets the quality bar the owner set.",
+   "from": 352.909,
+   "to": 359.764
+  },
+  {
+   "id": "27.4",
+   "scene": "27",
+   "text": "Find hands on this proposed change.",
+   "from": 360.764,
+   "to": 363.029
+  },
+  {
+   "id": "28.1",
+   "scene": "28",
+   "text": "Preview starts with the use case.",
+   "from": 364.679,
+   "to": 366.824
+  },
+  {
+   "id": "28.2",
+   "scene": "28",
+   "text": "The gateway discovers use cases from the traffic itself: requests that mean the same thing are grouped, and the owner names each group.",
+   "from": 367.824,
+   "to": 375.669
+  },
+  {
+   "id": "29.1",
+   "scene": "29",
+   "text": "Routing holds the rules.",
+   "from": 377.319,
+   "to": 379.204
+  },
+  {
+   "id": "29.2",
+   "scene": "29",
+   "text": "One ruleset decides which model answers each request, and six more tag each request with its team, its environment, and its region.",
+   "from": 380.204,
+   "to": 388.419
+  },
+  {
+   "id": "30.1",
+   "scene": "30",
+   "text": "The owner drafts a rule that sends applicant questions to frontier-mini, and asks for a preview.",
+   "from": 390.069,
+   "to": 395.454
+  },
+  {
+   "id": "30.2",
+   "scene": "30",
+   "text": "Nothing is applied.",
+   "from": 396.454,
+   "to": 397.739
+  },
+  {
+   "id": "31.1",
+   "scene": "31",
+   "text": "The gateway replays last week's recorded requests through the draft.",
+   "from": 399.389,
+   "to": 403.214
+  },
+  {
+   "id": "31.2",
+   "scene": "31",
+   "text": "Of eight thousand eight hundred forty requests it read, six thousand one hundred ninety would be routed differently.",
+   "from": 404.214,
+   "to": 410.529
+  },
+  {
+   "id": "32.1",
+   "scene": "32",
+   "text": "Those requests cost two hundred seventeen dollars as they were routed, and would cost twenty-seven under the draft.",
+   "from": 412.179,
+   "to": 418.254
+  },
+  {
+   "id": "32.2",
+   "scene": "32",
+   "text": "Preview hands on the draft rule with that count.",
+   "from": 419.254,
+   "to": 421.869
+  },
+  {
+   "id": "33.1",
+   "scene": "33",
+   "text": "Try runs the change on real traffic.",
+   "from": 423.519,
+   "to": 425.934
+  },
+  {
+   "id": "33.2",
+   "scene": "33",
+   "text": "The owner creates an experiment from the command line.",
+   "from": 426.934,
+   "to": 429.669
+  },
+  {
+   "id": "33.3",
+   "scene": "33",
+   "text": "It names the candidate, the steps, the limits, and what happens when a limit is crossed.",
+   "from": 430.669,
+   "to": 435.974
+  },
+  {
+   "id": "34.1",
+   "scene": "34",
+   "text": "The experiment starts at five percent of applicant questions.",
+   "from": 437.624,
+   "to": 441.309
+  },
+  {
+   "id": "34.2",
+   "scene": "34",
+   "text": "The reason is recorded with the action: the offline evaluation passed.",
+   "from": 442.309,
+   "to": 446.904
+  },
+  {
+   "id": "35.1",
+   "scene": "35",
+   "text": "The owner set two limits.",
+   "from": 448.554,
+   "to": 450.369
+  },
+  {
+   "id": "35.2",
+   "scene": "35",
+   "text": "The candidate's cost per thousand requests must be at least half below the baseline, and its failed share at most half a point above.",
+   "from": 451.369,
+   "to": 458.844
+  },
+  {
+   "id": "35.3",
+   "scene": "35",
+   "text": "The gateway checks both on a schedule, and both are within.",
+   "from": 459.844,
+   "to": 463.629
+  },
+  {
+   "id": "36.1",
+   "scene": "36",
+   "text": "A person approves each step.",
+   "from": 465.279,
+   "to": 467.339
+  },
+  {
+   "id": "36.2",
+   "scene": "36",
+   "text": "After a clean day at five percent, the owner advances to twenty-five.",
+   "from": 468.339,
+   "to": 472.354
+  },
+  {
+   "id": "37.1",
+   "scene": "37",
+   "text": "A second experiment tried the same model on eligibility assessments.",
+   "from": 474.004,
+   "to": 478.039
+  },
+  {
+   "id": "37.2",
+   "scene": "37",
+   "text": "At five percent its failed share rose one point two, past the limit, and the gateway rolled it back.",
+   "from": 479.039,
+   "to": 485.214
+  },
+  {
+   "id": "37.3",
+   "scene": "37",
+   "text": "Every assessment returned to the first model.",
+   "from": 486.214,
+   "to": 488.689
+  },
+  {
+   "id": "39.1",
+   "scene": "39",
+   "text": "While the owner looks into it, a routing lock stops every change to where traffic goes.",
+   "from": 490.339,
+   "to": 495.294
+  },
+  {
+   "id": "39.2",
+   "scene": "39",
+   "text": "The lock states who set it and why, and the owner lifts it when the look is done.",
+   "from": 496.294,
+   "to": 500.809
+  },
+  {
+   "id": "40.1",
+   "scene": "40",
+   "text": "The first experiment continues.",
+   "from": 502.459,
+   "to": 504.404
+  },
+  {
+   "id": "40.2",
+   "scene": "40",
+   "text": "It reads within its limits at fifty percent, and again at one hundred.",
+   "from": 505.404,
+   "to": 509.504
+  },
+  {
+   "id": "41.1",
+   "scene": "41",
+   "text": "The owner promotes it.",
+   "from": 511.154,
+   "to": 512.549
+  },
+  {
+   "id": "41.2",
+   "scene": "41",
+   "text": "The experiment's rule becomes part of the ruleset, at a new revision with the owner's name on it.",
+   "from": 513.549,
+   "to": 518.724
+  },
+  {
+   "id": "41.3",
+   "scene": "41",
+   "text": "Try hands on a promoted rule.",
+   "from": 519.724,
+   "to": 521.689
+  },
+  {
+   "id": "42.1",
+   "scene": "42",
+   "text": "Prove measures the result.",
+   "from": 523.339,
+   "to": 525.184
+  },
+  {
+   "id": "42.2",
+   "scene": "42",
+   "text": "The ledger compares the days before the change with the days since.",
+   "from": 526.184,
+   "to": 529.949
+  },
+  {
+   "id": "42.3",
+   "scene": "42",
+   "text": "The change was estimated to save two hundred forty-eight to two hundred seventy-nine dollars a day, and it realized two hundred sixty-two.",
+   "from": 530.949,
+   "to": 538.674
+  },
+  {
+   "id": "43.1",
+   "scene": "43",
+   "text": "On Costs the saving appears as one cause: the mix of models.",
+   "from": 540.324,
+   "to": 544.879
+  },
+  {
+   "id": "43.2",
+   "scene": "43",
+   "text": "Applicant questions now cost under half a cent each.",
+   "from": 545.879,
+   "to": 549.284
+  },
+  {
+   "id": "44.1",
+   "scene": "44",
+   "text": "The agent's evaluations pass at the rate they did before, and its answers arrive sooner: four hundred twelve milliseconds at the ninety-fifth percentile, against one point three seconds.",
+   "from": 550.934,
+   "to": 561.479
+  },
+  {
+   "id": "45.1",
+   "scene": "45",
+   "text": "The month is now projected to end at nineteen thousand six hundred twenty dollars, within its budget.",
+   "from": 563.129,
+   "to": 568.574
+  },
+  {
+   "id": "45.2",
+   "scene": "45",
+   "text": "Prove hands on the saving, measured, and a budget back on plan.",
+   "from": 569.574,
+   "to": 573.389
+  },
+  {
+   "id": "46.1",
+   "scene": "46",
+   "text": "One week's spend went through seven steps.",
+   "from": 575.039,
+   "to": 577.744
+  },
+  {
+   "id": "46.2",
+   "scene": "46",
+   "text": "Record kept every request.",
+   "from": 578.744,
+   "to": 580.659
+  },
+  {
+   "id": "46.3",
+   "scene": "46",
+   "text": "Divide found the costliest row.",
+   "from": 581.659,
+   "to": 583.624
+  },
+  {
+   "id": "46.4",
+   "scene": "46",
+   "text": "Inspect opened the requests behind it.",
+   "from": 584.624,
+   "to": 586.969
+  },
+  {
+   "id": "46.5",
+   "scene": "46",
+   "text": "Find proposed a change, Preview counted what it would move, Try ran it within limits, and Prove recorded what it saved.",
+   "from": 587.969,
+   "to": 595.744
+  },
+  {
+   "id": "47.1",
+   "scene": "47",
+   "text": "The next opportunity is already on the list.",
+   "from": 597.394,
+   "to": 600.059
+  },
+  {
+   "id": "47.2",
+   "scene": "47",
+   "text": "Akka Optimize can also train a small model on this system's own recorded questions, and serve it.",
+   "from": 601.059,
+   "to": 606.814
+  },
+  {
+   "id": "47.3",
+   "scene": "47",
+   "text": "That model would be tried the same way, as one more candidate, through the same seven steps.",
+   "from": 607.814,
+   "to": 613.109
+  },
+  {
+   "id": "48.1",
+   "scene": "48",
+   "text": "Akka Optimize gives you full control over what your AI costs.",
+   "from": 614.759,
+   "to": 618.744
+  }
+ ]
+}

@@ -296,6 +296,13 @@
     else if (e.target.closest('.akp .ak-lb')) lb.classList.remove('on');
   });
 
+  /* ---------- a film in a section: the ring starts it and gives way to the controls ---------- */
+  [].forEach.call(root.querySelectorAll('[data-film]'), function (film) {
+    var v = film.querySelector('video'), play = film.querySelector('.ak-film-play');
+    play.addEventListener('click', function () { play.hidden = true; v.play().catch(function () {}); });
+    v.addEventListener('play', function () { play.hidden = true; });
+  });
+
   /* ---------- Specify stage: each step sets one attribute and the stylesheet animates everything that step reveals ---------- */
   document.querySelectorAll('[data-sg]').forEach(function (sg) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

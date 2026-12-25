@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<title>Band art E: schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><div id="s"></div>
+<script src="band.js"></script>
+<script>
+// The road of the post's Figure 1 seen from above, as a schedule: a row for each stage, and time runs to the right.
+// A dashed outline is where each stage stood in series. Run together, every stage is a yellow bar at the start of
+// its row, and Release is the longest. The yellow line is production. It stands just past the end of Release, 5%
+// of the way to the dashed line where production was.
+//
+// A window shows the middle of the picture, and a narrower window shows less of it. Under the card's text a
+// 320 px phone shows x = 1410 to 2174 and a 430 px phone shows x = 1186 to 2398. The placing follows that:
+//   - The rows start at x0, right of the title and the description of a 320 px phone, and at y0, below the title
+//     of a 430 px phone. A phone then shows the yellow bars, the production line and the first dashed outlines at
+//     the card's right, and none of them stands behind a title. On a phone of 360 px or more the first rows stand
+//     behind the ends of the description's lines. The dashed line where production was is outside every phone.
+//   - "Production" ends at the yellow line, left of x = 2174, so every phone shows the whole word below the text.
+//     It stands above y = 956, the lowest row of the picture that a 2560 px window shows.
+//   - The stage names stand right of the dashed line, from x = 3046 to 3169. No phone reaches them and a window
+//     of 1210 px or more shows them whole. A window 890 to 976 px or 1102 to 1209 px wide cuts them.
+const x0 = 2068, xEnd = 3020, len = xEnd - 4 - x0, y0 = 538, pitch = 52, bar = 28, stage = len / N;
+const dashed = ' stroke-dasharray="11 8" opacity=".9"';
+const xProd = x0 + len * 0.054, yTop = y0 - 8, yEnd = y0 + (N - 1) * pitch + bar + 14;
+let g = "";
+for (let k = 0; k < N; k++) {
+  const y = y0 + k * pitch, mid = y + bar / 2;
+  // a dotted track carries the eye from the yellow bar to the stage's name
+  g += line([xProd + 14, mid], [xEnd - 12, mid], DIM, 3.2, ' stroke-dasharray="0.01 14" stroke-linecap="round"');
+  g += `<rect x="${f(x0 + k * stage)}" y="${y}" width="${f(stage - 10)}" height="${bar}" fill="${GROUND}" stroke="${GREY}" stroke-width="2.8"${dashed}/>`;
+  g += `<rect x="${x0}" y="${y}" width="${f(len * (k === N - 1 ? 0.05 : 0.018))}" height="${bar}" fill="${YELLOW}"/>`;
+  g += text(xEnd + 26, mid + 11, STAGES[k], 32, WHITE);
+}
+g += line([xEnd, yTop], [xEnd, yEnd], GREY, 2.8, dashed);
+g += line([xProd, yTop], [xProd, yEnd], YELLOW, 4.5);
+g += text(xProd + 6, yEnd + 34, "Production", 32, YELLOW, "end");
+mount(g);
+</script></body></html>

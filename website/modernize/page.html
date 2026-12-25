@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modernizing with Akka Specify</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A ten-minute walkthrough of Akka Specify: one idea followed from a sentence to a service running on the Akka platform, station by station.">
+<meta property="og:title" content="Modernizing with Akka Specify">
+<meta property="og:image" content="__POSTER__">
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<!-- hubspot:head -->
+<style>
+ html,body{margin:0;background:#000000;color:#F1F1F1;
+  font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+ *,*::before,*::after{box-sizing:border-box}
+ /* The film takes the screen above the chapter bar and the note; on a short screen the page scrolls. */
+ .mz{display:flex;flex-direction:column;min-height:100vh}
+ .mz-stage{position:relative;flex:1 1 auto;min-height:56vw;max-height:calc(100vh - 118px);background:#000000}
+ @media (min-aspect-ratio:16/9){.mz-stage{min-height:calc(100vh - 118px)}}
+ .mz-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000000}
+ /* The film starts muted. Until the first click or tap, a transparent layer over the film takes it,
+    with a prompt at its centre. */
+ .mz-sound{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  margin:0;padding:0;border:0;background:none;cursor:pointer}
+ .mz-sound[hidden]{display:none}
+ .mz-sound span{display:flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid rgba(241,241,241,.4);
+  border-radius:999px;background:rgba(0,0,0,.72);color:#F1F1F1;font:600 18px/1 inherit;font-family:inherit;transition:border-color .15s,color .15s}
+ .mz-sound:hover span,.mz-sound:focus-visible span{border-color:#00DBDD;color:#00DBDD}
+ .mz-sound:focus-visible{outline:none}
+ .mz-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ /* The chapters: one for each part of the film. The one playing is Spark Yellow. A narrow screen scrolls the row. */
+ .mz-chapters{flex:0 0 auto;display:flex;gap:4px;margin:0;padding:12px 16px 10px;list-style:none;border-top:1px solid #2c2c2c;
+  overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4E4E4E #141414}
+ .mz-chapters::-webkit-scrollbar{height:10px}
+ .mz-chapters::-webkit-scrollbar-track{background:#141414}
+ .mz-chapters::-webkit-scrollbar-thumb{background:#4E4E4E;border-radius:0}
+ .mz-chapters::-webkit-scrollbar-thumb:hover{background:#00DBDD}
+ .mz-chapters li{flex:1 0 auto}
+ .mz-chapters button{appearance:none;display:block;width:100%;margin:0;padding:10px 12px 9px;border:0;border-bottom:2px solid transparent;
+  background:none;color:#A6A6A6;cursor:pointer;white-space:nowrap;text-align:center;
+  font:600 12px/1 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;
+  transition:color .15s,border-color .15s}
+ .mz-chapters button:hover,.mz-chapters button:focus-visible{color:#00DBDD;outline:none}
+ .mz-chapters button[aria-current="true"]{color:#FFCE4A;border-bottom-color:#FFCE4A}
+ .mz-note{flex:0 0 auto;margin:0;padding:0 16px 14px;color:#A6A6A6;font-size:14px;line-height:1.45;text-align:center}
+</style>
+</head>
+<body>
+<main class="mz">
+ <div class="mz-stage">
+  <video class="mz-film" id="mz-film" src="__VIDEO__" poster="__POSTER__" muted autoplay playsinline controls preload="auto"></video>
+  <button type="button" class="mz-sound" id="mz-sound">
+   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Click for sound</span>
+  </button>
+ </div>
+ <ol class="mz-chapters" id="mz-chapters" aria-label="Parts of the film">
+  <li><button type="button" data-at="0">Opening</button></li>
+  <li><button type="button" data-at="83.7">The idea</button></li>
+  <li><button type="button" data-at="135.5">Discover</button></li>
+  <li><button type="button" data-at="234.9">Specify</button></li>
+  <li><button type="button" data-at="268">Clarify</button></li>
+  <li><button type="button" data-at="281.4">Plan</button></li>
+  <li><button type="button" data-at="394.5">Tasks</button></li>
+  <li><button type="button" data-at="408.4">Implement</button></li>
+  <li><button type="button" data-at="429.5">Review</button></li>
+  <li><button type="button" data-at="490.2">Conform</button></li>
+  <li><button type="button" data-at="515.1">Ship</button></li>
+  <li><button type="button" data-at="547.8">The web app</button></li>
+  <li><button type="button" data-at="587.9">Recap</button></li>
+ </ol>
+ <p class="mz-note">This film follows an illustrative project. The bank is invented, and the review finding, the release and the web app are staged.</p>
+</main>
+<script>
+(function () {
+  var v = document.getElementById('mz-film'), sound = document.getElementById('mz-sound');
+  var buttons = [].slice.call(document.querySelectorAll('#mz-chapters button'));
+  function unmute() { sound.hidden = true; v.muted = false; }
+  // The first click or tap turns sound on and starts the film again from the beginning.
+  sound.addEventListener('click', function () { unmute(); v.currentTime = 0; v.play().catch(function () {}); });
+  // A chapter starts the film at that part, with sound.
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { unmute(); v.currentTime = Number(b.dataset.at); v.play().catch(function () {}); });
+  });
+  // The chapter being played is marked, and kept in view where the row scrolls.
+  function mark() {
+    var now = 0;
+    buttons.forEach(function (b, i) { if (v.currentTime >= Number(b.dataset.at) - 0.05) now = i; });
+    buttons.forEach(function (b, i) {
+      var on = i === now;
+      if (on && b.getAttribute('aria-current') !== 'true' && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  v.addEventListener('timeupdate', mark);
+  mark();
+})();
+</script>
+<!-- hubspot:foot -->
+</body>
+</html>

@@ -505,6 +505,13 @@
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
+  /* ---------- a film in a section: the ring starts it and gives way to the controls ---------- */
+  [].forEach.call(document.querySelectorAll('[data-film]'), function (film) {
+    var v = film.querySelector('video'), play = film.querySelector('.film-play');
+    play.addEventListener('click', function () { play.hidden = true; v.play().catch(function () {}); });
+    v.addEventListener('play', function () { play.hidden = true; });
+  });
+
   /* ---------- lightbox ---------- */
   var lb = document.createElement('div');
   lb.className = 'lb';

@@ -1,0 +1,22 @@
+{
+ "seq": [
+  {
+   "img": "phases/0000.jpg",
+   "mark": "first"
+  }
+ ],
+ "boxes": {
+  "table": {
+   "x": 174,
+   "y": 590,
+   "w": 1677,
+   "h": 353
+  },
+  "locked": {
+   "x": null,
+   "y": null,
+   "w": null,
+   "h": null
+  }
+ }
+}

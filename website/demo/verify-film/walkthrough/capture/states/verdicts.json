@@ -1,0 +1,16 @@
+{
+ "seq": [
+  {
+   "img": "verdicts/0000.jpg",
+   "mark": "first"
+  }
+ ],
+ "boxes": {
+  "summary": {
+   "x": 150,
+   "y": 225,
+   "w": 1725,
+   "h": 300
+  }
+ }
+}

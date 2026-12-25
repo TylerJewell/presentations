@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FILM, clock } from "./film.mjs";
 
-const { segs } = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "out", FILM.timeline), "utf8"));
+const { segs } = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), FILM.out ?? "out", FILM.timeline), "utf8"));
 const [beat, ...onsets] = process.argv.slice(2).filter((a) => !a.startsWith("--")).map(Number);
 const { slideAt } = clock(segs, FILM.stretch);
 console.log(onsets.map((o) => slideAt(segs[beat - 1].from + o - 0.15).toFixed(2)).join(", "));

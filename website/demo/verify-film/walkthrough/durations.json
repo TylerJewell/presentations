@@ -1,0 +1,467 @@
+{
+ "1.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\1.1.wav",
+  "seconds": 9.104989,
+  "left": -69.2
+ },
+ "1.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\1.2.wav",
+  "seconds": 6.49,
+  "left": -62.5
+ },
+ "1.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\1.3.wav",
+  "seconds": 4.58,
+  "left": -67.6
+ },
+ "1.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\1.4.wav",
+  "seconds": 5.014989,
+  "left": -57.6
+ },
+ "1.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\1.5.wav",
+  "seconds": 9.384989,
+  "left": -71.8
+ },
+ "2.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.1.wav",
+  "seconds": 6.174989,
+  "left": -54.7
+ },
+ "2.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.2.wav",
+  "seconds": 9.144989,
+  "left": -48.6
+ },
+ "2.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.3.wav",
+  "seconds": 9.434989,
+  "left": -70
+ },
+ "2.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.4.wav",
+  "seconds": 7.664989,
+  "left": -50
+ },
+ "2.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.5.wav",
+  "seconds": 5.224989,
+  "left": -44.1
+ },
+ "2.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\2.6.wav",
+  "seconds": 4.854989,
+  "left": -70.6
+ },
+ "3.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.1.wav",
+  "seconds": 3.344989,
+  "left": -63.6
+ },
+ "3.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.2.wav",
+  "seconds": 6.454989,
+  "left": -72.3
+ },
+ "3.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.3.wav",
+  "seconds": 8.484989,
+  "left": -71
+ },
+ "3.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.4.wav",
+  "seconds": 7.78,
+  "left": -59.7
+ },
+ "3.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.5.wav",
+  "seconds": 7.434989,
+  "left": -47.6
+ },
+ "3.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.6.wav",
+  "seconds": 4.794989,
+  "left": -70.4
+ },
+ "3.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.7.wav",
+  "seconds": 3.754989,
+  "left": -54.2
+ },
+ "3.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.8.wav",
+  "seconds": 5.384989,
+  "left": -61.5
+ },
+ "3.9": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.9.wav",
+  "seconds": 6.724989,
+  "left": -58.5
+ },
+ "3.10": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.10.wav",
+  "seconds": 4.514989,
+  "left": -69.6
+ },
+ "3.11": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.11.wav",
+  "seconds": 6.644989,
+  "left": -54.1
+ },
+ "3.12": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.12.wav",
+  "seconds": 2.184989,
+  "left": -52.4
+ },
+ "3.13": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.13.wav",
+  "seconds": 4.004989,
+  "left": -36.1
+ },
+ "3.14": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\3.14.wav",
+  "seconds": 5.06,
+  "left": -65.6
+ },
+ "4.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.1.wav",
+  "seconds": 7.93,
+  "left": -59.4
+ },
+ "4.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.2.wav",
+  "seconds": 7.924989,
+  "left": -56.7
+ },
+ "4.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.3.wav",
+  "seconds": 4.104989,
+  "left": -64
+ },
+ "4.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.4.wav",
+  "seconds": 4.874989,
+  "left": -54.5
+ },
+ "4.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.5.wav",
+  "seconds": 4.3,
+  "left": -62.2
+ },
+ "4.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\4.6.wav",
+  "seconds": 6.214989,
+  "left": -52.9
+ },
+ "5.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.1.wav",
+  "seconds": 6.16,
+  "left": -62.5
+ },
+ "5.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.2.wav",
+  "seconds": 5.164989,
+  "left": -62.6
+ },
+ "5.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.3.wav",
+  "seconds": 6.544989,
+  "left": -70.9
+ },
+ "5.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.4.wav",
+  "seconds": 6.954989,
+  "left": -69.6
+ },
+ "5.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.5.wav",
+  "seconds": 8.62,
+  "left": -71.4
+ },
+ "5.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.6.wav",
+  "seconds": 6.454989,
+  "left": -68.8
+ },
+ "5.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.7.wav",
+  "seconds": 8.284989,
+  "left": -70.4
+ },
+ "5.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.8.wav",
+  "seconds": 3.694989,
+  "left": -53.2
+ },
+ "5.9": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.9.wav",
+  "seconds": 4.494989,
+  "left": -68.9
+ },
+ "5.10": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.10.wav",
+  "seconds": 5.21,
+  "left": -61.3
+ },
+ "5.11": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.11.wav",
+  "seconds": 7.794989,
+  "left": -63
+ },
+ "5.12": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\5.12.wav",
+  "seconds": 5.254989,
+  "left": -66.6
+ },
+ "6.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.1.wav",
+  "seconds": 2.724989,
+  "left": -73
+ },
+ "6.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.2.wav",
+  "seconds": 3.884989,
+  "left": -66.6
+ },
+ "6.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.3.wav",
+  "seconds": 5.644989,
+  "left": -63.3
+ },
+ "6.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.4.wav",
+  "seconds": 3.78,
+  "left": -38
+ },
+ "6.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.5.wav",
+  "seconds": 4.15,
+  "left": -68.5
+ },
+ "6.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.6.wav",
+  "seconds": 5.094989,
+  "left": -70.7
+ },
+ "6.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.7.wav",
+  "seconds": 4.874989,
+  "left": -70.3
+ },
+ "6.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\6.8.wav",
+  "seconds": 5.124989,
+  "left": -59.1
+ },
+ "7.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.1.wav",
+  "seconds": 5.65,
+  "left": -60.6
+ },
+ "7.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.2.wav",
+  "seconds": 4.714989,
+  "left": -57.4
+ },
+ "7.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.3.wav",
+  "seconds": 5.784989,
+  "left": -59.8
+ },
+ "7.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.4.wav",
+  "seconds": 8.05,
+  "left": -70
+ },
+ "7.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.5.wav",
+  "seconds": 5.734989,
+  "left": -72.8
+ },
+ "7.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.6.wav",
+  "seconds": 6.45,
+  "left": -69.3
+ },
+ "7.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.7.wav",
+  "seconds": 6.724989,
+  "left": -57.7
+ },
+ "7.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.8.wav",
+  "seconds": 5.374989,
+  "left": -60.6
+ },
+ "7.9": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.9.wav",
+  "seconds": 6.274989,
+  "left": -33.4
+ },
+ "7.10": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.10.wav",
+  "seconds": 4.174989,
+  "left": -66.3
+ },
+ "7.11": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\7.11.wav",
+  "seconds": 5.464989,
+  "left": -55.9
+ },
+ "8.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.1.wav",
+  "seconds": 5.164989,
+  "left": -72.5
+ },
+ "8.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.2.wav",
+  "seconds": 5.834989,
+  "left": -63.9
+ },
+ "8.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.3.wav",
+  "seconds": 6.844989,
+  "left": -56.3
+ },
+ "8.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.4.wav",
+  "seconds": 7.784989,
+  "left": -34.6
+ },
+ "8.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.5.wav",
+  "seconds": 4.864989,
+  "left": -61.5
+ },
+ "8.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.6.wav",
+  "seconds": 2.914989,
+  "left": -42.1
+ },
+ "8.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.7.wav",
+  "seconds": 6.934989,
+  "left": -47.4
+ },
+ "8.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\8.8.wav",
+  "seconds": 2.49,
+  "left": -59
+ },
+ "9.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.1.wav",
+  "seconds": 4.014989,
+  "left": -71.8
+ },
+ "9.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.2.wav",
+  "seconds": 5.654989,
+  "left": -62.6
+ },
+ "9.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.3.wav",
+  "seconds": 5.354989,
+  "left": -71.1
+ },
+ "9.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.4.wav",
+  "seconds": 4.774989,
+  "left": -60.3
+ },
+ "9.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.5.wav",
+  "seconds": 7.824989,
+  "left": -71.5
+ },
+ "9.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.6.wav",
+  "seconds": 6.824989,
+  "left": -70.1
+ },
+ "9.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.7.wav",
+  "seconds": 4.734989,
+  "left": -68.6
+ },
+ "9.8": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\9.8.wav",
+  "seconds": 4.134989,
+  "left": -64.8
+ },
+ "10.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\10.1.wav",
+  "seconds": 3.104989,
+  "left": -71.1
+ },
+ "10.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\10.2.wav",
+  "seconds": 8.264989,
+  "left": -71
+ },
+ "10.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\10.3.wav",
+  "seconds": 4.274989,
+  "left": -61.2
+ },
+ "10.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\10.4.wav",
+  "seconds": 7.154989,
+  "left": -61.3
+ },
+ "10.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\10.5.wav",
+  "seconds": 4.054989,
+  "left": -70.5
+ },
+ "11.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.1.wav",
+  "seconds": 6.894989,
+  "left": -60.4
+ },
+ "11.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.2.wav",
+  "seconds": 6.144989,
+  "left": -59.3
+ },
+ "11.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.3.wav",
+  "seconds": 4.474989,
+  "left": -59.1
+ },
+ "11.4": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.4.wav",
+  "seconds": 5.164989,
+  "left": -65.8
+ },
+ "11.5": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.5.wav",
+  "seconds": 6.274989,
+  "left": -66.9
+ },
+ "11.6": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.6.wav",
+  "seconds": 7.134989,
+  "left": -71.6
+ },
+ "11.7": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\11.7.wav",
+  "seconds": 5.924989,
+  "left": -64.1
+ },
+ "12.1": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\12.1.wav",
+  "seconds": 4.26,
+  "left": -70
+ },
+ "12.2": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\12.2.wav",
+  "seconds": 5.004989,
+  "left": -73.7
+ },
+ "12.3": {
+  "file": "C:\\Users\\tyler\\competition\\website\\demo\\verify-film\\walkthrough\\audio\\cut\\12.3.wav",
+  "seconds": 7.574989,
+  "left": -60.9
+ }
+}

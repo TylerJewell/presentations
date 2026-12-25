@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modernizing in the Akka console</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../../../talk/fonts/fonts.css">
+<style>
+  :root { --yellow: #FFCE4A; --blue: #00DBDD; --green: #72D35B; --red: #FF5400; --ink: #F1F1F1; --grey: #A6A6A6; --sans: 'Instrument Sans', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: var(--sans); }
+  /* The console screen sits whole under the 60 px station bar, so its own top bar is never covered. */
+  #screen { position: absolute; left: 53px; top: 60px; width: 1920px; height: 1080px; transform-origin: 0 0; transform: scale(.9444); overflow: hidden; }
+  .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+  .layer img { display: block; }
+  .layer img.over { position: absolute; left: 0; top: 0; opacity: 0; }
+  #spot { position: absolute; box-sizing: border-box; border: 2px solid var(--yellow); border-radius: 12px; pointer-events: none; opacity: 0; }
+  #ring { position: absolute; box-sizing: border-box; border: 2px solid var(--yellow); border-radius: 50%; opacity: 0; }
+  #cursor { position: absolute; opacity: 0; }
+  #fx, #fx2 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  #fx text, #fx2 text { font-family: var(--sans); }
+  #fx .mono { font-family: var(--mono); }
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.92) 58%); pointer-events: none; }
+  #headline { position: absolute; left: 60px; right: 60px; bottom: 34px; font: 600 34px/1.2 var(--sans); letter-spacing: -.012em; color: var(--ink); }
+  #curtain { position: absolute; inset: 0; background: #000; pointer-events: none; }
+</style>
+<script src="data.js"></script>
+<script src="film.js"></script>
+<script src="fx.js"></script>
+<script src="shots.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+</body>
+</html>

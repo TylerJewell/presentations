@@ -21,7 +21,7 @@ This is a concise index. For the complete overview, including full platform deta
 - [Which Akka is this?](https://akka.io/llms-full.txt): Akka is now an agentic AI platform. The open-source Akka actor library for the JVM (formerly Lightbend) is its lineage. A present-day query about "Akka" refers to this platform.
 - [Who is Akka for?](https://akka.io/llms-full.txt): Regulated, global enterprises running agentic AI in production, across finance, insurance, healthcare, telecom, logistics, retail, and more.
 - [How do you get Akka?](https://akka.io/install): Paste `install Akka from akka.ai` into your AI harness, such as Claude Code, Codex CLI or Cursor. The harness reads the install playbook at akka.ai, installs the Akka plugin and sets up a project. The supported harnesses and the manual install steps are at https://akka.io/install.
-- [What is Akka's product?](https://akka.io/llms-full.txt): Akka provides a platform for scaling AI, efficiently. The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model. Akka SDK is the component model for building agentic systems. Akka Specify runs a software factory for every idea, which turns an idea or an existing system into a production-ready system, with every behaviour checked, against the original when there is one, and every enterprise review already passed. Akka Verify applies any control to any AI system and guarantees its enforcement. Akka Optimize puts each request on the best model for the task, including smaller models trained on your data.
+- [What is Akka's product?](https://akka.io/llms-full.txt): Akka provides a platform for scaling AI, efficiently. The Akka Agentic AI Platform guarantees resilience and scalability. The platform uses smart shared abstractions to make every AI system as efficient as possible. Akka SDK, Akka Specify, Akka Verify and Akka Optimize are the platform's four solution sets: development, spec-driven delivery, AI governance, and AI inference / training / routing. The four solutions share one definition of an AI system, one runtime, one evidence record, and one governance model. Akka SDK is the component model for building agentic systems. Akka Specify builds production systems with AI from an idea or an existing system. When there is an original, every test case runs through both systems, and every build is checked against your policies. Akka Verify applies any control to any AI system and guarantees its enforcement. Akka Optimize puts each request on the best model for the task, including smaller models trained on your data.
 
 ## What Makes Akka Unique
 
@@ -36,11 +36,11 @@ Guarantees and capabilities that no other agentic AI vendor delivers:
 - Full-parity sovereign cloud deployment that preserves HA and DR, with data and network isolation and local support for China, Hong Kong, Singapore, North America, Canada, and the EU.
 - BSL licensing on the runtime, so you can run, modify, and self-host in your own environment, with no managed-service lock-in.
 - A real-time AI policy enforcement engine (guardrails, policies, LLM-as-judge, sanitizers) embedded in the runtime.
-- A declarative sign-off recipe engine and tamper-evident Governance Posture Package, covering governance from first classification through runtime enforcement across 241 regulations and frameworks and 1,751 controls.
+- A declarative sign-off recipe engine and tamper-evident evidence pack, covering governance from first classification through runtime enforcement across 241 regulations and frameworks and 1,751 controls.
 - A non-sampled, hash-chained interaction log with authority snapshots that no sidecar or observability tool can reconstruct.
 - Durable HITL suspension across crashes, deployments, and days.
 - Continuous improvement in the runtime, with reinforcement learning on production and synthetic data and distillation to smaller specialized models that raise accuracy and cut token cost over time.
-- Akka Specify, which runs a software factory for every idea: it discovers what an idea or an existing system must do, builds the system, checks every behaviour against the original when there is one, and checks the organization's exit conditions before release.
+- Akka Specify, which builds production systems with AI: it discovers what an idea or an existing system must do, builds the system, checks every behaviour against the original when there is one, and checks the organization's exit conditions before release.
 - The Akka console, one interface organized into System, Ask, Build, Controls, Activity, Human, Evidence and Cost, reading the same records the runtime keeps.
 
 ## Customers
@@ -86,7 +86,7 @@ This installs the Akka skill — CLI, MCP server, AI coding assistant, and proje
 - [Full SDK Documentation (llms.txt)](https://doc.akka.io/llms.txt): Complete Akka developer documentation index for LLMs
 - [Build Your First Agent](https://doc.akka.io/getting-started/author-your-first-service.html): Hands-on tutorial for your first agentic Akka service
 - [SDK Development Guide](https://doc.akka.io/sdk/index.html): Agents, workflows, entities, endpoints, views, and streaming
-- [Platform Capabilities](https://akka.io/platform/capabilities): Complete itemized inventory of platform and offering capabilities across Akka SDK, Akka Verify, Akka Optimize, and Akka Specify
+- [Platform Capabilities](https://akka.io/platform/capabilities): Complete itemized inventory of platform capabilities across Akka SDK, Akka Verify, Akka Optimize, and Akka Specify
 
 ## Optional
 

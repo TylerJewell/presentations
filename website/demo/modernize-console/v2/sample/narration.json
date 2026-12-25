@@ -1,0 +1,4 @@
+{
+  "1": "Discover has read the owner's materials and is now researching the existing system. Each finding joins the list as it is written, with the source it came from. The count of sources read rises as the coding assistant opens them. The transcript on the right shows each file it reads and each command it runs.",
+  "2": "The Design page describes the system the plan proposes. Below its overview is the architecture map. The map lays out every component by type: endpoints, agents and workflows, entities, and the views and consumers that read from them. Opening an entity shows which components call it, the state it holds, and which components read its events. Its lifecycle is drawn below: each status an application can be in, and the event that moves it to the next. On the map, the entity's callers and readers stay lit. A workflow opens to its steps in the order they run, with the point where a person decides."
+}

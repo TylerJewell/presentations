@@ -35,3 +35,18 @@ every-idea/film/out/*
 every-idea/film/voice*/cut/
 every-idea/film/voice*/superseded/
 every-idea/look-test/out/
+
+# The Ideas film: console captures and render output stay local.
+ideas-film/capture/img/
+ideas-film/film/out/
+ideas-film/film/data.js
+
+# The Optimize films: screen photographs taken while planning
+optimize-film/survey/
+
+# The Optimize commercial: render output and cut voice clips stay local. The narrated film and its captions
+# are tracked.
+optimize-film/out/*
+!optimize-film/out/every-ai-dollar.mp4
+!optimize-film/out/*.srt
+optimize-film/voice/cut/

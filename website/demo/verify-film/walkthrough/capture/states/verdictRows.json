@@ -1,0 +1,16 @@
+{
+ "seq": [
+  {
+   "img": "verdictRows/0000.jpg",
+   "mark": "first"
+  }
+ ],
+ "boxes": {
+  "rows": {
+   "x": 146,
+   "y": 122,
+   "w": 2409,
+   "h": 886
+  }
+ }
+}

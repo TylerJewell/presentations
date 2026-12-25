@@ -1,7 +1,7 @@
 {
   "1.1": {
     "file": "audio/paced/1.1.wav",
-    "seconds": 14.284966,
+    "seconds": 14.414966,
     "paced": true
   },
   "1.2": {
@@ -21,17 +21,17 @@
   },
   "1.5": {
     "file": "audio/paced/1.5.wav",
-    "seconds": 30.879955,
+    "seconds": 31.249955,
     "paced": true
   },
   "1.6": {
     "file": "audio/paced/1.6.wav",
-    "seconds": 16.059977,
+    "seconds": 14.779977,
     "paced": true
   },
   "2.1": {
     "file": "audio/paced/2.1.wav",
-    "seconds": 20.389955,
+    "seconds": 20.894966,
     "paced": true
   },
   "3.1": {
@@ -41,7 +41,7 @@
   },
   "3.2": {
     "file": "audio/paced/3.2.wav",
-    "seconds": 17.014966,
+    "seconds": 17.394966,
     "paced": true
   },
   "3.3": {
@@ -56,12 +56,12 @@
   },
   "4.1": {
     "file": "audio/paced/4.1.wav",
-    "seconds": 19.119955,
+    "seconds": 19.749955,
     "paced": true
   },
   "5.1": {
     "file": "audio/paced/5.1.wav",
-    "seconds": 23.279977,
+    "seconds": 23.009977,
     "paced": true
   },
   "5.2": {
@@ -71,12 +71,12 @@
   },
   "6.1": {
     "file": "audio/paced/6.1.wav",
-    "seconds": 21.909977,
+    "seconds": 29.344966,
     "paced": true
   },
   "6.2": {
     "file": "audio/paced/6.2.wav",
-    "seconds": 13.024989,
+    "seconds": 11.664989,
     "paced": true
   },
   "6.3": {
@@ -86,12 +86,12 @@
   },
   "7.1": {
     "file": "audio/paced/7.1.wav",
-    "seconds": 26.634943,
+    "seconds": 26.514943,
     "paced": true
   },
   "7.2": {
     "file": "audio/paced/7.2.wav",
-    "seconds": 12.089977,
+    "seconds": 12.529977,
     "paced": true
   },
   "8.1": {
@@ -101,7 +101,7 @@
   },
   "8.2": {
     "file": "audio/paced/8.2.wav",
-    "seconds": 17.249977,
+    "seconds": 17.499977,
     "paced": true
   },
   "9.1": {
@@ -121,7 +121,7 @@
   },
   "9.4": {
     "file": "audio/paced/9.4.wav",
-    "seconds": 11.749977,
+    "seconds": 11.579977,
     "paced": true
   }
 }

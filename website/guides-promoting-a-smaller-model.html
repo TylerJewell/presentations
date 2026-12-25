@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When is a smaller model ready to promote? | Akka</title>
-<meta name="description" content="The candidate runs against live traffic without serving it, graded by the criteria that grade the model in service, and the gate reads the comparison.">
+<meta name="description" content="The candidate answers recorded requests and then a small share of live traffic, graded by the criteria that grade the model in service, and the gate reads the comparison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@
       <h1 class="q-headline">How do you know a smaller model is <span class="accent">good enough to promote?</span></h1>
       <div class="answer">
         <div class="lab">Answer</div>
-        <p>The candidate runs against live traffic without serving it, and every response it produces is graded by the criteria that grade the model in service. The comparison of those grades decides the promotion.</p>
+        <p>The candidate first answers recorded requests and then serves a small share of live traffic, and every response it produces is graded by the criteria that grade the model in service. The comparison of those grades decides the promotion.</p>
         <p><b>Akka Optimize promotes a candidate when its quality holds at the score the model in service meets and its token use falls.</b> Traffic moves through the routing policy, so promotion is a routing change.</p>
       </div>
     </div>
@@ -127,11 +127,11 @@
    <div class="inner">
     <div class="sec-head">
      <div class="eyebrow">The mechanism</div>
-     <h2 class="rv">A shadow run scores the candidate on the traffic the system is already handling.</h2>
+     <h2 class="rv">An experiment scores the candidate on the traffic the system is already handling.</h2>
     </div>
     <div class="prose rv">
-     <p>A shadow run sends production requests to the candidate model and discards its responses. The user receives the answer from the model in service, and the candidate answer goes to the graders.</p>
-     <p>Grading the candidate on live traffic is what makes the comparison usable. A published benchmark measures a model on somebody else's distribution of work. The promotion turns on your own distribution, which is the distribution a shadow run measures.</p>
+     <p>Akka Optimize first replays recorded requests through the candidate. An experiment then gives the candidate 5 percent of one use case, then 25, 50 and 100. When the candidate crosses a cost or failure limit you set, the work returns to the model in service.</p>
+     <p>Grading the candidate on live traffic is what makes the comparison usable. A published benchmark measures a model on somebody else's distribution of work. The promotion turns on your own distribution, which is the distribution an experiment measures.</p>
     </div>
     <div class="fig rv">
      <div class="fig-art">
@@ -150,7 +150,7 @@
      <div class="r"><b>Graded quality</b><span>The candidate score on each class of work, against the score the model in service produced on the same requests.</span></div>
      <div class="r"><b>Token consumption</b><span>What the candidate spends per task, which is the reason the promotion is under consideration.</span></div>
      <div class="r"><b>Latency</b><span>Time to a complete response, since a cheaper model that answers more slowly changes what the agent can do inside its budget.</span></div>
-     <div class="r"><b>Coverage</b><span>Whether the shadow run saw the range of the class of work, including the cases that appear rarely.</span></div>
+     <div class="r"><b>Coverage</b><span>Whether the experiment saw the range of the class of work, including the cases that appear rarely.</span></div>
     </div>
    </div>
   </section>
@@ -163,7 +163,7 @@
     <div class="prose rv">
      <p>The promoted model becomes the destination the policy names for that class of work. Agents routing through the policy reach it on the next request, with no release and no code change.</p>
      <p>The same mechanism measures a prompt revision. The revised prompt runs against live traffic under the criteria that grade the prompt in service. Traffic reaches the revision once the grades support the change.</p>
-     <p>Akka Verify writes every shadow run, every grade and every promotion to the interaction record it holds for governance. The decision to promote is evidenced on the record an auditor reads.</p>
+     <p>Akka Verify writes every experiment, every grade and every promotion to the interaction record it holds for governance. The decision to promote is evidenced on the record an auditor reads.</p>
     </div>
    </div>
   </section>
@@ -175,15 +175,15 @@
     </div>
     <div class="qa rv">
      <div class="q">
-      <h3>Does the shadow run double the token cost?</h3>
-      <p>A shadow run pays for the candidate responses it grades. Shadowing a sample of the class bounds that cost, and the run ends once the comparison is decided.</p>
+      <h3>Does an experiment double the token cost?</h3>
+      <p>An experiment sends each request to one model, so the candidate's share of traffic does not add a second model call. Replaying recorded requests pays for the candidate responses it grades, and the replay ends once the comparison is decided.</p>
      </div>
      <div class="q">
       <h3>What if quality holds overall and fails on a subset?</h3>
       <p>Grades are held per class of work, so a subset that fails appears as a class that did not clear its threshold. The routing policy moves the classes that cleared and leaves the rest with the model in service.</p>
      </div>
      <div class="q">
-      <h3>How long does a shadow run take?</h3>
+      <h3>How long does an experiment take?</h3>
       <p>Long enough for the candidate to see the range of the class, including the cases that appear rarely. Volume alone does not end it, since a thousand near-identical requests measure one case a thousand times.</p>
      </div>
      <div class="q">
@@ -195,7 +195,7 @@
       <p>The gate reads quality and token consumption together, and the threshold for the class decides which one the promotion turns on. A class where accuracy carries the consequence can promote on quality alone.</p>
      </div>
     </div>
-    <div class="sources"><b>On Akka.</b> Shadow evaluation, promotion gates and grading are capabilities of <a href="/platform/optimize" class="accent">Akka Optimize</a>. Sign-off routing and the evidence record are capabilities of <a href="/platform/verify" class="accent">Akka Verify</a>.</div>
+    <div class="sources"><b>On Akka.</b> Experiments, promotion gates and grading are capabilities of <a href="/platform/optimize" class="accent">Akka Optimize</a>. Sign-off routing and the evidence record are capabilities of <a href="/platform/verify" class="accent">Akka Verify</a>.</div>
    </div>
   </section>
 

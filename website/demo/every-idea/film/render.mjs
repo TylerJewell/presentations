@@ -19,7 +19,7 @@ const require = createRequire("C:/Users/tyler/ai-console/kalix-console/apps/stor
 const { chromium } = require("playwright");
 
 const DIR = dirname(fileURLToPath(import.meta.url));
-const OUT = join(DIR, "out");
+const OUT = join(DIR, FILM.out ?? "out");
 mkdirSync(join(OUT, FILM.stills), { recursive: true });
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
 const FINAL = process.argv.includes("--final");

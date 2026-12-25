@@ -1,0 +1,4 @@
+# Photographs, renders and the generated film data are rebuilt from the scripts.
+capture/img/
+film/out/
+film/data.js

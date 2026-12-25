@@ -1,0 +1,2590 @@
+{
+ "home": {
+  "img": "home.jpg",
+  "h": 1080,
+  "boxes": {
+   "picker": {
+    "x": 137,
+    "y": 6,
+    "w": 130,
+    "h": 35
+   },
+   "start": {
+    "x": 1743,
+    "y": 68,
+    "w": 137,
+    "h": 32
+   }
+  }
+ },
+ "start": {
+  "seq": [
+   {
+    "img": "start/000.jpg",
+    "cursor": [
+     1811.4609375,
+     84
+    ],
+    "click": false,
+    "mark": "rest"
+   },
+   {
+    "img": "start/001.jpg",
+    "cursor": [
+     1811.4609375,
+     84
+    ],
+    "click": true,
+    "mark": "open"
+   },
+   {
+    "img": "start/002.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/003.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/004.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/005.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/006.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/007.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/008.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/009.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/010.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/011.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/012.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/013.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/014.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/015.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/016.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/017.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/018.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/019.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/020.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/021.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": "typed"
+   },
+   {
+    "img": "start/022.jpg",
+    "cursor": [
+     824,
+     535.8125
+    ],
+    "click": true,
+    "mark": "materials"
+   },
+   {
+    "img": "start/023.jpg",
+    "cursor": [
+     1167.8984375,
+     474.8125
+    ],
+    "click": false,
+    "mark": "file"
+   },
+   {
+    "img": "start/024.jpg",
+    "cursor": [
+     685.9765625,
+     619.8125
+    ],
+    "click": true,
+    "mark": null
+   },
+   {
+    "img": "start/025.jpg",
+    "cursor": [
+     567.5234375,
+     605
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/026.jpg",
+    "cursor": [
+     788.09375,
+     605
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/027.jpg",
+    "cursor": [
+     1150.4609375,
+     605
+    ],
+    "click": true,
+    "mark": "codebase"
+   },
+   {
+    "img": "start/028.jpg",
+    "cursor": [
+     592.625,
+     644.5
+    ],
+    "click": true,
+    "mark": null
+   },
+   {
+    "img": "start/029.jpg",
+    "cursor": [
+     567.5234375,
+     624.5
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/030.jpg",
+    "cursor": [
+     788.09375,
+     624.5
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/031.jpg",
+    "cursor": [
+     1150.4609375,
+     624.5
+    ],
+    "click": true,
+    "mark": "link"
+   },
+   {
+    "img": "start/032.jpg",
+    "cursor": [
+     796.3828125,
+     664
+    ],
+    "click": true,
+    "mark": null
+   },
+   {
+    "img": "start/033.jpg",
+    "cursor": [
+     567.5234375,
+     644
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/034.jpg",
+    "cursor": [
+     788.09375,
+     644
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/035.jpg",
+    "cursor": [
+     1150.4609375,
+     644
+    ],
+    "click": true,
+    "mark": "database"
+   },
+   {
+    "img": "start/036.jpg",
+    "cursor": [
+     824,
+     732.5
+    ],
+    "click": true,
+    "mark": "people"
+   },
+   {
+    "img": "start/037.jpg",
+    "cursor": [
+     602,
+     745.5
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/038.jpg",
+    "cursor": [
+     941.4765625,
+     745.5
+    ],
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/039.jpg",
+    "cursor": [
+     1194.4765625,
+     745.5
+    ],
+    "click": true,
+    "mark": "person"
+   },
+   {
+    "img": "start/040.jpg",
+    "cursor": [
+     824,
+     821.5
+    ],
+    "click": true,
+    "mark": "discovery"
+   },
+   {
+    "img": "start/041.jpg",
+    "cursor": [
+     788.859375,
+     766.5
+    ],
+    "click": true,
+    "mark": "track"
+   },
+   {
+    "img": "start/042.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/043.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/044.jpg",
+    "cursor": [
+     1384.5,
+     190.265625
+    ],
+    "click": true,
+    "mark": null
+   },
+   {
+    "img": "start/045.jpg",
+    "cursor": [
+     1384.5,
+     241.1875
+    ],
+    "click": false,
+    "mark": "project"
+   },
+   {
+    "img": "start/046.jpg",
+    "cursor": [
+     1384.5,
+     332.109375
+    ],
+    "click": false,
+    "mark": "lane"
+   },
+   {
+    "img": "start/047.jpg",
+    "cursor": [
+     1384.5,
+     484.875
+    ],
+    "click": false,
+    "mark": "limit"
+   },
+   {
+    "img": "start/048.jpg",
+    "cursor": [
+     1298.265625,
+     564.875
+    ],
+    "click": false,
+    "mark": "step"
+   },
+   {
+    "img": "start/049.jpg",
+    "cursor": [
+     1459.59375,
+     994.5
+    ],
+    "click": false,
+    "mark": "aim"
+   },
+   {
+    "img": "start/050.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "start/051.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   }
+  ],
+  "h": 1080,
+  "boxes": {
+   "dialog": {
+    "x": 400,
+    "y": 56,
+    "w": 1120,
+    "h": 969
+   },
+   "words": {
+    "x": 428,
+    "y": 136,
+    "w": 792,
+    "h": 112
+   },
+   "materials": {
+    "x": 428,
+    "y": 308,
+    "w": 792,
+    "h": 250
+   },
+   "people": {
+    "x": 428,
+    "y": 558,
+    "w": 792,
+    "h": 137
+   },
+   "discovery": {
+    "x": 428,
+    "y": 695,
+    "w": 792,
+    "h": 254
+   },
+   "probes": {
+    "x": 584,
+    "y": 857,
+    "w": 622,
+    "h": 62
+   },
+   "side": {
+    "x": 1269,
+    "y": 102,
+    "w": 231,
+    "h": 477
+   },
+   "project": {
+    "x": 1269,
+    "y": 102,
+    "w": 231,
+    "h": 115
+   },
+   "lane": {
+    "x": 1269,
+    "y": 305,
+    "w": 231,
+    "h": 116
+   },
+   "limit": {
+    "x": 1269,
+    "y": 467,
+    "w": 231,
+    "h": 36
+   },
+   "advance": {
+    "x": 1271,
+    "y": 551,
+    "w": 143,
+    "h": 28
+   },
+   "submit": {
+    "x": 1427,
+    "y": 977,
+    "w": 65,
+    "h": 36
+   }
+  }
+ },
+ "inmotion": {
+  "img": "inmotion.jpg",
+  "h": 1080,
+  "boxes": {
+   "row": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 68
+   }
+  }
+ },
+ "disc": {
+  "img": "disc.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": 250,
+    "w": 1014,
+    "h": 2577
+   },
+   "needs": {
+    "x": 296,
+    "y": 392,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 631,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -296,
+    "w": 1648,
+    "h": 4211
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 631,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 631,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 631,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 631,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 699,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 699,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 699,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 699,
+    "w": 252,
+    "h": 67
+   }
+  }
+ },
+ "discInputs": {
+  "img": "discInputs.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 1461
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 3096
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 797
+   },
+   "policy": null,
+   "source": null,
+   "copy": null
+  }
+ },
+ "discResearch": {
+  "img": "discResearch.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 1389
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 3024
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 797
+   },
+   "first": {
+    "x": 312,
+    "y": 378,
+    "w": 982,
+    "h": 32
+   },
+   "second": {
+    "x": 312,
+    "y": 410,
+    "w": 982,
+    "h": 32
+   }
+  }
+ },
+ "discSystem": {
+  "img": "discSystem.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 3767
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 5402
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 797
+   }
+  }
+ },
+ "discConcepts": {
+  "img": "discConcepts.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 1073
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 2708
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 549
+   },
+   "first": {
+    "x": 312,
+    "y": 378,
+    "w": 982,
+    "h": 32
+   },
+   "second": {
+    "x": 312,
+    "y": 410,
+    "w": 982,
+    "h": 32
+   }
+  }
+ },
+ "discLandscape": {
+  "img": "discLandscape.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 637
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 2271
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 113
+   }
+  }
+ },
+ "discScan": {
+  "img": "discScan.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 620
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 2255
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 96
+   }
+  }
+ },
+ "discMocks": {
+  "img": "discMocks.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 672
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 2307
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 148
+   },
+   "officer": {
+    "x": 296,
+    "y": 336,
+    "w": 1014,
+    "h": 75
+   },
+   "approver": {
+    "x": 296,
+    "y": 336,
+    "w": 1014,
+    "h": 75
+   }
+  }
+ },
+ "discConfirm": {
+  "img": "discConfirm.jpg",
+  "h": 1080,
+  "boxes": {
+   "station": {
+    "x": 296,
+    "y": -261,
+    "w": 1014,
+    "h": 2577
+   },
+   "needs": {
+    "x": 296,
+    "y": -119,
+    "w": 1014,
+    "h": 226
+   },
+   "steps": {
+    "x": 297,
+    "y": 120,
+    "w": 1012,
+    "h": 135
+   },
+   "tabs": {
+    "x": 248,
+    "y": -807,
+    "w": 1648,
+    "h": 4211
+   },
+   "tileInputs": {
+    "x": 297,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileResearch": {
+    "x": 550,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileLandscape": {
+    "x": 804,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileMarketscan": {
+    "x": 1057,
+    "y": 120,
+    "w": 252,
+    "h": 67
+   },
+   "tileConcepts": {
+    "x": 297,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileSystem": {
+    "x": 550,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileMocks": {
+    "x": 804,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "tileConfirm": {
+    "x": 1057,
+    "y": 188,
+    "w": 252,
+    "h": 67
+   },
+   "pane": {
+    "x": 296,
+    "y": 263,
+    "w": 1014,
+    "h": 797
+   },
+   "limit": {
+    "x": 296,
+    "y": 336,
+    "w": 1014,
+    "h": 1688
+   },
+   "term": {
+    "x": 296,
+    "y": 336,
+    "w": 1014,
+    "h": 1688
+   },
+   "amended": {
+    "x": 296,
+    "y": 336,
+    "w": 1014,
+    "h": 1688
+   }
+  }
+ },
+ "specNeeds": {
+  "img": "specNeeds.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "tabs": {
+    "x": 248,
+    "y": 401,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 489,
+    "w": 1046,
+    "h": 783
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 489,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1054,
+    "w": 1046,
+    "h": 165
+   },
+   "run": {
+    "x": 280,
+    "y": 1081,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "specRead": {
+  "img": "specRead.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 2797
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 2551
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 2431
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 2737,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 2764,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "clarifyNeeds": {
+  "img": "clarifyNeeds.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "tabs": {
+    "x": 248,
+    "y": 401,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 489,
+    "w": 1046,
+    "h": 810
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 489,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1080,
+    "w": 1046,
+    "h": 165
+   },
+   "run": {
+    "x": 280,
+    "y": 1108,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "clarifyDone": {
+  "img": "clarifyDone.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1423
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 840
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1146,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 1173,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "plan1": {
+  "img": "plan1.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 2158
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1911
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 1791
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 2097,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 2125,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "tasks1": {
+  "img": "tasks1.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 3050
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 2804
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 2684
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 2990,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 3017,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "implement1": {
+  "img": "implement1.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1423
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 609
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 862,
+    "w": 1046,
+    "h": 178
+   },
+   "run": {
+    "x": 280,
+    "y": 889,
+    "w": 1046,
+    "h": 150
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "review1": {
+  "img": "review1.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 996
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 749
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 629
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 621
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 935,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 963,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "plan2": {
+  "img": "plan2.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 2186
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1939
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 1819
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 503
+   },
+   "needs": null,
+   "sentBack": {
+    "x": 280,
+    "y": 609,
+    "w": 1046,
+    "h": 126
+   },
+   "runs": {
+    "x": 280,
+    "y": 2125,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 2153,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "tasks2": {
+  "img": "tasks2.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 812
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 565
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 436
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 445
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 742,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 769,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "implement2": {
+  "img": "implement2.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1431
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1185
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 1065
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 919,
+    "w": 1046,
+    "h": 576
+   },
+   "run": {
+    "x": 280,
+    "y": 947,
+    "w": 1046,
+    "h": 150
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "review2": {
+  "img": "review2.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 825
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 578
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 357
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 458
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 663,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 691,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "conformSign": {
+  "img": "conformSign.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "tabs": {
+    "x": 248,
+    "y": 401,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 489,
+    "w": 1046,
+    "h": 892
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 489,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1427
+   },
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1162,
+    "w": 1046,
+    "h": 165
+   },
+   "run": {
+    "x": 280,
+    "y": 1189,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": {
+    "x": 296,
+    "y": 922,
+    "w": 1014,
+    "h": 0
+   },
+   "rail": {
+    "x": 296,
+    "y": 922,
+    "w": 1014,
+    "h": 0
+   },
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "conform1": {
+  "img": "conform1.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1423
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 653
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 959,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 987,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": {
+    "x": 296,
+    "y": 839,
+    "w": 1014,
+    "h": 0
+   },
+   "rail": {
+    "x": 296,
+    "y": 839,
+    "w": 1014,
+    "h": 0
+   },
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "conform2": {
+  "img": "conform2.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1423
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 852
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1158,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 1185,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": null,
+   "conform": {
+    "x": 296,
+    "y": 918,
+    "w": 1014,
+    "h": 0
+   },
+   "rail": {
+    "x": 296,
+    "y": 918,
+    "w": 1014,
+    "h": 0
+   },
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "ship": {
+  "img": "ship.jpg",
+  "h": 1080,
+  "boxes": {
+   "idea": {
+    "x": 248,
+    "y": 150,
+    "w": 1648,
+    "h": 1423
+   },
+   "tabs": {
+    "x": 248,
+    "y": 397,
+    "w": 1648,
+    "h": 1176
+   },
+   "panel": {
+    "x": 280,
+    "y": 485,
+    "w": 1046,
+    "h": 947
+   },
+   "transcript": {
+    "x": 1344,
+    "y": 485,
+    "w": 520,
+    "h": 1056
+   },
+   "needs": null,
+   "sentBack": null,
+   "runs": {
+    "x": 280,
+    "y": 1253,
+    "w": 1046,
+    "h": 125
+   },
+   "run": {
+    "x": 280,
+    "y": 1280,
+    "w": 1046,
+    "h": 97
+   },
+   "lane": {
+    "x": 282,
+    "y": 803,
+    "w": 1042,
+    "h": 63
+   },
+   "conform": null,
+   "rail": null,
+   "timeline": {
+    "x": 276,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   }
+  }
+ },
+ "design": {
+  "img": "design.jpg",
+  "h": 1080,
+  "boxes": {}
+ },
+ "design_overview": {
+  "img": "design_overview.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 272
+   }
+  }
+ },
+ "design_story": {
+  "img": "design_story.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 520
+   }
+  }
+ },
+ "design_app": {
+  "img": "design_app.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 51
+   }
+  }
+ },
+ "design_architecture": {
+  "img": "design_architecture.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 218
+   }
+  }
+ },
+ "design_diagrams": {
+  "img": "design_diagrams.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 242
+   }
+  }
+ },
+ "design_components": {
+  "img": "design_components.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 324
+   }
+  }
+ },
+ "design_api": {
+  "img": "design_api.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 358
+   }
+  }
+ },
+ "design_tests": {
+  "img": "design_tests.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 165
+   }
+  }
+ },
+ "design_exit-conditions": {
+  "img": "design_exit-conditions.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 1535
+   }
+  }
+ },
+ "design_vocabulary": {
+  "img": "design_vocabulary.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 775,
+    "w": 1648,
+    "h": 245
+   }
+  }
+ },
+ "band": {
+  "img": "band.jpg",
+  "h": 1080,
+  "boxes": {
+   "band": {
+    "x": 268,
+    "y": 62,
+    "w": 1608,
+    "h": 1131
+   },
+   "agents": {
+    "x": 428,
+    "y": 127,
+    "w": 1436,
+    "h": 40
+   },
+   "key": {
+    "x": 282,
+    "y": 175,
+    "w": 704,
+    "h": 18
+   },
+   "map": {
+    "x": 282,
+    "y": 209,
+    "w": 1172,
+    "h": 471
+   },
+   "running": {
+    "x": 1324,
+    "y": 77,
+    "w": 138,
+    "h": 22
+   }
+  }
+ },
+ "specReq": {
+  "img": "specReq.jpg",
+  "h": 1080,
+  "boxes": {
+   "req": {
+    "x": 312,
+    "y": 536,
+    "w": 982,
+    "h": 32
+   },
+   "inspector": null
+  }
+ },
+ "component": {
+  "img": "component.jpg",
+  "h": 1080,
+  "boxes": {
+   "section": {
+    "x": 248,
+    "y": 110,
+    "w": 1648,
+    "h": 324
+   },
+   "tray": {
+    "x": 1060,
+    "y": 355,
+    "w": 840,
+    "h": 736
+   }
+  }
+ },
+ "followup": {
+  "seq": [
+   {
+    "img": "followup/000.jpg",
+    "cursor": [
+     1795.75,
+     251.75
+    ],
+    "click": false,
+    "mark": "rest"
+   },
+   {
+    "img": "followup/001.jpg",
+    "cursor": [
+     1795.75,
+     251.75
+    ],
+    "click": true,
+    "mark": "open"
+   },
+   {
+    "img": "followup/002.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/003.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/004.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/005.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/006.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/007.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/008.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/009.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/010.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/011.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/012.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/013.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/014.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/015.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/016.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/017.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/018.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/019.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/020.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/021.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/022.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": "typed"
+   },
+   {
+    "img": "followup/023.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   },
+   {
+    "img": "followup/024.jpg",
+    "cursor": null,
+    "click": false,
+    "mark": null
+   }
+  ],
+  "h": 1080,
+  "boxes": {
+   "dialog": {
+    "x": 672,
+    "y": 412,
+    "w": 576,
+    "h": 256
+   },
+   "words": {
+    "x": 696,
+    "y": 489,
+    "w": 528,
+    "h": 96
+   },
+   "header": {
+    "x": 314,
+    "y": 168,
+    "w": 1352,
+    "h": 28
+   }
+  }
+ }
+}

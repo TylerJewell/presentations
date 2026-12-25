@@ -1,0 +1,48 @@
+{
+ "total": 96.9,
+ "segs": [
+  {
+   "k": 0,
+   "id": "1",
+   "start": 0,
+   "len": 30.5,
+   "clipAt": 0,
+   "file": null,
+   "headline": "A person approves each probe before it runs.",
+   "fadeIn": 0.35,
+   "fadeOut": 0,
+   "t0": 0,
+   "t1": 30.5,
+   "anim": 30.5
+  },
+  {
+   "k": 1,
+   "id": "2",
+   "start": 30.5,
+   "len": 31.333,
+   "clipAt": 30.5,
+   "file": null,
+   "headline": "The owner accepts each screen or sends it back.",
+   "fadeIn": 0,
+   "fadeOut": 0,
+   "t0": 30.5,
+   "t1": 61.833,
+   "anim": 31.333
+  },
+  {
+   "k": 2,
+   "id": "3",
+   "start": 61.833,
+   "len": 35.067,
+   "clipAt": 61.833,
+   "file": null,
+   "headline": "The owner adds an exit condition for this project.",
+   "fadeIn": 0,
+   "fadeOut": 0.35,
+   "t0": 61.833,
+   "t1": 96.9,
+   "anim": 35.067
+  }
+ ],
+ "sentences": []
+}

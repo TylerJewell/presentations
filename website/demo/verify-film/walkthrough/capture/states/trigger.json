@@ -1,0 +1,215 @@
+{
+ "seq": [
+  {
+   "img": "trigger/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "trigger/0001.jpg",
+   "mark": "items"
+  },
+  {
+   "img": "trigger/0002.jpg"
+  },
+  {
+   "img": "trigger/0003.jpg"
+  },
+  {
+   "img": "trigger/0004.jpg"
+  },
+  {
+   "img": "trigger/0005.jpg"
+  },
+  {
+   "img": "trigger/0006.jpg"
+  },
+  {
+   "img": "trigger/0007.jpg"
+  },
+  {
+   "img": "trigger/0008.jpg"
+  },
+  {
+   "img": "trigger/0009.jpg"
+  },
+  {
+   "img": "trigger/0010.jpg"
+  },
+  {
+   "img": "trigger/0011.jpg"
+  },
+  {
+   "img": "trigger/0012.jpg"
+  },
+  {
+   "img": "trigger/0013.jpg"
+  },
+  {
+   "img": "trigger/0014.jpg"
+  },
+  {
+   "img": "trigger/0015.jpg"
+  },
+  {
+   "img": "trigger/0016.jpg"
+  },
+  {
+   "img": "trigger/0017.jpg"
+  },
+  {
+   "img": "trigger/0018.jpg"
+  },
+  {
+   "img": "trigger/0019.jpg"
+  },
+  {
+   "img": "trigger/0020.jpg"
+  },
+  {
+   "img": "trigger/0021.jpg"
+  },
+  {
+   "img": "trigger/0022.jpg"
+  },
+  {
+   "img": "trigger/0023.jpg"
+  },
+  {
+   "img": "trigger/0024.jpg"
+  },
+  {
+   "img": "trigger/0025.jpg"
+  },
+  {
+   "img": "trigger/0026.jpg"
+  },
+  {
+   "img": "trigger/0027.jpg"
+  },
+  {
+   "img": "trigger/0028.jpg"
+  },
+  {
+   "img": "trigger/0029.jpg"
+  },
+  {
+   "img": "trigger/0030.jpg"
+  },
+  {
+   "img": "trigger/0031.jpg"
+  },
+  {
+   "img": "trigger/0032.jpg"
+  },
+  {
+   "img": "trigger/0033.jpg"
+  },
+  {
+   "img": "trigger/0034.jpg"
+  },
+  {
+   "img": "trigger/0035.jpg"
+  },
+  {
+   "img": "trigger/0036.jpg"
+  },
+  {
+   "img": "trigger/0037.jpg"
+  },
+  {
+   "img": "trigger/0038.jpg"
+  },
+  {
+   "img": "trigger/0039.jpg"
+  },
+  {
+   "img": "trigger/0040.jpg"
+  },
+  {
+   "img": "trigger/0041.jpg"
+  },
+  {
+   "img": "trigger/0042.jpg"
+  },
+  {
+   "img": "trigger/0043.jpg"
+  },
+  {
+   "img": "trigger/0044.jpg"
+  },
+  {
+   "img": "trigger/0045.jpg"
+  },
+  {
+   "img": "trigger/0046.jpg"
+  },
+  {
+   "img": "trigger/0047.jpg"
+  },
+  {
+   "img": "trigger/0048.jpg"
+  },
+  {
+   "img": "trigger/0049.jpg"
+  },
+  {
+   "img": "trigger/0050.jpg"
+  },
+  {
+   "img": "trigger/0051.jpg"
+  },
+  {
+   "img": "trigger/0052.jpg"
+  },
+  {
+   "img": "trigger/0053.jpg"
+  },
+  {
+   "img": "trigger/0054.jpg"
+  },
+  {
+   "img": "trigger/0055.jpg"
+  },
+  {
+   "img": "trigger/0056.jpg"
+  },
+  {
+   "img": "trigger/0057.jpg"
+  },
+  {
+   "img": "trigger/0058.jpg"
+  },
+  {
+   "img": "trigger/0059.jpg"
+  },
+  {
+   "img": "trigger/0060.jpg"
+  },
+  {
+   "img": "trigger/0061.jpg"
+  },
+  {
+   "img": "trigger/0062.jpg"
+  },
+  {
+   "img": "trigger/0063.jpg"
+  },
+  {
+   "img": "trigger/0064.jpg"
+  }
+ ],
+ "boxes": {
+  "changed": {
+   "x": 144,
+   "y": 412,
+   "w": 1737,
+   "h": 314
+  },
+  "items": {
+   "x": 144,
+   "y": 125,
+   "w": 1707,
+   "h": 344
+  }
+ }
+}

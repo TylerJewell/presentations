@@ -1,0 +1,98 @@
+{
+ "seq": [
+  {
+   "img": "step3/0000.jpg",
+   "mark": "first"
+  },
+  {
+   "img": "step3/0001.jpg",
+   "mark": "groups"
+  },
+  {
+   "img": "step3/0002.jpg"
+  },
+  {
+   "img": "step3/0003.jpg"
+  },
+  {
+   "img": "step3/0004.jpg"
+  },
+  {
+   "img": "step3/0005.jpg"
+  },
+  {
+   "img": "step3/0006.jpg"
+  },
+  {
+   "img": "step3/0007.jpg"
+  },
+  {
+   "img": "step3/0008.jpg"
+  },
+  {
+   "img": "step3/0009.jpg"
+  },
+  {
+   "img": "step3/0010.jpg"
+  },
+  {
+   "img": "step3/0011.jpg"
+  },
+  {
+   "img": "step3/0012.jpg"
+  },
+  {
+   "img": "step3/0013.jpg"
+  },
+  {
+   "img": "step3/0014.jpg"
+  },
+  {
+   "img": "step3/0015.jpg"
+  },
+  {
+   "img": "step3/0016.jpg"
+  },
+  {
+   "img": "step3/0017.jpg"
+  },
+  {
+   "img": "step3/0018.jpg"
+  },
+  {
+   "img": "step3/0019.jpg"
+  },
+  {
+   "img": "step3/0020.jpg"
+  },
+  {
+   "img": "step3/0021.jpg"
+  }
+ ],
+ "boxes": {
+  "offered": {
+   "x": 142,
+   "y": 198,
+   "w": 1707,
+   "h": 185
+  },
+  "sectors": {
+   "x": 142,
+   "y": 397,
+   "w": 1655,
+   "h": 185
+  },
+  "role": {
+   "x": 142,
+   "y": 596,
+   "w": 1703,
+   "h": 312
+  },
+  "regulatory": {
+   "x": 142,
+   "y": 198,
+   "w": 1707,
+   "h": 710
+  }
+ }
+}

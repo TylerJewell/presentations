@@ -15,7 +15,7 @@ import { FILM, clock } from "./film.mjs";
 const require = createRequire("C:/Users/tyler/ai-console/kalix-console/apps/stories/package.json");
 const { chromium } = require("playwright");
 const DIR = dirname(fileURLToPath(import.meta.url));
-const OUT = join(DIR, "out");
+const OUT = join(DIR, FILM.out ?? "out");
 const timeline = JSON.parse(readFileSync(join(OUT, FILM.timeline), "utf8"));
 const durations = existsSync(join(DIR, FILM.durations)) ? JSON.parse(readFileSync(join(DIR, FILM.durations), "utf8")) : {};
 
