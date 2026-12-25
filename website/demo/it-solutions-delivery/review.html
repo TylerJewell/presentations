@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: The transformation of IT solutions delivery with AI</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=optional" rel="stylesheet">
+<style>
+:root{--black:#000;--medium-black:#141414;--white:#F1F1F1;--yellow:#FFCE4A;--blue:#00DBDD;--soft-grey:#A6A6A6;--medium-grey:#4E4E4E}
+body{background:var(--black);color:var(--white);font:400 17px/1.6 'Instrument Sans',sans-serif;margin:0}
+main{max-width:980px;margin:0 auto;padding:56px 24px 120px}
+h1{font-size:44px;line-height:1.1;margin:0 0 8px}
+h1 span{color:var(--yellow)}
+.lede{color:var(--soft-grey);margin:0 0 40px}
+h2{font-size:28px;margin:56px 0 12px;color:var(--yellow)}
+h3{font-size:21px;margin:36px 0 8px}
+a{color:var(--blue)}
+code{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--soft-grey)}
+.tw{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--medium-grey) var(--medium-black)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 24px}
+th{font:600 12px/1.3 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft-grey);text-align:left;padding:8px 10px;border-bottom:1px solid var(--medium-grey)}
+td{padding:8px 10px;border-bottom:1px solid #262626;vertical-align:top}
+nav{font:500 13px/1 'JetBrains Mono',monospace;margin:0 0 32px}
+nav a{margin-right:20px}
+hr{border:0;border-top:1px solid var(--medium-grey);margin:72px 0}
+li{margin:4px 0}
+</style></head><body><main>
+<h1>The transformation of <span>IT solutions delivery</span> with AI</h1>
+<p class="lede">Internal review draft, 2026-12-12. Part one is the article storyboard. Part two is the research plan behind it: positioning, outline, visuals, data gaps and sources.</p>
+<nav><a href="#storyboard">Storyboard</a><a href="#plan">Research plan</a></nav>
+<section id="storyboard"><h1>The transformation of IT solutions delivery with AI: storyboard</h1>
+<p>Draft of 2026-12-12. Every heading, subtitle and line below is draft wording for Tyler to rewrite, except the lines
+marked (Tyler), which are his.</p>
+<h2>The piece</h2>
+<ul>
+<li><strong>Title (draft):</strong> The transformation of IT solutions delivery with AI</li>
+<li><strong>Subtitle (Tyler, from the slide):</strong> IT can be freed from funding cycles, scarce experts, hand-offs and gated reviews.</li>
+<li><strong>Readers:</strong> the CIO and the chief AI officer (CAIO), together. One piece serves both.</li>
+<li><strong>Form:</strong> a post on the Akka blog of 5,000 to 6,000 words, one figure per section, ported with
+  <code>tools/blog-technical/port.py</code>. Animated figures ship as silent MP4 loops with poster frames, as in "The economics of
+  modernization with AI".</li>
+<li><strong>Relation to the economics article:</strong> the economics article covers what a rebuild costs and saves. This piece covers
+  the cycle every system passes through, which stages change and who owns each change. The CAIO reads this piece first.
+  A CIO with a legacy estate reads the economics article first. Each piece links to the other at named sections.</li>
+<li><strong>The deck:</strong> the slide "AI with Akka transforms IT solutions delivery." (Tyler) summarizes the piece. No PDF copy.</li>
+<li><strong>Plan and research:</strong> <code>_internal/positioning/2026-12-it-delivery-cycle/</code> (<code>article-plan.md</code>, <code>report.md</code>,
+  <code>stages.md</code>, <code>sources.md</code>).</li>
+</ul>
+<h2>Settled by Tyler (2026-12-12)</h2>
+<ul>
+<li>Always "IT solutions delivery", never "IT delivery" alone.</li>
+<li>The stages are plan, budget, allocate, build, test, review and release.</li>
+<li>Enterprises do not wait. The cycle is serial work that the delivery structure requires. No "waiting" framing.</li>
+<li>The CAIO claim is that modernization and the transformation of IT solutions delivery are the highest-impact,
+  lowest-cost uses of AI available now.</li>
+<li>The customer projects on deck slide 2 are the end-to-end proof points, with pieces missing on each.</li>
+<li>Plan, Budget and Allocate rest on argument and anecdotal evidence.</li>
+<li>CCS Medical is not named.</li>
+</ul>
+<h2>Sourcing</h2>
+<ul>
+<li>Every figure carries a numbered footnote: public data (publisher, title, date), customer data (rank and industry;
+  Coupang and Dojo by name), or Akka programs (the 65-port program, the recorded walkthrough).</li>
+<li>Public evidence leads each claim, and customer evidence follows it.</li>
+<li>No heading carries a percentage or a count, and no heading announces evidence.</li>
+<li>Every quotation is checked against the live page before publication. Snippet-only sources are not quoted.</li>
+</ul>
+<h2>The spine</h2>
+<p>The piece opens on the cycle as enterprise IT runs it: seven stages, each with an owner, run in series. It shows that
+each earlier method shortened one stage. It then states the CAIO's position: AI budgets are large and measured returns
+are rare. Modernization is the use of AI whose return can be measured before it is funded, at a token cost that has
+fallen tenfold a year. With AI and Akka, the seven stages run together. The piece closes on what stays with people
+and on where to start.</p>
+<h2>What the picture means</h2>
+<p>The economics article's marks keep their meanings. This piece adds three.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A bulb lit white</td>
+<td>An existing system</td>
+</tr>
+<tr>
+<td>A bulb lit yellow</td>
+<td>A system in production built with Akka</td>
+</tr>
+<tr>
+<td>A hairline across the ground</td>
+<td>A station every system's line crosses</td>
+</tr>
+<tr>
+<td>A person mark</td>
+<td>A decision a person signs</td>
+</tr>
+<tr>
+<td>The band at the horizon</td>
+<td>The Akka runtime</td>
+</tr>
+<tr>
+<td>A lane of seven segments</td>
+<td>The IT solutions delivery cycle for one system, plan to release, left to right (new)</td>
+</tr>
+<tr>
+<td>An owner mark above a segment</td>
+<td>The owner of that stage: CIO, CFO, PMO, architecture board, CISO and risk, change authority (new)</td>
+</tr>
+<tr>
+<td>A short bar an owner leaves on the ground</td>
+<td>A rule set once that every later system passes under (new)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The look</h2>
+<p>The commercial's rules hold: sharp marks at full colour, hairlines for light, no glow, haze, blur or grain, one
+headline at a time, one drawing at a time, large. The camera holds still, and framing changes by dissolve. Market data
+is drawn as plain charts in the house palette.</p>
+<h2>Sections</h2>
+<h3>TL;DR</h3>
+<ul>
+<li>Enterprise IT delivers every system through plan, budget, allocate, build, test, review and release, in series.</li>
+<li>Agile, DevOps, cloud and AI coding tools each shortened one stage.</li>
+<li>AI with Akka runs the stages together, with each idea inside a token budget.</li>
+<li>Modernization is where a CAIO can show the return on AI first.</li>
+</ul>
+<h3>1. Enterprise IT delivers every system through one serial cycle</h3>
+<ol>
+<li><strong>Each stage of IT solutions delivery has its own owner and ends at an approval.</strong></li>
+<li>Figure 1 (animated): one lane of seven segments drawn left to right. Each segment fills with its activity, and
+     its owner mark appears above it. A gate closes each segment before the next begins.</li>
+<li>Evidence: Stage-Gate describes the model as "logical, linear and sequential". ITIL 4 change enablement authorizes
+     each change. The EU Digital Operational Resilience Act requires every ICT change at a financial firm to be
+     recorded, tested, assessed, approved, implemented and verified.</li>
+<li>Figure 2: a thin table of the seven stages with owner, output and the gate that ends it (<code>stages.md</code>).</li>
+<li><strong>Writing and testing code is a quarter to a third of the time from idea to launch.</strong></li>
+<li>Bain, Technology Report 2025: "about 25% to 35%". The rest of the cycle is planning, funding, staffing, review
+     and release.</li>
+<li>No public source measures the average time from idea to production. The piece states none.</li>
+</ol>
+<h3>2. Each earlier method shortened one stage</h3>
+<ol>
+<li><strong>Agile, DevOps, cloud and low-code each shortened one stage and left the others in series.</strong></li>
+<li>Figure 3 (animated): five copies of the lane, one per method. In each, one segment shortens and turns yellow.</li>
+<li>Evidence: DORA's change lead time starts at the commit. Forrester named the agile result "water-Scrum-fall".</li>
+<li><strong>AI coding tools shortened the build and added work to review and release.</strong></li>
+<li>Figure 4: three bars. Teams with high AI adoption completed 21% more tasks, merged 98% more pull requests and
+     spent 91% more time in review (Faros, 2025).</li>
+<li>Accenture, July 2026: "AI sped up execution, not delivery."</li>
+</ol>
+<h3>3. The chief AI officer needs a return that can be measured</h3>
+<ol>
+<li><strong>Few companies have measured a large return on AI.</strong></li>
+<li>Figure 5: a thin table of surveys with each question's wording. Gartner: 13% of CIOs report significant or
+     transformational value. CIO.com: 19% say AI initiatives met or exceeded their goals. BCG: 5% generate
+     measurable value at scale.</li>
+<li><strong>Few chief AI officers control the AI investment decision.</strong></li>
+<li>Figure 6: horizontal bars. The final decision-maker for major AI investments is the CEO at 40% of companies, the
+     CIO at 23% and the CAIO at 4% (Verdantix, 2026). 18% of CAIOs report full control (IBM, 2026).</li>
+<li><strong>Modernization and the transformation of IT solutions delivery are the highest-impact, lowest-cost uses of AI
+   available now.</strong> (Tyler's claim)</li>
+<li>Impact: about 80% of US federal IT spend goes to operating existing systems (GAO-25-107795). BCG reports the
+     technology function's share of AI value rising from 7% to 13% and names legacy modernization as a source of
+     value.</li>
+<li>Cost: the price of a fixed level of AI capability has fallen about tenfold a year (a16z; Epoch AI). Figure 7
+     (animated): the price line falls across the plain.</li>
+<li>Measurement: a modernization has a known run cost, a metered token cost and an original system to check against,
+     so its return is measured before it is funded.</li>
+<li>Link: the economics article, "A company can estimate the model usage of a rebuild before it starts".</li>
+</ol>
+<h3>4. With AI and Akka, the stages of IT solutions delivery run together</h3>
+<ol>
+<li><strong>One idea crosses every stage in one pass.</strong></li>
+<li>Figure 8 (animated), the piece's main figure and the deck slide: the serial lane from Figure 1. The four named
+     constraints (funding cycles, scarce experts, hand-offs, gated reviews) hold the segments in series. The
+     constraints release, and the seven segments draw together and overlap in a short span. Release keeps a short
+     tail for the calendar time data migration needs.</li>
+<li><strong>Plan: a committee can choose from built systems that carry a measured cost.</strong> (argued)</li>
+<li><strong>Budget: each idea runs inside a token budget with an owner, a forecast and limits.</strong> Akka Optimize records the
+   cost at every station. (built)</li>
+<li><strong>Allocate: the build starts on stubs while access is granted, and AI does the work that scarce experts did.</strong>
+   Dojo's system was built by college graduates and product managers. (argued, with one customer)</li>
+<li><strong>Build: AI composes each system on a runtime known before any code is generated.</strong> (measured: the 65-port program)</li>
+<li><strong>Test: every test case runs through the original system and the replacement.</strong> (measured: 2,000 of 2,000 cases
+   at a Fortune Global 500 insurer)</li>
+<li><strong>Review: each owner sets a rule once, and every system is built under it.</strong></li>
+<li>Figure 9 (animated): owner marks above the stations, each leaving a short bar on the ground that every later
+     line passes under. (built: exit conditions, the conformance verdict, the ship receipt, Akka Verify)</li>
+<li><strong>Release: each capability moves in its own reversible step.</strong> (planned by Akka Specify)</li>
+</ol>
+<h3>5. Customer projects show the cycle shortening from years to hours</h3>
+<ol>
+<li><strong>Time to production for Akka customer projects fell from years to hours.</strong></li>
+<li>Figure 10 (animated): the year line from deck slide 2, as a dot plot on a log time axis.</li>
+<li>Named: Coupang, Dojo. Others by rank and industry: a Fortune 500 telecommunications company, a food delivery
+     company, a top-5 North American bank, a Fortune Global 500 insurer, a major airline.</li>
+<li>Each figure states where it ends: production, pre-production or release-ready.</li>
+</ol>
+<h3>6. AI with Akka leaves the decisions, the sign-offs and the migration calendar with people</h3>
+<ul>
+<li>People choose which ideas reach production and set the total budget.</li>
+<li>Owners still grant access to systems and data.</li>
+<li>Sign-offs that law, audit or policy assign to a person stay with that person.</li>
+<li>Change calendars, data migration, the cutover of stateful systems and the parallel run keep calendar time.</li>
+<li>Each owner decides whether to adopt a rule set once. Akka makes the change possible.</li>
+<li>Link: the economics article, "Data migration and cutover still take calendar time".</li>
+</ul>
+<h3>7. The CIO and the CAIO can read one cycle from the same measures</h3>
+<ul>
+<li>Figure 11: a thin table of measures, the source of each number and its reader: lead time per idea, token cost per
+  idea, parity result, rules passed and waived, systems in production.</li>
+</ul>
+<h3>Limits of the evidence</h3>
+<ul>
+<li>No single customer record covers every stage from intake to release. The slide 2 projects are the end-to-end
+  measures, each with gaps that the notes name.</li>
+<li>Plan, Budget and Allocate rest on argument and the experience of customers.</li>
+</ul>
+<h3>Where to start</h3>
+<ul>
+<li>The offer sentence from the deck, if Tyler keeps a call to action: "We can help you modernize any legacy system in
+  under a week." (Tyler)</li>
+</ul>
+<h2>Open items</h2>
+<ol>
+<li>The title, and whether it keeps "transforms".</li>
+<li>Whether Verizon and Swiggy are named in a public post or described by rank and industry.</li>
+<li>Start and end definitions for each slide 2 figure; the airline appears as 36 hours on one slide and 72 on another.</li>
+<li>Which token figure appears: $94.84 measured, $69 to $1,302 at list prices, or under $10,000 on average.</li>
+<li>Whether MIT's 95% pilot figure appears.</li>
+<li>"Tokenized automation" defined in one clause, or replaced by "token budget" for bank readers.</li>
+<li>The close: the offer sentence or no call to action.</li>
+<li>Gartner, McKinsey, MIT NANDA, IBM's CAIO report, Ramp and Faros to be read in full before quotation.</li>
+<li>Figure 8 follows the deck slide's final treatment, once Tyler picks one.</li>
+</ol></section><hr>
+<section id="plan"><h1>AI with Akka and the IT solutions delivery cycle: article plan</h1>
+<p>Research date 2026-12-12 (Fable). Internal. Wording marked (draft) is proposed for Tyler to reword. Status marks: READ, SECONDARY, SNIPPET.</p>
+<h2>1. Positioning</h2>
+<p><strong>Thesis (draft).</strong> The IT solutions delivery cycle is the serial sequence enterprise IT uses for every system: plan, budget, allocate, build, test, review and release. Each stage has its own owner and ends at an approval. Agile, DevOps, cloud and AI coding tools each shortened one stage. Writing and testing code takes 25% to 35% of the time from idea to launch (Bain, 2025). AI with Akka runs the stages as one metered process. Akka Specify builds and tests each system against the company's exit conditions while access is granted and policies are checked. Akka Optimize records what each idea costs in tokens at every station. Lead time falls because the stages overlap and fewer hand-offs remain. People keep every decision, and data migration keeps its calendar time. Modernization is the first use, because the original system gives each rebuild a result to check and a run cost to compare.</p>
+<p><strong>CIO and CAIO as joint readers.</strong>
+- The CIO owns the cycle, the legacy estate and the budget for both. The CAIO answers for the return on AI.
+- 18% of CAIOs have full control over AI investment decisions (IBM, 2026-11-17).
+- Final decision-maker for major AI investments: CAIO 4%, CIO 23%, CEO 40% (Verdantix, 2026-09-10).
+- 13% of CIOs report significant or transformational value from AI (Gartner, 2026-10-19, secondary).
+- 24% of CIOs are "uncertain about which department is responsible for meeting AI goals or ROI expectations" (CIO.com, 2026).
+- 61% of organizations paused, delayed, scaled back or abandoned modernization in the past 24 months (Ensono via CIO.com, 2026-09-24).</p>
+<p><strong>The CAIO claim the evidence supports.</strong> No survey read ranks modernization or IT solutions delivery as the highest-return use of AI. McKinsey 2026 respondents report cost reductions most in supply chain, service operations and manufacturing (snippet). MIT NANDA found the highest return in back-office automation (secondary). BCG: the technology function's share of AI value rose from 7% (2024) to 13% (2025). Supportable claim (draft): a modernization is an AI investment whose return can be measured before it is funded, because it has a known run cost, a metered token cost and an original system to check against.</p>
+<p><strong>Relation to "The economics of modernization with AI".</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Economics article</th>
+<th>This piece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>One legacy system, then a portfolio</td>
+<td>The cycle every system passes through</td>
+</tr>
+<tr>
+<td>Variable</td>
+<td>Cost</td>
+<td>Lead time and hand-offs</td>
+</tr>
+<tr>
+<td>Questions</td>
+<td>What a rebuild costs and saves, how cost is estimated, how Akka Specify does it</td>
+<td>Which stages change, who owns each change, what stays, where AI budget goes first</td>
+</tr>
+<tr>
+<td>First reader</td>
+<td>CIO, then CFO and CEO</td>
+<td>CIO and CAIO, then CFO and risk</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Reading order: CAIO or CEO reads this piece first; a CIO with a legacy estate reads the economics article first.</li>
+<li>Links out: §4 to "A company can estimate the model usage of a rebuild before it starts"; §5.4–5.5 to "What we have measured"; §7 to "Data migration and cutover still take calendar time".</li>
+<li>Links back (Tyler to place): from "Modernization fits in the annual plan" and "Modernization accelerates the innovation roadmap".</li>
+<li>Reprints none of the price table, worked examples or probe technique.</li>
+</ul>
+<p><strong>Form.</strong> Blog post, 5,000–6,000 words (~20 min; economics runs 41). Same form as economics: TL;DR, one figure per section, numbered notes, "Limits of the evidence", MP4 loops with posters. Ungated. A white paper in the AAO skin fits once one customer's cycle is measured intake to release. No PDF copy.</p>
+<p><strong>Titles (draft).</strong> 1. "The transformation of IT solutions delivery with AI" (pairs with the economics title). 2. "AI with Akka transforms IT solutions delivery". 3. "The IT solutions delivery cycle with AI". 4. "An IT solutions delivery cycle for every idea". 5. "IT solutions delivery as one metered process". 6. "Modernization and IT solutions delivery are measurable uses of AI". Subtitle: Tyler's slide subtitle, or "The stages IT has run in series for decades can run together, at a cost counted in tokens." (draft)</p>
+<h2>2. Outline</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>§</th>
+<th>Heading (draft)</th>
+<th>Evidence (status)</th>
+<th>Akka strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enterprise IT delivers every system through one serial cycle</td>
+<td>Stage-Gate (READ); ITIL 4 (SECONDARY); EU 2022/2554 Art. 9(4)(e) (SECONDARY); <code>stages.md</code></td>
+<td>None claimed</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>No public source measures the time from idea to production</td>
+<td>Bain 25–35% (READ, no method); buying cycle 6–7 months (Gartner 2022, SECONDARY); core banking 4.7 years (Bain 2024, READ)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Each earlier method shortened one stage</td>
+<td>Forrester "water-Scrum-fall" (SECONDARY); DORA lead time starts at commit (READ)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>AI coding tools shortened the build and added review work</td>
+<td>Faros 2025 98% PRs, +91% review (READ, vendor); DORA 2025, Accenture 2026, METR (READ)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Few companies have measured a large return on AI</td>
+<td>Gartner 13% (SECONDARY); CIO.com 19% (READ); BCG 5% (READ); McKinsey 37% (SNIPPET)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td>Few chief AI officers control AI investment decisions</td>
+<td>IBM 18% (READ, press); Verdantix 4/23/40% (READ); OMB M-25-21 (READ); Wharton 58% vs 8% (READ)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>The technology function's share of measured AI value is growing</td>
+<td>BCG 7%→13% (READ); Menlo coding $34.0B of $77.3B (READ, investor); Anthropic Economic Index 35% (READ). Counter: McKinsey by function (SNIPPET)</td>
+<td>Argued (ranking)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A modernization has a known baseline, a metered cost and a checkable result</td>
+<td>GAO-25-107795 ~80% O&amp;M (READ); by link: 65 ports, 99.1% cache reads, $0.14–$0.61/M, $94.84; BCG discovery 7,500 hours to ~100 (READ)</td>
+<td>Measured for build and test; customer bill an estimate (note 25)</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td>The price of a given AI capability has fallen about tenfold a year</td>
+<td>a16z (READ); Epoch 47%/quarter, slowing (READ); Anthropic cache multipliers (READ)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>A company's token bill depends on volume and mix as well as price</td>
+<td>Ramp via TechCrunch (SECONDARY); Gartner 51% higher TCO (SECONDARY); McKinsey ~20% constrained (SNIPPET)</td>
+<td>Built (Optimize budgets)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>With AI and Akka, the stages run as one metered process</td>
+<td>Deck slides 5–13; <code>stages.md</code></td>
+<td>Per stage</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Plan: a committee can select from built systems that carry a measured cost</td>
+<td>Inference</td>
+<td>Argued</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Budget: each idea runs inside a token allowance with an owner, forecast and thresholds</td>
+<td>Optimize; slide 12</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Allocate: the build starts on stubs before access is granted</td>
+<td>Slides 5, 7; Dojo</td>
+<td>Built; argued for staffing</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Build: AI composes each system on a runtime known before code is generated</td>
+<td>65 ports; ten rebuilds median 8.5 agent-hours; insurer 200 people-hours</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Test: every test case runs through the original and the replacement</td>
+<td>15,282 of 15,308; 2,000 of 2,000</td>
+<td>Measured, chosen cases</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>Review: each release records which policies passed and which were waived</td>
+<td><code>conform</code>, <code>ship</code> receipt, Akka Verify</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>5.7</td>
+<td>Release: each capability moves in its own reversible step</td>
+<td>Migration plan; research 2026-12-07</td>
+<td>Planned; <code>ship</code> has no stage model</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No measurement yet covers the whole cycle</td>
+<td>Slide 2 times for Coupang, Dojo, CCS Medical; unnamed insurer, airline, bank</td>
+<td>Build and test only</td>
+</tr>
+<tr>
+<td>7</td>
+<td>AI with Akka leaves the decisions, the sign-offs and the migration calendar unchanged</td>
+<td><code>report.md</code> §4</td>
+<td>Stated limits</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The CIO and the chief AI officer can read one cycle from the same measures</td>
+<td>Thoughtworks 89% (READ); CIO.com 47% (READ); OMB "track AI spending" (READ)</td>
+<td>Argued; built (records)</td>
+</tr>
+</tbody>
+</table></div>
+<p>TL;DR opens; "Limits of the evidence" and "Where to start" close.</p>
+<h2>3. Visuals plan</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Caption (draft)</th>
+<th>Data</th>
+<th>Type</th>
+<th>MP4</th>
+<th>Deck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The stages of the IT solutions delivery cycle run together.</td>
+<td>Stage names; no scale</td>
+<td>Animated, from slide draft P1: seven lanes on the plain, production as yellow line, Migrate keeps length</td>
+<td>Yes</td>
+<td>The slide</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Each stage has an owner and ends at an approval.</td>
+<td><code>report.md</code> §1</td>
+<td>Thin table</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Each earlier method shortened one stage.</td>
+<td>SECONDARY; equal segments</td>
+<td>Strips per method, shortened segment yellow</td>
+<td>Yes</td>
+<td>Candidate</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Teams with high AI adoption merged more pull requests and spent longer in review.</td>
+<td>Faros 21/98/91%</td>
+<td>Three bars</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Few executives report a large return on AI.</td>
+<td>Needs Gartner, McKinsey in full</td>
+<td>Thin table with question wording</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The CEO or the CIO makes the final AI investment decision at most companies surveyed.</td>
+<td>Verdantix</td>
+<td>Horizontal bars</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Coding is the largest category of enterprise AI application spending.</td>
+<td>Menlo</td>
+<td>Ranked bars</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The price of a fixed level of AI capability has fallen about tenfold a year.</td>
+<td>Epoch series, licence</td>
+<td>Log line over the plain</td>
+<td>Yes</td>
+<td>Slide 16 candidate</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Almost every token in a rebuild is a cache read.</td>
+<td>Economics notes 23–24</td>
+<td>One 100% bar</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Token use rose, the price fell and total spend stayed flat.</td>
+<td>Ramp series</td>
+<td>Three indexed lines</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>11</td>
+<td>One idea crosses every station in one pass.</td>
+<td>Deck slides 5–6</td>
+<td>Animated: bulb line, stations, runtime band</td>
+<td>Yes</td>
+<td>Slides 5–6</td>
+</tr>
+<tr>
+<td>12</td>
+<td>The evidence differs for each stage.</td>
+<td><code>report.md</code> §4</td>
+<td>Thin table, filled/half/outline marks</td>
+<td>No</td>
+<td>T2 variant</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Each owner sets a rule once, and every system is built under it.</td>
+<td>Argued</td>
+<td>Animated: owners above stations</td>
+<td>Yes</td>
+<td>Second beat</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Time to production fell from years to hours across Akka customer projects.</td>
+<td>Customer definitions, clearances</td>
+<td>Dot plot, log time axis</td>
+<td>Yes</td>
+<td>Slide 2</td>
+</tr>
+<tr>
+<td>15</td>
+<td>The CIO and the chief AI officer read the same measures.</td>
+<td>Argued</td>
+<td>Thin table</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Data gaps that block publication</h2>
+<ol>
+<li>No Akka measurement covers intake to release; the insurer's approval, access and release dates would give one.</li>
+<li>Plan, Budget and Allocate rest on argument.</li>
+<li>No customer board has reviewed the runtime once.</li>
+<li>The customer mainframe token bill is an estimate without cache reads; "under $10,000 on average" has no confirmed derivation.</li>
+<li>Year-line times lack start and end definitions; the airline is 36 hours on one slide and 72 on another.</li>
+<li><code>plan.md</code> §10 says CCS Medical is not cleared to be named; the brief says it is.</li>
+<li>No primary idea-to-production duration.</li>
+<li>The CAIO ranking claim has no source; use the measured-before-funded wording.</li>
+<li>Unread in full: Gartner 2026-10-19, McKinsey 2026, MIT NANDA PDF, IBM 2026 CAIO report, Stanford AI Index 2026, Ramp, Faros.</li>
+<li>CAIO prevalence disagrees: ~11% Fortune/S&amp;P 500 (Crist Kolder), ~48% (Verdantix), 76% (IBM).</li>
+<li>Anthropic cache reads now 0.025× input on the newest tier; re-read the economics article's "a tenth to a twentieth".</li>
+<li>Accounting treatment of token spend is unstated.</li>
+<li>"IT solutions delivery cycle" has one search behind it; services firms use "solution delivery" (SNIPPET).</li>
+<li>Quotations read through a summarising tool need checking against live pages.</li>
+</ol>
+<h2>5. Open questions for Tyler</h2>
+<ol>
+<li>Does the title keep "transforms"?</li>
+<li>"Funding cycles" and "gated reviews" in the subtitle against "the CFO sets the total and people sign every approval".</li>
+<li>The settled stage list: build/test/review/release, or execute/migrate.</li>
+<li>CAIO claim: "highest-impact, lowest-cost" or measured-before-funded.</li>
+<li>One piece for both readers, or a short CAIO companion.</li>
+<li>How far the Plan, Budget and Allocate headings go.</li>
+<li>Whether MIT's 95% figure appears.</li>
+<li>Which token figure goes public: $94.84 measured, $69–$1,302 at list, or "under $10,000 on average".</li>
+<li>The year line with three named customers and others by rank and industry.</li>
+<li>"Tokenized automation" defined in one clause, or "token budget" for bank readers.</li>
+<li>Close on the offer sentence or no call to action.</li>
+<li>Whether figure 13 runs with no customer board behind it.</li>
+<li>The economics draft has "answer key" in one heading and "waits" in several passages, against standing rules.</li>
+</ol>
+<h2>Sources added</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Date</th>
+<th>URL</th>
+<th>Figure</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMB M-25-21</td>
+<td>2025-04-03</td>
+<td>whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf</td>
+<td>Replaces M-24-10; CAIO within 60 days, may be the CIO; "provide guidance on AI investments to the agency head and agency CFO"</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>IBM IBV CEO study</td>
+<td>2026-05-04</td>
+<td>newsroom.ibm.com/2026-05-04-ibm-study-ceos-are-reshaping-c-suite-roles-for-the-ai-era</td>
+<td>76% have a CAIO in 2026, up from 26%</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>IBM IBV CAIO study</td>
+<td>2026-11-17</td>
+<td>technode.global/prnasia/ibm-study-chief-ai-officers-see-where-ai-creates-value-but-few-control-investment-decisions/</td>
+<td>18% full control; 75% say governance, risk or compliance delays AI-driven action</td>
+<td>READ (press)</td>
+</tr>
+<tr>
+<td>Verdantix</td>
+<td>2026-09-10</td>
+<td>verdantix.com/insights/blog/too-many-stakeholders-are-spoiling-the-ai-broth--key-insights-from-the-2026-verdantix-ai-global-survey</td>
+<td>CAIO 4%, CEO 40%, CIO 23%</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Wharton and GBK</td>
+<td>2026-10-13</td>
+<td>knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/</td>
+<td>58% with a new CAIO report strongly positive ROI vs 8%</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Gartner 2027 CIO Agenda</td>
+<td>2026-10-19</td>
+<td>eweek.com/news/gartner-cio-ai-value-rules/</td>
+<td>13% value; 58% cost pressure; 51% higher TCO</td>
+<td>SECONDARY</td>
+</tr>
+<tr>
+<td>CIO.com State of the CIO 2026</td>
+<td>2026-06-01; 2026-04-24</td>
+<td>cio.com/article/4178006/... ; cio.com/article/4162949/...</td>
+<td>19% met goals; 47% formal metrics; 24% uncertain</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Thoughtworks Global CIO Survey</td>
+<td>2026-10</td>
+<td>thoughtworks.com/insights/reports/global-cio-survey-2026</td>
+<td>89% redesigning workflows</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>BCG AI Radar 2026</td>
+<td>2026-01-15</td>
+<td>bcg.com/publications/2026/as-ai-investments-surge-ceos-take-the-lead</td>
+<td>72% CEOs main decision maker; spend 0.8%→1.7% of revenue</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>BCG tech function</td>
+<td>2026-01-06</td>
+<td>web-assets.bcg.com/pdf-src/prod-live/how-ai-is-paying-off-in-the-tech-function.pdf</td>
+<td>7%→13%; 5% at scale; modernization a seventh use case</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>McKinsey State of AI 2026</td>
+<td>2026-08</td>
+<td>mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</td>
+<td>37% some EBIT; 32% declined to buy; ~20% constrained by operating costs</td>
+<td>SNIPPET</td>
+</tr>
+<tr>
+<td>MIT NANDA via Fortune</td>
+<td>2025-07</td>
+<td>fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/</td>
+<td>95% failure rate</td>
+<td>SECONDARY</td>
+</tr>
+<tr>
+<td>Menlo Ventures 2026</td>
+<td>2026-11-03</td>
+<td>menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf</td>
+<td>$77.3B apps; coding $34.0B, 7.7×</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Anthropic Economic Index</td>
+<td>2026-03-24</td>
+<td>anthropic.com/research/economic-index-march-2026-report</td>
+<td>Coding most common; 35%</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>CIO.com on modernization budgets</td>
+<td>2026-09-24</td>
+<td>cio.com/article/4225165/ai-spending-puts-the-squeeze-on-it-modernization-risking-roi.html</td>
+<td>61% paused or cut</td>
+<td>SECONDARY</td>
+</tr>
+<tr>
+<td>a16z LLMflation</td>
+<td>2024-11-12</td>
+<td>a16z.com/llmflation-llm-inference-cost/</td>
+<td>10× a year; $60 to $0.06/M</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Epoch AI</td>
+<td>2026-09-22</td>
+<td>epoch.ai/publications/the-plunging-price-of-thought</td>
+<td>~47%/quarter; 32% two years after debut</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Anthropic pricing</td>
+<td>read 2026-12-12</td>
+<td>platform.claude.com/docs/en/about-claude/pricing</td>
+<td>Cache reads 0.1×, 0.05×, 0.025× input</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>Ramp/Citadel via TechCrunch</td>
+<td>2026-12-09</td>
+<td>techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/</td>
+<td>Consumption +89%, price −47%, spend flat</td>
+<td>SECONDARY</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Tyler's decisions (2026-12-12)</h2>
+<ul>
+<li>Proof: deck slide 2 (<code>collapse</code>) measures the end-to-end cycle for each customer project. Pieces are missing on each, but they are the proof points.</li>
+<li>Plan, Budget and Allocate rest on argument; anecdotal evidence is plentiful and acceptable.</li>
+<li>CCS Medical is not cleared to be named.</li>
+<li>The CAIO claim is "highest impact, lowest cost".</li>
+<li>One single piece for CIO and CAIO; no companion.</li>
+<li>Stages: plan, budget, allocate, build, test, review, release.</li>
+</ul></section>
+</main></body></html>

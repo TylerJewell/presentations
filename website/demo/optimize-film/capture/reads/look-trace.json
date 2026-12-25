@@ -1,0 +1,4072 @@
+[
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:47:54.741Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:30.741Z",
+    "loss": 2.3872,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:06.741Z",
+    "loss": 2.3699,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:42.741Z",
+    "loss": 2.3495,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:18.741Z",
+    "loss": 2.3254,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:54.741Z",
+    "loss": 2.2978,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:30.741Z",
+    "loss": 2.2676,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:06.741Z",
+    "loss": 2.236,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:42.741Z",
+    "loss": 2.2047,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:53:18.741Z",
+    "loss": 2.1751,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 40,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:53:45.741Z",
+    "loss": 2.1546,
+    "maxMemoryGb": 17.9585,
+    "maxMemoryReservedGb": 21.1893,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6097,
+     "train/epoch": 0.0667
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:50.566Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:09.867Z",
+    "loss": 2.3892,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:29.168Z",
+    "loss": 2.3738,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:48.469Z",
+    "loss": 2.3553,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:07.770Z",
+    "loss": 2.3332,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:27.071Z",
+    "loss": 2.3074,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:46.372Z",
+    "loss": 2.279,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:05.673Z",
+    "loss": 2.2493,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:24.974Z",
+    "loss": 2.2198,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:44.275Z",
+    "loss": 2.1919,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 41,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:03.577Z",
+    "loss": 2.1668,
+    "maxMemoryGb": 17.9694,
+    "maxMemoryReservedGb": 21.1961,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6075,
+     "train/epoch": 0.0683
+    }
+   },
+   {
+    "step": 45,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:22.878Z",
+    "loss": 2.1446,
+    "maxMemoryGb": 18.0104,
+    "maxMemoryReservedGb": 21.2221,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5988,
+     "train/epoch": 0.075
+    }
+   },
+   {
+    "step": 49,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:42.179Z",
+    "loss": 2.1252,
+    "maxMemoryGb": 18.0475,
+    "maxMemoryReservedGb": 21.2465,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5902,
+     "train/epoch": 0.0817
+    }
+   },
+   {
+    "step": 53,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:01.480Z",
+    "loss": 2.1076,
+    "maxMemoryGb": 18.081,
+    "maxMemoryReservedGb": 21.2693,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5816,
+     "train/epoch": 0.0883
+    }
+   },
+   {
+    "step": 57,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:20.781Z",
+    "loss": 2.0907,
+    "maxMemoryGb": 18.1114,
+    "maxMemoryReservedGb": 21.2906,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5731,
+     "train/epoch": 0.095
+    }
+   },
+   {
+    "step": 61,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:40.082Z",
+    "loss": 2.073,
+    "maxMemoryGb": 18.1389,
+    "maxMemoryReservedGb": 21.3106,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5647,
+     "train/epoch": 0.1017
+    }
+   },
+   {
+    "step": 65,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:59.383Z",
+    "loss": 2.0537,
+    "maxMemoryGb": 18.1637,
+    "maxMemoryReservedGb": 21.3292,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5563,
+     "train/epoch": 0.1083
+    }
+   },
+   {
+    "step": 69,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:18.684Z",
+    "loss": 2.0322,
+    "maxMemoryGb": 18.1862,
+    "maxMemoryReservedGb": 21.3467,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5479,
+     "train/epoch": 0.115
+    }
+   },
+   {
+    "step": 73,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:37.985Z",
+    "loss": 2.0087,
+    "maxMemoryGb": 18.2065,
+    "maxMemoryReservedGb": 21.363,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5396,
+     "train/epoch": 0.1217
+    }
+   },
+   {
+    "step": 77,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:57.286Z",
+    "loss": 1.9841,
+    "maxMemoryGb": 18.2249,
+    "maxMemoryReservedGb": 21.3783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5314,
+     "train/epoch": 0.1283
+    }
+   },
+   {
+    "step": 81,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:16.587Z",
+    "loss": 1.9595,
+    "maxMemoryGb": 18.2416,
+    "maxMemoryReservedGb": 21.3926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5232,
+     "train/epoch": 0.135
+    }
+   },
+   {
+    "step": 85,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:35.888Z",
+    "loss": 1.9365,
+    "maxMemoryGb": 18.2567,
+    "maxMemoryReservedGb": 21.406,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5151,
+     "train/epoch": 0.1417
+    }
+   },
+   {
+    "step": 89,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:55.189Z",
+    "loss": 1.9163,
+    "maxMemoryGb": 18.2703,
+    "maxMemoryReservedGb": 21.4185,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.507,
+     "train/epoch": 0.1483
+    }
+   },
+   {
+    "step": 93,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:14.491Z",
+    "loss": 1.8998,
+    "maxMemoryGb": 18.2827,
+    "maxMemoryReservedGb": 21.4302,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.499,
+     "train/epoch": 0.155
+    }
+   },
+   {
+    "step": 97,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:33.792Z",
+    "loss": 1.887,
+    "maxMemoryGb": 18.2938,
+    "maxMemoryReservedGb": 21.4412,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.491,
+     "train/epoch": 0.1617
+    }
+   },
+   {
+    "step": 100,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:48.267Z",
+    "loss": 1.8797,
+    "evalPerplexity": 7.0189,
+    "maxMemoryGb": 18.3015,
+    "maxMemoryReservedGb": 21.4489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4851,
+     "train/epoch": 0.1667
+    }
+   },
+   {
+    "step": 101,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:53.093Z",
+    "loss": 1.8776,
+    "maxMemoryGb": 18.3039,
+    "maxMemoryReservedGb": 21.4514,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4831,
+     "train/epoch": 0.1683
+    }
+   },
+   {
+    "step": 105,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:12.394Z",
+    "loss": 1.8702,
+    "maxMemoryGb": 18.3131,
+    "maxMemoryReservedGb": 21.461,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4752,
+     "train/epoch": 0.175
+    }
+   },
+   {
+    "step": 109,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:31.695Z",
+    "loss": 1.8632,
+    "maxMemoryGb": 18.3213,
+    "maxMemoryReservedGb": 21.4699,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4674,
+     "train/epoch": 0.1817
+    }
+   },
+   {
+    "step": 113,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:50.996Z",
+    "loss": 1.8549,
+    "maxMemoryGb": 18.3288,
+    "maxMemoryReservedGb": 21.4783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4597,
+     "train/epoch": 0.1883
+    }
+   },
+   {
+    "step": 117,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:10.297Z",
+    "loss": 1.8437,
+    "maxMemoryGb": 18.3356,
+    "maxMemoryReservedGb": 21.4862,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.452,
+     "train/epoch": 0.195
+    }
+   },
+   {
+    "step": 121,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:29.598Z",
+    "loss": 1.8288,
+    "maxMemoryGb": 18.3417,
+    "maxMemoryReservedGb": 21.4935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4443,
+     "train/epoch": 0.2017
+    }
+   },
+   {
+    "step": 125,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:48.899Z",
+    "loss": 1.8098,
+    "maxMemoryGb": 18.3473,
+    "maxMemoryReservedGb": 21.5004,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4367,
+     "train/epoch": 0.2083
+    }
+   },
+   {
+    "step": 129,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:08.200Z",
+    "loss": 1.7874,
+    "maxMemoryGb": 18.3523,
+    "maxMemoryReservedGb": 21.5068,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4292,
+     "train/epoch": 0.215
+    }
+   },
+   {
+    "step": 133,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:27.501Z",
+    "loss": 1.7627,
+    "maxMemoryGb": 18.3568,
+    "maxMemoryReservedGb": 21.5128,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4217,
+     "train/epoch": 0.2217
+    }
+   },
+   {
+    "step": 137,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:46.802Z",
+    "loss": 1.7374,
+    "maxMemoryGb": 18.3609,
+    "maxMemoryReservedGb": 21.5184,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4142,
+     "train/epoch": 0.2283
+    }
+   },
+   {
+    "step": 141,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:06.103Z",
+    "loss": 1.7131,
+    "maxMemoryGb": 18.3647,
+    "maxMemoryReservedGb": 21.5237,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4068,
+     "train/epoch": 0.235
+    }
+   },
+   {
+    "step": 145,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:25.404Z",
+    "loss": 1.6912,
+    "maxMemoryGb": 18.368,
+    "maxMemoryReservedGb": 21.5286,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3994,
+     "train/epoch": 0.2417
+    }
+   },
+   {
+    "step": 149,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:44.706Z",
+    "loss": 1.6726,
+    "maxMemoryGb": 18.3711,
+    "maxMemoryReservedGb": 21.5332,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3921,
+     "train/epoch": 0.2483
+    }
+   },
+   {
+    "step": 153,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:04.007Z",
+    "loss": 1.6574,
+    "maxMemoryGb": 18.3738,
+    "maxMemoryReservedGb": 21.5375,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3849,
+     "train/epoch": 0.255
+    }
+   },
+   {
+    "step": 157,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:23.308Z",
+    "loss": 1.645,
+    "maxMemoryGb": 18.3763,
+    "maxMemoryReservedGb": 21.5416,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3777,
+     "train/epoch": 0.2617
+    }
+   },
+   {
+    "step": 161,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:42.609Z",
+    "loss": 1.6345,
+    "maxMemoryGb": 18.3786,
+    "maxMemoryReservedGb": 21.5453,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3705,
+     "train/epoch": 0.2683
+    }
+   },
+   {
+    "step": 165,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:01.910Z",
+    "loss": 1.6244,
+    "maxMemoryGb": 18.3806,
+    "maxMemoryReservedGb": 21.5489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3634,
+     "train/epoch": 0.275
+    }
+   },
+   {
+    "step": 169,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:21.211Z",
+    "loss": 1.6136,
+    "maxMemoryGb": 18.3824,
+    "maxMemoryReservedGb": 21.5522,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3563,
+     "train/epoch": 0.2817
+    }
+   },
+   {
+    "step": 173,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:40.512Z",
+    "loss": 1.6009,
+    "maxMemoryGb": 18.3841,
+    "maxMemoryReservedGb": 21.5552,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3493,
+     "train/epoch": 0.2883
+    }
+   },
+   {
+    "step": 177,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:59.813Z",
+    "loss": 1.5862,
+    "maxMemoryGb": 18.3856,
+    "maxMemoryReservedGb": 21.5581,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3423,
+     "train/epoch": 0.295
+    }
+   },
+   {
+    "step": 181,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:19.114Z",
+    "loss": 1.5695,
+    "maxMemoryGb": 18.387,
+    "maxMemoryReservedGb": 21.5608,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3354,
+     "train/epoch": 0.3017
+    }
+   },
+   {
+    "step": 185,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:38.415Z",
+    "loss": 1.552,
+    "maxMemoryGb": 18.3882,
+    "maxMemoryReservedGb": 21.5634,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3285,
+     "train/epoch": 0.3083
+    }
+   },
+   {
+    "step": 189,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:57.716Z",
+    "loss": 1.5346,
+    "maxMemoryGb": 18.3894,
+    "maxMemoryReservedGb": 21.5657,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3217,
+     "train/epoch": 0.315
+    }
+   },
+   {
+    "step": 193,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:17.017Z",
+    "loss": 1.5189,
+    "maxMemoryGb": 18.3904,
+    "maxMemoryReservedGb": 21.5679,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3149,
+     "train/epoch": 0.3217
+    }
+   },
+   {
+    "step": 197,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:36.318Z",
+    "loss": 1.5059,
+    "maxMemoryGb": 18.3913,
+    "maxMemoryReservedGb": 21.57,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3082,
+     "train/epoch": 0.3283
+    }
+   },
+   {
+    "step": 200,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:50.794Z",
+    "loss": 1.4982,
+    "evalPerplexity": 4.8069,
+    "maxMemoryGb": 18.3919,
+    "maxMemoryReservedGb": 21.5715,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3031,
+     "train/epoch": 0.3333
+    }
+   },
+   {
+    "step": 201,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:55.620Z",
+    "loss": 1.4961,
+    "maxMemoryGb": 18.3921,
+    "maxMemoryReservedGb": 21.5719,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3015,
+     "train/epoch": 0.335
+    }
+   },
+   {
+    "step": 205,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:14.921Z",
+    "loss": 1.4894,
+    "maxMemoryGb": 18.3929,
+    "maxMemoryReservedGb": 21.5737,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2948,
+     "train/epoch": 0.3417
+    }
+   },
+   {
+    "step": 209,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:34.222Z",
+    "loss": 1.4851,
+    "maxMemoryGb": 18.3935,
+    "maxMemoryReservedGb": 21.5754,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2882,
+     "train/epoch": 0.3483
+    }
+   },
+   {
+    "step": 213,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:53.523Z",
+    "loss": 1.4817,
+    "maxMemoryGb": 18.3942,
+    "maxMemoryReservedGb": 21.577,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2816,
+     "train/epoch": 0.355
+    }
+   },
+   {
+    "step": 217,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:12.824Z",
+    "loss": 1.4778,
+    "maxMemoryGb": 18.3947,
+    "maxMemoryReservedGb": 21.5785,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2751,
+     "train/epoch": 0.3617
+    }
+   },
+   {
+    "step": 221,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:32.125Z",
+    "loss": 1.4715,
+    "maxMemoryGb": 18.3952,
+    "maxMemoryReservedGb": 21.5799,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2686,
+     "train/epoch": 0.3683
+    }
+   },
+   {
+    "step": 225,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:51.426Z",
+    "loss": 1.4619,
+    "maxMemoryGb": 18.3957,
+    "maxMemoryReservedGb": 21.5812,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2622,
+     "train/epoch": 0.375
+    }
+   },
+   {
+    "step": 229,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:10.727Z",
+    "loss": 1.4482,
+    "maxMemoryGb": 18.3961,
+    "maxMemoryReservedGb": 21.5824,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2558,
+     "train/epoch": 0.3817
+    }
+   },
+   {
+    "step": 233,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:30.028Z",
+    "loss": 1.4307,
+    "maxMemoryGb": 18.3965,
+    "maxMemoryReservedGb": 21.5835,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2495,
+     "train/epoch": 0.3883
+    }
+   },
+   {
+    "step": 237,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:49.329Z",
+    "loss": 1.4102,
+    "maxMemoryGb": 18.3968,
+    "maxMemoryReservedGb": 21.5846,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2432,
+     "train/epoch": 0.395
+    }
+   },
+   {
+    "step": 241,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:08.630Z",
+    "loss": 1.3884,
+    "maxMemoryGb": 18.3971,
+    "maxMemoryReservedGb": 21.5856,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2369,
+     "train/epoch": 0.4017
+    }
+   },
+   {
+    "step": 245,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:27.931Z",
+    "loss": 1.3668,
+    "maxMemoryGb": 18.3974,
+    "maxMemoryReservedGb": 21.5865,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2307,
+     "train/epoch": 0.4083
+    }
+   },
+   {
+    "step": 249,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:47.232Z",
+    "loss": 1.3473,
+    "maxMemoryGb": 18.3976,
+    "maxMemoryReservedGb": 21.5874,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2245,
+     "train/epoch": 0.415
+    }
+   },
+   {
+    "step": 253,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:06.534Z",
+    "loss": 1.331,
+    "maxMemoryGb": 18.3979,
+    "maxMemoryReservedGb": 21.5882,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2183,
+     "train/epoch": 0.4217
+    }
+   },
+   {
+    "step": 257,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:25.835Z",
+    "loss": 1.3185,
+    "maxMemoryGb": 18.3981,
+    "maxMemoryReservedGb": 21.589,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2122,
+     "train/epoch": 0.4283
+    }
+   },
+   {
+    "step": 261,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:45.136Z",
+    "loss": 1.3097,
+    "maxMemoryGb": 18.3982,
+    "maxMemoryReservedGb": 21.5897,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2062,
+     "train/epoch": 0.435
+    }
+   },
+   {
+    "step": 265,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:04.437Z",
+    "loss": 1.3038,
+    "maxMemoryGb": 18.3984,
+    "maxMemoryReservedGb": 21.5903,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2001,
+     "train/epoch": 0.4417
+    }
+   },
+   {
+    "step": 269,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:23.738Z",
+    "loss": 1.2995,
+    "maxMemoryGb": 18.3986,
+    "maxMemoryReservedGb": 21.591,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1942,
+     "train/epoch": 0.4483
+    }
+   },
+   {
+    "step": 273,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:43.039Z",
+    "loss": 1.2953,
+    "maxMemoryGb": 18.3987,
+    "maxMemoryReservedGb": 21.5915,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1882,
+     "train/epoch": 0.455
+    }
+   },
+   {
+    "step": 277,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:02.340Z",
+    "loss": 1.2899,
+    "maxMemoryGb": 18.3988,
+    "maxMemoryReservedGb": 21.5921,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1823,
+     "train/epoch": 0.4617
+    }
+   },
+   {
+    "step": 281,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:21.641Z",
+    "loss": 1.2824,
+    "maxMemoryGb": 18.3989,
+    "maxMemoryReservedGb": 21.5926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1765,
+     "train/epoch": 0.4683
+    }
+   },
+   {
+    "step": 285,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:40.942Z",
+    "loss": 1.2725,
+    "maxMemoryGb": 18.399,
+    "maxMemoryReservedGb": 21.5931,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1706,
+     "train/epoch": 0.475
+    }
+   },
+   {
+    "step": 289,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:00.243Z",
+    "loss": 1.2607,
+    "maxMemoryGb": 18.3991,
+    "maxMemoryReservedGb": 21.5935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1649,
+     "train/epoch": 0.4817
+    }
+   },
+   {
+    "step": 293,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:19.544Z",
+    "loss": 1.2479,
+    "maxMemoryGb": 18.3992,
+    "maxMemoryReservedGb": 21.5939,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1591,
+     "train/epoch": 0.4883
+    }
+   },
+   {
+    "step": 297,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:38.845Z",
+    "loss": 1.2353,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5943,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1534,
+     "train/epoch": 0.495
+    }
+   },
+   {
+    "step": 300,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:53.321Z",
+    "loss": 1.2268,
+    "evalPerplexity": 3.6441,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5946,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1491,
+     "train/epoch": 0.5
+    }
+   },
+   {
+    "step": 301,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:58.146Z",
+    "loss": 1.2242,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.5947,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1477,
+     "train/epoch": 0.5017
+    }
+   },
+   {
+    "step": 305,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:17.447Z",
+    "loss": 1.2155,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.595,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1421,
+     "train/epoch": 0.5083
+    }
+   },
+   {
+    "step": 309,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:36.749Z",
+    "loss": 1.2096,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5954,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1365,
+     "train/epoch": 0.515
+    }
+   },
+   {
+    "step": 313,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:56.050Z",
+    "loss": 1.2061,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5957,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1309,
+     "train/epoch": 0.5217
+    }
+   },
+   {
+    "step": 317,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:15.351Z",
+    "loss": 1.2042,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5959,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1254,
+     "train/epoch": 0.5283
+    }
+   },
+   {
+    "step": 321,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:34.652Z",
+    "loss": 1.2025,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5962,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1199,
+     "train/epoch": 0.535
+    }
+   },
+   {
+    "step": 325,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:53.953Z",
+    "loss": 1.1993,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5964,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1145,
+     "train/epoch": 0.5417
+    }
+   },
+   {
+    "step": 329,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:13.254Z",
+    "loss": 1.1935,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5967,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1091,
+     "train/epoch": 0.5483
+    }
+   },
+   {
+    "step": 333,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:32.555Z",
+    "loss": 1.184,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5969,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1037,
+     "train/epoch": 0.555
+    }
+   },
+   {
+    "step": 337,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:51.856Z",
+    "loss": 1.1707,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5971,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0984,
+     "train/epoch": 0.5617
+    }
+   },
+   {
+    "step": 341,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:11.157Z",
+    "loss": 1.1542,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5973,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0931,
+     "train/epoch": 0.5683
+    }
+   },
+   {
+    "step": 345,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:30.458Z",
+    "loss": 1.1356,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5975,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0878,
+     "train/epoch": 0.575
+    }
+   },
+   {
+    "step": 349,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:49.759Z",
+    "loss": 1.1167,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5976,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0826,
+     "train/epoch": 0.5817
+    }
+   },
+   {
+    "step": 353,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:09.060Z",
+    "loss": 1.0993,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5978,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0774,
+     "train/epoch": 0.5883
+    }
+   },
+   {
+    "step": 357,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:28.361Z",
+    "loss": 1.0847,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5979,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0722,
+     "train/epoch": 0.595
+    }
+   },
+   {
+    "step": 361,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:47.663Z",
+    "loss": 1.0741,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.598,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0671,
+     "train/epoch": 0.6017
+    }
+   },
+   {
+    "step": 365,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:06.964Z",
+    "loss": 1.0677,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5982,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.062,
+     "train/epoch": 0.6083
+    }
+   },
+   {
+    "step": 369,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:26.265Z",
+    "loss": 1.065,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5983,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0569,
+     "train/epoch": 0.615
+    }
+   },
+   {
+    "step": 372,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:40.741Z",
+    "loss": 1.081,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5984,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0531,
+     "train/epoch": 0.62
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/flows/flow/flow-f7b5e911",
+  "status": 200,
+  "body": {
+   "row": {
+    "kind": "flow",
+    "id": "flow-f7b5e911",
+    "title": "POST /support/conversations/{sessionId}/messages",
+    "startedAt": "2026-11-24T18:19:45.741Z",
+    "endedAt": "2026-11-24T18:19:48.524Z",
+    "durationMs": 2783,
+    "components": [
+     "applicant-support",
+     "support-answer-judge",
+     "support-session"
+    ],
+    "sessions": [
+     "support-A-1088-0b7e"
+    ],
+    "models": [
+     "frontier-mini"
+    ],
+    "tokens": {
+     "input": 5088,
+     "output": 124,
+     "total": 5212,
+     "cached": 0
+    },
+    "cost": 0.002234,
+    "modelCalls": 3,
+    "toolCalls": 1,
+    "evaluations": {
+     "passed": 1,
+     "failed": 0,
+     "inconclusive": 0,
+     "error": 0
+    },
+    "gateway": {
+     "exchanges": 2,
+     "transforms": 0,
+     "cacheHits": 0
+    },
+    "status": "ok",
+    "traceIds": [
+     "8e2e8c3967e66f88abb3549633c61b1e"
+    ],
+    "simulated": false,
+    "properties": {}
+   },
+   "records": [
+    {
+     "metadata": {
+      "recordId": "rec-4b85fc-0",
+      "recordType": "RECORD_TYPE_ACTIVITY",
+      "recordPurpose": "RECORD_PURPOSE_OBSERVATION",
+      "source": {
+       "componentId": "applicant-support"
+      },
+      "timestamp": "2026-11-24T18:19:45.749Z",
+      "references": [
+       {
+        "type": "REFERENCE_TYPE_FLOW",
+        "id": "flow-f7b5e911"
+       },
+       {
+        "type": "REFERENCE_TYPE_SESSION",
+        "id": "support-A-1088-0b7e"
+       },
+       {
+        "type": "REFERENCE_TYPE_TRACE",
+        "id": "8e2e8c3967e66f88abb3549633c61b1e"
+       }
+      ]
+     },
+     "activity": {
+      "events": [
+       {
+        "flowStarted": {
+         "title": "POST /support/conversations/{sessionId}/messages"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "metadata": {
+      "recordId": "rec-4b85fc-2",
+      "recordType": "RECORD_TYPE_TOOL_CALL",
+      "recordPurpose": "RECORD_PURPOSE_INTENTION",
+      "source": {
+       "componentId": "applicant-support"
+      },
+      "timestamp": "2026-11-24T18:19:46.624Z",
+      "references": [
+       {
+        "type": "REFERENCE_TYPE_FLOW",
+        "id": "flow-f7b5e911"
+       },
+       {
+        "type": "REFERENCE_TYPE_SESSION",
+        "id": "support-A-1088-0b7e"
+       },
+       {
+        "type": "REFERENCE_TYPE_TRACE",
+        "id": "8e2e8c3967e66f88abb3549633c61b1e"
+       }
+      ]
+     },
+     "toolCall": {
+      "toolCallId": "call-ce2a",
+      "toolName": "getApplicationStatus",
+      "arguments": "{\"applicationReference\":\"A-1088\"}"
+     }
+    },
+    {
+     "metadata": {
+      "recordId": "rec-4b85fc-1",
+      "recordType": "RECORD_TYPE_INTERACTION",
+      "recordPurpose": "RECORD_PURPOSE_OBSERVATION",
+      "source": {
+       "componentId": "applicant-support"
+      },
+      "timestamp": "2026-11-24T18:19:47.866Z",
+      "references": [
+       {
+        "type": "REFERENCE_TYPE_FLOW",
+        "id": "flow-f7b5e911"
+       },
+       {
+        "type": "REFERENCE_TYPE_SESSION",
+        "id": "support-A-1088-0b7e"
+       },
+       {
+        "type": "REFERENCE_TYPE_TRACE",
+        "id": "8e2e8c3967e66f88abb3549633c61b1e"
+       }
+      ]
+     },
+     "interaction": {
+      "interactionMetadata": {
+       "callStartedAt": "2026-11-24T18:19:45.749Z",
+       "callFinishedAt": "2026-11-24T18:19:47.866Z",
+       "finishedReason": "STOP",
+       "modelConfig": {
+        "provider": "stub-frontier",
+        "model": "frontier-mini",
+        "temperature": "0.2"
+       }
+      },
+      "systemMessage": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return.",
+      "inputMessage": {
+       "contents": [
+        {
+         "text": {
+          "text": "Which documents do you still need for A-1088?"
+         }
+        }
+       ]
+      },
+      "modelResponses": [
+       {
+        "id": "resp-66dca9",
+        "thinking": "Look up the outstanding documents.",
+        "content": "",
+        "toolCalls": [
+         {
+          "id": "call-ce2a",
+          "name": "getApplicationStatus",
+          "arguments": "{\"applicationReference\":\"A-1088\"}",
+          "response": "{\"status\":\"DOCUMENTS_REQUESTED\",\"missing\":[\"payslip\",\"bank statement\"],\"deadline\":\"2026-11-27\"}"
+         }
+        ],
+        "inputTokenCount": 2098,
+        "outputTokenCount": 30
+       },
+       {
+        "id": "resp-d12b89",
+        "thinking": "Look up the outstanding documents.",
+        "content": "We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue.",
+        "toolCalls": [],
+        "inputTokenCount": 2350,
+        "outputTokenCount": 64
+       }
+      ],
+      "failureReason": "",
+      "failureDescription": ""
+     }
+    },
+    {
+     "metadata": {
+      "recordId": "rec-4b85fc-10",
+      "recordType": "RECORD_TYPE_EVALUATION",
+      "recordPurpose": "RECORD_PURPOSE_OBSERVATION",
+      "source": {
+       "componentId": "support-answer-judge"
+      },
+      "timestamp": "2026-11-24T18:19:48.511Z",
+      "references": [
+       {
+        "type": "REFERENCE_TYPE_FLOW",
+        "id": "flow-f7b5e911"
+       },
+       {
+        "type": "REFERENCE_TYPE_SESSION",
+        "id": "support-A-1088-0b7e"
+       },
+       {
+        "type": "REFERENCE_TYPE_TRACE",
+        "id": "8e2e8c3967e66f88abb3549633c61b1e"
+       }
+      ]
+     },
+     "evaluation": {
+      "triggerSource": "TRIGGER_SOURCE_ON_INTERACTION",
+      "subject": {
+       "reference": {
+        "type": "REFERENCE_TYPE_INTERACTION",
+        "id": "rec-4b85fc-1"
+       },
+       "componentId": "applicant-support"
+      },
+      "verdict": {
+       "evaluation": {
+        "passed": true,
+        "explanation": "Lists the documents from the lookup.",
+        "score": 0.9,
+        "label": "pass",
+        "attributes": {}
+       }
+      }
+     }
+    }
+   ],
+   "exchanges": [
+    {
+     "id": "01M4MWRTMJXDG1PTHGMQMSFPP6",
+     "traceId": "8e2e8c3967e66f88abb3549633c61b1e",
+     "startedAt": "2026-11-24T18:19:45.753Z",
+     "endedAt": "2026-11-24T18:19:46.617Z",
+     "durationMs": 864,
+     "caller": "loan-origination",
+     "status": "ok",
+     "tokens": {
+      "input": 2098,
+      "output": 30,
+      "total": 2128,
+      "cached": 0
+     },
+     "stages": [
+      {
+       "kind": "incoming",
+       "name": "Client request",
+       "startedAt": "2026-11-24T18:19:45.753Z",
+       "durationMs": 1.1,
+       "summary": "loan-origination asked for frontier-mini.",
+       "facts": [
+        {
+         "name": "Caller",
+         "value": "loan-origination/applicant-support"
+        },
+        {
+         "name": "Model asked for",
+         "value": "frontier-mini"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "analysis",
+       "name": "Use case classifier",
+       "startedAt": "2026-11-24T18:19:45.755Z",
+       "durationMs": 12,
+       "summary": "Use case applicant-support matched.",
+       "facts": [
+        {
+         "name": "Use case",
+         "value": "applicant-support"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "cache",
+       "name": "Response cache",
+       "startedAt": "2026-11-24T18:19:45.768Z",
+       "durationMs": 3,
+       "summary": "No cached answer.",
+       "cache": {
+        "hit": false
+       },
+       "captured": "captured"
+      },
+      {
+       "kind": "route",
+       "name": "Route",
+       "startedAt": "2026-11-24T18:19:45.772Z",
+       "durationMs": 1,
+       "summary": "Routed to frontier-mini.",
+       "facts": [
+        {
+         "name": "Destination",
+         "value": "stub-frontier/frontier-mini"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "destination",
+       "name": "stub-frontier frontier-mini",
+       "startedAt": "2026-11-24T18:19:45.774Z",
+       "durationMs": 834,
+       "summary": "frontier-mini answered.",
+       "captured": "captured"
+      }
+     ]
+    },
+    {
+     "id": "01M4YVGJH3A89YQTQDQPVAA5N5",
+     "traceId": "8e2e8c3967e66f88abb3549633c61b1e",
+     "startedAt": "2026-11-24T18:19:46.689Z",
+     "endedAt": "2026-11-24T18:19:47.859Z",
+     "durationMs": 1170,
+     "caller": "loan-origination",
+     "status": "ok",
+     "tokens": {
+      "input": 2350,
+      "output": 64,
+      "total": 2414,
+      "cached": 0
+     },
+     "stages": [
+      {
+       "kind": "incoming",
+       "name": "Client request",
+       "startedAt": "2026-11-24T18:19:46.689Z",
+       "durationMs": 1.1,
+       "summary": "loan-origination asked for frontier-mini.",
+       "facts": [
+        {
+         "name": "Caller",
+         "value": "loan-origination/applicant-support"
+        },
+        {
+         "name": "Model asked for",
+         "value": "frontier-mini"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "analysis",
+       "name": "Use case classifier",
+       "startedAt": "2026-11-24T18:19:46.691Z",
+       "durationMs": 12,
+       "summary": "Use case applicant-support matched.",
+       "facts": [
+        {
+         "name": "Use case",
+         "value": "applicant-support"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "cache",
+       "name": "Response cache",
+       "startedAt": "2026-11-24T18:19:46.704Z",
+       "durationMs": 3,
+       "summary": "No cached answer.",
+       "cache": {
+        "hit": false
+       },
+       "captured": "captured"
+      },
+      {
+       "kind": "route",
+       "name": "Route",
+       "startedAt": "2026-11-24T18:19:46.708Z",
+       "durationMs": 1,
+       "summary": "Routed to frontier-mini.",
+       "facts": [
+        {
+         "name": "Destination",
+         "value": "stub-frontier/frontier-mini"
+        }
+       ],
+       "captured": "captured"
+      },
+      {
+       "kind": "destination",
+       "name": "stub-frontier frontier-mini",
+       "startedAt": "2026-11-24T18:19:46.710Z",
+       "durationMs": 1140,
+       "summary": "frontier-mini answered.",
+       "captured": "captured"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "recordId": "rec-4b85fc-1",
+     "responseId": "resp-66dca9",
+     "exchangeId": "01M4MWRTMJXDG1PTHGMQMSFPP6"
+    },
+    {
+     "recordId": "rec-4b85fc-1",
+     "responseId": "resp-d12b89",
+     "exchangeId": "01M4YVGJH3A89YQTQDQPVAA5N5"
+    }
+   ],
+   "spans": [
+    {
+     "spanId": "3993ad77b459b32a",
+     "parentSpanId": null,
+     "name": "POST /support/conversations/{sessionId}/messages",
+     "kind": "request",
+     "service": "loan-origination",
+     "component": "com.example.loanorigination.api.Endpoint",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.route": "/support/conversations/{sessionId}/messages",
+      "akka.component.type": "http-endpoint",
+      "http.response.status_code": 200
+     },
+     "startedAt": "2026-11-24T18:19:45.741Z",
+     "endedAt": "2026-11-24T18:19:48.524Z",
+     "durationMs": 2783,
+     "status": "ok"
+    },
+    {
+     "spanId": "1594d8e9096965dc",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Agent: applicant-support",
+     "kind": "agent",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.id": "applicant-support",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "akka.component.type": "agent"
+     },
+     "startedAt": "2026-11-24T18:19:45.749Z",
+     "endedAt": "2026-11-24T18:19:48.522Z",
+     "durationMs": 2773,
+     "status": "ok"
+    },
+    {
+     "spanId": "d8271c34d4a08fac",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:45.749Z",
+     "endedAt": "2026-11-24T18:19:46.619Z",
+     "durationMs": 870,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "stub-frontier",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "gen_ai.usage.input_tokens": 2098,
+      "gen_ai.usage.output_tokens": 30
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return."
+       },
+       {
+        "role": "user",
+        "content": "Which documents do you still need for A-1088?"
+       }
+      ],
+      "response": [
+       {
+        "id": "call-ce2a",
+        "name": "getApplicationStatus",
+        "arguments": "{\"applicationReference\":\"A-1088\"}",
+        "response": "{\"status\":\"DOCUMENTS_REQUESTED\",\"missing\":[\"payslip\",\"bank statement\"],\"deadline\":\"2026-11-27\"}"
+       }
+      ]
+     }
+    },
+    {
+     "spanId": "95ec08574b64196d",
+     "parentSpanId": "d8271c34d4a08fac",
+     "name": "POST /v1/chat/completions",
+     "kind": "request",
+     "service": "agentgateway",
+     "component": "listener/http",
+     "startedAt": "2026-11-24T18:19:45.753Z",
+     "endedAt": "2026-11-24T18:19:46.617Z",
+     "durationMs": 864,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.status": 200,
+      "jwt.sub": "loan-origination",
+      "gen_ai.request.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "36bb512debddb3ef",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "Classifier: use case",
+     "kind": "classifier",
+     "service": "gateway-router",
+     "component": "classifier",
+     "startedAt": "2026-11-24T18:19:45.755Z",
+     "endedAt": "2026-11-24T18:19:45.767Z",
+     "durationMs": 12,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "classifier.name": "use-case",
+      "classifier.label": "applicant-support",
+      "classifier.score": 0.93
+     }
+    },
+    {
+     "spanId": "609532506d276810",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "Route: frontier-mini",
+     "kind": "route",
+     "service": "gateway-router",
+     "component": "router",
+     "startedAt": "2026-11-24T18:19:45.768Z",
+     "endedAt": "2026-11-24T18:19:45.769Z",
+     "durationMs": 1,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "x-optimize-route": "loan/frontier-mini",
+      "x-optimize-use-case": "applicant-support"
+     }
+    },
+    {
+     "spanId": "e8d92d4a45dc9ca1",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "stub-frontier frontier-mini",
+     "kind": "destination",
+     "service": "agentgateway",
+     "component": "backend/stub-frontier",
+     "startedAt": "2026-11-24T18:19:45.770Z",
+     "endedAt": "2026-11-24T18:19:46.611Z",
+     "durationMs": 841,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "48d7907d386d7fa9",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "Tool: getApplicationStatus",
+     "kind": "tool-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:46.624Z",
+     "endedAt": "2026-11-24T18:19:46.682Z",
+     "durationMs": 58,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "getApplicationStatus",
+      "gen_ai.tool.call.id": "call-ce2a"
+     },
+     "content": {
+      "toolArguments": {
+       "applicationReference": "A-1088"
+      },
+      "toolResult": {
+       "status": "DOCUMENTS_REQUESTED",
+       "missing": [
+        "payslip",
+        "bank statement"
+       ],
+       "deadline": "2026-11-27"
+      }
+     }
+    },
+    {
+     "spanId": "4de4dfbef6ae137d",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:46.685Z",
+     "endedAt": "2026-11-24T18:19:47.861Z",
+     "durationMs": 1176,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "stub-frontier",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "gen_ai.usage.input_tokens": 2350,
+      "gen_ai.usage.output_tokens": 64
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return."
+       },
+       {
+        "role": "user",
+        "content": "Which documents do you still need for A-1088?"
+       }
+      ],
+      "response": "We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue."
+     }
+    },
+    {
+     "spanId": "3874e529c1012e05",
+     "parentSpanId": "4de4dfbef6ae137d",
+     "name": "POST /v1/chat/completions",
+     "kind": "request",
+     "service": "agentgateway",
+     "component": "listener/http",
+     "startedAt": "2026-11-24T18:19:46.689Z",
+     "endedAt": "2026-11-24T18:19:47.859Z",
+     "durationMs": 1170,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.status": 200,
+      "jwt.sub": "loan-origination",
+      "gen_ai.request.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "b024ce06dc775acc",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "Classifier: use case",
+     "kind": "classifier",
+     "service": "gateway-router",
+     "component": "classifier",
+     "startedAt": "2026-11-24T18:19:46.691Z",
+     "endedAt": "2026-11-24T18:19:46.703Z",
+     "durationMs": 12,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "classifier.name": "use-case",
+      "classifier.label": "applicant-support",
+      "classifier.score": 0.93
+     }
+    },
+    {
+     "spanId": "713b68a0c319ed26",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "Route: frontier-mini",
+     "kind": "route",
+     "service": "gateway-router",
+     "component": "router",
+     "startedAt": "2026-11-24T18:19:46.704Z",
+     "endedAt": "2026-11-24T18:19:46.705Z",
+     "durationMs": 1,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "x-optimize-route": "loan/frontier-mini",
+      "x-optimize-use-case": "applicant-support"
+     }
+    },
+    {
+     "spanId": "3d6d8c7f163e2645",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "stub-frontier frontier-mini",
+     "kind": "destination",
+     "service": "agentgateway",
+     "component": "backend/stub-frontier",
+     "startedAt": "2026-11-24T18:19:46.706Z",
+     "endedAt": "2026-11-24T18:19:47.853Z",
+     "durationMs": 1147,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "8a3111825cb31e5e",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Agent: support-answer-judge",
+     "kind": "agent",
+     "service": "loan-origination",
+     "component": "support-answer-judge",
+     "startedAt": "2026-11-24T18:19:47.866Z",
+     "endedAt": "2026-11-24T18:19:48.506Z",
+     "durationMs": 640,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.id": "support-answer-judge",
+      "akka.component.type": "agent"
+     }
+    },
+    {
+     "spanId": "fe62cbc801d839d8",
+     "parentSpanId": "8a3111825cb31e5e",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "support-answer-judge",
+     "startedAt": "2026-11-24T18:19:47.871Z",
+     "endedAt": "2026-11-24T18:19:48.496Z",
+     "durationMs": 625,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.usage.input_tokens": 640,
+      "gen_ai.usage.output_tokens": 30
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You judge one answer of the applicant support assistant. Pass it when it answers what was asked, uses only facts from its lookups, and is two to four short sentences. Answer with JSON: passed, score from 0 to 1, and a one-sentence explanation."
+       },
+       {
+        "role": "user",
+        "content": "Question: Which documents do you still need for A-1088?\nAnswer: We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue."
+       }
+      ],
+      "response": "{\"passed\":true,\"score\":0.9,\"explanation\":\"Lists the documents from the lookup.\"}"
+     }
+    },
+    {
+     "spanId": "283737b6640bef14",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Event Sourced Entity: support-session AppendTurn",
+     "kind": "entity",
+     "service": "loan-origination",
+     "component": "support-session",
+     "startedAt": "2026-11-24T18:19:48.511Z",
+     "endedAt": "2026-11-24T18:19:48.520Z",
+     "durationMs": 9,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "akka.entity.id": "support-A-1088-0b7e",
+      "akka.entity.command.name": "AppendTurn",
+      "akka.component.type": "event-sourced-entity"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/8e2e8c3967e66f88abb3549633c61b1e",
+  "status": 200,
+  "body": {
+   "summary": {
+    "traceId": "8e2e8c3967e66f88abb3549633c61b1e",
+    "startedAt": "2026-11-24T18:19:45.741Z",
+    "endedAt": "2026-11-24T18:19:48.524Z",
+    "durationMs": 2783,
+    "entry": "POST /support/conversations/{sessionId}/messages",
+    "caller": "loan-origination",
+    "destination": "frontier-mini",
+    "services": [
+     "loan-origination",
+     "agentgateway",
+     "gateway-router"
+    ],
+    "agents": [
+     "applicant-support",
+     "support-answer-judge"
+    ],
+    "sessions": [
+     "support-A-1088-0b7e"
+    ],
+    "models": [
+     "frontier-mini"
+    ],
+    "tokens": {
+     "input": 5088,
+     "output": 124,
+     "total": 5212
+    },
+    "status": "ok",
+    "captures": [
+     "runtime",
+     "gateway"
+    ],
+    "spanCount": 16
+   },
+   "spans": [
+    {
+     "spanId": "3993ad77b459b32a",
+     "parentSpanId": null,
+     "name": "POST /support/conversations/{sessionId}/messages",
+     "kind": "request",
+     "service": "loan-origination",
+     "component": "com.example.loanorigination.api.Endpoint",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.route": "/support/conversations/{sessionId}/messages",
+      "akka.component.type": "http-endpoint",
+      "http.response.status_code": 200
+     },
+     "startedAt": "2026-11-24T18:19:45.741Z",
+     "endedAt": "2026-11-24T18:19:48.524Z",
+     "durationMs": 2783,
+     "status": "ok"
+    },
+    {
+     "spanId": "1594d8e9096965dc",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Agent: applicant-support",
+     "kind": "agent",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.id": "applicant-support",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "akka.component.type": "agent"
+     },
+     "startedAt": "2026-11-24T18:19:45.749Z",
+     "endedAt": "2026-11-24T18:19:48.522Z",
+     "durationMs": 2773,
+     "status": "ok"
+    },
+    {
+     "spanId": "d8271c34d4a08fac",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:45.749Z",
+     "endedAt": "2026-11-24T18:19:46.619Z",
+     "durationMs": 870,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "stub-frontier",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "gen_ai.usage.input_tokens": 2098,
+      "gen_ai.usage.output_tokens": 30
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return."
+       },
+       {
+        "role": "user",
+        "content": "Which documents do you still need for A-1088?"
+       }
+      ],
+      "response": [
+       {
+        "id": "call-ce2a",
+        "name": "getApplicationStatus",
+        "arguments": "{\"applicationReference\":\"A-1088\"}",
+        "response": "{\"status\":\"DOCUMENTS_REQUESTED\",\"missing\":[\"payslip\",\"bank statement\"],\"deadline\":\"2026-11-27\"}"
+       }
+      ]
+     }
+    },
+    {
+     "spanId": "95ec08574b64196d",
+     "parentSpanId": "d8271c34d4a08fac",
+     "name": "POST /v1/chat/completions",
+     "kind": "request",
+     "service": "agentgateway",
+     "component": "listener/http",
+     "startedAt": "2026-11-24T18:19:45.753Z",
+     "endedAt": "2026-11-24T18:19:46.617Z",
+     "durationMs": 864,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.status": 200,
+      "jwt.sub": "loan-origination",
+      "gen_ai.request.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "36bb512debddb3ef",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "Classifier: use case",
+     "kind": "classifier",
+     "service": "gateway-router",
+     "component": "classifier",
+     "startedAt": "2026-11-24T18:19:45.755Z",
+     "endedAt": "2026-11-24T18:19:45.767Z",
+     "durationMs": 12,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "classifier.name": "use-case",
+      "classifier.label": "applicant-support",
+      "classifier.score": 0.93
+     }
+    },
+    {
+     "spanId": "609532506d276810",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "Route: frontier-mini",
+     "kind": "route",
+     "service": "gateway-router",
+     "component": "router",
+     "startedAt": "2026-11-24T18:19:45.768Z",
+     "endedAt": "2026-11-24T18:19:45.769Z",
+     "durationMs": 1,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "x-optimize-route": "loan/frontier-mini",
+      "x-optimize-use-case": "applicant-support"
+     }
+    },
+    {
+     "spanId": "e8d92d4a45dc9ca1",
+     "parentSpanId": "95ec08574b64196d",
+     "name": "stub-frontier frontier-mini",
+     "kind": "destination",
+     "service": "agentgateway",
+     "component": "backend/stub-frontier",
+     "startedAt": "2026-11-24T18:19:45.770Z",
+     "endedAt": "2026-11-24T18:19:46.611Z",
+     "durationMs": 841,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "48d7907d386d7fa9",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "Tool: getApplicationStatus",
+     "kind": "tool-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:46.624Z",
+     "endedAt": "2026-11-24T18:19:46.682Z",
+     "durationMs": 58,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "getApplicationStatus",
+      "gen_ai.tool.call.id": "call-ce2a"
+     },
+     "content": {
+      "toolArguments": {
+       "applicationReference": "A-1088"
+      },
+      "toolResult": {
+       "status": "DOCUMENTS_REQUESTED",
+       "missing": [
+        "payslip",
+        "bank statement"
+       ],
+       "deadline": "2026-11-27"
+      }
+     }
+    },
+    {
+     "spanId": "4de4dfbef6ae137d",
+     "parentSpanId": "1594d8e9096965dc",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "applicant-support",
+     "startedAt": "2026-11-24T18:19:46.685Z",
+     "endedAt": "2026-11-24T18:19:47.861Z",
+     "durationMs": 1176,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "stub-frontier",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini",
+      "gen_ai.conversation.id": "support-A-1088-0b7e",
+      "gen_ai.usage.input_tokens": 2350,
+      "gen_ai.usage.output_tokens": 64
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return."
+       },
+       {
+        "role": "user",
+        "content": "Which documents do you still need for A-1088?"
+       }
+      ],
+      "response": "We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue."
+     }
+    },
+    {
+     "spanId": "3874e529c1012e05",
+     "parentSpanId": "4de4dfbef6ae137d",
+     "name": "POST /v1/chat/completions",
+     "kind": "request",
+     "service": "agentgateway",
+     "component": "listener/http",
+     "startedAt": "2026-11-24T18:19:46.689Z",
+     "endedAt": "2026-11-24T18:19:47.859Z",
+     "durationMs": 1170,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "http.request.method": "POST",
+      "http.status": 200,
+      "jwt.sub": "loan-origination",
+      "gen_ai.request.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "b024ce06dc775acc",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "Classifier: use case",
+     "kind": "classifier",
+     "service": "gateway-router",
+     "component": "classifier",
+     "startedAt": "2026-11-24T18:19:46.691Z",
+     "endedAt": "2026-11-24T18:19:46.703Z",
+     "durationMs": 12,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "classifier.name": "use-case",
+      "classifier.label": "applicant-support",
+      "classifier.score": 0.93
+     }
+    },
+    {
+     "spanId": "713b68a0c319ed26",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "Route: frontier-mini",
+     "kind": "route",
+     "service": "gateway-router",
+     "component": "router",
+     "startedAt": "2026-11-24T18:19:46.704Z",
+     "endedAt": "2026-11-24T18:19:46.705Z",
+     "durationMs": 1,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "x-optimize-route": "loan/frontier-mini",
+      "x-optimize-use-case": "applicant-support"
+     }
+    },
+    {
+     "spanId": "3d6d8c7f163e2645",
+     "parentSpanId": "3874e529c1012e05",
+     "name": "stub-frontier frontier-mini",
+     "kind": "destination",
+     "service": "agentgateway",
+     "component": "backend/stub-frontier",
+     "startedAt": "2026-11-24T18:19:46.706Z",
+     "endedAt": "2026-11-24T18:19:47.853Z",
+     "durationMs": 1147,
+     "status": "ok",
+     "capture": "gateway",
+     "events": [],
+     "attributes": {
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.response.model": "frontier-mini"
+     }
+    },
+    {
+     "spanId": "8a3111825cb31e5e",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Agent: support-answer-judge",
+     "kind": "agent",
+     "service": "loan-origination",
+     "component": "support-answer-judge",
+     "startedAt": "2026-11-24T18:19:47.866Z",
+     "endedAt": "2026-11-24T18:19:48.506Z",
+     "durationMs": 640,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.agent.id": "support-answer-judge",
+      "akka.component.type": "agent"
+     }
+    },
+    {
+     "spanId": "fe62cbc801d839d8",
+     "parentSpanId": "8a3111825cb31e5e",
+     "name": "LLM call: frontier-mini",
+     "kind": "model-call",
+     "service": "loan-origination",
+     "component": "support-answer-judge",
+     "startedAt": "2026-11-24T18:19:47.871Z",
+     "endedAt": "2026-11-24T18:19:48.496Z",
+     "durationMs": 625,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "frontier-mini",
+      "gen_ai.usage.input_tokens": 640,
+      "gen_ai.usage.output_tokens": 30
+     },
+     "content": {
+      "prompt": [
+       {
+        "role": "system",
+        "content": "You judge one answer of the applicant support assistant. Pass it when it answers what was asked, uses only facts from its lookups, and is two to four short sentences. Answer with JSON: passed, score from 0 to 1, and a one-sentence explanation."
+       },
+       {
+        "role": "user",
+        "content": "Question: Which documents do you still need for A-1088?\nAnswer: We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue."
+       }
+      ],
+      "response": "{\"passed\":true,\"score\":0.9,\"explanation\":\"Lists the documents from the lookup.\"}"
+     }
+    },
+    {
+     "spanId": "283737b6640bef14",
+     "parentSpanId": "3993ad77b459b32a",
+     "name": "Event Sourced Entity: support-session AppendTurn",
+     "kind": "entity",
+     "service": "loan-origination",
+     "component": "support-session",
+     "startedAt": "2026-11-24T18:19:48.511Z",
+     "endedAt": "2026-11-24T18:19:48.520Z",
+     "durationMs": 9,
+     "status": "ok",
+     "capture": "runtime",
+     "events": [],
+     "attributes": {
+      "akka.entity.id": "support-A-1088-0b7e",
+      "akka.entity.command.name": "AppendTurn",
+      "akka.component.type": "event-sourced-entity"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:47:54.741Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:30.741Z",
+    "loss": 2.3872,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:06.741Z",
+    "loss": 2.3699,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:42.741Z",
+    "loss": 2.3495,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:18.741Z",
+    "loss": 2.3254,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:54.741Z",
+    "loss": 2.2978,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:30.741Z",
+    "loss": 2.2676,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:06.741Z",
+    "loss": 2.236,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:42.741Z",
+    "loss": 2.2047,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:53:18.741Z",
+    "loss": 2.1751,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 40,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:53:45.741Z",
+    "loss": 2.1546,
+    "maxMemoryGb": 17.9585,
+    "maxMemoryReservedGb": 21.1893,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6097,
+     "train/epoch": 0.0667
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:50.566Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:09.867Z",
+    "loss": 2.3892,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:29.168Z",
+    "loss": 2.3738,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:48.469Z",
+    "loss": 2.3553,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:07.770Z",
+    "loss": 2.3332,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:27.071Z",
+    "loss": 2.3074,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:46.372Z",
+    "loss": 2.279,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:05.673Z",
+    "loss": 2.2493,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:24.974Z",
+    "loss": 2.2198,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:44.275Z",
+    "loss": 2.1919,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 41,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:03.577Z",
+    "loss": 2.1668,
+    "maxMemoryGb": 17.9694,
+    "maxMemoryReservedGb": 21.1961,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6075,
+     "train/epoch": 0.0683
+    }
+   },
+   {
+    "step": 45,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:22.878Z",
+    "loss": 2.1446,
+    "maxMemoryGb": 18.0104,
+    "maxMemoryReservedGb": 21.2221,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5988,
+     "train/epoch": 0.075
+    }
+   },
+   {
+    "step": 49,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:42.179Z",
+    "loss": 2.1252,
+    "maxMemoryGb": 18.0475,
+    "maxMemoryReservedGb": 21.2465,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5902,
+     "train/epoch": 0.0817
+    }
+   },
+   {
+    "step": 53,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:01.480Z",
+    "loss": 2.1076,
+    "maxMemoryGb": 18.081,
+    "maxMemoryReservedGb": 21.2693,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5816,
+     "train/epoch": 0.0883
+    }
+   },
+   {
+    "step": 57,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:20.781Z",
+    "loss": 2.0907,
+    "maxMemoryGb": 18.1114,
+    "maxMemoryReservedGb": 21.2906,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5731,
+     "train/epoch": 0.095
+    }
+   },
+   {
+    "step": 61,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:40.082Z",
+    "loss": 2.073,
+    "maxMemoryGb": 18.1389,
+    "maxMemoryReservedGb": 21.3106,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5647,
+     "train/epoch": 0.1017
+    }
+   },
+   {
+    "step": 65,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:59.383Z",
+    "loss": 2.0537,
+    "maxMemoryGb": 18.1637,
+    "maxMemoryReservedGb": 21.3292,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5563,
+     "train/epoch": 0.1083
+    }
+   },
+   {
+    "step": 69,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:18.684Z",
+    "loss": 2.0322,
+    "maxMemoryGb": 18.1862,
+    "maxMemoryReservedGb": 21.3467,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5479,
+     "train/epoch": 0.115
+    }
+   },
+   {
+    "step": 73,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:37.985Z",
+    "loss": 2.0087,
+    "maxMemoryGb": 18.2065,
+    "maxMemoryReservedGb": 21.363,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5396,
+     "train/epoch": 0.1217
+    }
+   },
+   {
+    "step": 77,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:57.286Z",
+    "loss": 1.9841,
+    "maxMemoryGb": 18.2249,
+    "maxMemoryReservedGb": 21.3783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5314,
+     "train/epoch": 0.1283
+    }
+   },
+   {
+    "step": 81,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:16.587Z",
+    "loss": 1.9595,
+    "maxMemoryGb": 18.2416,
+    "maxMemoryReservedGb": 21.3926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5232,
+     "train/epoch": 0.135
+    }
+   },
+   {
+    "step": 85,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:35.888Z",
+    "loss": 1.9365,
+    "maxMemoryGb": 18.2567,
+    "maxMemoryReservedGb": 21.406,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5151,
+     "train/epoch": 0.1417
+    }
+   },
+   {
+    "step": 89,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:55.189Z",
+    "loss": 1.9163,
+    "maxMemoryGb": 18.2703,
+    "maxMemoryReservedGb": 21.4185,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.507,
+     "train/epoch": 0.1483
+    }
+   },
+   {
+    "step": 93,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:14.491Z",
+    "loss": 1.8998,
+    "maxMemoryGb": 18.2827,
+    "maxMemoryReservedGb": 21.4302,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.499,
+     "train/epoch": 0.155
+    }
+   },
+   {
+    "step": 97,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:33.792Z",
+    "loss": 1.887,
+    "maxMemoryGb": 18.2938,
+    "maxMemoryReservedGb": 21.4412,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.491,
+     "train/epoch": 0.1617
+    }
+   },
+   {
+    "step": 100,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:48.267Z",
+    "loss": 1.8797,
+    "evalPerplexity": 7.0189,
+    "maxMemoryGb": 18.3015,
+    "maxMemoryReservedGb": 21.4489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4851,
+     "train/epoch": 0.1667
+    }
+   },
+   {
+    "step": 101,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:53.093Z",
+    "loss": 1.8776,
+    "maxMemoryGb": 18.3039,
+    "maxMemoryReservedGb": 21.4514,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4831,
+     "train/epoch": 0.1683
+    }
+   },
+   {
+    "step": 105,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:12.394Z",
+    "loss": 1.8702,
+    "maxMemoryGb": 18.3131,
+    "maxMemoryReservedGb": 21.461,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4752,
+     "train/epoch": 0.175
+    }
+   },
+   {
+    "step": 109,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:31.695Z",
+    "loss": 1.8632,
+    "maxMemoryGb": 18.3213,
+    "maxMemoryReservedGb": 21.4699,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4674,
+     "train/epoch": 0.1817
+    }
+   },
+   {
+    "step": 113,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:50.996Z",
+    "loss": 1.8549,
+    "maxMemoryGb": 18.3288,
+    "maxMemoryReservedGb": 21.4783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4597,
+     "train/epoch": 0.1883
+    }
+   },
+   {
+    "step": 117,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:10.297Z",
+    "loss": 1.8437,
+    "maxMemoryGb": 18.3356,
+    "maxMemoryReservedGb": 21.4862,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.452,
+     "train/epoch": 0.195
+    }
+   },
+   {
+    "step": 121,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:29.598Z",
+    "loss": 1.8288,
+    "maxMemoryGb": 18.3417,
+    "maxMemoryReservedGb": 21.4935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4443,
+     "train/epoch": 0.2017
+    }
+   },
+   {
+    "step": 125,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:48.899Z",
+    "loss": 1.8098,
+    "maxMemoryGb": 18.3473,
+    "maxMemoryReservedGb": 21.5004,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4367,
+     "train/epoch": 0.2083
+    }
+   },
+   {
+    "step": 129,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:08.200Z",
+    "loss": 1.7874,
+    "maxMemoryGb": 18.3523,
+    "maxMemoryReservedGb": 21.5068,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4292,
+     "train/epoch": 0.215
+    }
+   },
+   {
+    "step": 133,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:27.501Z",
+    "loss": 1.7627,
+    "maxMemoryGb": 18.3568,
+    "maxMemoryReservedGb": 21.5128,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4217,
+     "train/epoch": 0.2217
+    }
+   },
+   {
+    "step": 137,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:46.802Z",
+    "loss": 1.7374,
+    "maxMemoryGb": 18.3609,
+    "maxMemoryReservedGb": 21.5184,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4142,
+     "train/epoch": 0.2283
+    }
+   },
+   {
+    "step": 141,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:06.103Z",
+    "loss": 1.7131,
+    "maxMemoryGb": 18.3647,
+    "maxMemoryReservedGb": 21.5237,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4068,
+     "train/epoch": 0.235
+    }
+   },
+   {
+    "step": 145,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:25.404Z",
+    "loss": 1.6912,
+    "maxMemoryGb": 18.368,
+    "maxMemoryReservedGb": 21.5286,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3994,
+     "train/epoch": 0.2417
+    }
+   },
+   {
+    "step": 149,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:44.706Z",
+    "loss": 1.6726,
+    "maxMemoryGb": 18.3711,
+    "maxMemoryReservedGb": 21.5332,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3921,
+     "train/epoch": 0.2483
+    }
+   },
+   {
+    "step": 153,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:04.007Z",
+    "loss": 1.6574,
+    "maxMemoryGb": 18.3738,
+    "maxMemoryReservedGb": 21.5375,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3849,
+     "train/epoch": 0.255
+    }
+   },
+   {
+    "step": 157,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:23.308Z",
+    "loss": 1.645,
+    "maxMemoryGb": 18.3763,
+    "maxMemoryReservedGb": 21.5416,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3777,
+     "train/epoch": 0.2617
+    }
+   },
+   {
+    "step": 161,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:42.609Z",
+    "loss": 1.6345,
+    "maxMemoryGb": 18.3786,
+    "maxMemoryReservedGb": 21.5453,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3705,
+     "train/epoch": 0.2683
+    }
+   },
+   {
+    "step": 165,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:01.910Z",
+    "loss": 1.6244,
+    "maxMemoryGb": 18.3806,
+    "maxMemoryReservedGb": 21.5489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3634,
+     "train/epoch": 0.275
+    }
+   },
+   {
+    "step": 169,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:21.211Z",
+    "loss": 1.6136,
+    "maxMemoryGb": 18.3824,
+    "maxMemoryReservedGb": 21.5522,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3563,
+     "train/epoch": 0.2817
+    }
+   },
+   {
+    "step": 173,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:40.512Z",
+    "loss": 1.6009,
+    "maxMemoryGb": 18.3841,
+    "maxMemoryReservedGb": 21.5552,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3493,
+     "train/epoch": 0.2883
+    }
+   },
+   {
+    "step": 177,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:59.813Z",
+    "loss": 1.5862,
+    "maxMemoryGb": 18.3856,
+    "maxMemoryReservedGb": 21.5581,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3423,
+     "train/epoch": 0.295
+    }
+   },
+   {
+    "step": 181,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:19.114Z",
+    "loss": 1.5695,
+    "maxMemoryGb": 18.387,
+    "maxMemoryReservedGb": 21.5608,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3354,
+     "train/epoch": 0.3017
+    }
+   },
+   {
+    "step": 185,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:38.415Z",
+    "loss": 1.552,
+    "maxMemoryGb": 18.3882,
+    "maxMemoryReservedGb": 21.5634,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3285,
+     "train/epoch": 0.3083
+    }
+   },
+   {
+    "step": 189,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:57.716Z",
+    "loss": 1.5346,
+    "maxMemoryGb": 18.3894,
+    "maxMemoryReservedGb": 21.5657,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3217,
+     "train/epoch": 0.315
+    }
+   },
+   {
+    "step": 193,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:17.017Z",
+    "loss": 1.5189,
+    "maxMemoryGb": 18.3904,
+    "maxMemoryReservedGb": 21.5679,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3149,
+     "train/epoch": 0.3217
+    }
+   },
+   {
+    "step": 197,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:36.318Z",
+    "loss": 1.5059,
+    "maxMemoryGb": 18.3913,
+    "maxMemoryReservedGb": 21.57,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3082,
+     "train/epoch": 0.3283
+    }
+   },
+   {
+    "step": 200,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:50.794Z",
+    "loss": 1.4982,
+    "evalPerplexity": 4.8069,
+    "maxMemoryGb": 18.3919,
+    "maxMemoryReservedGb": 21.5715,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3031,
+     "train/epoch": 0.3333
+    }
+   },
+   {
+    "step": 201,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:55.620Z",
+    "loss": 1.4961,
+    "maxMemoryGb": 18.3921,
+    "maxMemoryReservedGb": 21.5719,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3015,
+     "train/epoch": 0.335
+    }
+   },
+   {
+    "step": 205,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:14.921Z",
+    "loss": 1.4894,
+    "maxMemoryGb": 18.3929,
+    "maxMemoryReservedGb": 21.5737,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2948,
+     "train/epoch": 0.3417
+    }
+   },
+   {
+    "step": 209,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:34.222Z",
+    "loss": 1.4851,
+    "maxMemoryGb": 18.3935,
+    "maxMemoryReservedGb": 21.5754,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2882,
+     "train/epoch": 0.3483
+    }
+   },
+   {
+    "step": 213,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:53.523Z",
+    "loss": 1.4817,
+    "maxMemoryGb": 18.3942,
+    "maxMemoryReservedGb": 21.577,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2816,
+     "train/epoch": 0.355
+    }
+   },
+   {
+    "step": 217,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:12.824Z",
+    "loss": 1.4778,
+    "maxMemoryGb": 18.3947,
+    "maxMemoryReservedGb": 21.5785,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2751,
+     "train/epoch": 0.3617
+    }
+   },
+   {
+    "step": 221,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:32.125Z",
+    "loss": 1.4715,
+    "maxMemoryGb": 18.3952,
+    "maxMemoryReservedGb": 21.5799,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2686,
+     "train/epoch": 0.3683
+    }
+   },
+   {
+    "step": 225,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:51.426Z",
+    "loss": 1.4619,
+    "maxMemoryGb": 18.3957,
+    "maxMemoryReservedGb": 21.5812,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2622,
+     "train/epoch": 0.375
+    }
+   },
+   {
+    "step": 229,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:10.727Z",
+    "loss": 1.4482,
+    "maxMemoryGb": 18.3961,
+    "maxMemoryReservedGb": 21.5824,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2558,
+     "train/epoch": 0.3817
+    }
+   },
+   {
+    "step": 233,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:30.028Z",
+    "loss": 1.4307,
+    "maxMemoryGb": 18.3965,
+    "maxMemoryReservedGb": 21.5835,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2495,
+     "train/epoch": 0.3883
+    }
+   },
+   {
+    "step": 237,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:49.329Z",
+    "loss": 1.4102,
+    "maxMemoryGb": 18.3968,
+    "maxMemoryReservedGb": 21.5846,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2432,
+     "train/epoch": 0.395
+    }
+   },
+   {
+    "step": 241,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:08.630Z",
+    "loss": 1.3884,
+    "maxMemoryGb": 18.3971,
+    "maxMemoryReservedGb": 21.5856,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2369,
+     "train/epoch": 0.4017
+    }
+   },
+   {
+    "step": 245,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:27.931Z",
+    "loss": 1.3668,
+    "maxMemoryGb": 18.3974,
+    "maxMemoryReservedGb": 21.5865,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2307,
+     "train/epoch": 0.4083
+    }
+   },
+   {
+    "step": 249,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:47.232Z",
+    "loss": 1.3473,
+    "maxMemoryGb": 18.3976,
+    "maxMemoryReservedGb": 21.5874,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2245,
+     "train/epoch": 0.415
+    }
+   },
+   {
+    "step": 253,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:06.534Z",
+    "loss": 1.331,
+    "maxMemoryGb": 18.3979,
+    "maxMemoryReservedGb": 21.5882,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2183,
+     "train/epoch": 0.4217
+    }
+   },
+   {
+    "step": 257,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:25.835Z",
+    "loss": 1.3185,
+    "maxMemoryGb": 18.3981,
+    "maxMemoryReservedGb": 21.589,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2122,
+     "train/epoch": 0.4283
+    }
+   },
+   {
+    "step": 261,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:45.136Z",
+    "loss": 1.3097,
+    "maxMemoryGb": 18.3982,
+    "maxMemoryReservedGb": 21.5897,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2062,
+     "train/epoch": 0.435
+    }
+   },
+   {
+    "step": 265,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:04.437Z",
+    "loss": 1.3038,
+    "maxMemoryGb": 18.3984,
+    "maxMemoryReservedGb": 21.5903,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2001,
+     "train/epoch": 0.4417
+    }
+   },
+   {
+    "step": 269,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:23.738Z",
+    "loss": 1.2995,
+    "maxMemoryGb": 18.3986,
+    "maxMemoryReservedGb": 21.591,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1942,
+     "train/epoch": 0.4483
+    }
+   },
+   {
+    "step": 273,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:43.039Z",
+    "loss": 1.2953,
+    "maxMemoryGb": 18.3987,
+    "maxMemoryReservedGb": 21.5915,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1882,
+     "train/epoch": 0.455
+    }
+   },
+   {
+    "step": 277,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:02.340Z",
+    "loss": 1.2899,
+    "maxMemoryGb": 18.3988,
+    "maxMemoryReservedGb": 21.5921,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1823,
+     "train/epoch": 0.4617
+    }
+   },
+   {
+    "step": 281,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:21.641Z",
+    "loss": 1.2824,
+    "maxMemoryGb": 18.3989,
+    "maxMemoryReservedGb": 21.5926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1765,
+     "train/epoch": 0.4683
+    }
+   },
+   {
+    "step": 285,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:40.942Z",
+    "loss": 1.2725,
+    "maxMemoryGb": 18.399,
+    "maxMemoryReservedGb": 21.5931,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1706,
+     "train/epoch": 0.475
+    }
+   },
+   {
+    "step": 289,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:00.243Z",
+    "loss": 1.2607,
+    "maxMemoryGb": 18.3991,
+    "maxMemoryReservedGb": 21.5935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1649,
+     "train/epoch": 0.4817
+    }
+   },
+   {
+    "step": 293,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:19.544Z",
+    "loss": 1.2479,
+    "maxMemoryGb": 18.3992,
+    "maxMemoryReservedGb": 21.5939,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1591,
+     "train/epoch": 0.4883
+    }
+   },
+   {
+    "step": 297,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:38.845Z",
+    "loss": 1.2353,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5943,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1534,
+     "train/epoch": 0.495
+    }
+   },
+   {
+    "step": 300,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:53.321Z",
+    "loss": 1.2268,
+    "evalPerplexity": 3.6441,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5946,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1491,
+     "train/epoch": 0.5
+    }
+   },
+   {
+    "step": 301,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:58.146Z",
+    "loss": 1.2242,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.5947,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1477,
+     "train/epoch": 0.5017
+    }
+   },
+   {
+    "step": 305,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:17.447Z",
+    "loss": 1.2155,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.595,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1421,
+     "train/epoch": 0.5083
+    }
+   },
+   {
+    "step": 309,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:36.749Z",
+    "loss": 1.2096,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5954,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1365,
+     "train/epoch": 0.515
+    }
+   },
+   {
+    "step": 313,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:56.050Z",
+    "loss": 1.2061,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5957,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1309,
+     "train/epoch": 0.5217
+    }
+   },
+   {
+    "step": 317,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:15.351Z",
+    "loss": 1.2042,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5959,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1254,
+     "train/epoch": 0.5283
+    }
+   },
+   {
+    "step": 321,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:34.652Z",
+    "loss": 1.2025,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5962,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1199,
+     "train/epoch": 0.535
+    }
+   },
+   {
+    "step": 325,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:53.953Z",
+    "loss": 1.1993,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5964,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1145,
+     "train/epoch": 0.5417
+    }
+   },
+   {
+    "step": 329,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:13.254Z",
+    "loss": 1.1935,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5967,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1091,
+     "train/epoch": 0.5483
+    }
+   },
+   {
+    "step": 333,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:32.555Z",
+    "loss": 1.184,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5969,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1037,
+     "train/epoch": 0.555
+    }
+   },
+   {
+    "step": 337,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:51.856Z",
+    "loss": 1.1707,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5971,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0984,
+     "train/epoch": 0.5617
+    }
+   },
+   {
+    "step": 341,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:11.157Z",
+    "loss": 1.1542,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5973,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0931,
+     "train/epoch": 0.5683
+    }
+   },
+   {
+    "step": 345,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:30.458Z",
+    "loss": 1.1356,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5975,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0878,
+     "train/epoch": 0.575
+    }
+   },
+   {
+    "step": 349,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:49.759Z",
+    "loss": 1.1167,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5976,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0826,
+     "train/epoch": 0.5817
+    }
+   },
+   {
+    "step": 353,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:09.060Z",
+    "loss": 1.0993,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5978,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0774,
+     "train/epoch": 0.5883
+    }
+   },
+   {
+    "step": 357,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:28.361Z",
+    "loss": 1.0847,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5979,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0722,
+     "train/epoch": 0.595
+    }
+   },
+   {
+    "step": 361,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:47.663Z",
+    "loss": 1.0741,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.598,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0671,
+     "train/epoch": 0.6017
+    }
+   },
+   {
+    "step": 365,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:06.964Z",
+    "loss": 1.0677,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5982,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.062,
+     "train/epoch": 0.6083
+    }
+   },
+   {
+    "step": 369,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:26.265Z",
+    "loss": 1.065,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5983,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0569,
+     "train/epoch": 0.615
+    }
+   },
+   {
+    "step": 372,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:08:40.741Z",
+    "loss": 1.081,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5984,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0531,
+     "train/epoch": 0.62
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c/metrics",
+  "status": 200,
+  "body": []
+ }
+]

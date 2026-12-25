@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The economics of modernization with AI — Akka</title>
+<link rel="icon" href="https://akka.io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme/base.css">
+<style>
+.plate video{cursor:pointer}
+nav.toc{margin:0 0 34px}
+nav.toc .toc-label{font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--accent);margin:0 0 10px}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+nav.toc li:last-child a{border-bottom:0}
+nav.toc a:hover{color:var(--link)}
+nav.toc .num{flex:0 0 44px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+nav.toc .ttl{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:-0.004em}
+.body h2{scroll-margin-top:96px}
+.body sup{font-size:11px;line-height:0;margin-left:1px}
+.body sup a{color:var(--accent);text-decoration:none}
+.table-scroll thead th{color:var(--accent);border-bottom:1px solid var(--accent)}
+.table-scroll tbody td:first-child{color:var(--ink)}
+.table-scroll tbody tr:nth-child(even) td{background:var(--paper-2)}
+.table-scroll th.num,.table-scroll td.num{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll tbody tr.total td{font-weight:600;color:var(--accent);background:rgba(255,206,74,0.07);border-top:1px solid var(--accent);border-bottom:1px solid var(--accent)}
+.body ol.notes{margin:0;padding-left:24px}
+.body ol.notes li{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--mute);scroll-margin-top:96px}
+.body ol.notes li::marker{color:var(--mute)}
+.body ol.notes li:target{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<article>
+
+<header class="hero col">
+  <h1 class="title">The economics of modernization with AI</h1>
+  <p class="standfirst">The cost and time to replace a legacy system have fallen far enough to change how a company plans, funds and runs its systems.</p>
+  <div class="byline">
+    <div><span class='au'>Tyler Jewell</span></div>
+    <div class="r">41 min read</div>
+  </div>
+</header>
+
+<div class="body col">
+
+<div class="enote">
+<b>TL;DR</b>
+<ul>
+<li>A legacy system can now be rebuilt, checked against the original and cleared for production in days. A Fortune Global 500 insurer's
+  mainframe system of 895 COBOL programs reached a working replacement in about 24 hours and passed its readiness
+  check in 96 hours, with about 200 hours of people's time.</li>
+<li>The cost of a modernization is now model usage plus people's hours. For a mainframe application, that is a fraction of
+  its annual operating cost: about $44,000 against $975,000 a year in a typical case.</li>
+<li>The largest cost of a legacy system is the change a company cannot make to it. Akka Specify rebuilds such a system from outside, through the interfaces it already has.</li>
+<li>A modernized estate lets the 2027 roadmap take in work planned for later years and capabilities the legacy
+  systems could not support. Retiring each system ends its multi-year license, lease and support obligations.</li>
+<li>A company that rebuilds in small, reversible steps, each checked against the original, can run its legacy modernization as projects inside its annual plan.</li>
+</ul>
+</div>
+<nav class="toc">
+<p class="toc-label">Sections</p>
+<ul>
+<li><a href="#a-legacy-system-can-now-be-rebuilt-and-cleared-for-production-in-days"><span class="num">I</span><span class="ttl">A legacy system can now be rebuilt and cleared for production in days</span></a></li>
+<li><a href="#the-largest-cost-of-a-legacy-system-is-the-change-a-company-cannot-make-to-it"><span class="num">II</span><span class="ttl">The largest cost of a legacy system is the change a company cannot make to it</span></a></li>
+<li><a href="#most-of-the-portfolio-is-now-worth-modernizing"><span class="num">III</span><span class="ttl">Most of the portfolio is now worth modernizing</span></a></li>
+<li><a href="#agent-access-to-a-legacy-estate-belongs-inside-a-modernization-plan"><span class="num">IV</span><span class="ttl">Agent access to a legacy estate belongs inside a modernization plan</span></a></li>
+<li><a href="#modernization-fits-in-the-annual-plan"><span class="num">V</span><span class="ttl">Modernization fits in the annual plan</span></a></li>
+<li><a href="#modernization-accelerates-the-innovation-roadmap"><span class="num">VI</span><span class="ttl">Modernization accelerates the innovation roadmap</span></a></li>
+<li><a href="#every-modernized-capability-can-be-reused-by-any-application-or-agent"><span class="num">VII</span><span class="ttl">Every modernized capability can be reused by any application or agent</span></a></li>
+<li><a href="#retiring-a-legacy-system-removes-long-term-obligations"><span class="num">VIII</span><span class="ttl">Retiring a legacy system removes long-term obligations</span></a></li>
+<li><a href="#modernized-systems-stay-documented"><span class="num">IX</span><span class="ttl">Modernized systems stay documented</span></a></li>
+<li><a href="#the-savings-come-from-the-legacy-run-cost-the-program-cost-and-the-people-who-maintain-both"><span class="num">X</span><span class="ttl">The savings come from the legacy run cost, the program cost and the people who maintain both</span></a></li>
+<li><a href="#a-worked-example-one-21-000-line-service"><span class="num">XI</span><span class="ttl">A worked example: one 21,000-line service</span></a></li>
+<li><a href="#a-worked-example-one-mainframe-application"><span class="num">XII</span><span class="ttl">A worked example: one mainframe application</span></a></li>
+<li><a href="#a-worked-example-a-portfolio-of-legacy-systems"><span class="num">XIII</span><span class="ttl">A worked example: a portfolio of legacy systems</span></a></li>
+<li><a href="#a-company-can-estimate-the-model-usage-of-a-rebuild-before-it-starts"><span class="num">XIV</span><span class="ttl">A company can estimate the model usage of a rebuild before it starts</span></a></li>
+<li><a href="#data-migration-and-cutover-still-take-calendar-time"><span class="num">XV</span><span class="ttl">Data migration and cutover still take calendar time</span></a></li>
+<li><a href="#what-we-have-measured"><span class="num">XVI</span><span class="ttl">What we have measured</span></a></li>
+<li><a href="#akka-specify-a-modernization-runs-from-the-legacy-system-to-production-as-one-process"><span class="num">XVII</span><span class="ttl">Akka Specify: A modernization runs from the legacy system to production as one process</span></a></li>
+<li><a href="#akka-specify-building-on-an-ai-platform-leaves-less-code-to-generate-and-less-to-check"><span class="num">XVIII</span><span class="ttl">Akka Specify: Building on an AI platform leaves less code to generate and less to check</span></a></li>
+<li><a href="#akka-specify-each-step-is-proven-against-the-legacy-system"><span class="num">XIX</span><span class="ttl">Akka Specify: Each step is proven against the legacy system</span></a></li>
+<li><a href="#akka-specify-probes-reach-a-mainframe-through-its-existing-interfaces"><span class="num">XX</span><span class="ttl">Akka Specify: Probes reach a mainframe through its existing interfaces</span></a></li>
+<li><a href="#akka-specify-the-replacement-is-built-from-the-system-s-observed-behavior"><span class="num">XXI</span><span class="ttl">Akka Specify: The replacement is built from the system&#x27;s observed behavior</span></a></li>
+<li><a href="#akka-specify-modernization-runs-as-a-structured-process-that-scales-across-many-systems"><span class="num">XXII</span><span class="ttl">Akka Specify: Modernization runs as a structured process that scales across many systems</span></a></li>
+<li><a href="#akka-specify-the-replacement-runs-on-the-akka-runtime-through-the-parallel-run-and-after-cutover"><span class="num">XXIII</span><span class="ttl">Akka Specify: The replacement runs on the Akka runtime through the parallel run and after cutover</span></a></li>
+<li><a href="#akka-specify-the-platform-governs-the-modernization-and-the-system-it-produces"><span class="num">XXIV</span><span class="ttl">Akka Specify: The platform governs the modernization and the system it produces</span></a></li>
+<li><a href="#a-company-measures-its-modernization-by-reach-parity-legacy-load-and-time-to-parity"><span class="num">XXV</span><span class="ttl">A company measures its modernization by reach, parity, legacy load and time to parity</span></a></li>
+<li><a href="#limits-of-the-evidence"><span class="num">XXVI</span><span class="ttl">Limits of the evidence</span></a></li>
+<li><a href="#where-to-start"><span class="num">XXVII</span><span class="ttl">Where to start</span></a></li>
+</ul>
+</nav>
+
+<h2 id="a-legacy-system-can-now-be-rebuilt-and-cleared-for-production-in-days">A legacy system can now be rebuilt and cleared for production in days</h2>
+<p>A legacy system now reaches a release-ready replacement in 100 to 300 hours of people's time, with functional and
+performance parity with the original.<sup><a href="#note-26">26</a></sup> Once the old platform is switched off, its yearly operating cost falls by up
+to 98%.<sup><a href="#note-27">27</a></sup></p>
+<div class="wide">
+<figure class="viz" id="figure-1">
+  <p class="viz-title">Figure 1</p>
+  <h4>A modernization now takes hundreds of hours and lowers the cost to operate a system.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig01.png" aria-label="A modernization now takes hundreds of hours and lowers the cost to operate a system." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig01.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: notes 26 and 27.</figcaption>
+</figure>
+</div>
+
+<p>A company's legacy estate can hold decades of business rules that nobody wrote down. The rules live in COBOL programs,
+copybooks, batch jobs, database triggers, workflow tools and spreadsheets. The engineers who wrote them have retired or
+moved on, and the documentation describes the system as it was twenty years ago.</p>
+<p>Replacing one of these systems has been a multi-year program. Under that model, a company replaced a few systems a
+decade and funded each one as a capital program. The company kept the rest. The rest kept their run costs, their
+license renewals and their dependence on a shrinking group of people who understand them.</p>
+<p>Writing the new code is the smallest part of a replacement. Before a replacement takes production traffic, it has to
+clear every check the company sets for a system it depends on:</p>
+<ul>
+<li>It gives the same answers as the system it replaces, case by case.</li>
+<li>Each place where the old system and the written policy disagree has a decision from the system's owner.</li>
+<li>It keeps its data intact through every failure and retry.</li>
+<li>It meets its reliability and performance targets under production load.</li>
+<li>It passes the company's security and compliance scans.</li>
+<li>It can be monitored, operated and recovered by the teams who will run it.</li>
+<li>It is documented, and each requirement is traced to the test that checks it.</li>
+<li>A person with the authority to approve the release has approved it.</li>
+</ul>
+<p>In a traditional program, each of those checks is a separate phase owned by a separate team, and the phases run one
+after another. AI coding tools made the code faster to write. The checks still take the time they took before, because
+each one waits for the one before it.</p>
+<p>Akka Specify is a system that builds and modernizes software, and it is part of the Akka Agentic AI Platform. For a
+legacy system, Akka Specify records how the system behaves through the interfaces the system already has. Akka Specify
+writes those behaviors into a specification, and a person confirms what each behavior means. Akka Specify then builds
+the replacement from the specification and checks the replacement against the original. Engineers run Akka Specify
+from the coding tools they already use, such as Claude Code, Cursor and VS Code with Copilot. Business owners answer its
+questions in the Akka console.</p>
+<p>Akka Specify shortens the time to production by running the checks during the build. A company chooses its exit conditions, the conditions a release must
+meet and the outcomes it must never produce, from a catalog of 1,210. The catalog covers functional behavior, data
+integrity, reliability, performance, security and compliance, operability, documentation, the build pipeline and its
+scans, and the safety of AI agents.<sup><a href="#note-21">21</a></sup> Every build of the replacement runs against cases the original system has
+already answered, and against every exit condition in scope. The readiness check returns a verdict of ready or not
+ready, and each release records which conditions it met and any it waived.</p>
+<div class="wide">
+<figure class="viz" id="figure-2">
+  <p class="viz-title">Figure 2</p>
+  <h4>A legacy system can be rebuilt and cleared for release in days.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig02.png" aria-label="A legacy system can be rebuilt and cleared for release in days." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig02.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: a Fortune Global 500 insurer&#x27;s mainframe port.</figcaption>
+</figure>
+</div>
+
+<div class="table-scroll tight"><table>
+<thead>
+<tr>
+<th>Exit condition group</th>
+<th class="num">Conditions in the catalog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security and compliance</td>
+<td class="num">101</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td class="num">99</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td class="num">97</td>
+</tr>
+<tr>
+<td>Repository hygiene</td>
+<td class="num">93</td>
+</tr>
+<tr>
+<td>Code and test health</td>
+<td class="num">92</td>
+</tr>
+<tr>
+<td>Documentation and training</td>
+<td class="num">90</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td class="num">88</td>
+</tr>
+<tr>
+<td>Operability</td>
+<td class="num">84</td>
+</tr>
+<tr>
+<td>Functional</td>
+<td class="num">80</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td class="num">80</td>
+</tr>
+<tr>
+<td>Environment and dependencies</td>
+<td class="num">74</td>
+</tr>
+<tr>
+<td>Pipeline and scanning</td>
+<td class="num">73</td>
+</tr>
+<tr>
+<td>Process integrity</td>
+<td class="num">63</td>
+</tr>
+<tr>
+<td>Build efficiency</td>
+<td class="num">54</td>
+</tr>
+<tr>
+<td>Content and brand governance</td>
+<td class="num">12</td>
+</tr>
+<tr>
+<td>Agentic AI safety</td>
+<td class="num">11</td>
+</tr>
+<tr>
+<td>Infrastructure and deployment</td>
+<td class="num">10</td>
+</tr>
+<tr>
+<td>Enterprise integration</td>
+<td class="num">9</td>
+</tr>
+<tr class="total">
+<td>Total</td>
+<td class="num">1,210</td>
+</tr>
+</tbody>
+</table></div>
+<p>The readiness check finds problems before a release. We recorded the rebuild of a loan-servicing system for our modernize film. Its first
+full readiness check covered 31 conditions: 18 met, 4 failed and 9 open. After the fixes, 28 were met and 3 remained
+open. The whole rebuild used $94.84 of model usage across 15 runs and 168.2 million tokens.<sup><a href="#note-2">2</a></sup></p>
+<p>Larger rebuilds also took hours of agent time. In September, we published the results of rewriting 65 open-source projects with
+Akka Specify. Ten of the 65 were rebuilt in full, from 280,837 lines of source to 147,173 lines, at a median of 8.5
+hours of agent time each.<sup><a href="#note-1">1</a></sup> In the same period, we redesigned a retrieval system of 200,000 lines in 48 hours. The new
+system has 9,000 lines, and its evaluation accuracy rose from 64% to 95%.<sup><a href="#note-1">1</a></sup></p>
+<p>A customer rebuild shows the same result. A Fortune Global 500 insurer used Akka Specify on a mainframe system that is
+part of its licensing and compensation platform. The system has 895 COBOL programs, 1,109 copybooks and 309 batch jobs.
+The replacement reached a working version in about 24 hours, and the whole port took about 200 hours of people's
+time.<sup><a href="#note-3">3</a></sup> The replacement passed its readiness check against the original application 96 hours after the work began.</p>
+<p>Two hundred hours is one person for five weeks. The people's time went to the decisions only a person can make: what a
+business rule means, which of two conflicting behaviors is correct, and whether the replacement is ready.</p>
+<p>Model usage and people's hours are now the cost of a modernization, and a company measures both from the first day.
+Neither depends on assembling a program team for several years.</p>
+<h2 id="the-largest-cost-of-a-legacy-system-is-the-change-a-company-cannot-make-to-it">The largest cost of a legacy system is the change a company cannot make to it</h2>
+<p>A legacy system's run cost appears in the budget every year. The cost of the change a company cannot make to the system does not appear in the budget, and neither does the cost of the initiatives that wait on that change.</p>
+<p>Some legacy systems are black boxes. A black box is a system whose behavior the company depends on and cannot explain:
+a vendor package with no source code, or code that nobody still employed can read. A company cannot change a black box
+safely, so it builds around it. Every system built around it inherits its limits, and the company's dependence on it
+grows with each one.</p>
+<p>The limit becomes costly when a change cannot wait. In 2020, the US states had to pay new federal unemployment
+benefits within weeks. Their unemployment insurance systems ranged from 7 to about 50 years old, and most states lacked
+staff with the expertise to change them.<sup><a href="#note-4">4</a></sup> Federal agencies run COBOL systems that depend on a shrinking number of people, and they report difficulty finding employees to maintain them.<sup><a href="#note-5">5</a></sup> When a bank moved its customers to a new core
+platform in 2018, the failed migration cost £330.2 million after the move.<sup><a href="#note-6">6</a></sup></p>
+<p>A vendor package nearing the end of its support creates the same problem with a deadline. The company has to replace a system it cannot read before the vendor stops supporting it.</p>
+<div class="wide">
+<figure class="viz" id="figure-3">
+  <p class="viz-title">Figure 3</p>
+  <h4>A black box delays each initiative that needs a change to it.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig03.png" aria-label="A black box delays each initiative that needs a change to it." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig03.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: GAO-23-105478 (2023); GAO-25-107795 (July 2025); TSB Banking Group results, February 2019.</figcaption>
+</figure>
+</div>
+
+<p>Akka Specify opens a black box from outside, through the interfaces the system already has: its services, its message
+queues, its transactions, its database and its batch files. Akka Specify records how the system behaves. A person confirms what each behavior means. The replacement is then built from that specification and checked against the original. A system with no source code and no remaining experts can be specified, rebuilt and checked this way.</p>
+<h2 id="most-of-the-portfolio-is-now-worth-modernizing">Most of the portfolio is now worth modernizing</h2>
+<p>A company decides to modernize a system when the savings and the change it enables are worth more than the program
+costs. When a program took years and cost tens of millions, only a few systems in a portfolio were worth modernizing.
+The rest stayed, because the program cost more than the system's run cost would save in any period a board would
+approve.</p>
+<p>The cost of rebuilding a system is now model usage plus people's hours. For a mainframe application of 300 MIPS, that
+is a fraction of its annual operating cost. In a typical case, the rebuild costs about $44,000 and the application
+costs about $975,000 a year to operate, so the rebuild costs less than 5% of one year's operating cost. At that cost, a system with a run cost like this example's repays its modernization within months of the switch-off.</p>
+<div class="wide">
+<figure class="viz" id="figure-4">
+  <p class="viz-title">Figure 4</p>
+  <h4>Modernizing a system now costs a fraction of its annual operating cost.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig04.png" aria-label="Modernizing a system now costs a fraction of its annual operating cost." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig04.mp4" type="video/mp4"></video></div></div>
+  <figcaption>The portfolio is drawn. The level of the line comes from the worked examples.</figcaption>
+</figure>
+</div>
+
+<p>The decision then becomes the order in which a company modernizes its systems, set by each system's run cost and the changes it blocks. We modernize in this order: read-only
+capabilities first, rules-heavy capabilities with little state next, and capabilities with a lot of state last.</p>
+<p>The order applies inside one system as well as across the portfolio. A mainframe application that answers policy
+questions, calculates commissions and posts payments has capabilities of each kind. The questions move first, the
+calculations next, and the payments last.</p>
+<h2 id="agent-access-to-a-legacy-estate-belongs-inside-a-modernization-plan">Agent access to a legacy estate belongs inside a modernization plan</h2>
+<p>Many companies now want their AI agents to read from and act on their legacy systems. Several products offer agents a
+way into a mainframe without building an API first. Some agent-access products drive 3270 terminal screens, the text screens an operator uses on a mainframe, in the way an operator uses them.</p>
+<p>Every agent connected to a legacy system adds load to it. IBM's monthly license charge for mainframe software follows
+the peak rolling four-hour average of the capacity the system uses.<sup><a href="#note-7">7</a></sup> Within one pricing tier, a rise in that peak
+raises the charge for each affected product by about the same percentage. Agent traffic that raises the peak raises the
+license bill. Agent traffic in the overnight batch window, away from the peak, does not raise that peak.</p>
+<div class="wide">
+<figure class="viz" id="figure-5">
+  <p class="viz-title">Figure 5</p>
+  <h4>Agent traffic raises the legacy system&#x27;s run cost unless capabilities move off it.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig05.png" aria-label="Agent traffic raises the legacy system&#x27;s run cost unless capabilities move off it." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig05.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: IBM monthly license charge terms, note 7.</figcaption>
+</figure>
+</div>
+
+<p>Agent access also deepens the company's dependence on the system. Every client or agent that depends on a legacy
+system has to be migrated when the system is replaced. Its calls are repointed to the replacement. Its data formats are checked against the new system's. Its tests run again, and its owner schedules its cutover. An agent built
+against a legacy interface, such as a terminal screen or a batch file layout, is rewritten when that interface goes
+away.</p>
+<p>The migration cost grows with everything built on the legacy system. Each new client adds its own migration to the
+eventual replacement, and clients built on top of those clients add theirs. A company that opens its legacy estate to
+agents without a plan to modernize it raises its run cost now and deepens its migration cost with every agent it adds.</p>
+<p>A company limits that cost by having clients and agents reach the legacy system through one governed access point in
+the platform. When a capability moves to the replacement, the route at that access point moves with it, and the
+clients behind it keep calling the same address.</p>
+<p>Screen-driven access carries a cost of its own. Each interaction captures a screen, and a model has to read every
+screen it has not seen before. The model calls continue for as long as the agents use the system.</p>
+<p>We recommend that every access path opened for agents be paired with a plan for the capabilities behind it. The same access paths serve agents, the study of the existing system, and the move to the replacement. Akka Specify observes a mainframe through probes, small utilities that each ask the system one question, and they use the same connections an agent would use. In the parallel run, those connections carry live traffic to the replacement. A company builds each access path once.</p>
+<h2 id="modernization-fits-in-the-annual-plan">Modernization fits in the annual plan</h2>
+<p>A modernization program has been a capital program: a budget approved for several years, a team assembled for it, and
+a cutover at the end. Public-sector IT projects take 24% longer than planned on average. About 18% of them overrun their
+budgets by more than 25%.<sup><a href="#note-8">8</a></sup> Of six completed US federal modernization projects that expected savings, two met or were
+on track to meet them, and four were not.<sup><a href="#note-9">9</a></sup></p>
+<p>When a system can be rebuilt in days, modernization becomes a set of projects a company runs inside its annual plan.
+Many modernization projects run at the same time. Each one is small enough to stop, reverse or re-plan without writing
+off a multi-year investment.</p>
+<div class="wide">
+<figure class="viz" id="figure-6">
+  <p class="viz-title">Figure 6</p>
+  <h4>Multi-year programs split into projects that each finish within a year.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig06.png" aria-label="Multi-year programs split into projects that each finish within a year." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig06.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: Flyvbjerg and Budzier, note 8; GAO-26-107737 (July 2026).</figcaption>
+</figure>
+</div>
+
+<p>The funding changes with the size of the work. A project measured in weeks fits in an operating budget, and its cost is
+known within days of the start, because the model usage and people's hours are recorded as the work runs. Savings start when the old system is switched off, and from that date they can fund the next project.</p>
+<p>Each step is small, reversible and checked against the original. A step that
+goes wrong is reversed, and the original keeps serving users until the replacement gives the same answers.</p>
+<h2 id="modernization-accelerates-the-innovation-roadmap">Modernization accelerates the innovation roadmap</h2>
+<p>A company's innovation roadmap is paced by its legacy systems. An initiative that needs a change to a legacy system
+waits for a change window, for the few people who understand the system, and for the testing cycle around them. A
+capability the legacy system cannot support at all, such as real-time pricing on a system that prices in a nightly
+batch, never reaches the roadmap.</p>
+<p>When those systems are modernized, the waits go with them. The initiatives planned for 2028 and 2029 that waited on
+legacy changes can be delivered in 2027. Capabilities that were never planned, because the legacy system could not
+support them, become candidates for the same year. A modernized capability is a service the company's own teams can
+change, and every later initiative that needs it builds on the service instead of waiting on the legacy system.</p>
+<div class="wide">
+<figure class="viz" id="figure-7">
+  <p class="viz-title">Figure 7</p>
+  <h4>The 2027 roadmap takes in work planned for later years and work that was never planned.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig07.png" aria-label="The 2027 roadmap takes in work planned for later years and work that was never planned." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig07.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<h2 id="every-modernized-capability-can-be-reused-by-any-application-or-agent">Every modernized capability can be reused by any application or agent</h2>
+<p>A legacy system keeps its business capabilities inside itself. The commission calculation, the eligibility rules and
+the policy history can be reached only through the system's own screens, files and transactions, so each new
+initiative that needs one of them either waits on the system or builds its own copy.</p>
+<p>Akka Specify rebuilds a legacy system as services built from Akka SDK components. Entities hold the business objects,
+such as an account, a policy or a commission statement. Workflows run the multi-step business processes. Views answer
+queries. Consumers and producers carry events between services. Endpoints expose each capability over HTTP, gRPC, and
+the Model Context Protocol (MCP) that AI agents use to call tools.</p>
+<p>That structure changes what a company can build next:</p>
+<ul>
+<li><strong>New applications call the capability:</strong> a new product calls the commission service instead of rebuilding the
+  commission rules.</li>
+<li><strong>Agents call it as a governed tool:</strong> an agent reaches the capability through an MCP endpoint, with its identity
+  checked and each call recorded. The agent no longer drives terminal screens.</li>
+<li><strong>Changes are published as events:</strong> every change to an entity is recorded as an event, so analytics, AI models and
+  other services can subscribe to it as it happens. The data that used to leave the system in a nightly extract
+  arrives in real time.</li>
+<li><strong>Each business rule has one implementation:</strong> a rule that lived in several systems, each with its own copy, now
+  lives in one service. A change to the rule is made once, and every caller sees it.</li>
+<li><strong>Each later initiative costs less:</strong> an initiative that needs ten capabilities and finds eight already modernized
+  builds two. Akka Specify records which components one project shares with another, so a company can see the reuse
+  across its portfolio.</li>
+</ul>
+<div class="wide">
+<figure class="viz" id="figure-8">
+  <p class="viz-title">Figure 8</p>
+  <h4>A capability locked in a legacy system becomes a service any application or agent can call.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig08.png" aria-label="A capability locked in a legacy system becomes a service any application or agent can call." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig08.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>A capability that leaves a black box becomes a service every later initiative can build on. The speed of the
+innovation roadmap then depends on how many of the capabilities it needs are already services.</p>
+<h2 id="retiring-a-legacy-system-removes-long-term-obligations">Retiring a legacy system removes long-term obligations</h2>
+<p>A legacy system carries obligations that a CFO tracks beyond its yearly run cost. Software licenses and support
+contracts run for several years. When mainframe hardware is leased, the lease is reported on the balance sheet.
+Outsourcing agreements commit the company to a level of service for years ahead. The system also depends on specialist
+staff and contractors who are harder to replace each year.</p>
+<p>The licenses, support contracts, leases and outsourcing commitments for a system end or shrink when the system is retired. A company that can replace a system in days can
+plan each system's retirement around its contract end dates and renew only what it still needs. Every system that
+leaves the legacy estate removes its future payments from the company's commitments and removes the risk of a system
+that nobody can change.</p>
+<div class="wide">
+<figure class="viz" id="figure-9">
+  <p class="viz-title">Figure 9</p>
+  <h4>Each obligation of a legacy system ends at the system&#x27;s retirement date.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig09.png" aria-label="Each obligation of a legacy system ends at the system&#x27;s retirement date." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig09.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>The obligations differ by company and by contract. A CFO can list them for each
+legacy system from the company's own contracts and leases, and set each one beside the date that system can be
+retired.</p>
+<h2 id="modernized-systems-stay-documented">Modernized systems stay documented</h2>
+<p>A system rebuilt with Akka Specify keeps its specification beside its code. The specification records each business rule. Each conflict a person resolved is recorded as a decision. Each requirement is traced to the task that builds it and the test that checks it.</p>
+<div class="wide">
+<figure class="viz" id="figure-10">
+  <p class="viz-title">Figure 10</p>
+  <h4>A modernized system keeps its specification, decisions and tests beside its code.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig10.png" aria-label="A modernized system keeps its specification, decisions and tests beside its code." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig10.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: Akka Specify.</figcaption>
+</figure>
+</div>
+
+<p>The company's own engineers maintain the result. The engineers change the specification, and the code, the tests and
+the checks follow from it. A later change runs through the same steps as the rebuild, so the specification stays current with the code.</p>
+<p>The replacement is written in Java with the Akka SDK. A company's existing Java engineers can read it, change it and
+operate it. The knowledge held by a few COBOL specialists is now written in the specification, which any engineer can read.</p>
+<h2 id="the-savings-come-from-the-legacy-run-cost-the-program-cost-and-the-people-who-maintain-both">The savings come from the legacy run cost, the program cost and the people who maintain both</h2>
+<p>These estimates use the most recent public data, customer data and our own modernization programs. Sources, dates and vendor figures are marked in the notes.</p>
+<div class="wide">
+<figure class="viz" id="figure-11">
+  <p class="viz-title">Figure 11</p>
+  <h4>A legacy system&#x27;s yearly run cost is compared with the one-time cost of replacing it.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig11.png" aria-label="A legacy system&#x27;s yearly run cost is compared with the one-time cost of replacing it." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig11.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: notes 10 to 16.</figcaption>
+</figure>
+</div>
+
+<p><strong>Capacity:</strong> IBM does not publish a price per unit of mainframe capacity. Vendors that sell mainframe software and
+services publish all-in figures of about $1,000 to $5,000 per MIPS per year, where a MIPS is one million instructions per
+second of processing capacity.<sup><a href="#note-10">10</a></sup> We use that range and treat it as a vendor estimate.</p>
+<p><strong>Licenses:</strong> The monthly license charges for mainframe software scale with the peak capacity the system uses.<sup><a href="#note-7">7</a></sup>
+Independent vendors' tools on the mainframe add their own charges. A replacement that takes days to build changes the
+negotiation at every renewal, because the company can weigh the renewal against leaving.</p>
+<p><strong>People:</strong> A software developer in the United States earns a median of $135,980 a year.<sup><a href="#note-11">11</a></sup> Employers pay about 1.43
+times wages in total compensation, so a developer costs about $194,000 a year, or $93.50 an hour.<sup><a href="#note-12">12</a></sup> Contract COBOL developers are paid about $115,000 a year on average in the US.<sup><a href="#note-13">13</a></sup> The US federal government spends about 80% of its IT
+budget operating and maintaining existing systems.<sup><a href="#note-5">5</a></sup></p>
+<p><strong>The program:</strong> A traditional modernization is priced in people-years. A rebuild with Akka Specify is priced in model
+usage and people's hours.</p>
+<p><strong>The parallel run:</strong> The old and new systems run side by side until their outputs agree on production inputs, so the legacy run cost
+continues until the old system is switched off. In vendor-reported moves off the mainframe, decommissioning took 8 to 18
+months.<sup><a href="#note-14">14</a></sup> The time to decommission sets when the run-cost savings arrive.</p>
+<p><strong>The platform:</strong> The Akka Agentic AI Platform charges a fee. The worked examples leave it out, and a company adds it to
+the modernization cost for its own estate.</p>
+<p>After the move, reported cases show the yearly run cost falling by 20% to 98%.<sup><a href="#note-15">15</a>, <a href="#note-27">27</a></sup> The worked examples use 20% to 60%, the range of the vendor-reported cases.</p>
+<p>Rehosting moves a mainframe application to other hardware without changing it. A rehosted application still scales as
+one unit, so its capacity is sized for its busiest hour and paid for every hour. Managed emulation runtimes on AWS list at about
+$1,360 to $24,100 per virtual CPU per year, before licenses, storage and staff.<sup><a href="#note-22">22</a></sup> Rehosting changes where the cost is
+paid and keeps the application as it was.</p>
+<h2 id="a-worked-example-one-21-000-line-service">A worked example: one 21,000-line service</h2>
+<p>The service in this example is the median size of the ten open-source systems we rebuilt in full. The service has an
+existing test suite or an agreed set of behaviors to check against.</p>
+<div class="wide">
+<figure class="viz" id="figure-12">
+  <p class="viz-title">Figure 12</p>
+  <h4>The rebuild costs 84% to 98% less than the rewrite for a 21,000-line service.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig12.png" aria-label="The rebuild costs 84% to 98% less than the rewrite for a 21,000-line service." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig12.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: notes 1, 11 and 12.</figcaption>
+</figure>
+</div>
+
+<div class="table-scroll tight"><table>
+<thead>
+<tr>
+<th></th>
+<th>Traditional rewrite</th>
+<th>Rebuild with Akka Specify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People's time</td>
+<td>4 engineers for 6 to 12 months: 4,160 to 8,320 hours</td>
+<td>160 to 640 hours</td>
+</tr>
+<tr>
+<td>People's cost at $93.50 an hour</td>
+<td>$389,000 to $778,000</td>
+<td>$15,000 to $60,000</td>
+</tr>
+<tr>
+<td>Model usage</td>
+<td>none</td>
+<td>$600 to $2,400</td>
+</tr>
+<tr class="total">
+<td>Total</td>
+<td>$389,000 to $778,000</td>
+<td>$16,000 to $62,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>We assume a team of 4 engineers for 6 to 12 months for the rewrite. No public dataset gives the cost of rewriting a
+system of this size. The model usage comes from the ten full rebuilds: about 1.2 billion tokens each, at a blended price of $0.50 to $2.00 per million tokens. Most of those tokens are cache reads, which cost less than other tokens.<sup><a href="#note-1">1</a>, <a href="#note-16">16</a></sup></p>
+<p>On these inputs the rebuild costs 84% to 98% less than the rewrite. People's hours on the rebuild decide the saving. If
+they are four times our assumption, at 2,560 hours, the rebuild costs about $242,000 and the saving falls to 38% to 69%.
+The insurer's mainframe port took about 200 hours for a larger system, which is below our assumption.</p>
+<p>In this estimate, model usage is the smallest cost. Doubling it adds $600 to $2,400. Halving the people's hours saves $7,500 to $30,000.</p>
+<h2 id="a-worked-example-one-mainframe-application">A worked example: one mainframe application</h2>
+<p>This example uses an application of 300 MIPS and 500,000 lines of COBOL, maintained by three people. The insurer does
+not disclose its own run cost, so the run-cost inputs are the vendor ranges for capacity and the published wages for
+people.</p>
+<div class="wide">
+<figure class="viz" id="figure-13">
+  <p class="viz-title">Figure 13</p>
+  <h4>Modernizing a mainframe application costs a fraction of its annual operating cost.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig13.png" aria-label="Modernizing a mainframe application costs a fraction of its annual operating cost." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig13.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: notes 1, 3 and 10 to 13.</figcaption>
+</figure>
+</div>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Yearly run cost</th>
+<th class="num">Low</th>
+<th class="num">Typical</th>
+<th class="num">High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platform, 300 MIPS at $1,000, $1,700 and $5,000 per MIPS</td>
+<td class="num">$300,000</td>
+<td class="num">$510,000</td>
+<td class="num">$1,500,000</td>
+</tr>
+<tr>
+<td>Application team, 3 people at $115,000, $155,000 and $194,000</td>
+<td class="num">$345,000</td>
+<td class="num">$465,000</td>
+<td class="num">$583,000</td>
+</tr>
+<tr class="total">
+<td>Total</td>
+<td class="num">$645,000</td>
+<td class="num">$975,000</td>
+<td class="num">$2,083,000</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll tight"><table>
+<thead>
+<tr>
+<th>Modernization cost</th>
+<th class="num">Low</th>
+<th class="num">High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model usage, 500,000 lines at about 41,000 tokens a line, at $0.50 and $2.00 per million tokens</td>
+<td class="num">$10,000</td>
+<td class="num">$41,000</td>
+</tr>
+<tr>
+<td>People, about 200 hours at $93.50</td>
+<td class="num">$18,700</td>
+<td class="num">$18,700</td>
+</tr>
+<tr class="total">
+<td>Total, before the platform fee</td>
+<td class="num">$29,000</td>
+<td class="num">$60,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The people's hours are the insurer's measured figure.<sup><a href="#note-3">3</a></sup> The model usage is estimated from the open-source rebuilds,
+which used about 41,000 tokens per line of source.<sup><a href="#note-1">1</a></sup> Data migration, cutover and decommissioning are excluded from both tables.</p>
+<p>Modernizing the application costs a fraction of its annual operating cost, between about 1% and 9% across the ranges above. In a typical case, modernizing it costs about $44,000 and operating it costs $975,000 a year, so the modernization costs about 4.5% of one year's operating cost, the same as about two and a half weeks of running it.</p>
+<p>After the old platform is switched off, the yearly run cost falls by between $129,000 and $1.25 million. In a typical case it falls by $390,000 a year, and the savings repay the modernization in about six weeks. The savings begin when decommissioning
+ends, 8 to 18 months after the start in the vendor-reported cases.</p>
+<p>The rebuild is no longer the slow or expensive part of the move. The date the old platform can be switched off now decides when the savings begin, so a company plans the parallel run and the decommissioning with the same care it once gave the
+rewrite.</p>
+<h2 id="a-worked-example-a-portfolio-of-legacy-systems">A worked example: a portfolio of legacy systems</h2>
+<p>The US Government Accountability Office lists 11 federal legacy systems most in need of modernization. Together they
+cost $754 million a year to operate.<sup><a href="#note-5">5</a></sup> At a 20% to 60% reduction in run cost, they would cost $151 million to $452
+million a year less. GAO does not publish the systems' sizes, so the cost of modernizing them cannot be computed from
+public data.</p>
+<p>One of the 11, the US Department of Agriculture's National Finance Center system, costs $103.8 million a year to
+operate on its own.<sup><a href="#note-5">5</a></sup> A 20% reduction in that one system's run cost is $20.8 million a year.</p>
+<div class="wide">
+<figure class="viz" id="figure-14">
+  <p class="viz-title">Figure 14</p>
+  <h4>Eleven federal legacy systems cost $754 million a year to operate.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig14.png" aria-label="Eleven federal legacy systems cost $754 million a year to operate." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig14.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: GAO-25-107795 (July 2025).</figcaption>
+</figure>
+</div>
+
+<p>The same report says agencies spend about 80% of their IT budget operating and maintaining existing systems. A lower
+modernization cost releases part of that budget for new work. A company whose legacy estate takes a similar share of
+its IT budget can measure the release the same way: the run cost of each system, the reduction after the move, and the
+date each system is switched off.</p>
+<h2 id="a-company-can-estimate-the-model-usage-of-a-rebuild-before-it-starts">A company can estimate the model usage of a rebuild before it starts</h2>
+<p>Model usage is a new line in a modernization budget. Our 65 open-source ports recorded the tokens each port used, by
+type.<sup><a href="#note-1">1</a>, <a href="#note-23">23</a></sup> The ten full rebuilds give a range that a company can price at any provider's list price.</p>
+<p>Almost every token in a rebuild is a cache read. A cache read is part of a prompt that the provider has already
+processed and kept, such as the specification or a source file the model reads again on a later turn. Across the 65
+ports, 99.1% of 9.4 billion tokens were cache reads. Writes to the cache were 0.6% of the tokens, and output was 0.3%.
+Providers charge a cache read at a tenth to a twentieth of the input price, so the cache-read price decides most of a
+rebuild's model usage.</p>
+<p>The size of a system did not set the number of tokens its rebuild used. The ten full rebuilds used between 0.49
+billion and 2.15 billion tokens each, with a median of 1.19 billion, for systems of 8,898 to 63,053 lines. The largest
+system used 1.23 billion tokens, and a system of 16,783 lines used the most. Tokens per line fell from about 85,000 on
+the smallest system to about 20,000 on the largest.</p>
+<div class="wide">
+<figure class="viz" id="figure-15">
+  <p class="viz-title">Figure 15</p>
+  <h4>The tokens a rebuild used did not rise with the size of the system.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig15.png" aria-label="The tokens a rebuild used did not rise with the size of the system." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig15.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: notes 1 and 23.</figcaption>
+</figure>
+</div>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th class="num">Per million tokens</th>
+<th class="num">0.49 billion tokens</th>
+<th class="num">Median, 1.19 billion</th>
+<th class="num">2.15 billion tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anthropic Claude Sonnet 5.5</td>
+<td class="num">$0.14</td>
+<td class="num">$69</td>
+<td class="num">$167</td>
+<td class="num">$303</td>
+</tr>
+<tr>
+<td>OpenAI gpt-6.2-sol</td>
+<td class="num">$0.14</td>
+<td class="num">$69</td>
+<td class="num">$167</td>
+<td class="num">$303</td>
+</tr>
+<tr>
+<td>Google Gemini 3.8 Flash</td>
+<td class="num">$0.18</td>
+<td class="num">$87</td>
+<td class="num">$211</td>
+<td class="num">$382</td>
+</tr>
+<tr>
+<td>Google Gemini 4 Carbon</td>
+<td class="num">$0.28</td>
+<td class="num">$135</td>
+<td class="num">$327</td>
+<td class="num">$593</td>
+</tr>
+<tr>
+<td>Anthropic Claude Opus 5.5</td>
+<td class="num">$0.28</td>
+<td class="num">$138</td>
+<td class="num">$334</td>
+<td class="num">$605</td>
+</tr>
+<tr>
+<td>OpenAI gpt-5.5</td>
+<td class="num">$0.61</td>
+<td class="num">$297</td>
+<td class="num">$719</td>
+<td class="num">$1,302</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row of the table prices every token of a rebuild on one model, at the ports' mix of token types.<sup><a href="#note-24">24</a></sup> A rebuild with Akka Specify uses several models. Akka Specify
+assigns each task to a model: routine tasks run on lower-cost models, and tasks that need deeper reasoning, such as
+working out what a business rule means, run on the most capable and most expensive models. The model usage of a
+rebuild is therefore a mix of the prices in the table, and of higher prices for the most capable models.</p>
+<p>A complex mainframe system sends more of its work to the most expensive models. A customer estimated the model usage of
+its mainframe rebuild at more than $20,000 for about two billion tokens, about $10 per million tokens.<sup><a href="#note-25">25</a></sup> The estimate
+priced every token at the full input and output price and counted no cache reads. At the ports' mix of token types, two
+billion tokens cost about $280 to $1,210 on the models in the table, so we expect the bill to be far below the
+estimate.</p>
+<p>The estimate has limits:</p>
+<ul>
+<li>Every port ran on an Anthropic Claude Sonnet or Opus model. The other rows apply the same token counts, and another
+  model will use a different number of tokens for the same work. Providers also count the tokens in the same text
+  differently.</li>
+<li>No open-source rebuild was larger than 63,053 lines, and none was written in COBOL. The customer's mainframe figure is
+  an estimate that counted no cache reads.</li>
+<li>More exit conditions add work. The 65 ports used more tokens as exit conditions and auditors were added.<sup><a href="#note-1">1</a></sup></li>
+<li>List prices change often. Google's prices for Gemini 4 Carbon double on 1 December 2026, and its prices for Gemini
+  3.8 Flash double on 1 January 2027. The table uses the later prices.</li>
+</ul>
+<p>The worked examples above price model usage at $0.50 to $2.00 per million tokens. The low end is above the price of
+every model in the table except gpt-5.5, and the high end is above all of them. Both examples therefore give upper
+estimates of model usage, as does the customer's estimate.</p>
+<h2 id="data-migration-and-cutover-still-take-calendar-time">Data migration and cutover still take calendar time</h2>
+<p>Moving a system's data and switching its users still takes calendar time.</p>
+<p>A system with a lot of state carries its data with it. The data has to be migrated, reconciled and checked, and the
+system's users have to be moved without losing a transaction. Migration and cutover follow the calendar of the business:
+month ends, batch windows and regulatory reporting dates.</p>
+<div class="wide">
+<figure class="viz" id="figure-16">
+  <p class="viz-title">Figure 16</p>
+  <h4>Capabilities with a lot of state move last.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig16.png" aria-label="Capabilities with a lot of state move last." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig16.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>We plan each modernization in that order. Read-only use cases move first, because a replacement that only reads can be checked against the original without writing to the data. Capabilities with a lot of state move last, after the access
+paths, the parity checks and the parallel run have been proven on the others.</p>
+<p>Change capture, a stream of every insert, update and delete on the mainframe database, keeps a replicated copy current while the new system is built and tested. The new system serves reads from that copy first. When
+its writes move over, the replicated copy has been checked against the original for the whole of the parallel run.</p>
+<h2 id="what-we-have-measured">What we have measured</h2>
+<p><strong>Sixty-five open-source projects:</strong> We rewrote 65 open-source projects with Akka Specify in 99.3 hours of agent time.
+Ten were rebuilt in full in 95.1 hours, from 280,837 lines of source to 147,173 lines. Across the ten, the rebuilt
+systems gave the same answers as the originals on 15,282 of 15,308 cases, measured against cases the porting program
+chose. Fifty-seven of the 65 ports reduced the line count or improved performance.<sup><a href="#note-1">1</a></sup></p>
+<div class="wide">
+<figure class="viz" id="figure-17">
+  <p class="viz-title">Figure 17</p>
+  <h4>Sixty-five open-source projects were ported, and ten were rebuilt in full.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig17.png" aria-label="Sixty-five open-source projects were ported, and ten were rebuilt in full." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig17.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: akka.io/blog, September 2026.</figcaption>
+</figure>
+</div>
+
+<p><strong>A recorded loan-servicing rebuild:</strong> We rebuilt a loan-servicing system and recorded the work. Discovery, the stage that observes the existing system with probes, ran against a running copy of the system and a read-only copy of its database. The rebuild used $94.84 of model usage across
+15 runs and 168.2 million tokens. Testing submitted 23 cases to both systems: 17 gave the same answer, and each of the
+6 that differed traced to a decision the system's owner had signed. The first full readiness check covered 31 conditions: 18 met, 4 failed and 9 open. After the fixes, 28 were met and 3 remained open.<sup><a href="#note-2">2</a></sup></p>
+<div class="wide">
+<figure class="viz" id="figure-18">
+  <p class="viz-title">Figure 18</p>
+  <h4>A recorded loan-servicing rebuild cost $94.84 in model usage.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig18.png" aria-label="A recorded loan-servicing rebuild cost $94.84 in model usage." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig18.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: the modernize film, akka.io/modernize.</figcaption>
+</figure>
+</div>
+
+<p><strong>A Fortune Global 500 insurer:</strong> The insurer has used Akka Specify on two separate systems. Its underwriting
+calculator, built in spreadsheets and a workflow platform, was rebuilt and matched the original on all 2,000 test cases,
+492,000 values in all.<sup><a href="#note-19">19</a></sup> Its mainframe licensing and compensation system, of 895 COBOL programs, 1,109 copybooks and
+309 jobs, reached a working replacement in about 24 hours and passed its readiness check in 96 hours, with about 200
+hours of people's time.<sup><a href="#note-3">3</a></sup></p>
+<div class="wide">
+<figure class="viz" id="figure-19">
+  <p class="viz-title">Figure 19</p>
+  <h4>A Fortune Global 500 insurer rebuilt two separate systems.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig19.png" aria-label="A Fortune Global 500 insurer rebuilt two separate systems." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig19.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: customer data, described by rank and industry.</figcaption>
+</figure>
+</div>
+
+<h2 id="akka-specify-a-modernization-runs-from-the-legacy-system-to-production-as-one-process">Akka Specify: A modernization runs from the legacy system to production as one process</h2>
+<p>The lower cost and the shorter time in the sections above come from how a modernization is run. Akka Specify is the
+part of the Akka Agentic AI Platform that runs it. The sections from here on describe Akka Specify, and each heading
+begins with its name.</p>
+<p>A modernization with Akka Specify has these parts:</p>
+<ul>
+<li><a href="#akka-specify-building-on-an-ai-platform-leaves-less-code-to-generate-and-less-to-check">Building on an AI platform leaves less code to generate and less to check</a></li>
+<li><a href="#akka-specify-each-step-is-proven-against-the-legacy-system">Each step is proven against the legacy system</a></li>
+<li><a href="#akka-specify-probes-reach-a-mainframe-through-its-existing-interfaces">Probes reach a mainframe through its existing interfaces</a></li>
+<li><a href="#akka-specify-the-replacement-is-built-from-the-system-s-observed-behavior">The replacement is built from the system's observed behavior</a></li>
+<li><a href="#akka-specify-modernization-runs-as-a-structured-process-that-scales-across-many-systems">Modernization runs as a structured process that scales across many systems</a></li>
+<li><a href="#akka-specify-the-replacement-runs-on-the-akka-runtime-through-the-parallel-run-and-after-cutover">The replacement runs on the Akka runtime through the parallel run and after cutover</a></li>
+<li><a href="#akka-specify-the-platform-governs-the-modernization-and-the-system-it-produces">The platform governs the modernization and the system it produces</a></li>
+</ul>
+<h2 id="akka-specify-building-on-an-ai-platform-leaves-less-code-to-generate-and-less-to-check">Akka Specify: Building on an AI platform leaves less code to generate and less to check</h2>
+<p>Models now write most of the code in large migrations. Google reports that across 39 internal migrations, 74.45% of the
+code changes were generated by a model, with an estimated 50% reduction in the time the migrations took.<sup><a href="#note-17">17</a></sup> Airbnb
+migrated about 3,500 test files in six weeks against a manual estimate of a year and a half.<sup><a href="#note-18">18</a></sup></p>
+<p>A system a business depends on needs durability, replication, failover and scaling as well as its business logic.
+Generated code has to provide those properties itself or be built on a runtime that provides them.</p>
+<p>Akka Specify builds every replacement on the Akka Agentic AI Platform. It generates code only from the components of the
+Akka SDK: agents, workflows, entities, views, consumers, timers and endpoints. The set of components is fixed before any
+code is generated. The set is small enough that the model writes code only from it, and complete enough to compose any
+enterprise system.</p>
+<div class="wide">
+<figure class="viz" id="figure-20">
+  <p class="viz-title">Figure 20</p>
+  <h4>The specification, the components and the runtime are fixed before code is generated.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig20.png" aria-label="The specification, the components and the runtime are fixed before code is generated." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig20.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: Akka Agentic AI Platform.</figcaption>
+</figure>
+</div>
+
+<p>The platform guarantees how every component behaves. Each entity processes one message at a time, in order. Each
+workflow survives a restart and resumes where it stopped. The runtime supplies durability, replication across regions,
+failover and scaling to every system built from the components.</p>
+<p>A constrained component model with guaranteed behavior changes where a modernization spends its time:</p>
+<ul>
+<li><strong>The design is simpler to declare:</strong> the specification names the business objects, processes, queries and
+  interfaces the system needs, and the component that holds each one. It leaves out how state is stored, how messages
+  are delivered and how the system recovers from a failure, because the platform decides those.</li>
+<li><strong>Less code is generated:</strong> the ten full rebuilds replaced 280,837 lines of source with 147,173 lines, about half as
+  many.<sup><a href="#note-1">1</a></sup></li>
+<li><strong>Fewer items need to be checked:</strong> the behaviors the platform guarantees are the same for every system, so a
+  modernization does not test them again. Its checks cover the system's own business behavior and the exit conditions
+  the company chose.</li>
+</ul>
+<p>Most of a modernization's time therefore goes to conformity and parity: confirming what each business rule means, and
+showing that the replacement gives the same answers as the original and meets its exit conditions. Less of it goes to
+generating code or analyzing what the generated code does.</p>
+<div class="wide">
+<figure class="viz" id="figure-21">
+  <p class="viz-title">Figure 21</p>
+  <h4>On the platform, the specification and the checks cover only the business behavior.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig21.png" aria-label="On the platform, the specification and the checks cover only the business behavior." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig21.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Sources: Akka Agentic AI Platform; note 1.</figcaption>
+</figure>
+</div>
+
+<p>Our 65 ports showed what affected consistency and efficiency. The structure of the delivery harness, the sequence of commands and checks Akka Specify runs a model through, had a larger effect on consistency than the capability of the model. Low-effort model settings were more efficient than high-effort settings.<sup><a href="#note-1">1</a></sup>
+The most expensive ports ran for more than 250 minutes and used more than 400 million tokens, and many of them had early specifications that left decisions implicit. We added a rule partway through the program: any claim about a group must list the group's members. Each later port cost more per step and needed fewer steps to reach accuracy.<sup><a href="#note-1">1</a></sup></p>
+<p>A rebuild that compiles and passes its tests against the original runs on the same runtime as every other system the
+company builds with Akka. The rebuild's cost is the work of describing the system's behavior and checking the replacement against it.</p>
+<h2 id="akka-specify-each-step-is-proven-against-the-legacy-system">Akka Specify: Each step is proven against the legacy system</h2>
+<p>Each step we run is small and reversible, and it is checked against the legacy system before users depend on it.</p>
+<div class="wide">
+<figure class="viz" id="figure-22">
+  <p class="viz-title">Figure 22</p>
+  <h4>The replacement serves users only after it gives the same answers as the original.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig22.png" aria-label="The replacement serves users only after it gives the same answers as the original." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig22.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>A modernization starts by observing the existing system and ends by retiring it:</p>
+<ol>
+<li><strong>Observe the existing system from outside:</strong> Akka Specify records how the system behaves through the interfaces it
+   already has, without changing it. The record lists every route, queue, transaction, table and job, and how the system answers at the boundary of each business rule.</li>
+<li><strong>Build the replacement:</strong> Akka Specify writes the specification. A person confirms each business rule and resolves each conflict. The replacement is then built from the specification. Every build runs against the cases the original
+   has already answered.</li>
+<li><strong>Run both systems in parallel on production inputs:</strong> Both systems receive the same inputs. Users see only the
+   legacy system's outputs, and every pair of answers is compared. A difference is either a defect in the replacement
+   or a behavior the owner has decided to change, and each one is recorded.</li>
+<li><strong>Move users to the replacement in stages:</strong> As the replacement's answers agree with the original's, a growing share
+   of users sees the replacement's outputs. The share moves back if the answers stop agreeing.</li>
+<li><strong>Retire the old system or keep it for recovery:</strong> The company winds the legacy system down, or keeps it running as a
+   disaster recovery environment.</li>
+</ol>
+<p>A mainframe's functions can be separated into areas that are modernized one at a time. We start with read-only use
+cases, move to rules-heavy capabilities with little state, and move capabilities with a lot of state last. Work moves off a mainframe one capability at a time through its existing connections:</p>
+<ul>
+<li><strong>Repoint a queue alias</strong> to the new system, so messages that went to a mainframe program go to its replacement.</li>
+<li><strong>Route by capability at a gateway</strong>, so each capability's requests go to the replacement once it passes parity.</li>
+<li><strong>Replace one step of a batch job</strong> and keep its outputs identical, so the jobs after it see no change.</li>
+<li><strong>Serve reads from the new system</strong> using replicated copies of the mainframe's data.</li>
+</ul>
+<p>Each of these moves can be undone by pointing the alias, the route, the job step or the reads back at the mainframe.</p>
+<h2 id="akka-specify-probes-reach-a-mainframe-through-its-existing-interfaces">Akka Specify: Probes reach a mainframe through its existing interfaces</h2>
+<p>Akka Specify observes an existing system with probes. A probe is a utility that asks one question of a running system
+and records the answer: the routes it exposes, the tables it keeps, how it behaves across a range of inputs, or what it
+returns when a dependency is withdrawn. The probe catalog holds 19 probes in five groups: interface and reachability,
+behavior, comparison, confidence, and appearance and performance. A company can write new probes in any language.<sup><a href="#note-20">20</a></sup></p>
+<p>Each probe runs at a study level. The read level studies the source code. The run level drives a running copy of the
+system. The diff level compares the original with the replacement. A system with no source code is studied at the run
+and diff levels, through traffic recorded in front of a running copy, through its request logs, or through its live
+database catalog.<sup><a href="#note-20">20</a></sup></p>
+<p>A mainframe often has no API a probe can call. We reach it through the interfaces it already has, in order of
+preference:</p>
+<ol>
+<li><strong>Existing services and middleware:</strong> Many mainframe transactions are already exposed as REST or SOAP services. The
+   probe records requests and responses in a test environment. The same request goes to both systems during the
+   parallel run. A gateway routes each capability to the replacement once its answers match the original's.</li>
+<li><strong>MQ request and reply:</strong> A mainframe program reads a request queue and writes to a reply queue, and a correlation
+   identifier pairs each request with its reply. The probe puts test requests on a test queue manager and reads the
+   replies. The replies from both systems are matched by correlation identifier. The queue alias is then repointed to
+   the replacement.</li>
+<li><strong>CICS and IMS transactions through their gateways:</strong> The probe calls a transaction with the record layout its copybook describes, a copybook being the COBOL definition of a record's fields. It submits inputs at the boundary of each business rule. Callers move to the replacement one
+   transaction at a time.</li>
+<li><strong>Database reads and change capture to a stream:</strong> The probe reads the database catalog, and change capture records
+   how each transaction changes the stored data. When both systems receive the same inputs, the replacement's state is matched against the replicated state. Reads move to the replacement first.</li>
+<li><strong>Files and batch jobs, with the file as the contract:</strong> The probe supplies input files, runs the job in a test
+   environment and collects every output. The outputs of the two systems are compared for each record. Job steps are
+   replaced one at a time, with their outputs kept identical.</li>
+<li><strong>Screen interpretation, when no other path exists:</strong> The probe captures each 3270 terminal screen through the
+   terminal protocol, and a model reads the screen and chooses the next keystrokes.</li>
+</ol>
+<div class="wide">
+<figure class="viz" id="figure-23">
+  <p class="viz-title">Figure 23</p>
+  <h4>Probes reach a mainframe through its existing interfaces, cheapest first.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig23.png" aria-label="Probes reach a mainframe through its existing interfaces, cheapest first." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig23.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>The order follows cost and risk. Screen interpretation works on any system with a terminal, and it costs the most per
+interaction, because every new screen needs a model to read it. A screen the probe has seen before is read from its
+field map with no model call, so the share of screens that need a model falls as the maps accumulate.</p>
+<p>The insurer's mainframe port used the fifth path. Its batch jobs' input and output files recorded what the system returns for each input,
+and the same files were used to check that the replacement gives the same results.<sup><a href="#note-3">3</a></sup></p>
+<p>Every probe declares what it does to the system it reaches: it observes passively, reads, or changes state. Discovery
+runs against test copies. Production is observed only through imported logs, which keep status codes, header names, body
+shapes and hashes and drop the bodies themselves. When an access path carries live load in the parallel run, each write
+passes an approval and is audited.</p>
+<h2 id="akka-specify-the-replacement-is-built-from-the-system-s-observed-behavior">Akka Specify: The replacement is built from the system's observed behavior</h2>
+<p>Akka Specify turns what the probes recorded into a specification, then builds the replacement and checks it against the
+original. Akka Specify runs in the coding tools engineers already use, including Claude Code, Cursor and VS Code with Copilot.</p>
+<div class="wide">
+<figure class="viz" id="figure-24">
+  <p class="viz-title">Figure 24</p>
+  <h4>The original system is the answer key for every build.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig24.png" aria-label="The original system is the answer key for every build." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig24.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>Each finding about the existing system carries its evidence: the probe that observed it and the answer the system gave.
+Where the system's behavior conflicts with its documentation or with another finding, a person decides which is
+correct, and the decision is recorded. In the loan-servicing rebuild, the existing system accepted small business
+loans of up to 150,000 where the written lending policy allows 100,000, and it let an approver approve an application
+they had entered. The owner decided that the replacement follows the policy in both cases, and the parity run accepts those decisions.<sup><a href="#note-2">2</a></sup></p>
+<p>The plan breaks the work into tasks, and each task is traced to the requirement it implements and the test that checks
+it. Tasks that do not depend on each other run at the same time.</p>
+<p>Every build of the replacement is run against cases the original has already
+answered, and a build that gives a different answer fails. A release waits on its exit conditions: the checks a company sets for done and for what must never happen. The catalog holds 1,210 of them.<sup><a href="#note-21">21</a></sup> The readiness check
+runs every condition in scope and returns a verdict of ready or not ready, and a release records which conditions it met
+and any it waived.</p>
+<h2 id="akka-specify-modernization-runs-as-a-structured-process-that-scales-across-many-systems">Akka Specify: Modernization runs as a structured process that scales across many systems</h2>
+<p>A company with hundreds of legacy systems cannot modernize them one expert at a time. Akka Specify gives every
+modernization the same structure, so many can run at once and each person works only where a decision is needed.</p>
+<p>Every modernization moves through the same stations in the same order: discover, specify, clarify, plan, tasks,
+implement, review, conform and ship. Each station writes a versioned record that the next station reads. When an
+earlier answer changes, the stations after it run again in order.</p>
+<div class="wide">
+<figure class="viz" id="figure-25">
+  <p class="viz-title">Figure 25</p>
+  <h4>Many modernizations run at once, each through the same stations.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig25.png" aria-label="Many modernizations run at once, each through the same stations." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig25.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>Each modernization has an owner, a spending limit, and a destination: deployment to Akka, or a commit to the company's
+own systems. The owner chooses whether it stops after each station for review or moves on by itself. When it moves on
+by itself, the next station starts as soon as the previous one closes, and the work stops only when a person is
+needed.</p>
+<p>People take part only where a decision is needed. The work waits on a person for an approval, an answer to a question, a
+confirmation, a sign-off, a handover, or a deviation from the specification. Each wait is assigned to a person or to a
+role, such as credit risk or underwriting counsel. Business owners answer in the Akka console, in the words of their
+own business. Engineers work in the coding tools they already use, such as Claude Code, Cursor and VS Code with
+Copilot. A person sees every wait assigned to them across all the modernizations in progress.</p>
+<p>The organization sets the rules once. It chooses the exit conditions every project must meet and the policies every
+project follows, and each project is checked against them before it ships. Within one modernization, tasks that do not
+depend on each other run at the same time.</p>
+<h2 id="akka-specify-the-replacement-runs-on-the-akka-runtime-through-the-parallel-run-and-after-cutover">Akka Specify: The replacement runs on the Akka runtime through the parallel run and after cutover</h2>
+<p>A replacement that passes its tests one request at a time can still fail under production load. On a mainframe, online
+transactions and batch jobs work on the same data at the same time, so the order of locks, batch runs and database commits is part of how the system behaves.</p>
+<div class="wide">
+<figure class="viz" id="figure-26">
+  <p class="viz-title">Figure 26</p>
+  <h4>Two conflicting writes to one account apply in order.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig26.png" aria-label="Two conflicting writes to one account apply in order." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig26.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>A system built from Akka SDK components keeps each business object in an entity, a component that processes one message at a time, in order. Two conflicting writes to the same account apply one after the other, with no lock in the application code. The
+runtime supplies durability, replication across regions, failover, sharding and backpressure, so the replacement carries
+production load from its first day in the parallel run.</p>
+<p>The parallel run is where those properties are tested. The replacement receives the full production input while users
+still see the legacy system's outputs. A replacement that falls behind under load, or loses a write when a node fails,
+shows it in the comparison before any user depends on it.</p>
+<h2 id="akka-specify-the-platform-governs-the-modernization-and-the-system-it-produces">Akka Specify: The platform governs the modernization and the system it produces</h2>
+<p>The Akka Agentic AI Platform governs the actions taken on it: who may act, what each action may do, how much it may
+spend, and what is recorded. Akka Specify runs on the platform, so a modernization is governed the way an AI agent is
+governed. Each piece of work has an owner, a budget and a record of what it did.</p>
+<div class="wide">
+<figure class="viz" id="figure-27">
+  <p class="viz-title">Figure 27</p>
+  <h4>A run pauses when its forecast reaches the spending limit.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig27.png" aria-label="A run pauses when its forecast reaches the spending limit." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig27.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>Akka Specify records the cost of every run: its tokens by model, its requests and its dollar cost. Akka Specify records the cost of every task and forecasts the cost at completion from the pace of the work so far. Each piece of work carries a
+spending limit. When the limit is reached, the work pauses until a person resumes it, and a person can stop a run at any
+time.</p>
+<p>Each task carries the model and effort level it runs at. A company runs the analysis on the models that are fastest and
+cheapest for each task and keeps the most capable models for the decisions that need them. In our 65 ports, Sonnet ran about twice as fast per port as Opus. Opus used about 40% fewer tokens per port than Sonnet. The effort level changed efficiency more than the choice of model did.<sup><a href="#note-1">1</a></sup></p>
+<p>The controls a company already applies to its AI agents apply to its modernization:</p>
+<ul>
+<li>who may start a run</li>
+<li>which access paths a probe may use</li>
+<li>which writes need an approval</li>
+<li>what is logged</li>
+<li>how much may be spent</li>
+<li>who may stop the work</li>
+</ul>
+<p>The replacement then runs on the same platform. The identities, policies, spending limits and records that governed its
+modernization govern it in production. A company that modernizes on the platform its systems move to has one approach to
+governance for the modernization and for the systems it produces.</p>
+<div class="wide">
+<figure class="viz" id="figure-28">
+  <p class="viz-title">Figure 28</p>
+  <h4>One governance covers the modernization and the system it produces.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig28.png" aria-label="One governance covers the modernization and the system it produces." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig28.mp4" type="video/mp4"></video></div></div>
+  <figcaption>Source: Akka Agentic AI Platform.</figcaption>
+</figure>
+</div>
+
+<h2 id="a-company-measures-its-modernization-by-reach-parity-legacy-load-and-time-to-parity">A company measures its modernization by reach, parity, legacy load and time to parity</h2>
+<p>A company tracks its modernization with these measures, which also feed its case for AI efficiency:</p>
+<ul>
+<li><strong>Reach:</strong> the share of the legacy estate's capabilities that agents and services can reach through the platform.</li>
+<li><strong>Parity:</strong> the share of cases on which each replacement gives the same answer as the original.</li>
+<li><strong>Legacy load:</strong> the capacity the legacy estate uses, which falls as capabilities move off it.</li>
+<li><strong>Time to parity:</strong> the time from the start of a modernization to the point its replacement matches the original.</li>
+</ul>
+<div class="wide">
+<figure class="viz" id="figure-29">
+  <p class="viz-title">Figure 29</p>
+  <h4>The share of modernized systems rises as each one reaches parity.</h4>
+  <div class="plot-wrap"><div class="plate plate--flush"><video style="display:block;width:100%;height:auto" muted playsinline preload="metadata" poster="../website/demo/economics-of-modernization/figures/out/fig29.png" aria-label="The share of modernized systems rises as each one reaches parity." title="Click to pause or replay" onloadedmetadata="var v=this;new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){v.play();o.disconnect()}})},{threshold:.5}).observe(v)" onclick="var v=this;if(v.ended){v.currentTime=0;v.play()}else if(v.paused){v.play()}else{v.pause()}"><source src="../website/demo/economics-of-modernization/figures/out/fig29.mp4" type="video/mp4"></video></div></div>
+</figure>
+</div>
+
+<p>Legacy load can be checked against the license charges each month. Capacity charges follow the peak load, so a falling peak
+shows up in the license charges month by month, before the old platform is switched off.</p>
+<h2 id="limits-of-the-evidence">Limits of the evidence</h2>
+<ul>
+<li>The run cost per MIPS comes from vendors. IBM does not publish a price per unit of mainframe capacity.</li>
+<li>The 20% to 60% reduction in run cost comes from vendor-reported cases. The 20% case is a state's mainframe that kept running under a managed-services contract.</li>
+<li>The 98% reduction is one state agency's mainframe unit, whose costs fell from $25,500 a month to $350 a month.</li>
+<li>No public dataset gives the cost of a traditional rewrite per line of code. The rewrite of the 21,000-line service is
+  our assumption of a team and a duration.</li>
+<li>People's hours were not measured in the open-source ports. The insurer's 200 hours is one measured figure, for one
+  system.</li>
+<li>The insurer is described by rank and industry.</li>
+<li>The parity figures for the open-source ports were measured against cases the porting program chose. Production traffic
+  was not part of the measurement.</li>
+<li>Data migration, cutover and decommissioning are outside the modernization costs in the worked examples.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<p>Choose one legacy system whose behavior the company depends on and cannot change without risk. Give Akka Specify access
+to it through the interfaces it already has, starting with the cheapest interface. Record the people's hours and the model usage
+from the first day, and compare them with the run cost of the system being replaced.</p>
+<p>Plan the order of the remaining systems from those measurements, starting with read-only capabilities. Pair every access
+path opened for AI agents with a plan for the capabilities behind it.</p>
+<p>Akka will run a full modernization of one of your systems at no cost, in one week, on your premises. Contact Akka to
+choose the system and arrange the week.</p>
+<p><strong><a href="https://akka.io/contact-us">Contact Akka</a></strong></p>
+
+
+<div class="postfoot">
+<p class="postfoot__h">Notes</p>
+<ol class="notes">
+<li id="note-1">Akka, "We Ported 65 OSS Projects With AI", akka.io/blog, September 2026. Agent time, tokens, line counts, parity
+   cases and lessons from the 65 ports and the ten full rebuilds, and the retrieval system redesign.</li>
+<li id="note-2">Akka, the recorded loan-servicing rebuild in the modernize film, akka.io/modernize, November 2026. Model usage, runs,
+   tokens, parity cases, owner decisions and readiness checks from the run's own records.</li>
+<li id="note-3">Customer data: a Fortune Global 500 insurer's mainframe licensing and compensation system, November 2026: 895 COBOL
+   programs, 1,109 copybooks, 309 jobs, a working replacement in about 24 hours, the readiness check passed in 96
+   hours, about 200 hours of people's time.</li>
+<li id="note-4">US Government Accountability Office, GAO-23-105478, 2023. State unemployment insurance systems in 2020.</li>
+<li id="note-5">US Government Accountability Office, GAO-25-107795, July 2025. Federal legacy systems, their operating costs, and the
+   share of IT budgets spent on operations and maintenance.</li>
+<li id="note-6">TSB Banking Group plc, 2018 results release, 1 February 2019. Post-migration costs of £330.2 million.</li>
+<li id="note-7">IBM, sub-capacity pricing for z/OS monthly license charges. The charge follows the peak rolling four-hour average of
+   capacity used in the month.</li>
+<li id="note-8">Flyvbjerg and Budzier, analysis of 1,355 public-sector IT projects, 2013 (arxiv.org/abs/1304.4525).</li>
+<li id="note-9">US Government Accountability Office, GAO-26-107737, July 2026. Savings from completed Technology Modernization Fund
+   projects.</li>
+<li id="note-10">Vendor estimates of mainframe cost per MIPS per year: Broadcom total-cost model for a 4,000-MIPS environment (2023 to
+    2024 data); CGI, "Retiring the mainframe"; an IBM software-only case. Vendor figures.</li>
+<li id="note-11">US Bureau of Labor Statistics, Occupational Outlook Handbook, software developers, May 2025 wage data.</li>
+<li id="note-12">US Bureau of Labor Statistics, Employer Costs for Employee Compensation, June 2026. Total compensation of $46.89 an
+    hour against wages of $32.82 in private industry.</li>
+<li id="note-13">ZipRecruiter, contract COBOL programmer pay, 2026. Aggregated job listings.</li>
+<li id="note-14">Vendor-reported moves off the mainframe, 2023 to 2026. Decommissioning took 8 to 18 months.</li>
+<li id="note-15">Vendor-reported run-cost reductions after a move off the mainframe, 2023 to 2026: the State of Kansas, 20%; an
+    insurer, 40%; and published vendor results of 57% and 60%.</li>
+<li id="note-16">Anthropic, model pricing, read 25 November 2026. Cache reads cost $0.10 to $0.20 per million tokens and output $10 to
+    $20 per million on the mid-tier and frontier models. The blended rate of $0.50 to $2.00 is our estimate.</li>
+<li id="note-17">Google, "How is Google using AI for internal code migrations?", arXiv 2504.09691, April 2025.</li>
+<li id="note-18">Airbnb Engineering, "Accelerating Large-Scale Test Migration with LLMs", 2025.</li>
+<li id="note-19">Customer data: the same insurer's underwriting calculator, November 2026: 2,000 of 2,000 test cases matched, 492,000
+    values.</li>
+<li id="note-20">Akka, discovery probe catalog and study levels, Akka Specify, November 2026.</li>
+<li id="note-21">Akka Specify, exit condition catalog, akka.io/platform/specify.</li>
+<li id="note-22">AWS Mainframe Modernization pricing, read 25 November 2026: the Blu Age runtime at $0.155 and the Rocket runtime at
+    $2.755 per virtual CPU per hour, list prices.</li>
+<li id="note-23">Akka, port metrics for the 65 ports and the ten full rebuilds, August and September 2026: tokens per port by
+    type (cache reads, cache writes, input and output), lines of source and the model used.</li>
+<li id="note-24">List prices per million tokens, standard tier, read 25 November 2026: Anthropic (platform.claude.com, model
+    pricing), OpenAI (developers.openai.com, API pricing) and Google (aistudio.google.com, Gemini API pricing). The
+    price per million is weighted by the ports' mix of tokens. Cache writes are priced at the provider's shortest
+    write price, or at the input price where none is listed. Gemini 4 Carbon is priced at its rate from 1 December
+    2026, and Gemini 3.8 Flash at its rate from 1 January 2027.</li>
+<li id="note-25">Customer estimate: the model usage of a customer's mainframe rebuild, November 2026: more than $20,000 for about two
+    billion tokens, priced without cache reads.</li>
+<li id="note-26">Akka, modernization programs with customers and internal teams, 2026: people's time from the start of a
+    modernization to a replacement that met its exit conditions, 100 to 300 hours.</li>
+<li id="note-27">Missouri Department of Labor and Industrial Relations, "Mainframe decommissioning saves State of Missouri
+    thousands of dollars", 4 October 2019: the unit's mainframe costs fell from $25,500 a month in 2016 to $350 a
+    month in 2019.</li>
+</ol>
+</div>
+
+</div>
+
+</article>
+
+</body>
+</html>

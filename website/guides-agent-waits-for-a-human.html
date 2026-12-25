@@ -118,7 +118,7 @@
       <h1 class="q-headline">How does an agent wait days for a <span class="accent">human decision?</span></h1>
       <div class="answer">
         <div class="lab">Answer</div>
-        <p>The run pauses at the approval step, and the runtime holds its state while releasing the resources it was using. Crashes and deployments during the pause do not affect the held run.</p>
+        <p>The run pauses at the approval step, and the runtime holds its state while releasing the resources it was using. Crashes and deployments during the pause do not affect the paused run.</p>
         <p><b>When the decision arrives the run resumes at the step where it stopped.</b> The work before the pause is not replayed and the tools called before it are not called again.</p>
       </div>
     </div>
@@ -162,7 +162,7 @@
     </div>
     <div class="prose rv">
      <p>The usual alternative writes the pending item to a database and ends the run. A second run starts when the approval arrives, and that run has to reconstruct the context the first one held. The two implementations drift apart as the system changes.</p>
-     <p>A held run has no second path. The approval resumes the original execution, so the evidence record shows one run with a pause in it.</p>
+     <p>A paused run has no second path. The approval resumes the original execution, so the evidence record shows one run with a pause in it.</p>
     </div>
    </div>
   </section>
@@ -178,12 +178,12 @@
       <p>The deadline set at the pause decides. The run escalates to a wider approver set, or it expires with a recorded outcome. A pending item with no clock becomes a backlog nobody owns.</p>
      </div>
      <div class="q">
-      <h3>Does a held run consume capacity?</h3>
+      <h3>Does a paused run consume capacity?</h3>
       <p>The state persists and the compute is released, so holding thousands of paused runs costs storage instead of capacity.</p>
      </div>
      <div class="q">
       <h3>Can the approver see what the agent intended to do?</h3>
-      <p>The proposed action and the evidence behind it are part of the held state, so the approver reads what the agent was about to do. A summary written afterwards is not what appears.</p>
+      <p>The proposed action and the evidence behind it are part of the paused state, so the approver reads what the agent was about to do. A summary written afterwards is not what appears.</p>
      </div>
      <div class="q">
       <h3>What happens if the policy changes during the pause?</h3>

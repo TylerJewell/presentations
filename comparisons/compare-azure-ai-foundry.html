@@ -171,8 +171,8 @@
         <div class="vcard akka">
           <div class="vlabel">Akka — Platform</div>
           <h3>It comes built, operated, and portable</h3>
-          <p class="vbody">Akka gives you agents, durable memory, real-time streaming, an HTTP and gRPC API layer, orchestration, observability, and governance as one pre-integrated runtime — provisioned once and operated as one system. You describe the system you want, and the platform generates it, tests it, and runs it.</p>
-          <p class="vbody">Akka runs on any cloud, on-prem, or in a sovereign region, with portable specs and no lock-in to one provider's identity or data services. Akka keeps running with active-active replication and automatic failover under a contractual 99.9999% availability SLA on the entire platform.</p>
+          <p class="vbody">Akka gives you agents, durable memory, real-time streaming, an HTTP and gRPC API layer, orchestration, observability, and governance as one pre-integrated runtime — provisioned once and operated as one system. Akka Specify builds production systems with AI from components of the Akka SDK, and the Akka runtime supplies durability, replication, failover and scaling.</p>
+          <p class="vbody">Akka runs on any cloud, on-prem, or in a sovereign region, with portable specs and no lock-in to one provider's identity or data services. Akka keeps running with active-active replication and automatic failover. Systems that need it run active-active across regions and clouds at six nines of availability.</p>
           <p class="vbody">Akka Optimize puts each request on the best model for the task, including smaller models trained on your data.</p>
         </div>
       </div>
@@ -199,7 +199,7 @@
           <tr>
             <td>Availability</td>
             <td>Foundry provides no automatic failover or built-in disaster recovery, and the Agent Service has no supported active-active multi-region replication, per Microsoft's documentation.</td>
-            <td><b>99.9999% on the entire platform</b> — about 31 seconds a year — active-active, sub-1-minute RTO, zero-byte RPO, backed by contractual indemnities.</td>
+            <td><b>Six nines for systems that need it</b>, run active-active across regions and clouds, with sub-1-minute RTO and zero-byte RPO.</td>
           </tr>
           <tr>
             <td>Recovery point</td>
@@ -214,12 +214,12 @@
           <tr>
             <td>Governance</td>
             <td>Guardrails check agent inputs, tool calls, tool responses, and outputs (agent support in preview) for agents built in Foundry Agent Service only. Purview Compliance Manager has assessment templates for the EU AI Act, ISO/IEC 42001, ISO/IEC 23894, and NIST AI RMF.</td>
-            <td><b>Akka Verify applies any control to any AI system</b> and guarantees its enforcement — HITL, HOTL, guardrails, evaluations — into tamper-evident storage.</td>
+            <td><b>Akka Verify applies AI controls to any system</b>. It enforces your controls inside the running system, including human in the loop, guardrails and evaluations, and records every conversation, trace and piece of evidence.</td>
           </tr>
           <tr>
             <td>Spec-driven delivery</td>
             <td>GitHub's open-source Spec Kit takes a project from a written specification through a plan and tasks to implementation. Foundry scores agents with rubric evaluators (preview).</td>
-            <td><b>Akka Specify runs a software factory for every idea</b>, which turns an idea or an existing system into a production-ready system, with every behaviour checked, against the original when there is one, and every enterprise review already passed.</td>
+            <td><b>Akka Specify builds production systems with AI</b> from an idea or an existing system. When there is an original, every test case runs through both systems, and every build is checked against your policies.</td>
           </tr>
           <tr>
             <td>Model optimization</td>
@@ -234,7 +234,7 @@
           <tr>
             <td>Fully loaded cost</td>
             <td>The agent service plus separately provisioned Cosmos DB, AI Search, Storage, Key Vault, OpenAI, API Management, and Monitor — each sized with its own headroom and on its own meter.</td>
-            <td><b>One shared-compute runtime</b> runs the whole stack on compute, storage and network, at a flat annual fee, with no separate licences for streaming, messaging, a gateway, governance, observability or evaluation, and no integration work to join them. <b>Akka Optimize</b> keeps improving the models on your own production traffic, so cost per task keeps falling as the system runs.</td>
+            <td><b>One shared-compute runtime</b> runs the whole stack on compute, storage and network, with no separate licences for streaming, messaging, a gateway, governance, observability or evaluation, and no integration work to join them. <b>Akka Optimize</b> records the token spend of every idea and system, and lowers it by routing each task to the right model and training small models on your data.</td>
           </tr>
           <tr>
             <td>Continuous intelligence</td>
@@ -251,7 +251,7 @@
       <div class="sec-head">
         <div class="eyebrow rv">What you pay for</div>
         <h2 class="rv">You integrate numerous Azure services that are provided with Akka.</h2>
-        <p class="lede rv">To get the same capabilities of Akka, you need to integrate numerous, high-margin, meter-based services. Akka delivers higher performance and lower costs by only using Azure commodity infrastructure.</p>
+        <p class="lede rv">To get the same capabilities of Akka, you need to integrate numerous, high-margin, meter-based services. Akka runs on Azure commodity infrastructure.</p>
       </div>
       <div class="costscroll rv">
         <table class="costtable">
@@ -280,10 +280,29 @@
           </tbody>
         </table>
       </div>
-      <p class="costnote rv">Akka provides spec-driven delivery, guardrails, red teaming, evaluations, AI policies, AI orchestration, AI memory, AI routing, inference, and SLM training within a single integrated stack that depends upon commodity infrastructure provided by the hyperscaler. Akka charges a fixed, annual fee without metering. With the hyperscaler, you integrate various high margin services together to create an AI solution. Each of those metered services include the relevant compute, storage, and I/O infrastructure within their fees.</p>
+      <p class="costnote rv">Akka provides spec-driven delivery, guardrails, red teaming, evaluations, AI policies, AI orchestration, AI memory, AI routing, inference, and SLM training within a single integrated stack that depends upon commodity infrastructure provided by the hyperscaler. With the hyperscaler, you integrate various high margin services together to create an AI solution. Each of those metered services include the relevant compute, storage, and I/O infrastructure within their fees.</p>
     </div>
   </section>
 
+<!-- tco-band:start -->
+  <style>
+    #tco{scroll-margin-top:96px}
+    .tcoframe{position:relative;width:100%;padding-top:calc(56.25% + 64px);border:1px solid rgba(241,241,241,.16);background:#000}
+    .tcoframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+    @media (max-width:900px){.tcoframe{padding-top:0;height:78vh}}
+  </style>
+  <section class="band--hair" id="tco">
+    <div class="inner">
+      <div class="sec-head">
+        <div class="eyebrow rv">What it adds up to</div>
+        <h2 class="rv">The platform cost of running agents on Akka and on Azure.</h2>
+        <p class="lede rv">A worked comparison of Akka on your Azure with agents on Foundry Agent Service and on AKS. Set the volume to your own, and open any cost to see how it is worked out and where its price was read.</p>
+      </div>
+      <div class="tcoframe rv"><iframe src="https://akka.io/tco/azure" title="Reference TCO: Akka and Microsoft Foundry" loading="lazy" allowfullscreen></iframe></div>
+      <p class="costnote rv">Model usage is the same on every option and is handled separately. Prices are list prices.</p>
+    </div>
+  </section>
+<!-- tco-band:end -->
 
   <!-- ===================== OBSERVE VS ENFORCE ===================== -->
   <section class="band--panel">
@@ -305,7 +324,7 @@
           <div class="vlabel">Akka — Enforce</div>
           <h3>Before the action</h3>
           <p class="sub">Block &amp; escalate</p>
-          <p class="vbody">Risk teams govern every agentic system without waiting on its developers, and every control they apply is guaranteed to be enforced. Risk teams choose from 1,751 controls drawn from 241 regulations and frameworks. Human-in-the-loop approvals, human-on-the-loop halt switches, sanitizers, guardrails, evaluations, testing gates, and simulations all run before an action executes and block or escalate anything that does not pass.</p>
+          <p class="vbody">Risk teams govern every agentic system without waiting on its developers, and every control they apply is guaranteed to be enforced. Risk teams choose from 1,751 controls drawn from 241 regulations and frameworks. Risk officers cover each risk with a guardrail, a sanitizer, an evaluation, a testing gate or human in the loop. Each control is tested before release or enforced while the system runs, and overseers can halt a capability of a running system.</p>
           <p class="vbody">Every call is traced automatically into petabyte-scale, tamper-evident storage, and that same trace data feeds continuous evaluations that keep running in production, right alongside your agents.</p>
         </div>
       </div>

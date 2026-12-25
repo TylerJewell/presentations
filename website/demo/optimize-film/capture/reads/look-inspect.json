@@ -1,0 +1,7456 @@
+[
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:46:54.311Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:47:30.311Z",
+    "loss": 2.3872,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:06.311Z",
+    "loss": 2.3699,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:42.311Z",
+    "loss": 2.3495,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:18.311Z",
+    "loss": 2.3254,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:54.311Z",
+    "loss": 2.2978,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:30.311Z",
+    "loss": 2.2676,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:06.311Z",
+    "loss": 2.236,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:42.311Z",
+    "loss": 2.2047,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:18.311Z",
+    "loss": 2.1751,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 40,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:45.311Z",
+    "loss": 2.1546,
+    "maxMemoryGb": 17.9585,
+    "maxMemoryReservedGb": 21.1893,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6097,
+     "train/epoch": 0.0667
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:37:50.136Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:09.437Z",
+    "loss": 2.3892,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:28.738Z",
+    "loss": 2.3738,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:48.039Z",
+    "loss": 2.3553,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:07.340Z",
+    "loss": 2.3332,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:26.641Z",
+    "loss": 2.3074,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:45.942Z",
+    "loss": 2.279,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:05.243Z",
+    "loss": 2.2493,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:24.544Z",
+    "loss": 2.2198,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:43.845Z",
+    "loss": 2.1919,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 41,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:03.147Z",
+    "loss": 2.1668,
+    "maxMemoryGb": 17.9694,
+    "maxMemoryReservedGb": 21.1961,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6075,
+     "train/epoch": 0.0683
+    }
+   },
+   {
+    "step": 45,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:22.448Z",
+    "loss": 2.1446,
+    "maxMemoryGb": 18.0104,
+    "maxMemoryReservedGb": 21.2221,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5988,
+     "train/epoch": 0.075
+    }
+   },
+   {
+    "step": 49,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:41.749Z",
+    "loss": 2.1252,
+    "maxMemoryGb": 18.0475,
+    "maxMemoryReservedGb": 21.2465,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5902,
+     "train/epoch": 0.0817
+    }
+   },
+   {
+    "step": 53,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:01.050Z",
+    "loss": 2.1076,
+    "maxMemoryGb": 18.081,
+    "maxMemoryReservedGb": 21.2693,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5816,
+     "train/epoch": 0.0883
+    }
+   },
+   {
+    "step": 57,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:20.351Z",
+    "loss": 2.0907,
+    "maxMemoryGb": 18.1114,
+    "maxMemoryReservedGb": 21.2906,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5731,
+     "train/epoch": 0.095
+    }
+   },
+   {
+    "step": 61,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:39.652Z",
+    "loss": 2.073,
+    "maxMemoryGb": 18.1389,
+    "maxMemoryReservedGb": 21.3106,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5647,
+     "train/epoch": 0.1017
+    }
+   },
+   {
+    "step": 65,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:58.953Z",
+    "loss": 2.0537,
+    "maxMemoryGb": 18.1637,
+    "maxMemoryReservedGb": 21.3292,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5563,
+     "train/epoch": 0.1083
+    }
+   },
+   {
+    "step": 69,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:18.254Z",
+    "loss": 2.0322,
+    "maxMemoryGb": 18.1862,
+    "maxMemoryReservedGb": 21.3467,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5479,
+     "train/epoch": 0.115
+    }
+   },
+   {
+    "step": 73,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:37.555Z",
+    "loss": 2.0087,
+    "maxMemoryGb": 18.2065,
+    "maxMemoryReservedGb": 21.363,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5396,
+     "train/epoch": 0.1217
+    }
+   },
+   {
+    "step": 77,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:56.856Z",
+    "loss": 1.9841,
+    "maxMemoryGb": 18.2249,
+    "maxMemoryReservedGb": 21.3783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5314,
+     "train/epoch": 0.1283
+    }
+   },
+   {
+    "step": 81,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:16.157Z",
+    "loss": 1.9595,
+    "maxMemoryGb": 18.2416,
+    "maxMemoryReservedGb": 21.3926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5232,
+     "train/epoch": 0.135
+    }
+   },
+   {
+    "step": 85,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:35.458Z",
+    "loss": 1.9365,
+    "maxMemoryGb": 18.2567,
+    "maxMemoryReservedGb": 21.406,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5151,
+     "train/epoch": 0.1417
+    }
+   },
+   {
+    "step": 89,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:54.759Z",
+    "loss": 1.9163,
+    "maxMemoryGb": 18.2703,
+    "maxMemoryReservedGb": 21.4185,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.507,
+     "train/epoch": 0.1483
+    }
+   },
+   {
+    "step": 93,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:14.061Z",
+    "loss": 1.8998,
+    "maxMemoryGb": 18.2827,
+    "maxMemoryReservedGb": 21.4302,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.499,
+     "train/epoch": 0.155
+    }
+   },
+   {
+    "step": 97,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:33.362Z",
+    "loss": 1.887,
+    "maxMemoryGb": 18.2938,
+    "maxMemoryReservedGb": 21.4412,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.491,
+     "train/epoch": 0.1617
+    }
+   },
+   {
+    "step": 100,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:47.837Z",
+    "loss": 1.8797,
+    "evalPerplexity": 7.0189,
+    "maxMemoryGb": 18.3015,
+    "maxMemoryReservedGb": 21.4489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4851,
+     "train/epoch": 0.1667
+    }
+   },
+   {
+    "step": 101,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:52.663Z",
+    "loss": 1.8776,
+    "maxMemoryGb": 18.3039,
+    "maxMemoryReservedGb": 21.4514,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4831,
+     "train/epoch": 0.1683
+    }
+   },
+   {
+    "step": 105,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:11.964Z",
+    "loss": 1.8702,
+    "maxMemoryGb": 18.3131,
+    "maxMemoryReservedGb": 21.461,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4752,
+     "train/epoch": 0.175
+    }
+   },
+   {
+    "step": 109,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:31.265Z",
+    "loss": 1.8632,
+    "maxMemoryGb": 18.3213,
+    "maxMemoryReservedGb": 21.4699,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4674,
+     "train/epoch": 0.1817
+    }
+   },
+   {
+    "step": 113,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:50.566Z",
+    "loss": 1.8549,
+    "maxMemoryGb": 18.3288,
+    "maxMemoryReservedGb": 21.4783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4597,
+     "train/epoch": 0.1883
+    }
+   },
+   {
+    "step": 117,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:09.867Z",
+    "loss": 1.8437,
+    "maxMemoryGb": 18.3356,
+    "maxMemoryReservedGb": 21.4862,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.452,
+     "train/epoch": 0.195
+    }
+   },
+   {
+    "step": 121,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:29.168Z",
+    "loss": 1.8288,
+    "maxMemoryGb": 18.3417,
+    "maxMemoryReservedGb": 21.4935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4443,
+     "train/epoch": 0.2017
+    }
+   },
+   {
+    "step": 125,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:48.469Z",
+    "loss": 1.8098,
+    "maxMemoryGb": 18.3473,
+    "maxMemoryReservedGb": 21.5004,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4367,
+     "train/epoch": 0.2083
+    }
+   },
+   {
+    "step": 129,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:07.770Z",
+    "loss": 1.7874,
+    "maxMemoryGb": 18.3523,
+    "maxMemoryReservedGb": 21.5068,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4292,
+     "train/epoch": 0.215
+    }
+   },
+   {
+    "step": 133,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:27.071Z",
+    "loss": 1.7627,
+    "maxMemoryGb": 18.3568,
+    "maxMemoryReservedGb": 21.5128,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4217,
+     "train/epoch": 0.2217
+    }
+   },
+   {
+    "step": 137,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:46.372Z",
+    "loss": 1.7374,
+    "maxMemoryGb": 18.3609,
+    "maxMemoryReservedGb": 21.5184,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4142,
+     "train/epoch": 0.2283
+    }
+   },
+   {
+    "step": 141,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:05.673Z",
+    "loss": 1.7131,
+    "maxMemoryGb": 18.3647,
+    "maxMemoryReservedGb": 21.5237,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4068,
+     "train/epoch": 0.235
+    }
+   },
+   {
+    "step": 145,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:24.974Z",
+    "loss": 1.6912,
+    "maxMemoryGb": 18.368,
+    "maxMemoryReservedGb": 21.5286,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3994,
+     "train/epoch": 0.2417
+    }
+   },
+   {
+    "step": 149,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:44.276Z",
+    "loss": 1.6726,
+    "maxMemoryGb": 18.3711,
+    "maxMemoryReservedGb": 21.5332,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3921,
+     "train/epoch": 0.2483
+    }
+   },
+   {
+    "step": 153,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:03.577Z",
+    "loss": 1.6574,
+    "maxMemoryGb": 18.3738,
+    "maxMemoryReservedGb": 21.5375,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3849,
+     "train/epoch": 0.255
+    }
+   },
+   {
+    "step": 157,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:22.878Z",
+    "loss": 1.645,
+    "maxMemoryGb": 18.3763,
+    "maxMemoryReservedGb": 21.5416,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3777,
+     "train/epoch": 0.2617
+    }
+   },
+   {
+    "step": 161,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:42.179Z",
+    "loss": 1.6345,
+    "maxMemoryGb": 18.3786,
+    "maxMemoryReservedGb": 21.5453,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3705,
+     "train/epoch": 0.2683
+    }
+   },
+   {
+    "step": 165,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:01.480Z",
+    "loss": 1.6244,
+    "maxMemoryGb": 18.3806,
+    "maxMemoryReservedGb": 21.5489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3634,
+     "train/epoch": 0.275
+    }
+   },
+   {
+    "step": 169,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:20.781Z",
+    "loss": 1.6136,
+    "maxMemoryGb": 18.3824,
+    "maxMemoryReservedGb": 21.5522,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3563,
+     "train/epoch": 0.2817
+    }
+   },
+   {
+    "step": 173,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:40.082Z",
+    "loss": 1.6009,
+    "maxMemoryGb": 18.3841,
+    "maxMemoryReservedGb": 21.5552,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3493,
+     "train/epoch": 0.2883
+    }
+   },
+   {
+    "step": 177,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:59.383Z",
+    "loss": 1.5862,
+    "maxMemoryGb": 18.3856,
+    "maxMemoryReservedGb": 21.5581,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3423,
+     "train/epoch": 0.295
+    }
+   },
+   {
+    "step": 181,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:18.684Z",
+    "loss": 1.5695,
+    "maxMemoryGb": 18.387,
+    "maxMemoryReservedGb": 21.5608,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3354,
+     "train/epoch": 0.3017
+    }
+   },
+   {
+    "step": 185,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:37.985Z",
+    "loss": 1.552,
+    "maxMemoryGb": 18.3882,
+    "maxMemoryReservedGb": 21.5634,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3285,
+     "train/epoch": 0.3083
+    }
+   },
+   {
+    "step": 189,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:57.286Z",
+    "loss": 1.5346,
+    "maxMemoryGb": 18.3894,
+    "maxMemoryReservedGb": 21.5657,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3217,
+     "train/epoch": 0.315
+    }
+   },
+   {
+    "step": 193,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:16.587Z",
+    "loss": 1.5189,
+    "maxMemoryGb": 18.3904,
+    "maxMemoryReservedGb": 21.5679,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3149,
+     "train/epoch": 0.3217
+    }
+   },
+   {
+    "step": 197,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:35.888Z",
+    "loss": 1.5059,
+    "maxMemoryGb": 18.3913,
+    "maxMemoryReservedGb": 21.57,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3082,
+     "train/epoch": 0.3283
+    }
+   },
+   {
+    "step": 200,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:50.364Z",
+    "loss": 1.4982,
+    "evalPerplexity": 4.8069,
+    "maxMemoryGb": 18.3919,
+    "maxMemoryReservedGb": 21.5715,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3031,
+     "train/epoch": 0.3333
+    }
+   },
+   {
+    "step": 201,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:55.190Z",
+    "loss": 1.4961,
+    "maxMemoryGb": 18.3921,
+    "maxMemoryReservedGb": 21.5719,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3015,
+     "train/epoch": 0.335
+    }
+   },
+   {
+    "step": 205,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:14.491Z",
+    "loss": 1.4894,
+    "maxMemoryGb": 18.3929,
+    "maxMemoryReservedGb": 21.5737,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2948,
+     "train/epoch": 0.3417
+    }
+   },
+   {
+    "step": 209,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:33.792Z",
+    "loss": 1.4851,
+    "maxMemoryGb": 18.3935,
+    "maxMemoryReservedGb": 21.5754,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2882,
+     "train/epoch": 0.3483
+    }
+   },
+   {
+    "step": 213,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:53.093Z",
+    "loss": 1.4817,
+    "maxMemoryGb": 18.3942,
+    "maxMemoryReservedGb": 21.577,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2816,
+     "train/epoch": 0.355
+    }
+   },
+   {
+    "step": 217,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:12.394Z",
+    "loss": 1.4778,
+    "maxMemoryGb": 18.3947,
+    "maxMemoryReservedGb": 21.5785,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2751,
+     "train/epoch": 0.3617
+    }
+   },
+   {
+    "step": 221,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:31.695Z",
+    "loss": 1.4715,
+    "maxMemoryGb": 18.3952,
+    "maxMemoryReservedGb": 21.5799,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2686,
+     "train/epoch": 0.3683
+    }
+   },
+   {
+    "step": 225,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:50.996Z",
+    "loss": 1.4619,
+    "maxMemoryGb": 18.3957,
+    "maxMemoryReservedGb": 21.5812,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2622,
+     "train/epoch": 0.375
+    }
+   },
+   {
+    "step": 229,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:10.297Z",
+    "loss": 1.4482,
+    "maxMemoryGb": 18.3961,
+    "maxMemoryReservedGb": 21.5824,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2558,
+     "train/epoch": 0.3817
+    }
+   },
+   {
+    "step": 233,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:29.598Z",
+    "loss": 1.4307,
+    "maxMemoryGb": 18.3965,
+    "maxMemoryReservedGb": 21.5835,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2495,
+     "train/epoch": 0.3883
+    }
+   },
+   {
+    "step": 237,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:48.899Z",
+    "loss": 1.4102,
+    "maxMemoryGb": 18.3968,
+    "maxMemoryReservedGb": 21.5846,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2432,
+     "train/epoch": 0.395
+    }
+   },
+   {
+    "step": 241,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:08.200Z",
+    "loss": 1.3884,
+    "maxMemoryGb": 18.3971,
+    "maxMemoryReservedGb": 21.5856,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2369,
+     "train/epoch": 0.4017
+    }
+   },
+   {
+    "step": 245,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:27.501Z",
+    "loss": 1.3668,
+    "maxMemoryGb": 18.3974,
+    "maxMemoryReservedGb": 21.5865,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2307,
+     "train/epoch": 0.4083
+    }
+   },
+   {
+    "step": 249,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:46.802Z",
+    "loss": 1.3473,
+    "maxMemoryGb": 18.3976,
+    "maxMemoryReservedGb": 21.5874,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2245,
+     "train/epoch": 0.415
+    }
+   },
+   {
+    "step": 253,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:06.104Z",
+    "loss": 1.331,
+    "maxMemoryGb": 18.3979,
+    "maxMemoryReservedGb": 21.5882,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2183,
+     "train/epoch": 0.4217
+    }
+   },
+   {
+    "step": 257,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:25.405Z",
+    "loss": 1.3185,
+    "maxMemoryGb": 18.3981,
+    "maxMemoryReservedGb": 21.589,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2122,
+     "train/epoch": 0.4283
+    }
+   },
+   {
+    "step": 261,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:44.706Z",
+    "loss": 1.3097,
+    "maxMemoryGb": 18.3982,
+    "maxMemoryReservedGb": 21.5897,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2062,
+     "train/epoch": 0.435
+    }
+   },
+   {
+    "step": 265,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:04.007Z",
+    "loss": 1.3038,
+    "maxMemoryGb": 18.3984,
+    "maxMemoryReservedGb": 21.5903,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2001,
+     "train/epoch": 0.4417
+    }
+   },
+   {
+    "step": 269,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:23.308Z",
+    "loss": 1.2995,
+    "maxMemoryGb": 18.3986,
+    "maxMemoryReservedGb": 21.591,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1942,
+     "train/epoch": 0.4483
+    }
+   },
+   {
+    "step": 273,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:42.609Z",
+    "loss": 1.2953,
+    "maxMemoryGb": 18.3987,
+    "maxMemoryReservedGb": 21.5915,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1882,
+     "train/epoch": 0.455
+    }
+   },
+   {
+    "step": 277,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:01.910Z",
+    "loss": 1.2899,
+    "maxMemoryGb": 18.3988,
+    "maxMemoryReservedGb": 21.5921,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1823,
+     "train/epoch": 0.4617
+    }
+   },
+   {
+    "step": 281,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:21.211Z",
+    "loss": 1.2824,
+    "maxMemoryGb": 18.3989,
+    "maxMemoryReservedGb": 21.5926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1765,
+     "train/epoch": 0.4683
+    }
+   },
+   {
+    "step": 285,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:40.512Z",
+    "loss": 1.2725,
+    "maxMemoryGb": 18.399,
+    "maxMemoryReservedGb": 21.5931,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1706,
+     "train/epoch": 0.475
+    }
+   },
+   {
+    "step": 289,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:59.813Z",
+    "loss": 1.2607,
+    "maxMemoryGb": 18.3991,
+    "maxMemoryReservedGb": 21.5935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1649,
+     "train/epoch": 0.4817
+    }
+   },
+   {
+    "step": 293,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:19.114Z",
+    "loss": 1.2479,
+    "maxMemoryGb": 18.3992,
+    "maxMemoryReservedGb": 21.5939,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1591,
+     "train/epoch": 0.4883
+    }
+   },
+   {
+    "step": 297,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:38.415Z",
+    "loss": 1.2353,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5943,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1534,
+     "train/epoch": 0.495
+    }
+   },
+   {
+    "step": 300,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:52.891Z",
+    "loss": 1.2268,
+    "evalPerplexity": 3.6441,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5946,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1491,
+     "train/epoch": 0.5
+    }
+   },
+   {
+    "step": 301,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:57.716Z",
+    "loss": 1.2242,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.5947,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1477,
+     "train/epoch": 0.5017
+    }
+   },
+   {
+    "step": 305,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:17.017Z",
+    "loss": 1.2155,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.595,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1421,
+     "train/epoch": 0.5083
+    }
+   },
+   {
+    "step": 309,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:36.319Z",
+    "loss": 1.2096,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5954,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1365,
+     "train/epoch": 0.515
+    }
+   },
+   {
+    "step": 313,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:55.620Z",
+    "loss": 1.2061,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5957,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1309,
+     "train/epoch": 0.5217
+    }
+   },
+   {
+    "step": 317,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:14.921Z",
+    "loss": 1.2042,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5959,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1254,
+     "train/epoch": 0.5283
+    }
+   },
+   {
+    "step": 321,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:34.222Z",
+    "loss": 1.2025,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5962,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1199,
+     "train/epoch": 0.535
+    }
+   },
+   {
+    "step": 325,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:53.523Z",
+    "loss": 1.1993,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5964,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1145,
+     "train/epoch": 0.5417
+    }
+   },
+   {
+    "step": 329,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:12.824Z",
+    "loss": 1.1935,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5967,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1091,
+     "train/epoch": 0.5483
+    }
+   },
+   {
+    "step": 333,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:32.125Z",
+    "loss": 1.184,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5969,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1037,
+     "train/epoch": 0.555
+    }
+   },
+   {
+    "step": 337,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:51.426Z",
+    "loss": 1.1707,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5971,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0984,
+     "train/epoch": 0.5617
+    }
+   },
+   {
+    "step": 341,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:10.727Z",
+    "loss": 1.1542,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5973,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0931,
+     "train/epoch": 0.5683
+    }
+   },
+   {
+    "step": 345,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:30.028Z",
+    "loss": 1.1356,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5975,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0878,
+     "train/epoch": 0.575
+    }
+   },
+   {
+    "step": 349,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:49.329Z",
+    "loss": 1.1167,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5976,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0826,
+     "train/epoch": 0.5817
+    }
+   },
+   {
+    "step": 353,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:08.630Z",
+    "loss": 1.0993,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5978,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0774,
+     "train/epoch": 0.5883
+    }
+   },
+   {
+    "step": 357,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:27.931Z",
+    "loss": 1.0847,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5979,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0722,
+     "train/epoch": 0.595
+    }
+   },
+   {
+    "step": 361,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:47.233Z",
+    "loss": 1.0741,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.598,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0671,
+     "train/epoch": 0.6017
+    }
+   },
+   {
+    "step": 365,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:06.534Z",
+    "loss": 1.0677,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5982,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.062,
+     "train/epoch": 0.6083
+    }
+   },
+   {
+    "step": 369,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:25.835Z",
+    "loss": 1.065,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5983,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0569,
+     "train/epoch": 0.615
+    }
+   },
+   {
+    "step": 372,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:40.311Z",
+    "loss": 1.081,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5984,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0531,
+     "train/epoch": 0.62
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-17T19%3A54%3A50.245Z&to=2026-11-24T19%3A54%3A50.245Z&service=loan-origination&agent=applicant-support&limit=50",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "support-A-1088-0b7e",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T18:18:45.311Z",
+     "endedAt": "2026-11-24T18:18:48.094Z",
+     "durationMs": 2783,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 5088,
+      "output": 124,
+      "total": 5212,
+      "cached": 0
+     },
+     "cost": 0.002234,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "Which documents do you still need for A-1088?",
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "id": "support-A-1063-41d9",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T16:42:45.311Z",
+     "endedAt": "2026-11-24T16:43:58.816Z",
+     "durationMs": 73505,
+     "turns": 2,
+     "transfers": 0,
+     "flows": 2,
+     "tokens": {
+      "input": 8240,
+      "output": 188,
+      "total": 8428,
+      "cached": 0
+     },
+     "cost": 0.003597,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 1,
+      "failed": 1,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "dropped",
+     "reason": "Caller stopped mid-flow",
+     "flags": [
+      "off-flow"
+     ],
+     "firstMessage": "My application A-1063 says it is with an underwriter. What does that mean?",
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "id": "support-A-1042-7c2e",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-23T13:54:45.311Z",
+     "endedAt": "2026-11-23T13:59:34.744Z",
+     "durationMs": 289433,
+     "turns": 4,
+     "transfers": 0,
+     "flows": 4,
+     "tokens": {
+      "input": 17674,
+      "output": 346,
+      "total": 18020,
+      "cached": 0
+     },
+     "cost": 0.007623,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 4,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "Hi, my application A-1042 was declined. Can you tell me why?",
+     "simulated": false,
+     "properties": {}
+    }
+   ],
+   "total": 3,
+   "next": null,
+   "summary": {
+    "conversations": 3,
+    "completed": 2,
+    "tokens": {
+     "input": 31002,
+     "output": 658,
+     "total": 31660,
+     "cached": 0
+    },
+    "cost": 0.013454,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "applicant-support",
+      "conversations": 3,
+      "completed": 2,
+      "tokens": {
+       "input": 31002,
+       "output": 658,
+       "total": 31660,
+       "cached": 0
+      },
+      "cost": 0.013454,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "finalized",
+      "reason": "Answered",
+      "conversations": 2
+     },
+     {
+      "outcome": "dropped",
+      "reason": "Caller stopped mid-flow",
+      "conversations": 1
+     }
+    ],
+    "flags": [
+     {
+      "flag": "off-flow",
+      "conversations": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-10T19%3A54%3A00.000Z&to=2026-11-17T19%3A54%3A00.000Z&service=loan-origination&agent=applicant-support&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "support-A-1088-0b7e",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T18:18:45.311Z",
+     "endedAt": "2026-11-24T18:18:48.094Z",
+     "durationMs": 2783,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 5088,
+      "output": 124,
+      "total": 5212,
+      "cached": 0
+     },
+     "cost": 0.002234,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "Which documents do you still need for A-1088?",
+     "simulated": false,
+     "properties": {}
+    }
+   ],
+   "total": 3,
+   "next": null,
+   "summary": {
+    "conversations": 3,
+    "completed": 2,
+    "tokens": {
+     "input": 31002,
+     "output": 658,
+     "total": 31660,
+     "cached": 0
+    },
+    "cost": 0.013454,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "applicant-support",
+      "conversations": 3,
+      "completed": 2,
+      "tokens": {
+       "input": 31002,
+       "output": 658,
+       "total": 31660,
+       "cached": 0
+      },
+      "cost": 0.013454,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "finalized",
+      "reason": "Answered",
+      "conversations": 2
+     },
+     {
+      "outcome": "dropped",
+      "reason": "Caller stopped mid-flow",
+      "conversations": 1
+     }
+    ],
+    "flags": [
+     {
+      "flag": "off-flow",
+      "conversations": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:46:54.311Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:47:30.311Z",
+    "loss": 2.3872,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:06.311Z",
+    "loss": 2.3699,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:42.311Z",
+    "loss": 2.3495,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:18.311Z",
+    "loss": 2.3254,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:54.311Z",
+    "loss": 2.2978,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:30.311Z",
+    "loss": 2.2676,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:06.311Z",
+    "loss": 2.236,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:42.311Z",
+    "loss": 2.2047,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:18.311Z",
+    "loss": 2.1751,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 40,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:45.311Z",
+    "loss": 2.1546,
+    "maxMemoryGb": 17.9585,
+    "maxMemoryReservedGb": 21.1893,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6097,
+     "train/epoch": 0.0667
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:37:50.136Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:09.437Z",
+    "loss": 2.3892,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:28.738Z",
+    "loss": 2.3738,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:48.039Z",
+    "loss": 2.3553,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:07.340Z",
+    "loss": 2.3332,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:26.641Z",
+    "loss": 2.3074,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:45.942Z",
+    "loss": 2.279,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:05.243Z",
+    "loss": 2.2493,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:24.544Z",
+    "loss": 2.2198,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:43.845Z",
+    "loss": 2.1919,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 41,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:03.147Z",
+    "loss": 2.1668,
+    "maxMemoryGb": 17.9694,
+    "maxMemoryReservedGb": 21.1961,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6075,
+     "train/epoch": 0.0683
+    }
+   },
+   {
+    "step": 45,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:22.448Z",
+    "loss": 2.1446,
+    "maxMemoryGb": 18.0104,
+    "maxMemoryReservedGb": 21.2221,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5988,
+     "train/epoch": 0.075
+    }
+   },
+   {
+    "step": 49,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:41.749Z",
+    "loss": 2.1252,
+    "maxMemoryGb": 18.0475,
+    "maxMemoryReservedGb": 21.2465,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5902,
+     "train/epoch": 0.0817
+    }
+   },
+   {
+    "step": 53,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:01.050Z",
+    "loss": 2.1076,
+    "maxMemoryGb": 18.081,
+    "maxMemoryReservedGb": 21.2693,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5816,
+     "train/epoch": 0.0883
+    }
+   },
+   {
+    "step": 57,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:20.351Z",
+    "loss": 2.0907,
+    "maxMemoryGb": 18.1114,
+    "maxMemoryReservedGb": 21.2906,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5731,
+     "train/epoch": 0.095
+    }
+   },
+   {
+    "step": 61,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:39.652Z",
+    "loss": 2.073,
+    "maxMemoryGb": 18.1389,
+    "maxMemoryReservedGb": 21.3106,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5647,
+     "train/epoch": 0.1017
+    }
+   },
+   {
+    "step": 65,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:58.953Z",
+    "loss": 2.0537,
+    "maxMemoryGb": 18.1637,
+    "maxMemoryReservedGb": 21.3292,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5563,
+     "train/epoch": 0.1083
+    }
+   },
+   {
+    "step": 69,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:18.254Z",
+    "loss": 2.0322,
+    "maxMemoryGb": 18.1862,
+    "maxMemoryReservedGb": 21.3467,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5479,
+     "train/epoch": 0.115
+    }
+   },
+   {
+    "step": 73,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:37.555Z",
+    "loss": 2.0087,
+    "maxMemoryGb": 18.2065,
+    "maxMemoryReservedGb": 21.363,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5396,
+     "train/epoch": 0.1217
+    }
+   },
+   {
+    "step": 77,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:56.856Z",
+    "loss": 1.9841,
+    "maxMemoryGb": 18.2249,
+    "maxMemoryReservedGb": 21.3783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5314,
+     "train/epoch": 0.1283
+    }
+   },
+   {
+    "step": 81,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:16.157Z",
+    "loss": 1.9595,
+    "maxMemoryGb": 18.2416,
+    "maxMemoryReservedGb": 21.3926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5232,
+     "train/epoch": 0.135
+    }
+   },
+   {
+    "step": 85,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:35.458Z",
+    "loss": 1.9365,
+    "maxMemoryGb": 18.2567,
+    "maxMemoryReservedGb": 21.406,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5151,
+     "train/epoch": 0.1417
+    }
+   },
+   {
+    "step": 89,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:54.759Z",
+    "loss": 1.9163,
+    "maxMemoryGb": 18.2703,
+    "maxMemoryReservedGb": 21.4185,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.507,
+     "train/epoch": 0.1483
+    }
+   },
+   {
+    "step": 93,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:14.061Z",
+    "loss": 1.8998,
+    "maxMemoryGb": 18.2827,
+    "maxMemoryReservedGb": 21.4302,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.499,
+     "train/epoch": 0.155
+    }
+   },
+   {
+    "step": 97,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:33.362Z",
+    "loss": 1.887,
+    "maxMemoryGb": 18.2938,
+    "maxMemoryReservedGb": 21.4412,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.491,
+     "train/epoch": 0.1617
+    }
+   },
+   {
+    "step": 100,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:47.837Z",
+    "loss": 1.8797,
+    "evalPerplexity": 7.0189,
+    "maxMemoryGb": 18.3015,
+    "maxMemoryReservedGb": 21.4489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4851,
+     "train/epoch": 0.1667
+    }
+   },
+   {
+    "step": 101,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:52.663Z",
+    "loss": 1.8776,
+    "maxMemoryGb": 18.3039,
+    "maxMemoryReservedGb": 21.4514,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4831,
+     "train/epoch": 0.1683
+    }
+   },
+   {
+    "step": 105,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:11.964Z",
+    "loss": 1.8702,
+    "maxMemoryGb": 18.3131,
+    "maxMemoryReservedGb": 21.461,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4752,
+     "train/epoch": 0.175
+    }
+   },
+   {
+    "step": 109,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:31.265Z",
+    "loss": 1.8632,
+    "maxMemoryGb": 18.3213,
+    "maxMemoryReservedGb": 21.4699,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4674,
+     "train/epoch": 0.1817
+    }
+   },
+   {
+    "step": 113,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:50.566Z",
+    "loss": 1.8549,
+    "maxMemoryGb": 18.3288,
+    "maxMemoryReservedGb": 21.4783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4597,
+     "train/epoch": 0.1883
+    }
+   },
+   {
+    "step": 117,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:09.867Z",
+    "loss": 1.8437,
+    "maxMemoryGb": 18.3356,
+    "maxMemoryReservedGb": 21.4862,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.452,
+     "train/epoch": 0.195
+    }
+   },
+   {
+    "step": 121,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:29.168Z",
+    "loss": 1.8288,
+    "maxMemoryGb": 18.3417,
+    "maxMemoryReservedGb": 21.4935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4443,
+     "train/epoch": 0.2017
+    }
+   },
+   {
+    "step": 125,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:48.469Z",
+    "loss": 1.8098,
+    "maxMemoryGb": 18.3473,
+    "maxMemoryReservedGb": 21.5004,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4367,
+     "train/epoch": 0.2083
+    }
+   },
+   {
+    "step": 129,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:07.770Z",
+    "loss": 1.7874,
+    "maxMemoryGb": 18.3523,
+    "maxMemoryReservedGb": 21.5068,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4292,
+     "train/epoch": 0.215
+    }
+   },
+   {
+    "step": 133,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:27.071Z",
+    "loss": 1.7627,
+    "maxMemoryGb": 18.3568,
+    "maxMemoryReservedGb": 21.5128,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4217,
+     "train/epoch": 0.2217
+    }
+   },
+   {
+    "step": 137,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:46.372Z",
+    "loss": 1.7374,
+    "maxMemoryGb": 18.3609,
+    "maxMemoryReservedGb": 21.5184,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4142,
+     "train/epoch": 0.2283
+    }
+   },
+   {
+    "step": 141,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:05.673Z",
+    "loss": 1.7131,
+    "maxMemoryGb": 18.3647,
+    "maxMemoryReservedGb": 21.5237,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4068,
+     "train/epoch": 0.235
+    }
+   },
+   {
+    "step": 145,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:24.974Z",
+    "loss": 1.6912,
+    "maxMemoryGb": 18.368,
+    "maxMemoryReservedGb": 21.5286,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3994,
+     "train/epoch": 0.2417
+    }
+   },
+   {
+    "step": 149,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:44.276Z",
+    "loss": 1.6726,
+    "maxMemoryGb": 18.3711,
+    "maxMemoryReservedGb": 21.5332,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3921,
+     "train/epoch": 0.2483
+    }
+   },
+   {
+    "step": 153,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:03.577Z",
+    "loss": 1.6574,
+    "maxMemoryGb": 18.3738,
+    "maxMemoryReservedGb": 21.5375,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3849,
+     "train/epoch": 0.255
+    }
+   },
+   {
+    "step": 157,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:22.878Z",
+    "loss": 1.645,
+    "maxMemoryGb": 18.3763,
+    "maxMemoryReservedGb": 21.5416,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3777,
+     "train/epoch": 0.2617
+    }
+   },
+   {
+    "step": 161,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:42.179Z",
+    "loss": 1.6345,
+    "maxMemoryGb": 18.3786,
+    "maxMemoryReservedGb": 21.5453,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3705,
+     "train/epoch": 0.2683
+    }
+   },
+   {
+    "step": 165,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:01.480Z",
+    "loss": 1.6244,
+    "maxMemoryGb": 18.3806,
+    "maxMemoryReservedGb": 21.5489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3634,
+     "train/epoch": 0.275
+    }
+   },
+   {
+    "step": 169,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:20.781Z",
+    "loss": 1.6136,
+    "maxMemoryGb": 18.3824,
+    "maxMemoryReservedGb": 21.5522,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3563,
+     "train/epoch": 0.2817
+    }
+   },
+   {
+    "step": 173,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:40.082Z",
+    "loss": 1.6009,
+    "maxMemoryGb": 18.3841,
+    "maxMemoryReservedGb": 21.5552,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3493,
+     "train/epoch": 0.2883
+    }
+   },
+   {
+    "step": 177,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:59.383Z",
+    "loss": 1.5862,
+    "maxMemoryGb": 18.3856,
+    "maxMemoryReservedGb": 21.5581,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3423,
+     "train/epoch": 0.295
+    }
+   },
+   {
+    "step": 181,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:18.684Z",
+    "loss": 1.5695,
+    "maxMemoryGb": 18.387,
+    "maxMemoryReservedGb": 21.5608,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3354,
+     "train/epoch": 0.3017
+    }
+   },
+   {
+    "step": 185,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:37.985Z",
+    "loss": 1.552,
+    "maxMemoryGb": 18.3882,
+    "maxMemoryReservedGb": 21.5634,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3285,
+     "train/epoch": 0.3083
+    }
+   },
+   {
+    "step": 189,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:57.286Z",
+    "loss": 1.5346,
+    "maxMemoryGb": 18.3894,
+    "maxMemoryReservedGb": 21.5657,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3217,
+     "train/epoch": 0.315
+    }
+   },
+   {
+    "step": 193,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:16.587Z",
+    "loss": 1.5189,
+    "maxMemoryGb": 18.3904,
+    "maxMemoryReservedGb": 21.5679,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3149,
+     "train/epoch": 0.3217
+    }
+   },
+   {
+    "step": 197,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:35.888Z",
+    "loss": 1.5059,
+    "maxMemoryGb": 18.3913,
+    "maxMemoryReservedGb": 21.57,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3082,
+     "train/epoch": 0.3283
+    }
+   },
+   {
+    "step": 200,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:50.364Z",
+    "loss": 1.4982,
+    "evalPerplexity": 4.8069,
+    "maxMemoryGb": 18.3919,
+    "maxMemoryReservedGb": 21.5715,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3031,
+     "train/epoch": 0.3333
+    }
+   },
+   {
+    "step": 201,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:55.190Z",
+    "loss": 1.4961,
+    "maxMemoryGb": 18.3921,
+    "maxMemoryReservedGb": 21.5719,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3015,
+     "train/epoch": 0.335
+    }
+   },
+   {
+    "step": 205,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:14.491Z",
+    "loss": 1.4894,
+    "maxMemoryGb": 18.3929,
+    "maxMemoryReservedGb": 21.5737,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2948,
+     "train/epoch": 0.3417
+    }
+   },
+   {
+    "step": 209,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:33.792Z",
+    "loss": 1.4851,
+    "maxMemoryGb": 18.3935,
+    "maxMemoryReservedGb": 21.5754,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2882,
+     "train/epoch": 0.3483
+    }
+   },
+   {
+    "step": 213,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:53.093Z",
+    "loss": 1.4817,
+    "maxMemoryGb": 18.3942,
+    "maxMemoryReservedGb": 21.577,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2816,
+     "train/epoch": 0.355
+    }
+   },
+   {
+    "step": 217,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:12.394Z",
+    "loss": 1.4778,
+    "maxMemoryGb": 18.3947,
+    "maxMemoryReservedGb": 21.5785,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2751,
+     "train/epoch": 0.3617
+    }
+   },
+   {
+    "step": 221,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:31.695Z",
+    "loss": 1.4715,
+    "maxMemoryGb": 18.3952,
+    "maxMemoryReservedGb": 21.5799,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2686,
+     "train/epoch": 0.3683
+    }
+   },
+   {
+    "step": 225,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:50.996Z",
+    "loss": 1.4619,
+    "maxMemoryGb": 18.3957,
+    "maxMemoryReservedGb": 21.5812,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2622,
+     "train/epoch": 0.375
+    }
+   },
+   {
+    "step": 229,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:10.297Z",
+    "loss": 1.4482,
+    "maxMemoryGb": 18.3961,
+    "maxMemoryReservedGb": 21.5824,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2558,
+     "train/epoch": 0.3817
+    }
+   },
+   {
+    "step": 233,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:29.598Z",
+    "loss": 1.4307,
+    "maxMemoryGb": 18.3965,
+    "maxMemoryReservedGb": 21.5835,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2495,
+     "train/epoch": 0.3883
+    }
+   },
+   {
+    "step": 237,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:48.899Z",
+    "loss": 1.4102,
+    "maxMemoryGb": 18.3968,
+    "maxMemoryReservedGb": 21.5846,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2432,
+     "train/epoch": 0.395
+    }
+   },
+   {
+    "step": 241,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:08.200Z",
+    "loss": 1.3884,
+    "maxMemoryGb": 18.3971,
+    "maxMemoryReservedGb": 21.5856,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2369,
+     "train/epoch": 0.4017
+    }
+   },
+   {
+    "step": 245,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:27.501Z",
+    "loss": 1.3668,
+    "maxMemoryGb": 18.3974,
+    "maxMemoryReservedGb": 21.5865,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2307,
+     "train/epoch": 0.4083
+    }
+   },
+   {
+    "step": 249,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:46.802Z",
+    "loss": 1.3473,
+    "maxMemoryGb": 18.3976,
+    "maxMemoryReservedGb": 21.5874,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2245,
+     "train/epoch": 0.415
+    }
+   },
+   {
+    "step": 253,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:06.104Z",
+    "loss": 1.331,
+    "maxMemoryGb": 18.3979,
+    "maxMemoryReservedGb": 21.5882,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2183,
+     "train/epoch": 0.4217
+    }
+   },
+   {
+    "step": 257,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:25.405Z",
+    "loss": 1.3185,
+    "maxMemoryGb": 18.3981,
+    "maxMemoryReservedGb": 21.589,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2122,
+     "train/epoch": 0.4283
+    }
+   },
+   {
+    "step": 261,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:44.706Z",
+    "loss": 1.3097,
+    "maxMemoryGb": 18.3982,
+    "maxMemoryReservedGb": 21.5897,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2062,
+     "train/epoch": 0.435
+    }
+   },
+   {
+    "step": 265,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:04.007Z",
+    "loss": 1.3038,
+    "maxMemoryGb": 18.3984,
+    "maxMemoryReservedGb": 21.5903,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2001,
+     "train/epoch": 0.4417
+    }
+   },
+   {
+    "step": 269,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:23.308Z",
+    "loss": 1.2995,
+    "maxMemoryGb": 18.3986,
+    "maxMemoryReservedGb": 21.591,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1942,
+     "train/epoch": 0.4483
+    }
+   },
+   {
+    "step": 273,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:42.609Z",
+    "loss": 1.2953,
+    "maxMemoryGb": 18.3987,
+    "maxMemoryReservedGb": 21.5915,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1882,
+     "train/epoch": 0.455
+    }
+   },
+   {
+    "step": 277,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:01.910Z",
+    "loss": 1.2899,
+    "maxMemoryGb": 18.3988,
+    "maxMemoryReservedGb": 21.5921,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1823,
+     "train/epoch": 0.4617
+    }
+   },
+   {
+    "step": 281,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:21.211Z",
+    "loss": 1.2824,
+    "maxMemoryGb": 18.3989,
+    "maxMemoryReservedGb": 21.5926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1765,
+     "train/epoch": 0.4683
+    }
+   },
+   {
+    "step": 285,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:40.512Z",
+    "loss": 1.2725,
+    "maxMemoryGb": 18.399,
+    "maxMemoryReservedGb": 21.5931,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1706,
+     "train/epoch": 0.475
+    }
+   },
+   {
+    "step": 289,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:59.813Z",
+    "loss": 1.2607,
+    "maxMemoryGb": 18.3991,
+    "maxMemoryReservedGb": 21.5935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1649,
+     "train/epoch": 0.4817
+    }
+   },
+   {
+    "step": 293,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:19.114Z",
+    "loss": 1.2479,
+    "maxMemoryGb": 18.3992,
+    "maxMemoryReservedGb": 21.5939,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1591,
+     "train/epoch": 0.4883
+    }
+   },
+   {
+    "step": 297,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:38.415Z",
+    "loss": 1.2353,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5943,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1534,
+     "train/epoch": 0.495
+    }
+   },
+   {
+    "step": 300,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:52.891Z",
+    "loss": 1.2268,
+    "evalPerplexity": 3.6441,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5946,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1491,
+     "train/epoch": 0.5
+    }
+   },
+   {
+    "step": 301,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:57.716Z",
+    "loss": 1.2242,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.5947,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1477,
+     "train/epoch": 0.5017
+    }
+   },
+   {
+    "step": 305,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:17.017Z",
+    "loss": 1.2155,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.595,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1421,
+     "train/epoch": 0.5083
+    }
+   },
+   {
+    "step": 309,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:36.319Z",
+    "loss": 1.2096,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5954,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1365,
+     "train/epoch": 0.515
+    }
+   },
+   {
+    "step": 313,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:55.620Z",
+    "loss": 1.2061,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5957,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1309,
+     "train/epoch": 0.5217
+    }
+   },
+   {
+    "step": 317,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:14.921Z",
+    "loss": 1.2042,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5959,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1254,
+     "train/epoch": 0.5283
+    }
+   },
+   {
+    "step": 321,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:34.222Z",
+    "loss": 1.2025,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5962,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1199,
+     "train/epoch": 0.535
+    }
+   },
+   {
+    "step": 325,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:53.523Z",
+    "loss": 1.1993,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5964,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1145,
+     "train/epoch": 0.5417
+    }
+   },
+   {
+    "step": 329,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:12.824Z",
+    "loss": 1.1935,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5967,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1091,
+     "train/epoch": 0.5483
+    }
+   },
+   {
+    "step": 333,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:32.125Z",
+    "loss": 1.184,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5969,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1037,
+     "train/epoch": 0.555
+    }
+   },
+   {
+    "step": 337,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:51.426Z",
+    "loss": 1.1707,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5971,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0984,
+     "train/epoch": 0.5617
+    }
+   },
+   {
+    "step": 341,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:10.727Z",
+    "loss": 1.1542,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5973,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0931,
+     "train/epoch": 0.5683
+    }
+   },
+   {
+    "step": 345,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:30.028Z",
+    "loss": 1.1356,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5975,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0878,
+     "train/epoch": 0.575
+    }
+   },
+   {
+    "step": 349,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:49.329Z",
+    "loss": 1.1167,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5976,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0826,
+     "train/epoch": 0.5817
+    }
+   },
+   {
+    "step": 353,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:08.630Z",
+    "loss": 1.0993,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5978,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0774,
+     "train/epoch": 0.5883
+    }
+   },
+   {
+    "step": 357,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:27.931Z",
+    "loss": 1.0847,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5979,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0722,
+     "train/epoch": 0.595
+    }
+   },
+   {
+    "step": 361,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:47.233Z",
+    "loss": 1.0741,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.598,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0671,
+     "train/epoch": 0.6017
+    }
+   },
+   {
+    "step": 365,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:06.534Z",
+    "loss": 1.0677,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5982,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.062,
+     "train/epoch": 0.6083
+    }
+   },
+   {
+    "step": 369,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:25.835Z",
+    "loss": 1.065,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5983,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0569,
+     "train/epoch": 0.615
+    }
+   },
+   {
+    "step": 372,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:40.311Z",
+    "loss": 1.081,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5984,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0531,
+     "train/epoch": 0.62
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-17T19%3A54%3A51.550Z&to=2026-11-24T19%3A54%3A51.550Z&service=loan-origination&agent=applicant-support&sort=cost&limit=50",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "support-A-1088-0b7e",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T18:18:45.311Z",
+     "endedAt": "2026-11-24T18:18:48.094Z",
+     "durationMs": 2783,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 5088,
+      "output": 124,
+      "total": 5212,
+      "cached": 0
+     },
+     "cost": 0.002234,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "Which documents do you still need for A-1088?",
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "id": "support-A-1063-41d9",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T16:42:45.311Z",
+     "endedAt": "2026-11-24T16:43:58.816Z",
+     "durationMs": 73505,
+     "turns": 2,
+     "transfers": 0,
+     "flows": 2,
+     "tokens": {
+      "input": 8240,
+      "output": 188,
+      "total": 8428,
+      "cached": 0
+     },
+     "cost": 0.003597,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 1,
+      "failed": 1,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "dropped",
+     "reason": "Caller stopped mid-flow",
+     "flags": [
+      "off-flow"
+     ],
+     "firstMessage": "My application A-1063 says it is with an underwriter. What does that mean?",
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "id": "support-A-1042-7c2e",
+     "agents": [
+      "applicant-support"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-23T13:54:45.311Z",
+     "endedAt": "2026-11-23T13:59:34.744Z",
+     "durationMs": 289433,
+     "turns": 4,
+     "transfers": 0,
+     "flows": 4,
+     "tokens": {
+      "input": 17674,
+      "output": 346,
+      "total": 18020,
+      "cached": 0
+     },
+     "cost": 0.007623,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 4,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "Hi, my application A-1042 was declined. Can you tell me why?",
+     "simulated": false,
+     "properties": {}
+    }
+   ],
+   "total": 3,
+   "next": null,
+   "summary": {
+    "conversations": 3,
+    "completed": 2,
+    "tokens": {
+     "input": 31002,
+     "output": 658,
+     "total": 31660,
+     "cached": 0
+    },
+    "cost": 0.013454,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "applicant-support",
+      "conversations": 3,
+      "completed": 2,
+      "tokens": {
+       "input": 31002,
+       "output": 658,
+       "total": 31660,
+       "cached": 0
+      },
+      "cost": 0.013454,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "finalized",
+      "reason": "Answered",
+      "conversations": 2
+     },
+     {
+      "outcome": "dropped",
+      "reason": "Caller stopped mid-flow",
+      "conversations": 1
+     }
+    ],
+    "flags": [
+     {
+      "flag": "off-flow",
+      "conversations": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/environment",
+  "status": 200,
+  "body": {
+   "context": "default",
+   "host": "api.kalix.io:443",
+   "environment": "kalix.io",
+   "user": "officer@example.com",
+   "organization": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "demo"
+   },
+   "project": "demo",
+   "login": "valid",
+   "optimize": {
+    "state": "reachable",
+    "address": "http://127.0.0.1:9100",
+    "route": null,
+    "services": [
+     {
+      "service": "portfolio",
+      "state": "answers",
+      "reads": "Spend, tokens, callers, prices",
+      "asks": []
+     },
+     {
+      "service": "gateway-router",
+      "state": "answers",
+      "reads": "Use cases, rulesets, classifiers",
+      "asks": []
+     },
+     {
+      "service": "trainer",
+      "state": "answers",
+      "reads": "Training runs",
+      "asks": []
+     },
+     {
+      "service": "offline-evals",
+      "state": "not-deployed",
+      "reads": "",
+      "asks": []
+     },
+     {
+      "service": "registry",
+      "state": "answers",
+      "reads": "Models, datasets and bundles",
+      "asks": []
+     },
+     {
+      "service": "capture-refinery",
+      "state": "answers",
+      "reads": "Recorded requests",
+      "asks": []
+     }
+    ],
+    "catalog": {
+     "published": true,
+     "version": 3
+    },
+    "checkedAt": "2026-11-24T19:50:08.159Z"
+   },
+   "gateway": null
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs",
+  "status": 200,
+  "body": {
+   "runs": [
+    {
+     "method": "GRPO",
+     "model": null,
+     "configHash": "c4b2e60cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f06000060f7a50060f7a50060f7a50060f7a50060f7a50060f7a50060f7a5",
+     "sourceStep": 600,
+     "restoreMode": "weights",
+     "sourceManifestDigest": "d17f06000060f71d0060f71d0060f71d0060f71d0060f71d0060f71d0060f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 40,
+      "total": 600,
+      "loss": null,
+      "reward": 0.214,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 960,
+     "trainedExamples": 1280,
+     "costDerived": false,
+     "failureReason": "the judge endpoint did not answer within its timeout; a longer judge timeout or a smaller rollout batch gives it time",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4",
+     "phase": "FAILED",
+     "startedAt": "2026-11-24T19:44:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "ca83d5f00f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f06000060f7a50060f7a50060f7a50060f7a50060f7a50060f7a50060f7a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d17f06000060f71d0060f71d0060f71d0060f71d0060f71d0060f71d0060f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "waiting for 2 GPUs",
+     "gpuLifecycle": "QUEUED",
+     "gpuDemand": 2,
+     "queuePosition": 2,
+     "queueWaitMillis": 720000,
+     "blockingReason": "POOL_CAPACITY",
+     "progress": null,
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a",
+     "phase": "AWAITING_CAPACITY",
+     "startedAt": "2026-11-24T19:42:45.311Z"
+    },
+    {
+     "method": "GRPO",
+     "model": null,
+     "configHash": "cc40e77aa77e04cca77e04cca77e04cca77e04cca77e04cca77e04cca77e04cc",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "waiting for 2 GPUs",
+     "gpuLifecycle": "QUEUED",
+     "gpuDemand": 2,
+     "queuePosition": 1,
+     "queueWaitMillis": 1380000,
+     "blockingReason": "POOL_CAPACITY",
+     "progress": null,
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-curated:v1",
+     "phase": "AWAITING_CAPACITY",
+     "startedAt": "2026-11-24T19:31:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5d1b0e33e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0c520004400025c0400025c0400025c0400025c0400025c0400025c0400025c0",
+     "stageName": "train",
+     "stage": "step 310 of 1200",
+     "gpuLifecycle": "GRANTED",
+     "gpuDemand": 1,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 310,
+      "total": 1200,
+      "loss": 1.142,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5d1b0e3663e0b1d563e0b1d563e0b1d563e0b1d563e0b1d563e0b1d563e0b1d5",
+     "projectId": "8c14e7a03b9d5f21",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-distilled:v1",
+     "phase": "TRAINING",
+     "startedAt": "2026-11-24T19:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c61c4d9ee9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f03000030f7a50030f7a50030f7a50030f7a50030f7a50030f7a50030f7a5",
+     "sourceStep": 300,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d17f03000030f71d0030f71d0030f71d0030f71d0030f71d0030f71d0030f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 300,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 300,
+      "total": 300,
+      "loss": 0.561,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3600,
+     "trainedExamples": 4800,
+     "costDerived": false,
+     "failureReason": null,
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "61c4d9e22e9d4c162e9d4c162e9d4c162e9d4c162e9d4c162e9d4c162e9d4c16",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-24T19:13:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "e6630b5cc5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366e",
+     "sourceSnapshotId": "5a11b900009b11a5009b11a5009b11a5009b11a5009b11a5009b11a5009b11a5",
+     "sourceStep": 900,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d1611b9009b1161d09b1161d09b1161d09b1161d09b1161d09b1161d09b1161d",
+     "parentConfigHash": "ce6630b55b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec",
+     "budgetSteps": 1200,
+     "pipelineId": "0c410046640014c0640014c0640014c0640014c0640014c0640014c0640014c0",
+     "stageName": "train",
+     "stage": "step 744 of 1200",
+     "gpuLifecycle": "GRANTED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 744,
+      "total": 1200,
+      "loss": 0.524,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "phase": "TRAINING",
+     "startedAt": "2026-11-24T18:42:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c2a9c4f11f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0c3a00033000a3c03000a3c03000a3c03000a3c03000a3c03000a3c03000a3c0",
+     "stageName": "train",
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 1,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 372,
+      "total": 1200,
+      "loss": 1.081,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 1915,
+     "trainedExamples": 11904,
+     "costDerived": false,
+     "failureReason": "the training job ran out of device memory; a shorter sequence, a smaller micro batch or activation recomputation uses less",
+     "runId": "2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2",
+     "projectId": "8c14e7a03b9d5f21",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-distilled:v1",
+     "phase": "FAILED",
+     "startedAt": "2026-11-24T18:35:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c91be02dd20eb19cd20eb19cd20eb19cd20eb19cd20eb19cd20eb19cd20eb19c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "paused at step 576",
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 576,
+      "total": 1200,
+      "loss": 0.713,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 6240,
+     "trainedExamples": 9216,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "91be02d77d20eb197d20eb197d20eb197d20eb197d20eb197d20eb197d20eb19",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "PAUSED",
+     "startedAt": "2026-11-24T17:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5a5e00022000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 600,
+      "total": 600,
+      "loss": 0.54,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3840,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5a5e00022000e5a52000e5a52000e5a52000e5a52000e5a52000e5a52000e5a5",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T23:21:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5a5e00011000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 600,
+      "total": 600,
+      "loss": 0.52,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3720,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5a5e00011000e5a51000e5a51000e5a51000e5a51000e5a51000e5a51000e5a5",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T23:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": "acme/support-triage:v8",
+     "configHash": "ce6630b55b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": 0.412,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 13680,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "e6630b5cc5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366e",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T21:45:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": "acme/support-triage:v7",
+     "configHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0b9e00455400e9b05400e9b05400e9b05400e9b05400e9b05400e9b05400e9b0",
+     "stageName": "train",
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": 0.548,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 14160,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T19:23:45.311Z"
+    },
+    {
+     "method": "GRPO",
+     "model": "acme/support-triage:v6",
+     "configHash": "c38f2c9ee9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": null,
+      "reward": 0.781,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 29520,
+     "trainedExamples": 38400,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "38f2c9e00e9c2f830e9c2f830e9c2f830e9c2f830e9c2f830e9c2f830e9c2f83",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-curated:v1",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-22T13:55:45.311Z"
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations/support-A-1088-0b7e",
+  "status": 200,
+  "body": {
+   "row": {
+    "id": "support-A-1088-0b7e",
+    "agents": [
+     "applicant-support"
+    ],
+    "services": [
+     "loan-origination"
+    ],
+    "startedAt": "2026-11-24T18:18:45.311Z",
+    "endedAt": "2026-11-24T18:18:48.094Z",
+    "durationMs": 2783,
+    "turns": 1,
+    "transfers": 0,
+    "flows": 1,
+    "tokens": {
+     "input": 5088,
+     "output": 124,
+     "total": 5212,
+     "cached": 0
+    },
+    "cost": 0.002234,
+    "unpriced": [],
+    "evaluations": {
+     "passed": 1,
+     "failed": 0,
+     "inconclusive": 0,
+     "error": 0
+    },
+    "status": "ok",
+    "outcome": "finalized",
+    "reason": "Answered",
+    "flags": [],
+    "firstMessage": "Which documents do you still need for A-1088?",
+    "simulated": false,
+    "properties": {}
+   },
+   "turns": [
+    {
+     "index": 1,
+     "at": "2026-11-24T18:18:45.311Z",
+     "flowId": "flow-f7b5e911",
+     "caller": {
+      "text": "Which documents do you still need for A-1088?"
+     },
+     "agent": "applicant-support",
+     "reply": {
+      "text": "We still need your latest payslip and a bank statement for the last three months. Please send them before your deadline so your application can continue.",
+      "thinking": "Look up the outstanding documents.",
+      "systemPrompt": "You are the applicant support assistant of an EU consumer lender. You answer an applicant's questions about their personal loan application in plain, friendly words, in two to four short sentences.\n\nWhen the applicant gives their application reference, look it up before answering: getApplicationStatus for where the application stands, getDecisionExplanation for why it was decided as it was, getContestState for a contest. Answer only from what the lookups return.",
+      "input": [
+       {
+        "role": "user",
+        "text": "Which documents do you still need for A-1088?"
+       }
+      ],
+      "model": "frontier-mini",
+      "tokens": {
+       "input": 5088,
+       "output": 124,
+       "total": 5212,
+       "cached": 0
+      },
+      "cost": 0.002234,
+      "durationMs": 2783,
+      "failure": null
+     },
+     "calls": [
+      {
+       "kind": "tool",
+       "name": "getApplicationStatus",
+       "request": {
+        "applicationReference": "A-1088"
+       },
+       "response": {
+        "status": "DOCUMENTS_REQUESTED",
+        "missing": [
+         "payslip",
+         "bank statement"
+        ],
+        "deadline": "2026-11-27"
+       },
+       "status": "ok",
+       "durationMs": 58
+      }
+     ],
+     "gateway": [
+      {
+       "exchangeId": "01M4MWRTMJXDG1PTHGMQMSFPP6",
+       "model": "frontier-mini",
+       "cache": "miss",
+       "transform": false,
+       "durationMs": 864
+      },
+      {
+       "exchangeId": "01M4YVGJH3A89YQTQDQPVAA5N5",
+       "model": "frontier-mini",
+       "cache": "miss",
+       "transform": false,
+       "durationMs": 1170
+      }
+     ],
+     "evaluations": [
+      {
+       "evaluator": "support-answer-judge",
+       "passed": true,
+       "label": "pass",
+       "score": 0.9,
+       "explanation": "Lists the documents from the lookup."
+      }
+     ],
+     "classifications": [],
+     "events": [],
+     "properties": {}
+    }
+   ],
+   "flows": [
+    {
+     "id": "flow-f7b5e911",
+     "title": "POST /support/conversations/{sessionId}/messages"
+    }
+   ],
+   "idleTimeoutMs": 1800000
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:46:54.311Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:47:30.311Z",
+    "loss": 2.3872,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:06.311Z",
+    "loss": 2.3699,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:48:42.311Z",
+    "loss": 2.3495,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:18.311Z",
+    "loss": 2.3254,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:49:54.311Z",
+    "loss": 2.2978,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:50:30.311Z",
+    "loss": 2.2676,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:06.311Z",
+    "loss": 2.236,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:51:42.311Z",
+    "loss": 2.2047,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:18.311Z",
+    "loss": 2.1751,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 40,
+    "maxSteps": 600,
+    "timestamp": "2026-11-24T19:52:45.311Z",
+    "loss": 2.1546,
+    "maxMemoryGb": 17.9585,
+    "maxMemoryReservedGb": 21.1893,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6097,
+     "train/epoch": 0.0667
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2/metrics",
+  "status": 200,
+  "body": [
+   {
+    "step": 1,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:37:50.136Z",
+    "loss": 2.4027,
+    "maxMemoryGb": 17.2296,
+    "maxMemoryReservedGb": 20.8132,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6977,
+     "train/epoch": 0.0017
+    }
+   },
+   {
+    "step": 5,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:09.437Z",
+    "loss": 2.3892,
+    "maxMemoryGb": 17.341,
+    "maxMemoryReservedGb": 20.864,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6884,
+     "train/epoch": 0.0083
+    }
+   },
+   {
+    "step": 9,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:28.738Z",
+    "loss": 2.3738,
+    "maxMemoryGb": 17.4418,
+    "maxMemoryReservedGb": 20.9114,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6792,
+     "train/epoch": 0.015
+    }
+   },
+   {
+    "step": 13,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:38:48.039Z",
+    "loss": 2.3553,
+    "maxMemoryGb": 17.533,
+    "maxMemoryReservedGb": 20.9558,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.67,
+     "train/epoch": 0.0217
+    }
+   },
+   {
+    "step": 17,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:07.340Z",
+    "loss": 2.3332,
+    "maxMemoryGb": 17.6155,
+    "maxMemoryReservedGb": 20.9974,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6609,
+     "train/epoch": 0.0283
+    }
+   },
+   {
+    "step": 21,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:26.641Z",
+    "loss": 2.3074,
+    "maxMemoryGb": 17.6901,
+    "maxMemoryReservedGb": 21.0362,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6518,
+     "train/epoch": 0.035
+    }
+   },
+   {
+    "step": 25,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:39:45.942Z",
+    "loss": 2.279,
+    "maxMemoryGb": 17.7577,
+    "maxMemoryReservedGb": 21.0726,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6429,
+     "train/epoch": 0.0417
+    }
+   },
+   {
+    "step": 29,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:05.243Z",
+    "loss": 2.2493,
+    "maxMemoryGb": 17.8188,
+    "maxMemoryReservedGb": 21.1066,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6339,
+     "train/epoch": 0.0483
+    }
+   },
+   {
+    "step": 33,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:24.544Z",
+    "loss": 2.2198,
+    "maxMemoryGb": 17.8741,
+    "maxMemoryReservedGb": 21.1384,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6251,
+     "train/epoch": 0.055
+    }
+   },
+   {
+    "step": 37,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:40:43.845Z",
+    "loss": 2.1919,
+    "maxMemoryGb": 17.9242,
+    "maxMemoryReservedGb": 21.1682,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6163,
+     "train/epoch": 0.0617
+    }
+   },
+   {
+    "step": 41,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:03.147Z",
+    "loss": 2.1668,
+    "maxMemoryGb": 17.9694,
+    "maxMemoryReservedGb": 21.1961,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.6075,
+     "train/epoch": 0.0683
+    }
+   },
+   {
+    "step": 45,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:22.448Z",
+    "loss": 2.1446,
+    "maxMemoryGb": 18.0104,
+    "maxMemoryReservedGb": 21.2221,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5988,
+     "train/epoch": 0.075
+    }
+   },
+   {
+    "step": 49,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:41:41.749Z",
+    "loss": 2.1252,
+    "maxMemoryGb": 18.0475,
+    "maxMemoryReservedGb": 21.2465,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5902,
+     "train/epoch": 0.0817
+    }
+   },
+   {
+    "step": 53,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:01.050Z",
+    "loss": 2.1076,
+    "maxMemoryGb": 18.081,
+    "maxMemoryReservedGb": 21.2693,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5816,
+     "train/epoch": 0.0883
+    }
+   },
+   {
+    "step": 57,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:20.351Z",
+    "loss": 2.0907,
+    "maxMemoryGb": 18.1114,
+    "maxMemoryReservedGb": 21.2906,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5731,
+     "train/epoch": 0.095
+    }
+   },
+   {
+    "step": 61,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:39.652Z",
+    "loss": 2.073,
+    "maxMemoryGb": 18.1389,
+    "maxMemoryReservedGb": 21.3106,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5647,
+     "train/epoch": 0.1017
+    }
+   },
+   {
+    "step": 65,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:42:58.953Z",
+    "loss": 2.0537,
+    "maxMemoryGb": 18.1637,
+    "maxMemoryReservedGb": 21.3292,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5563,
+     "train/epoch": 0.1083
+    }
+   },
+   {
+    "step": 69,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:18.254Z",
+    "loss": 2.0322,
+    "maxMemoryGb": 18.1862,
+    "maxMemoryReservedGb": 21.3467,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5479,
+     "train/epoch": 0.115
+    }
+   },
+   {
+    "step": 73,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:37.555Z",
+    "loss": 2.0087,
+    "maxMemoryGb": 18.2065,
+    "maxMemoryReservedGb": 21.363,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5396,
+     "train/epoch": 0.1217
+    }
+   },
+   {
+    "step": 77,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:43:56.856Z",
+    "loss": 1.9841,
+    "maxMemoryGb": 18.2249,
+    "maxMemoryReservedGb": 21.3783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5314,
+     "train/epoch": 0.1283
+    }
+   },
+   {
+    "step": 81,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:16.157Z",
+    "loss": 1.9595,
+    "maxMemoryGb": 18.2416,
+    "maxMemoryReservedGb": 21.3926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5232,
+     "train/epoch": 0.135
+    }
+   },
+   {
+    "step": 85,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:35.458Z",
+    "loss": 1.9365,
+    "maxMemoryGb": 18.2567,
+    "maxMemoryReservedGb": 21.406,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.5151,
+     "train/epoch": 0.1417
+    }
+   },
+   {
+    "step": 89,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:44:54.759Z",
+    "loss": 1.9163,
+    "maxMemoryGb": 18.2703,
+    "maxMemoryReservedGb": 21.4185,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.507,
+     "train/epoch": 0.1483
+    }
+   },
+   {
+    "step": 93,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:14.061Z",
+    "loss": 1.8998,
+    "maxMemoryGb": 18.2827,
+    "maxMemoryReservedGb": 21.4302,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.499,
+     "train/epoch": 0.155
+    }
+   },
+   {
+    "step": 97,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:33.362Z",
+    "loss": 1.887,
+    "maxMemoryGb": 18.2938,
+    "maxMemoryReservedGb": 21.4412,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.491,
+     "train/epoch": 0.1617
+    }
+   },
+   {
+    "step": 100,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:47.837Z",
+    "loss": 1.8797,
+    "evalPerplexity": 7.0189,
+    "maxMemoryGb": 18.3015,
+    "maxMemoryReservedGb": 21.4489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4851,
+     "train/epoch": 0.1667
+    }
+   },
+   {
+    "step": 101,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:45:52.663Z",
+    "loss": 1.8776,
+    "maxMemoryGb": 18.3039,
+    "maxMemoryReservedGb": 21.4514,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4831,
+     "train/epoch": 0.1683
+    }
+   },
+   {
+    "step": 105,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:11.964Z",
+    "loss": 1.8702,
+    "maxMemoryGb": 18.3131,
+    "maxMemoryReservedGb": 21.461,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4752,
+     "train/epoch": 0.175
+    }
+   },
+   {
+    "step": 109,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:31.265Z",
+    "loss": 1.8632,
+    "maxMemoryGb": 18.3213,
+    "maxMemoryReservedGb": 21.4699,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4674,
+     "train/epoch": 0.1817
+    }
+   },
+   {
+    "step": 113,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:46:50.566Z",
+    "loss": 1.8549,
+    "maxMemoryGb": 18.3288,
+    "maxMemoryReservedGb": 21.4783,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4597,
+     "train/epoch": 0.1883
+    }
+   },
+   {
+    "step": 117,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:09.867Z",
+    "loss": 1.8437,
+    "maxMemoryGb": 18.3356,
+    "maxMemoryReservedGb": 21.4862,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.452,
+     "train/epoch": 0.195
+    }
+   },
+   {
+    "step": 121,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:29.168Z",
+    "loss": 1.8288,
+    "maxMemoryGb": 18.3417,
+    "maxMemoryReservedGb": 21.4935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4443,
+     "train/epoch": 0.2017
+    }
+   },
+   {
+    "step": 125,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:47:48.469Z",
+    "loss": 1.8098,
+    "maxMemoryGb": 18.3473,
+    "maxMemoryReservedGb": 21.5004,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4367,
+     "train/epoch": 0.2083
+    }
+   },
+   {
+    "step": 129,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:07.770Z",
+    "loss": 1.7874,
+    "maxMemoryGb": 18.3523,
+    "maxMemoryReservedGb": 21.5068,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4292,
+     "train/epoch": 0.215
+    }
+   },
+   {
+    "step": 133,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:27.071Z",
+    "loss": 1.7627,
+    "maxMemoryGb": 18.3568,
+    "maxMemoryReservedGb": 21.5128,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4217,
+     "train/epoch": 0.2217
+    }
+   },
+   {
+    "step": 137,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:48:46.372Z",
+    "loss": 1.7374,
+    "maxMemoryGb": 18.3609,
+    "maxMemoryReservedGb": 21.5184,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4142,
+     "train/epoch": 0.2283
+    }
+   },
+   {
+    "step": 141,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:05.673Z",
+    "loss": 1.7131,
+    "maxMemoryGb": 18.3647,
+    "maxMemoryReservedGb": 21.5237,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.4068,
+     "train/epoch": 0.235
+    }
+   },
+   {
+    "step": 145,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:24.974Z",
+    "loss": 1.6912,
+    "maxMemoryGb": 18.368,
+    "maxMemoryReservedGb": 21.5286,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3994,
+     "train/epoch": 0.2417
+    }
+   },
+   {
+    "step": 149,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:49:44.276Z",
+    "loss": 1.6726,
+    "maxMemoryGb": 18.3711,
+    "maxMemoryReservedGb": 21.5332,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3921,
+     "train/epoch": 0.2483
+    }
+   },
+   {
+    "step": 153,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:03.577Z",
+    "loss": 1.6574,
+    "maxMemoryGb": 18.3738,
+    "maxMemoryReservedGb": 21.5375,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3849,
+     "train/epoch": 0.255
+    }
+   },
+   {
+    "step": 157,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:22.878Z",
+    "loss": 1.645,
+    "maxMemoryGb": 18.3763,
+    "maxMemoryReservedGb": 21.5416,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3777,
+     "train/epoch": 0.2617
+    }
+   },
+   {
+    "step": 161,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:50:42.179Z",
+    "loss": 1.6345,
+    "maxMemoryGb": 18.3786,
+    "maxMemoryReservedGb": 21.5453,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3705,
+     "train/epoch": 0.2683
+    }
+   },
+   {
+    "step": 165,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:01.480Z",
+    "loss": 1.6244,
+    "maxMemoryGb": 18.3806,
+    "maxMemoryReservedGb": 21.5489,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3634,
+     "train/epoch": 0.275
+    }
+   },
+   {
+    "step": 169,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:20.781Z",
+    "loss": 1.6136,
+    "maxMemoryGb": 18.3824,
+    "maxMemoryReservedGb": 21.5522,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3563,
+     "train/epoch": 0.2817
+    }
+   },
+   {
+    "step": 173,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:40.082Z",
+    "loss": 1.6009,
+    "maxMemoryGb": 18.3841,
+    "maxMemoryReservedGb": 21.5552,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3493,
+     "train/epoch": 0.2883
+    }
+   },
+   {
+    "step": 177,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:51:59.383Z",
+    "loss": 1.5862,
+    "maxMemoryGb": 18.3856,
+    "maxMemoryReservedGb": 21.5581,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3423,
+     "train/epoch": 0.295
+    }
+   },
+   {
+    "step": 181,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:18.684Z",
+    "loss": 1.5695,
+    "maxMemoryGb": 18.387,
+    "maxMemoryReservedGb": 21.5608,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3354,
+     "train/epoch": 0.3017
+    }
+   },
+   {
+    "step": 185,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:37.985Z",
+    "loss": 1.552,
+    "maxMemoryGb": 18.3882,
+    "maxMemoryReservedGb": 21.5634,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3285,
+     "train/epoch": 0.3083
+    }
+   },
+   {
+    "step": 189,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:52:57.286Z",
+    "loss": 1.5346,
+    "maxMemoryGb": 18.3894,
+    "maxMemoryReservedGb": 21.5657,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3217,
+     "train/epoch": 0.315
+    }
+   },
+   {
+    "step": 193,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:16.587Z",
+    "loss": 1.5189,
+    "maxMemoryGb": 18.3904,
+    "maxMemoryReservedGb": 21.5679,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3149,
+     "train/epoch": 0.3217
+    }
+   },
+   {
+    "step": 197,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:35.888Z",
+    "loss": 1.5059,
+    "maxMemoryGb": 18.3913,
+    "maxMemoryReservedGb": 21.57,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3082,
+     "train/epoch": 0.3283
+    }
+   },
+   {
+    "step": 200,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:50.364Z",
+    "loss": 1.4982,
+    "evalPerplexity": 4.8069,
+    "maxMemoryGb": 18.3919,
+    "maxMemoryReservedGb": 21.5715,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3031,
+     "train/epoch": 0.3333
+    }
+   },
+   {
+    "step": 201,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:53:55.190Z",
+    "loss": 1.4961,
+    "maxMemoryGb": 18.3921,
+    "maxMemoryReservedGb": 21.5719,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.3015,
+     "train/epoch": 0.335
+    }
+   },
+   {
+    "step": 205,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:14.491Z",
+    "loss": 1.4894,
+    "maxMemoryGb": 18.3929,
+    "maxMemoryReservedGb": 21.5737,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2948,
+     "train/epoch": 0.3417
+    }
+   },
+   {
+    "step": 209,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:33.792Z",
+    "loss": 1.4851,
+    "maxMemoryGb": 18.3935,
+    "maxMemoryReservedGb": 21.5754,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2882,
+     "train/epoch": 0.3483
+    }
+   },
+   {
+    "step": 213,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:54:53.093Z",
+    "loss": 1.4817,
+    "maxMemoryGb": 18.3942,
+    "maxMemoryReservedGb": 21.577,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2816,
+     "train/epoch": 0.355
+    }
+   },
+   {
+    "step": 217,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:12.394Z",
+    "loss": 1.4778,
+    "maxMemoryGb": 18.3947,
+    "maxMemoryReservedGb": 21.5785,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2751,
+     "train/epoch": 0.3617
+    }
+   },
+   {
+    "step": 221,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:31.695Z",
+    "loss": 1.4715,
+    "maxMemoryGb": 18.3952,
+    "maxMemoryReservedGb": 21.5799,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2686,
+     "train/epoch": 0.3683
+    }
+   },
+   {
+    "step": 225,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:55:50.996Z",
+    "loss": 1.4619,
+    "maxMemoryGb": 18.3957,
+    "maxMemoryReservedGb": 21.5812,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2622,
+     "train/epoch": 0.375
+    }
+   },
+   {
+    "step": 229,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:10.297Z",
+    "loss": 1.4482,
+    "maxMemoryGb": 18.3961,
+    "maxMemoryReservedGb": 21.5824,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2558,
+     "train/epoch": 0.3817
+    }
+   },
+   {
+    "step": 233,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:29.598Z",
+    "loss": 1.4307,
+    "maxMemoryGb": 18.3965,
+    "maxMemoryReservedGb": 21.5835,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2495,
+     "train/epoch": 0.3883
+    }
+   },
+   {
+    "step": 237,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:56:48.899Z",
+    "loss": 1.4102,
+    "maxMemoryGb": 18.3968,
+    "maxMemoryReservedGb": 21.5846,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2432,
+     "train/epoch": 0.395
+    }
+   },
+   {
+    "step": 241,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:08.200Z",
+    "loss": 1.3884,
+    "maxMemoryGb": 18.3971,
+    "maxMemoryReservedGb": 21.5856,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2369,
+     "train/epoch": 0.4017
+    }
+   },
+   {
+    "step": 245,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:27.501Z",
+    "loss": 1.3668,
+    "maxMemoryGb": 18.3974,
+    "maxMemoryReservedGb": 21.5865,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2307,
+     "train/epoch": 0.4083
+    }
+   },
+   {
+    "step": 249,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:57:46.802Z",
+    "loss": 1.3473,
+    "maxMemoryGb": 18.3976,
+    "maxMemoryReservedGb": 21.5874,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2245,
+     "train/epoch": 0.415
+    }
+   },
+   {
+    "step": 253,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:06.104Z",
+    "loss": 1.331,
+    "maxMemoryGb": 18.3979,
+    "maxMemoryReservedGb": 21.5882,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2183,
+     "train/epoch": 0.4217
+    }
+   },
+   {
+    "step": 257,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:25.405Z",
+    "loss": 1.3185,
+    "maxMemoryGb": 18.3981,
+    "maxMemoryReservedGb": 21.589,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2122,
+     "train/epoch": 0.4283
+    }
+   },
+   {
+    "step": 261,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:58:44.706Z",
+    "loss": 1.3097,
+    "maxMemoryGb": 18.3982,
+    "maxMemoryReservedGb": 21.5897,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2062,
+     "train/epoch": 0.435
+    }
+   },
+   {
+    "step": 265,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:04.007Z",
+    "loss": 1.3038,
+    "maxMemoryGb": 18.3984,
+    "maxMemoryReservedGb": 21.5903,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.2001,
+     "train/epoch": 0.4417
+    }
+   },
+   {
+    "step": 269,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:23.308Z",
+    "loss": 1.2995,
+    "maxMemoryGb": 18.3986,
+    "maxMemoryReservedGb": 21.591,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1942,
+     "train/epoch": 0.4483
+    }
+   },
+   {
+    "step": 273,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T18:59:42.609Z",
+    "loss": 1.2953,
+    "maxMemoryGb": 18.3987,
+    "maxMemoryReservedGb": 21.5915,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1882,
+     "train/epoch": 0.455
+    }
+   },
+   {
+    "step": 277,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:01.910Z",
+    "loss": 1.2899,
+    "maxMemoryGb": 18.3988,
+    "maxMemoryReservedGb": 21.5921,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1823,
+     "train/epoch": 0.4617
+    }
+   },
+   {
+    "step": 281,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:21.211Z",
+    "loss": 1.2824,
+    "maxMemoryGb": 18.3989,
+    "maxMemoryReservedGb": 21.5926,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1765,
+     "train/epoch": 0.4683
+    }
+   },
+   {
+    "step": 285,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:40.512Z",
+    "loss": 1.2725,
+    "maxMemoryGb": 18.399,
+    "maxMemoryReservedGb": 21.5931,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1706,
+     "train/epoch": 0.475
+    }
+   },
+   {
+    "step": 289,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:00:59.813Z",
+    "loss": 1.2607,
+    "maxMemoryGb": 18.3991,
+    "maxMemoryReservedGb": 21.5935,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1649,
+     "train/epoch": 0.4817
+    }
+   },
+   {
+    "step": 293,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:19.114Z",
+    "loss": 1.2479,
+    "maxMemoryGb": 18.3992,
+    "maxMemoryReservedGb": 21.5939,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1591,
+     "train/epoch": 0.4883
+    }
+   },
+   {
+    "step": 297,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:38.415Z",
+    "loss": 1.2353,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5943,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1534,
+     "train/epoch": 0.495
+    }
+   },
+   {
+    "step": 300,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:52.891Z",
+    "loss": 1.2268,
+    "evalPerplexity": 3.6441,
+    "maxMemoryGb": 18.3993,
+    "maxMemoryReservedGb": 21.5946,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1491,
+     "train/epoch": 0.5
+    }
+   },
+   {
+    "step": 301,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:01:57.716Z",
+    "loss": 1.2242,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.5947,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1477,
+     "train/epoch": 0.5017
+    }
+   },
+   {
+    "step": 305,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:17.017Z",
+    "loss": 1.2155,
+    "maxMemoryGb": 18.3994,
+    "maxMemoryReservedGb": 21.595,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1421,
+     "train/epoch": 0.5083
+    }
+   },
+   {
+    "step": 309,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:36.319Z",
+    "loss": 1.2096,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5954,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1365,
+     "train/epoch": 0.515
+    }
+   },
+   {
+    "step": 313,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:02:55.620Z",
+    "loss": 1.2061,
+    "maxMemoryGb": 18.3995,
+    "maxMemoryReservedGb": 21.5957,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1309,
+     "train/epoch": 0.5217
+    }
+   },
+   {
+    "step": 317,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:14.921Z",
+    "loss": 1.2042,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5959,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1254,
+     "train/epoch": 0.5283
+    }
+   },
+   {
+    "step": 321,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:34.222Z",
+    "loss": 1.2025,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5962,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1199,
+     "train/epoch": 0.535
+    }
+   },
+   {
+    "step": 325,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:03:53.523Z",
+    "loss": 1.1993,
+    "maxMemoryGb": 18.3996,
+    "maxMemoryReservedGb": 21.5964,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1145,
+     "train/epoch": 0.5417
+    }
+   },
+   {
+    "step": 329,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:12.824Z",
+    "loss": 1.1935,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5967,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1091,
+     "train/epoch": 0.5483
+    }
+   },
+   {
+    "step": 333,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:32.125Z",
+    "loss": 1.184,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5969,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.1037,
+     "train/epoch": 0.555
+    }
+   },
+   {
+    "step": 337,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:04:51.426Z",
+    "loss": 1.1707,
+    "maxMemoryGb": 18.3997,
+    "maxMemoryReservedGb": 21.5971,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0984,
+     "train/epoch": 0.5617
+    }
+   },
+   {
+    "step": 341,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:10.727Z",
+    "loss": 1.1542,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5973,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0931,
+     "train/epoch": 0.5683
+    }
+   },
+   {
+    "step": 345,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:30.028Z",
+    "loss": 1.1356,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5975,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0878,
+     "train/epoch": 0.575
+    }
+   },
+   {
+    "step": 349,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:05:49.329Z",
+    "loss": 1.1167,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5976,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0826,
+     "train/epoch": 0.5817
+    }
+   },
+   {
+    "step": 353,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:08.630Z",
+    "loss": 1.0993,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5978,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0774,
+     "train/epoch": 0.5883
+    }
+   },
+   {
+    "step": 357,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:27.931Z",
+    "loss": 1.0847,
+    "maxMemoryGb": 18.3998,
+    "maxMemoryReservedGb": 21.5979,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0722,
+     "train/epoch": 0.595
+    }
+   },
+   {
+    "step": 361,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:06:47.233Z",
+    "loss": 1.0741,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.598,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0671,
+     "train/epoch": 0.6017
+    }
+   },
+   {
+    "step": 365,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:06.534Z",
+    "loss": 1.0677,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5982,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.062,
+     "train/epoch": 0.6083
+    }
+   },
+   {
+    "step": 369,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:25.835Z",
+    "loss": 1.065,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5983,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0569,
+     "train/epoch": 0.615
+    }
+   },
+   {
+    "step": 372,
+    "maxSteps": 1200,
+    "timestamp": "2026-11-24T19:07:40.311Z",
+    "loss": 1.081,
+    "maxMemoryGb": 18.3999,
+    "maxMemoryReservedGb": 21.5984,
+    "measured": {
+     "learning_rate": 0.0002,
+     "train/grad_norm": 1.0531,
+     "train/epoch": 0.62
+    }
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs/c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c/metrics",
+  "status": 200,
+  "body": []
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/flows?from=2026-11-24T18%3A18%3A00.000Z&to=2026-11-24T18%3A19%3A00.000Z&service=loan-origination&session=support-A-1088-0b7e&kind=flow&limit=50",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "kind": "flow",
+     "id": "flow-7c1e5a9f",
+     "title": "Write the adverse action notice for application A-1042",
+     "startedAt": "2026-11-24T19:30:45.311Z",
+     "endedAt": "2026-11-24T19:30:50.087Z",
+     "durationMs": 4776,
+     "components": [
+      "notice-writer",
+      "notice-tone-classifier",
+      "notice-evaluator",
+      "reading-level-evaluator"
+     ],
+     "sessions": [],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 4602,
+      "output": 326,
+      "total": 4928,
+      "cached": 1500
+     },
+     "modelCalls": 3,
+     "toolCalls": 2,
+     "evaluations": {
+      "passed": 1,
+      "failed": 1,
+      "inconclusive": 1,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 3,
+      "transforms": 1,
+      "cacheHits": 1
+     },
+     "status": "ok",
+     "traceIds": [
+      "0e2627e2c5b64f0b8a3f1d2e4c6b8a01",
+      "5d0c9b1a7e3f4a2b8c6d0e1f2a3b4c5d"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1042"
+      ]
+     },
+     "cost": 0.002362
+    },
+    {
+     "kind": "flow",
+     "id": "flow-4b576e35",
+     "title": "POST /applications/{applicationId}/deadline-extension",
+     "startedAt": "2026-11-24T19:00:45.311Z",
+     "endedAt": "2026-11-24T19:00:47.039Z",
+     "durationMs": 1728,
+     "components": [
+      "deadline-extension-judge",
+      "document-deadline"
+     ],
+     "sessions": [
+      "deadline-extension-judge-a99fddbd-1056-418e-9b78-b745f80fc85c"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 693,
+      "output": 50,
+      "total": 743,
+      "cached": 0
+     },
+     "cost": 0.000357,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "afa38de9a0ee8bc2f8a1e02e365acfc8"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-f7b5e911",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-24T18:18:45.311Z",
+     "endedAt": "2026-11-24T18:18:48.094Z",
+     "durationMs": 2783,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1088-0b7e"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 5088,
+      "output": 124,
+      "total": 5212,
+      "cached": 0
+     },
+     "cost": 0.002234,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "8e2e8c3967e66f88abb3549633c61b1e"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-0a1346af",
+     "title": "Assess eligibility for application A-1071",
+     "startedAt": "2026-11-24T17:30:45.311Z",
+     "endedAt": "2026-11-24T17:30:49.924Z",
+     "durationMs": 4613,
+     "components": [
+      "eligibility-assessor",
+      "assessment-consistency",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1071"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 3240,
+      "output": 134,
+      "total": 3374,
+      "cached": 0
+     },
+     "cost": 0.009384,
+     "modelCalls": 2,
+     "toolCalls": 2,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "0ed5b83bc6b6d6ccba8c2f8b37ba69bb"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1071"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "flow-fd4cfcf9",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-24T16:43:57.311Z",
+     "endedAt": "2026-11-24T16:43:58.816Z",
+     "durationMs": 1505,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1063-41d9"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 3090,
+      "output": 56,
+      "total": 3146,
+      "cached": 0
+     },
+     "cost": 0.001326,
+     "modelCalls": 2,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 0,
+      "failed": 1,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 1,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "82e8d40bcd442128d910119dea95c3bb"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-f066a099",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-24T16:42:45.311Z",
+     "endedAt": "2026-11-24T16:42:48.169Z",
+     "durationMs": 2858,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1063-41d9"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 5150,
+      "output": 132,
+      "total": 5282,
+      "cached": 0
+     },
+     "cost": 0.002271,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "fbaffab6ba7f7ccf10a4d38def3dd451"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-61a8ef3e",
+     "title": "Assess eligibility for application A-1063",
+     "startedAt": "2026-11-24T14:48:45.311Z",
+     "endedAt": "2026-11-24T14:48:50.392Z",
+     "durationMs": 5081,
+     "components": [
+      "eligibility-assessor",
+      "assessment-consistency",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1063"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 3312,
+      "output": 156,
+      "total": 3468,
+      "cached": 0
+     },
+     "cost": 0.009821,
+     "modelCalls": 2,
+     "toolCalls": 2,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "50e791e4188795006fc005896171a668"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1063"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "flow-bb63e009",
+     "title": "Assess eligibility for application A-1057",
+     "startedAt": "2026-11-24T10:24:45.311Z",
+     "endedAt": "2026-11-24T10:24:49.941Z",
+     "durationMs": 4630,
+     "components": [
+      "eligibility-assessor",
+      "assessment-consistency",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1057"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 3280,
+      "output": 137,
+      "total": 3417,
+      "cached": 1200
+     },
+     "cost": 0.009516,
+     "modelCalls": 2,
+     "toolCalls": 2,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 1
+     },
+     "status": "ok",
+     "traceIds": [
+      "66812f2b82e3eb48fd98d88d5e33ea6f"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1057"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "flow-4152492c",
+     "title": "Assess eligibility for application A-1057",
+     "startedAt": "2026-11-24T10:18:45.311Z",
+     "endedAt": "2026-11-24T10:19:15.327Z",
+     "durationMs": 30016,
+     "components": [
+      "eligibility-assessor",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1057"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 1490,
+      "output": 0,
+      "total": 1490,
+      "cached": 0
+     },
+     "cost": 0.003576,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 1,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "error",
+     "traceIds": [
+      "619074de64e0123620b3cbe26d8a9227"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1057"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "6e30e0748cf3aeb8805f26f109796a37",
+     "title": "Documents received for application A-1063",
+     "startedAt": "2026-11-24T05:42:45.311Z",
+     "endedAt": "2026-11-24T05:42:52.149Z",
+     "durationMs": 6838.298,
+     "components": [
+      "loan-application",
+      "decline-notice",
+      "open-application-release",
+      "underwriting-trigger",
+      "document-deadline",
+      "applications-by-status",
+      "underwriting-activity",
+      "underwriting",
+      "lending-policy",
+      "application-notifications",
+      "halt",
+      "eligibility-assessor",
+      "applicant",
+      "notification-delivery",
+      "notification-preferences",
+      "notification",
+      "notifications"
+     ],
+     "sessions": [],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 986,
+      "output": 28,
+      "total": 1014,
+      "cached": 0
+     },
+     "cost": 0.002702,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": null,
+     "status": "ok",
+     "traceIds": [
+      "6e30e0748cf3aeb8805f26f109796a37"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-334f19d8",
+     "title": "Write the adverse action notice for application A-1094",
+     "startedAt": "2026-11-23T23:42:45.311Z",
+     "endedAt": "2026-11-23T23:42:48.237Z",
+     "durationMs": 2926,
+     "components": [
+      "notice-writer",
+      "protected-characteristics-guardrail",
+      "decline-notice"
+     ],
+     "sessions": [
+      "notice-A-1094"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 3020,
+      "output": 174,
+      "total": 3194,
+      "cached": 0
+     },
+     "cost": 0.001486,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "blocked",
+     "traceIds": [
+      "360d6f803cc534cdf32283f8722bfd36"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1094"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "5de7d7c7a2ba44a9e6840c3e8831981a",
+     "title": "Underwriting decision for application A-1094",
+     "startedAt": "2026-11-23T23:39:45.311Z",
+     "endedAt": "2026-11-23T23:39:49.077Z",
+     "durationMs": 3766.677,
+     "components": [
+      "minimum-review-time",
+      "underwriting",
+      "loan-application",
+      "underwriting-trigger",
+      "document-deadline",
+      "application-notifications",
+      "decline-notice",
+      "open-application-release",
+      "applicant",
+      "notification-delivery",
+      "notice-preparation",
+      "notification-preferences",
+      "notification",
+      "lending-policy",
+      "adverse-action-notice",
+      "notice-writer",
+      "notices",
+      "guardrail-blocks",
+      "notifications",
+      "applications-by-status",
+      "underwriting-activity"
+     ],
+     "sessions": [],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 625,
+      "output": 44,
+      "total": 669,
+      "cached": 0
+     },
+     "cost": 0.002028,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": null,
+     "status": "blocked",
+     "traceIds": [
+      "5de7d7c7a2ba44a9e6840c3e8831981a"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-a1e6f822",
+     "title": "Assess eligibility for application A-1082",
+     "startedAt": "2026-11-23T17:24:45.311Z",
+     "endedAt": "2026-11-23T17:24:49.814Z",
+     "durationMs": 4503,
+     "components": [
+      "eligibility-assessor",
+      "assessment-consistency",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1082"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 3220,
+      "output": 124,
+      "total": 3344,
+      "cached": 0
+     },
+     "cost": 0.009216,
+     "modelCalls": 2,
+     "toolCalls": 2,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "224e713a9196196d3833c740dba514f2"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1082"
+      ]
+     }
+    },
+    {
+     "kind": "flow",
+     "id": "flow-2f9cce96",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-23T13:59:33.311Z",
+     "endedAt": "2026-11-23T13:59:34.744Z",
+     "durationMs": 1433,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1042-7c2e"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 3400,
+      "output": 48,
+      "total": 3448,
+      "cached": 0
+     },
+     "cost": 0.001437,
+     "modelCalls": 2,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 1,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "9a5110913420b2d1f8f2cb8a820a0345"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-60532f9a",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-23T13:58:21.311Z",
+     "endedAt": "2026-11-23T13:58:22.798Z",
+     "durationMs": 1487,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1042-7c2e"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 3360,
+      "output": 54,
+      "total": 3414,
+      "cached": 0
+     },
+     "cost": 0.00143,
+     "modelCalls": 2,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 1,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "f8c7b190042d573455ff55a418a9a75d"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-f8ff9994",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-23T13:56:33.311Z",
+     "endedAt": "2026-11-23T13:56:35.965Z",
+     "durationMs": 2654,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1042-7c2e"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 5790,
+      "output": 110,
+      "total": 5900,
+      "cached": 0
+     },
+     "cost": 0.002492,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "6b19952f69db3c3418ec903688081592"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-8ca38018",
+     "title": "POST /support/conversations/{sessionId}/messages",
+     "startedAt": "2026-11-23T13:54:45.311Z",
+     "endedAt": "2026-11-23T13:54:48.196Z",
+     "durationMs": 2885,
+     "components": [
+      "applicant-support",
+      "support-answer-judge",
+      "support-session"
+     ],
+     "sessions": [
+      "support-A-1042-7c2e"
+     ],
+     "models": [
+      "frontier-mini"
+     ],
+     "tokens": {
+      "input": 5124,
+      "output": 134,
+      "total": 5258,
+      "cached": 0
+     },
+     "cost": 0.002264,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 1,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "5df0d6eed987550b113f2709e091532f"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "7c1e5a9f03b24d6e8a41f2c9d0b7e613",
+     "title": "Contest review for application A-1036",
+     "startedAt": "2026-11-23T03:12:45.311Z",
+     "endedAt": "2026-11-23T03:12:49.621Z",
+     "durationMs": 4310,
+     "components": [
+      "eligibility-assessor",
+      "ext_proc",
+      "classifier",
+      "ruleset",
+      "router",
+      "contest"
+     ],
+     "sessions": [],
+     "models": [
+      "claude-haiku-4-5"
+     ],
+     "tokens": {
+      "input": 1840,
+      "output": 212,
+      "total": 2052,
+      "cached": 0
+     },
+     "cost": 0.00696,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 1,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "7c1e5a9f03b24d6e8a41f2c9d0b7e613"
+     ],
+     "simulated": false,
+     "properties": {}
+    },
+    {
+     "kind": "flow",
+     "id": "flow-2d16a135",
+     "title": "Assess eligibility for application A-1088",
+     "startedAt": "2026-11-22T17:36:45.311Z",
+     "endedAt": "2026-11-22T17:36:49.753Z",
+     "durationMs": 4442,
+     "components": [
+      "eligibility-assessor",
+      "assessment-consistency",
+      "loan-application"
+     ],
+     "sessions": [
+      "application-A-1088"
+     ],
+     "models": [
+      "frontier-large"
+     ],
+     "tokens": {
+      "input": 3160,
+      "output": 132,
+      "total": 3292,
+      "cached": 0
+     },
+     "cost": 0.009168,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "evaluations": {
+      "passed": 0,
+      "failed": 1,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "gateway": {
+      "exchanges": 2,
+      "transforms": 0,
+      "cacheHits": 0
+     },
+     "status": "ok",
+     "traceIds": [
+      "dfc7992e3424be12c1c2827d1ab13725"
+     ],
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1088"
+      ]
+     }
+    }
+   ],
+   "total": 19,
+   "next": null
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/agents?kind=non-akka&limit=50",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "gateway:broker-portal",
+     "name": "broker-portal-assistant",
+     "kind": "non-akka",
+     "type": "application",
+     "typeBasis": "inferred",
+     "service": null,
+     "component": null,
+     "identity": {
+      "basis": "authenticated",
+      "caller": "broker-portal",
+      "subject": "broker-portal@example.com",
+      "apiKey": "key-broker-portal",
+      "userAgent": "broker-portal/3.2",
+      "address": null
+     },
+     "models": [
+      "frontier-mini"
+     ],
+     "firstSeen": "2026-11-23T10:54:45.311Z",
+     "lastSeen": "2026-11-24T18:42:45.311Z",
+     "calls": 3,
+     "tokens": {
+      "input": 2550,
+      "output": 376,
+      "total": 2926
+     },
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "running": true,
+     "simulated": false
+    },
+    {
+     "id": "gateway:credit-memo-drafter",
+     "name": "credit-memo-drafter",
+     "kind": "non-akka",
+     "type": "autonomous",
+     "typeBasis": "declared",
+     "service": null,
+     "component": null,
+     "identity": {
+      "basis": "declared",
+      "caller": "credit-memo-drafter",
+      "subject": null,
+      "apiKey": "key-credit-memos",
+      "userAgent": "python-httpx/0.28",
+      "address": null
+     },
+     "models": [
+      "frontier-large"
+     ],
+     "firstSeen": "2026-11-22T15:54:45.311Z",
+     "lastSeen": "2026-11-24T15:30:45.311Z",
+     "calls": 2,
+     "tokens": {
+      "input": 7430,
+      "output": 1198,
+      "total": 8628
+     },
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "running": true,
+     "simulated": false
+    }
+   ],
+   "total": 2,
+   "next": null
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-24T18%3A18%3A00.000Z&to=2026-11-24T18%3A19%3A00.000Z&service=loan-origination&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "deadline-extension-judge-a99fddbd-1056-418e-9b78-b745f80fc85c",
+     "agents": [
+      "deadline-extension-judge"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T19:00:45.311Z",
+     "endedAt": "2026-11-24T19:00:47.039Z",
+     "durationMs": 1728,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 693,
+      "output": 50,
+      "total": 743,
+      "cached": 0
+     },
+     "cost": 0.000357,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "[Request]\nDays: 28\nReason: Could I have 28 more days? I am abroad until December.\n\n[Application]\nId: A-1088\nStatus: DOCUMENTS_REQUESTED\nOutstanding documents: PAYSLIP, BANK_STATEMENT\nDays extended so far: 0\n",
+     "simulated": false,
+     "properties": {}
+    }
+   ],
+   "total": 10,
+   "next": null,
+   "summary": {
+    "conversations": 10,
+    "completed": 7,
+    "tokens": {
+     "input": 52417,
+     "output": 1565,
+     "total": 53982,
+     "cached": 1200
+    },
+    "cost": 0.065978,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "deadline-extension-judge",
+      "conversations": 1,
+      "completed": 1,
+      "tokens": {
+       "input": 693,
+       "output": 50,
+       "total": 743,
+       "cached": 0
+      },
+      "cost": 0.000357,
+      "unpriced": []
+     },
+     {
+      "agent": "applicant-support",
+      "conversations": 3,
+      "completed": 2,
+      "tokens": {
+       "input": 31002,
+       "output": 658,
+       "total": 31660,
+       "cached": 0
+      },
+      "cost": 0.013454,
+      "unpriced": []
+     },
+     {
+      "agent": "eligibility-assessor",
+      "conversations": 5,
+      "completed": 4,
+      "tokens": {
+       "input": 17702,
+       "output": 683,
+       "total": 18385,
+       "cached": 1200
+      },
+      "cost": 0.050681,
+      "unpriced": []
+     },
+     {
+      "agent": "notice-writer",
+      "conversations": 1,
+      "completed": 0,
+      "tokens": {
+       "input": 3020,
+       "output": 174,
+       "total": 3194,
+       "cached": 0
+      },
+      "cost": 0.001486,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "finalized",
+      "reason": "Answered",
+      "conversations": 7
+     },
+     {
+      "outcome": "dropped",
+      "reason": "Caller stopped mid-flow",
+      "conversations": 1
+     },
+     {
+      "outcome": "failed",
+      "reason": "Model call failed",
+      "conversations": 1
+     },
+     {
+      "outcome": "failed",
+      "reason": "Blocked by a guardrail",
+      "conversations": 1
+     }
+    ],
+    "flags": [
+     {
+      "flag": "off-flow",
+      "conversations": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-24T18%3A17%3A00.000Z&to=2026-11-24T18%3A18%3A00.000Z&service=loan-origination&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "deadline-extension-judge-a99fddbd-1056-418e-9b78-b745f80fc85c",
+     "agents": [
+      "deadline-extension-judge"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-24T19:00:45.311Z",
+     "endedAt": "2026-11-24T19:00:47.039Z",
+     "durationMs": 1728,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 693,
+      "output": 50,
+      "total": 743,
+      "cached": 0
+     },
+     "cost": 0.000357,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "ok",
+     "outcome": "finalized",
+     "reason": "Answered",
+     "flags": [],
+     "firstMessage": "[Request]\nDays: 28\nReason: Could I have 28 more days? I am abroad until December.\n\n[Application]\nId: A-1088\nStatus: DOCUMENTS_REQUESTED\nOutstanding documents: PAYSLIP, BANK_STATEMENT\nDays extended so far: 0\n",
+     "simulated": false,
+     "properties": {}
+    }
+   ],
+   "total": 10,
+   "next": null,
+   "summary": {
+    "conversations": 10,
+    "completed": 7,
+    "tokens": {
+     "input": 52417,
+     "output": 1565,
+     "total": 53982,
+     "cached": 1200
+    },
+    "cost": 0.065978,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "deadline-extension-judge",
+      "conversations": 1,
+      "completed": 1,
+      "tokens": {
+       "input": 693,
+       "output": 50,
+       "total": 743,
+       "cached": 0
+      },
+      "cost": 0.000357,
+      "unpriced": []
+     },
+     {
+      "agent": "applicant-support",
+      "conversations": 3,
+      "completed": 2,
+      "tokens": {
+       "input": 31002,
+       "output": 658,
+       "total": 31660,
+       "cached": 0
+      },
+      "cost": 0.013454,
+      "unpriced": []
+     },
+     {
+      "agent": "eligibility-assessor",
+      "conversations": 5,
+      "completed": 4,
+      "tokens": {
+       "input": 17702,
+       "output": 683,
+       "total": 18385,
+       "cached": 1200
+      },
+      "cost": 0.050681,
+      "unpriced": []
+     },
+     {
+      "agent": "notice-writer",
+      "conversations": 1,
+      "completed": 0,
+      "tokens": {
+       "input": 3020,
+       "output": 174,
+       "total": 3194,
+       "cached": 0
+      },
+      "cost": 0.001486,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "finalized",
+      "reason": "Answered",
+      "conversations": 7
+     },
+     {
+      "outcome": "dropped",
+      "reason": "Caller stopped mid-flow",
+      "conversations": 1
+     },
+     {
+      "outcome": "failed",
+      "reason": "Model call failed",
+      "conversations": 1
+     },
+     {
+      "outcome": "failed",
+      "reason": "Blocked by a guardrail",
+      "conversations": 1
+     }
+    ],
+    "flags": [
+     {
+      "flag": "off-flow",
+      "conversations": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-24T18%3A18%3A00.000Z&to=2026-11-24T18%3A19%3A00.000Z&service=loan-origination&status=error&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [],
+   "total": 0,
+   "next": null,
+   "summary": {
+    "conversations": 0,
+    "completed": 0,
+    "tokens": {
+     "input": 0,
+     "output": 0,
+     "total": 0,
+     "cached": 0
+    },
+    "cost": 0,
+    "unpriced": [],
+    "agents": [],
+    "outcomes": [],
+    "flags": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-24T18%3A18%3A00.000Z&to=2026-11-24T18%3A19%3A00.000Z&service=loan-origination&status=blocked&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [
+    {
+     "id": "notice-A-1094",
+     "agents": [
+      "notice-writer"
+     ],
+     "services": [
+      "loan-origination"
+     ],
+     "startedAt": "2026-11-23T23:42:45.311Z",
+     "endedAt": "2026-11-23T23:42:48.237Z",
+     "durationMs": 2926,
+     "turns": 1,
+     "transfers": 0,
+     "flows": 1,
+     "tokens": {
+      "input": 3020,
+      "output": 174,
+      "total": 3194,
+      "cached": 0
+     },
+     "cost": 0.001486,
+     "unpriced": [],
+     "evaluations": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "error": 0
+     },
+     "status": "blocked",
+     "outcome": "failed",
+     "reason": "Blocked by a guardrail",
+     "flags": [],
+     "firstMessage": "Write the adverse action notice for application A-1094, declined on the underwriter's decision. Address it to the applicant.",
+     "simulated": false,
+     "properties": {
+      "applicationId": [
+       "A-1094"
+      ]
+     }
+    }
+   ],
+   "total": 1,
+   "next": null,
+   "summary": {
+    "conversations": 1,
+    "completed": 0,
+    "tokens": {
+     "input": 3020,
+     "output": 174,
+     "total": 3194,
+     "cached": 0
+    },
+    "cost": 0.001486,
+    "unpriced": [],
+    "agents": [
+     {
+      "agent": "notice-writer",
+      "conversations": 1,
+      "completed": 0,
+      "tokens": {
+       "input": 3020,
+       "output": 174,
+       "total": 3194,
+       "cached": 0
+      },
+      "cost": 0.001486,
+      "unpriced": []
+     }
+    ],
+    "outcomes": [
+     {
+      "outcome": "failed",
+      "reason": "Blocked by a guardrail",
+      "conversations": 1
+     }
+    ],
+    "flags": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/traces/conversations?from=2026-11-24T18%3A18%3A00.000Z&to=2026-11-24T18%3A19%3A00.000Z&service=loan-origination&status=refused&limit=1",
+  "status": 200,
+  "body": {
+   "rows": [],
+   "total": 0,
+   "next": null,
+   "summary": {
+    "conversations": 0,
+    "completed": 0,
+    "tokens": {
+     "input": 0,
+     "output": 0,
+     "total": 0,
+     "cached": 0
+    },
+    "cost": 0,
+    "unpriced": [],
+    "agents": [],
+    "outcomes": [],
+    "flags": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/companion/environment",
+  "status": 200,
+  "body": {
+   "context": "default",
+   "host": "api.kalix.io:443",
+   "environment": "kalix.io",
+   "user": "officer@example.com",
+   "organization": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "demo"
+   },
+   "project": "demo",
+   "login": "valid",
+   "optimize": {
+    "state": "reachable",
+    "address": "http://127.0.0.1:9100",
+    "route": null,
+    "services": [
+     {
+      "service": "portfolio",
+      "state": "answers",
+      "reads": "Spend, tokens, callers, prices",
+      "asks": []
+     },
+     {
+      "service": "gateway-router",
+      "state": "answers",
+      "reads": "Use cases, rulesets, classifiers",
+      "asks": []
+     },
+     {
+      "service": "trainer",
+      "state": "answers",
+      "reads": "Training runs",
+      "asks": []
+     },
+     {
+      "service": "offline-evals",
+      "state": "not-deployed",
+      "reads": "",
+      "asks": []
+     },
+     {
+      "service": "registry",
+      "state": "answers",
+      "reads": "Models, datasets and bundles",
+      "asks": []
+     },
+     {
+      "service": "capture-refinery",
+      "state": "answers",
+      "reads": "Recorded requests",
+      "asks": []
+     }
+    ],
+    "catalog": {
+     "published": true,
+     "version": 3
+    },
+    "checkedAt": "2026-11-24T19:50:08.159Z"
+   },
+   "gateway": null
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/optimize/training/runs",
+  "status": 200,
+  "body": {
+   "runs": [
+    {
+     "method": "GRPO",
+     "model": null,
+     "configHash": "c4b2e60cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4cc06e2b4c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f06000060f7a50060f7a50060f7a50060f7a50060f7a50060f7a50060f7a5",
+     "sourceStep": 600,
+     "restoreMode": "weights",
+     "sourceManifestDigest": "d17f06000060f71d0060f71d0060f71d0060f71d0060f71d0060f71d0060f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 40,
+      "total": 600,
+      "loss": null,
+      "reward": 0.214,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 960,
+     "trainedExamples": 1280,
+     "costDerived": false,
+     "failureReason": "the judge endpoint did not answer within its timeout; a longer judge timeout or a smaller rollout batch gives it time",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "4b2e60c33c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b43c06e2b4",
+     "phase": "FAILED",
+     "startedAt": "2026-11-24T19:44:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "ca83d5f00f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac0f5d38ac",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f06000060f7a50060f7a50060f7a50060f7a50060f7a50060f7a50060f7a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d17f06000060f71d0060f71d0060f71d0060f71d0060f71d0060f71d0060f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "waiting for 2 GPUs",
+     "gpuLifecycle": "QUEUED",
+     "gpuDemand": 2,
+     "queuePosition": 2,
+     "queueWaitMillis": 720000,
+     "blockingReason": "POOL_CAPACITY",
+     "progress": null,
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "a83d5f0770f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a70f5d38a",
+     "phase": "AWAITING_CAPACITY",
+     "startedAt": "2026-11-24T19:42:45.311Z"
+    },
+    {
+     "method": "GRPO",
+     "model": null,
+     "configHash": "cc40e77aa77e04cca77e04cca77e04cca77e04cca77e04cca77e04cca77e04cc",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "waiting for 2 GPUs",
+     "gpuLifecycle": "QUEUED",
+     "gpuDemand": 2,
+     "queuePosition": 1,
+     "queueWaitMillis": 1380000,
+     "blockingReason": "POOL_CAPACITY",
+     "progress": null,
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "c40e77a11a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c1a77e04c",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-curated:v1",
+     "phase": "AWAITING_CAPACITY",
+     "startedAt": "2026-11-24T19:31:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5d1b0e33e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c3e0b1d5c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0c520004400025c0400025c0400025c0400025c0400025c0400025c0400025c0",
+     "stageName": "train",
+     "stage": "step 310 of 1200",
+     "gpuLifecycle": "GRANTED",
+     "gpuDemand": 1,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 310,
+      "total": 1200,
+      "loss": 1.142,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5d1b0e3663e0b1d563e0b1d563e0b1d563e0b1d563e0b1d563e0b1d563e0b1d5",
+     "projectId": "8c14e7a03b9d5f21",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-distilled:v1",
+     "phase": "TRAINING",
+     "startedAt": "2026-11-24T19:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c61c4d9ee9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16ce9d4c16c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "sourceSnapshotId": "5a7f03000030f7a50030f7a50030f7a50030f7a50030f7a50030f7a50030f7a5",
+     "sourceStep": 300,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d17f03000030f71d0030f71d0030f71d0030f71d0030f71d0030f71d0030f71d",
+     "parentConfigHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "budgetSteps": 300,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 300,
+      "total": 300,
+      "loss": 0.561,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3600,
+     "trainedExamples": 4800,
+     "costDerived": false,
+     "failureReason": null,
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "runId": "61c4d9e22e9d4c162e9d4c162e9d4c162e9d4c162e9d4c162e9d4c162e9d4c16",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-24T19:13:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c7f3a91cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7cc19a3f7c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "e6630b5cc5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366e",
+     "sourceSnapshotId": "5a11b900009b11a5009b11a5009b11a5009b11a5009b11a5009b11a5009b11a5",
+     "sourceStep": 900,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d1611b9009b1161d09b1161d09b1161d09b1161d09b1161d09b1161d09b1161d",
+     "parentConfigHash": "ce6630b55b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec",
+     "budgetSteps": 1200,
+     "pipelineId": "0c410046640014c0640014c0640014c0640014c0640014c0640014c0640014c0",
+     "stageName": "train",
+     "stage": "step 744 of 1200",
+     "gpuLifecycle": "GRANTED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 744,
+      "total": 1200,
+      "loss": 0.524,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": null,
+     "trainedExamples": null,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "7f3a91c22c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f72c19a3f7",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v3",
+     "phase": "TRAINING",
+     "startedAt": "2026-11-24T18:42:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c2a9c4f11f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c1f4c9a2c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0c3a00033000a3c03000a3c03000a3c03000a3c03000a3c03000a3c03000a3c0",
+     "stageName": "train",
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 1,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 372,
+      "total": 1200,
+      "loss": 1.081,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 1915,
+     "trainedExamples": 11904,
+     "costDerived": false,
+     "failureReason": "the training job ran out of device memory; a shorter sequence, a smaller micro batch or activation recomputation uses less",
+     "runId": "2a9c4f1881f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a281f4c9a2",
+     "projectId": "8c14e7a03b9d5f21",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-distilled:v1",
+     "phase": "FAILED",
+     "startedAt": "2026-11-24T18:35:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c91be02dd20eb19cd20eb19cd20eb19cd20eb19cd20eb19cd20eb19cd20eb19c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": "paused at step 576",
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 576,
+      "total": 1200,
+      "loss": 0.713,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 6240,
+     "trainedExamples": 9216,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "91be02d77d20eb197d20eb197d20eb197d20eb197d20eb197d20eb197d20eb19",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "PAUSED",
+     "startedAt": "2026-11-24T17:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5a5e00022000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c2000e5a5c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 600,
+      "total": 600,
+      "loss": 0.54,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3840,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5a5e00022000e5a52000e5a52000e5a52000e5a52000e5a52000e5a52000e5a5",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T23:21:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": null,
+     "configHash": "c5a5e00011000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c1000e5a5c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 600,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 600,
+      "total": 600,
+      "loss": 0.52,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 3720,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "5a5e00011000e5a51000e5a51000e5a51000e5a51000e5a51000e5a51000e5a5",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T23:20:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": "acme/support-triage:v8",
+     "configHash": "ce6630b55b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "sourceSnapshotId": "5a090600006090a5006090a5006090a5006090a5006090a5006090a5006090a5",
+     "sourceStep": 600,
+     "restoreMode": "trainingState",
+     "sourceManifestDigest": "d16090600609061d0609061d0609061d0609061d0609061d0609061d0609061d",
+     "parentConfigHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": 0.412,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 13680,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "e6630b5cc5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366ec5b0366e",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T21:45:45.311Z"
+    },
+    {
+     "method": "SFT",
+     "model": "acme/support-triage:v7",
+     "configHash": "c0b7d15aa51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0ca51d7b0c",
+     "baseModelId": "b7a0000110000a7b10000a7b10000a7b10000a7b10000a7b10000a7b10000a7b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": "0b9e00455400e9b05400e9b05400e9b05400e9b05400e9b05400e9b05400e9b0",
+     "stageName": "train",
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": 0.548,
+      "reward": null,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 14160,
+     "trainedExamples": 19200,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "0b7d15aaaa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0aa51d7b0",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "Qwen/Qwen2.5-7B-Instruct",
+     "dataset": "support/tickets-chat:v2",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-23T19:23:45.311Z"
+    },
+    {
+     "method": "GRPO",
+     "model": "acme/support-triage:v6",
+     "configHash": "c38f2c9ee9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83ce9c2f83c",
+     "baseModelId": "b8a0000220000a8b20000a8b20000a8b20000a8b20000a8b20000a8b20000a8b",
+     "parentRunId": null,
+     "sourceSnapshotId": null,
+     "sourceStep": null,
+     "restoreMode": null,
+     "sourceManifestDigest": null,
+     "parentConfigHash": null,
+     "budgetSteps": 1200,
+     "pipelineId": null,
+     "stageName": null,
+     "stage": null,
+     "gpuLifecycle": "RELEASED",
+     "gpuDemand": 2,
+     "queuePosition": 0,
+     "queueWaitMillis": 0,
+     "blockingReason": null,
+     "progress": {
+      "unit": "steps",
+      "done": 1200,
+      "total": 1200,
+      "loss": null,
+      "reward": 0.781,
+      "zeroVarianceGroups": null,
+      "rewardZeroFraction": null
+     },
+     "graderEndpointId": null,
+     "gpuSeconds": 29520,
+     "trainedExamples": 38400,
+     "costDerived": false,
+     "failureReason": null,
+     "runId": "38f2c9e00e9c2f830e9c2f830e9c2f830e9c2f830e9c2f830e9c2f830e9c2f83",
+     "projectId": "3d5a0c91e2b7f4a6",
+     "baseModel": "meta-llama/Llama-3.1-8B-Instruct",
+     "dataset": "support/tickets-curated:v1",
+     "phase": "COMPLETED",
+     "startedAt": "2026-11-22T13:55:45.311Z"
+    }
+   ]
+  }
+ }
+]
