@@ -1,6 +1,6 @@
 /* What Akka is. The platform draws from the ground up: your cloud, the Akka runtime with the systems running on it,
    the layer the four solutions share, and the four solutions on top. Then each solution lights as it is spoken:
-   Akka Specify takes an idea and an existing system in from the left and each becomes a system on the runtime; the
+   Akka Specify takes the four kinds of change in from the left, with their marks from lib/lanes.js, and each reaches a system on the runtime; the
    Akka SDK and the runtime fill the runtime with systems, Akka Verify marks every system as governed, and Akka
    Optimize sends requests out to the models on the right. Last, the band under the platform grows to name the
    environments it runs in: a VPC on four cloud providers, your own Kubernetes, a sovereign cloud and air-gapped.
@@ -10,7 +10,7 @@
 registerSlide({
   id: 'platform',
   act: 'akka',
-  title: 'We provide a platform for scaling AI, efficiently',
+  title: 'We provide a platform for absorbing change, safely',
   transition: 'cross',
   beats: [
     { t: 7.8, say: "Akka is a platform for scaling AI, efficiently. It takes each system from an idea to production, and runs it there. For legacy systems, Akka Specify turns an idea or an existing system into a production-ready system. Every system passes its conformance tests and is built to your risk, identity, security, architecture and privacy policies. Every system it builds is composed from the Akka SDK and runs on the Akka runtime, which keeps it resilient and durable at more than five million transactions a second. For risk, Akka Verify applies AI controls to any system. For cost, Akka Optimize shows the token spend of every factory and every system, and lowers it." },
@@ -25,6 +25,8 @@ registerSlide({
     ['Akka Verify', 'Applies AI controls to any system.'],
     ['Akka Optimize', 'Oversees and lowers token spend.'],
   ],
+  /* the middle of each input's line, measured from the top of the solutions */
+  INY: [20, 60, 100, 140],
   SHARED: ['One definition of AI', 'One record of evidence', 'One governance model'],
   ENVS: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Alibaba Cloud', 'Your Kubernetes', 'Sovereign cloud', 'Air‑gapped'],
   /* hairline marks for the environments that have no logo, each a system (the yellow square of the runtime band) in
@@ -71,7 +73,7 @@ registerSlide({
       .sl-pf .mdl span { display: block; margin-top: 8px; font: 500 20px/1.3 var(--sans); color: var(--ink-2); }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['We provide a platform for', '<span class="tk-y">scaling AI, efficiently.</span>']);
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['We provide a platform for', '<span class="tk-y">absorbing change, safely.</span>']);
 
     const ov = M.html('<svg class="ov" viewBox="0 0 1920 1080" aria-hidden="true"></svg>');
     root.appendChild(ov);
@@ -119,17 +121,16 @@ registerSlide({
 
     /* Specify's inputs on the left, and the models Optimize routes to on the right */
     const sy = L.sol[0];
-    this.inIdea = M.mount(root, `<div class="side" style="left:150px;top:${sy + 18}px;display:flex;align-items:center;gap:12px;color:var(--ink)">${Icons.idea(44)}<span style="color:var(--soft-grey)">Ideas</span></div>`).root;
-    this.inSys = M.mount(root, `<div class="side" style="left:150px;top:${sy + 90}px;display:flex;align-items:center;gap:12px;color:var(--ink)">${Icons.system(44)}<span style="color:var(--soft-grey)">Existing<br>systems</span></div>`).root;
-    this.cIdea = M.svg('path', { class: 'cn', d: `M300 ${sy + 40}H${X}` }, ov);
-    this.cSys = M.svg('path', { class: 'cn', d: `M346 ${sy + 112}H${X}` }, ov);
+    this.ins = ['Patches', 'Modernization', 'New ideas', 'Policies'].map((n, i) => M.mount(root, `<div class="side" style="left:150px;top:${sy + this.INY[i] - 12}px;height:24px;display:flex;align-items:center;gap:12px"><svg width="24" height="24" viewBox="-12 -12 24 24">${Lanes.MARK[i](0, 0)}</svg><span>${n}</span></div>`).root);
+    this.cIn = this.INY.map((y, i) => M.svg('path', { class: 'cn', d: `M${[300, 392, 324, 304][i]} ${sy + y}H${X}` }, ov));
     const ox = this.sols[3].x + SW, mx = 1560;
     this.mBox = box(mx, sy, 1770 - mx, L.sol[1]);
     this.mdl = M.mount(root, `<div class="mdl" style="left:${mx + 22}px;top:${sy + 22}px;width:${1770 - mx - 44}px"><b>Models</b><span>Frontier models and your own small models.</span></div>`).root;
     this.cMdl = M.svg('path', { class: 'cn', d: `M${ox} ${sy + 80}H${mx}` }, ov);
     this.ox = ox; this.mx = mx;
 
-    this.work = [0, 1, 2, 3].map(() => M.svg('circle', { class: 'wk', r: 6 }, ov));
+    this.marks = this.INY.map((_, i) => { const g = M.svg('g', {}, ov); g.innerHTML = Lanes.MARK[i](0, 0); return g; });
+    this.work = [0, 1].map(() => M.svg('circle', { class: 'wk', r: 6 }, ov));
 
     /* the picture, centred in the stage height below the headline */
     const pic = M.html('<div class="mk-world"></div>');
@@ -172,30 +173,29 @@ registerSlide({
     this.cloud.style.stroke = col(M.prog(t, S[3], 0.4), 0.5);
     this.envs.forEach((e, i) => M.rise(e, t, S[3] + 0.6 + i * 0.1, { dy: 10, dur: 0.6, fade: 0.5 }));
 
-    /* Akka Specify: an idea and an existing system come in from the left; each becomes a system on the runtime */
-    M.rise(this.inIdea, t, S[1] + 0.2, { dy: 8 });
-    M.rise(this.inSys, t, S[1] + 0.35, { dy: 8 });
-    [this.cIdea, this.cSys].forEach((c, i) => { c.style.opacity = M.ease.css(M.prog(t, S[1] + 0.4 + i * 0.15, 0.5)).toFixed(3); M.march(c, M.abs(t), 14); });
+    /* Akka Specify: the four kinds of change come in from the left, and each reaches a system on the runtime */
+    this.ins.forEach((el, i) => M.rise(el, t, S[1] + 0.2 + i * 0.1, { dy: 8 }));
+    this.cIn.forEach((c, i) => { c.style.opacity = M.ease.css(M.prog(t, S[1] + 0.4 + i * 0.1, 0.5)).toFixed(3); M.march(c, M.abs(t), 14); });
     const sx = this.sols[0].x + SW / 2, sy = L.sol[0] + L.sol[1];
     const path = (t0, a, b, dot, end) => {
       const p1 = M.p(t, t0, 0.8, 'inOutCubic'), p2 = M.p(t, t0 + 0.9, 1.0, 'inOutCubic');
       const [P, Q, p] = p2 > 0 ? [b[0], b[1], p2] : [a[0], a[1], p1];
-      dot.setAttribute('cx', M.lerp(P[0], Q[0], p).toFixed(1));
-      dot.setAttribute('cy', M.lerp(P[1], Q[1], p).toFixed(1));
+      dot.setAttribute('transform', `translate(${M.lerp(P[0], Q[0], p).toFixed(1)} ${M.lerp(P[1], Q[1], p).toFixed(1)})`);
       dot.style.opacity = (M.prog(t, t0, 0.15) * (1 - M.prog(t, end, 0.3))).toFixed(3);
     };
-    const T0 = this.tiles[0], T1 = this.tiles[1];
-    path(S[1] + 0.9, [[245, L.sol[0] + 40], [this.X + 40, L.sol[0] + 40]], [[sx, sy], [T0.x + T0.s / 2, T0.y]], this.work[0], S[1] + 2.75);
-    path(S[1] + 1.3, [[290, L.sol[0] + 112], [this.X + 40, L.sol[0] + 112]], [[sx, sy], [T1.x + T1.s / 2, T1.y]], this.work[1], S[1] + 3.15);
+    this.marks.forEach((g, i) => {
+      const T = this.tiles[i], t0 = S[1] + 0.9 + i * 0.2, y = L.sol[0] + this.INY[i];
+      path(t0, [[this.X - 20, y], [this.X + 40, y]], [[sx, sy], [T.x + T.s / 2, T.y]], g, t0 + 1.85);
+    });
 
-    /* the runtime fills: the first two systems from Specify, then the rest as the SDK and the runtime are spoken */
+    /* the runtime fills: the first four systems from Specify, then the rest as the SDK and the runtime are spoken */
     this.tiles.forEach((tl, i) => {
-      const t0 = i === 0 ? S[1] + 2.6 : i === 1 ? S[1] + 3.0 : S[2] + 0.6 + (i - 2) * 0.12;
+      const t0 = i < 4 ? S[1] + 2.6 + i * 0.2 : S[2] + 1.3 + (i - 4) * 0.08;
       const h = tl.s * M.ease.inOutCubic(M.prog(t, t0, 0.5));
       tl.f.setAttribute('y', (tl.y + tl.s - h).toFixed(2));
       tl.f.setAttribute('height', h.toFixed(2));
       /* Akka Verify: every system is marked as governed */
-      M.fade(tl.g, t, S[2] + 1.4 + i * 0.05, 0.3);
+      M.fade(tl.g, t, S[2] + 1.8 + i * 0.05, 0.3);
     });
 
     /* Akka Optimize: requests go out to the models */
@@ -203,7 +203,7 @@ registerSlide({
     M.rise(this.mdl, t, S[2] + 1.9, { dy: 8 });
     this.cMdl.style.opacity = M.ease.css(M.prog(t, S[2] + 2.0, 0.5)).toFixed(3);
     M.march(this.cMdl, M.abs(t), 14);
-    [this.work[2], this.work[3]].forEach((dot, i) => {
+    this.work.forEach((dot, i) => {
       const t0 = S[2] + 2.2 + i * 0.4, p = M.p(t, t0, 0.8, 'inOutCubic');
       dot.setAttribute('cx', M.lerp(this.ox, this.mx, p).toFixed(1));
       dot.setAttribute('cy', (L.sol[0] + 80).toFixed(1));

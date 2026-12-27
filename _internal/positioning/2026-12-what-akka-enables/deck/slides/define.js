@@ -22,7 +22,7 @@
 registerSlide({
   id: 'define',
   act: 'akka',
-  title: 'To scale AI, a platform should serve every team',
+  title: 'To absorb change, a platform should serve every team',
   transition: 'cross',
   beats: [
     { t: 4.6, say: "An AI platform is defined first by who uses it. Engineers, analysts and data scientists create with it. Risk officers secure what it does. Executives and the AI transformation team follow what it delivers. The platform also has to work with what the company already runs: its tools, its systems of record, its data, the agents it buys, and the models it prefers." },
@@ -143,7 +143,7 @@ registerSlide({
       .sl-df .ov .wk { fill: var(--yellow); }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['To scale AI, a platform should', '<span class="tk-y">serve every team.</span>']);
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['To absorb change, a platform should', '<span class="tk-y">serve every team.</span>']);
 
     const ov = M.html('<svg class="ov" viewBox="0 0 1920 1080" aria-hidden="true"></svg>');
     root.appendChild(ov);

@@ -6,15 +6,15 @@ on a phone.
 
 assets/sdk-deck.js and assets/sdk-deck.css
     The sales deck's drawing libraries and its slides `less` and `runtime`, from ../2026-12-corporate-positioning/
-    slide-drafts/integrated/deck.html, followed by the ten slides drawn for this page in src/sdk-slides.js. A slide's
+    slide-drafts/integrated/deck.html, followed by the eleven slides drawn for this page in src/sdk-slides.js. A slide's
     beats lose the talk track. Slide `less` loses the airline's line count, and slide `runtime` loses its table of
     five rows. The stylesheet is the deck's tokens and shared classes with every selector placed under .dk, the class
     of a slide's root on the page. assets/overview-stage.js plays the slides.
 
 assets/sdk-phone.js and assets/sdk-phone.css
     The helpers, the figures `less` and `runtime` and the player of ../2026-12-corporate-positioning/v3/assets/
-    overview-phone.js, with this page's ten figures from src/sdk-phone.js between them, and the matching rules of
-    overview-phone.css. On this page the two figures play by themselves, as the other ten do.
+    overview-phone.js, with this page's eleven figures from src/sdk-phone.js between them, and the matching rules of
+    overview-phone.css. On this page the two figures play by themselves, as the other eleven do.
 
 Both scripts are minified with bun, which also drops every comment. Nothing under ../2026-12-corporate-positioning
 is written.

@@ -41,11 +41,11 @@ registerSlide({
   /* the helix: amplitude and wavelength */
   AMP: 38, WAVE: 120,
   ROWS: [
+    ['Instant patching', 'A security patch reaches every system at once.'],
+    ['Rolling updates', 'New versions roll out across the systems with no downtime.'],
     ['Resilience', 'The runtime keeps every system durable through failures, at over 5M transactions a second.'],
     ['Active-active', 'Run a system across regions and clouds, for six nines of availability.'],
-    ['Rolling updates', 'New versions roll out across the systems with no downtime.'],
     ['Multi-tenant', 'Many systems run on the same shared infrastructure, lowering the cost to operate any single service.'],
-    ['Instant patching', 'A security patch reaches every system at once.'],
   ],
   TOP: 656, PITCH: 56,
 

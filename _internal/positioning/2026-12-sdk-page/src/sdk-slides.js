@@ -1,4 +1,4 @@
-/* The ten slides drawn for the Akka SDK page, in the sales deck's slide format: render(root) builds a slide on the
+/* The eleven slides drawn for the Akka SDK page, in the sales deck's slide format: render(root) builds a slide on the
    1920 x 1080 stage and at(t) writes every style for story time t, so a slide is a pure function of t.
    build_deck.py places this file after the deck's libraries and its slides `less` and `runtime`, and
    assets/overview-stage.js plays the slides.
@@ -717,6 +717,57 @@ registerSlide({
       const on = M.ease.css(M.prog(t, this.CAP[i][2], 0.4));
       K.op(c, 0.3 + 0.7 * on);
       c.firstElementChild.style.color = on > 0.5 ? 'var(--yellow)' : 'var(--soft-grey)';
+    });
+  },
+});
+
+/* ------------------------------------------------------------------------------------------------------------------
+   Patches and updates. Two rows of eight running systems. In the first a security patch leaves its pill along one line
+   and drops into all eight at once. In the second a new version reaches the systems one after another. A system turns
+   yellow once it is current. The sentences are the two rows of the deck's runtime slide. */
+registerSlide({
+  id: 'updates',
+  ROWS: [['Instant patching', 'A security patch reaches every system at once.', 'Security patch', 430],
+    ['Rolling updates', 'New versions roll out across the systems with no downtime.', 'New version', 670]],
+  X: 1160, STEP: 82, S: 44,
+
+  render(root) {
+    const M = Mock, K = SSlide, { X, STEP, S } = this;
+    root.classList.add('s-s', 's-up');
+    K.css();
+    M.style('s-up', `
+      .s-up .up-c { width: 480px; }
+      .s-up .up-c b { display: block; margin-bottom: 14px; font: 700 34px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+      .s-up .up-c span { display: block; font: 500 26px/1.35 var(--sans); color: var(--ink-2); text-wrap: balance; }
+      .s-up .rule { left: 150px; width: 1620px; height: 1px; background: rgba(241,241,241,.22); }
+    `);
+    const ov = K.ov(root);
+    K.el(root, 'rule', 150, 622, '');
+    this.rows = this.ROWS.map(([n, s, pill, y]) => {
+      const bus = y + 26, box = y + 86, end = X + 7 * STEP + S / 2;
+      return { bus, box,
+        cap: K.el(root, 'up-c', 150, y, `<b>${n}</b><span>${s}</span>`),
+        pill: K.el(root, 's-pill', 760, y, pill),
+        line: M.svg('path', { class: 's-ln', d: `M980 ${bus}H${end}${[...Array(8)].map((_, i) => `M${X + i * STEP + S / 2} ${bus}V${box}`).join('')}` }, ov),
+        sys: [...Array(8)].map((_, i) => M.svg('rect', { x: X + i * STEP, y: box, width: S, height: S, rx: 5, 'stroke-width': 2 }, ov)),
+        pts: [...Array(8)].map(() => M.svg('circle', { class: 's-pt', r: 7 }, ov)) };
+    });
+    this.rows.forEach((r) => { r.pill.style.width = '220px'; });
+  },
+
+  at(t) {
+    const M = Mock, K = SSlide, { X, STEP, S } = this;
+    this.rows.forEach((r, k) => {
+      const on = M.ease.css(M.prog(t, 0.2 + k * 0.2, 0.6));
+      [r.cap, r.pill, r.line, ...r.sys].forEach((el) => { el.style.opacity = on.toFixed(3); });
+      r.sys.forEach((el, i) => {
+        /* the patch leaves once and reaches the eight together; each new version leaves after the one before it */
+        const t0 = k ? 2.6 + i * 0.45 : 1.2, x = X + i * STEP + S / 2;
+        const p = M.ease.inOutCubic(M.prog(t, t0, 0.7)), q = M.prog(t, t0 + 0.7, 0.3), done = M.prog(t, t0 + 1.0, 0.3);
+        K.xy(r.pts[i], M.lerp(980, x, p), M.lerp(r.bus, r.box, q), t > t0 && done < 1 ? 1 - done : 0);
+        el.style.fill = K.mix(K.B, K.Y, done);
+        el.style.stroke = K.mix(K.W, K.Y, done);
+      });
     });
   },
 });

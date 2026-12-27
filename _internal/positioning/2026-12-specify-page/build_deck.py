@@ -5,8 +5,9 @@ on a phone.
     py -3 build_deck.py
 
 assets/specify-deck.js and assets/specify-deck.css
-    The sales deck's drawing libraries and its slides `factory`, `integrate`, `less` and `answered2`, from
-    ../2026-12-corporate-positioning/slide-drafts/integrated/deck.html, followed by the eight slides drawn for this
+    The sales deck's drawing libraries and its slides `integrate`, `less` and `answered2`, from
+    ../2026-12-corporate-positioning/slide-drafts/integrated/deck.html, and its slides `factory` and `factories`, from
+    ../2026-12-what-akka-enables/deck, followed by the eight slides drawn for this
     page in src/specify-slides.js. A slide's beats lose the talk track, and slide `less` loses its customer figure.
     The stylesheet is the deck's tokens and shared classes with every selector placed under .dk, the class of a
     slide's root on the page. assets/overview-stage.js plays the slides.
@@ -27,12 +28,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 V3 = HERE.parent / "2026-12-corporate-positioning" / "v3"
 DECK = V3.parent / "slide-drafts" / "integrated" / "deck.html"
+# the deck as it stands: a slide in CURRENT is read from its own file there, with the lanes it shares
+NOW = HERE.parent / "2026-12-what-akka-enables" / "deck"
+CURRENT = ("factory", "factories")
 ASSETS = HERE / "assets"
 
 # a library is found by the opening words of its comment, a slide by its id
 LIBS = ["Shared helpers for scenes", "The camera and live time", "Deck helpers on top of window.Mock",
         "Hairline icons the slides share", "Shared by the impact drafts"]
-SLIDES = ["factory", "integrate", "less", "answered2"]
+SLIDES = ["factory", "factories", "integrate", "less", "answered2"]
 # the deck's rules the slides rely on, by the start of the selector; the deck's player and its fonts are left out
 CSS_KEEP = (":root", ".scene", ".mk-world", ".mk-dotgrid", ".ln-mask", ".tk-top", ".tk-h", ".tk-y", ".tk-m")
 # Class names the page's stylesheets style wherever they stand, and the deck's slides use for something else.
@@ -97,9 +101,10 @@ for mark in LIBS:
 
 # The page's player collects the slides; the deck's own player is not here.
 parts.append("window.Mock.stageInfo = { width: 1920, height: 1080, capture: false, caption: null, speed: 1, scene: null };\n"
-             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { window.DeckSlides[def.id] = def; };")
+             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { const at = def.at; def.at = function (t) { this.clock = window.Mock.abs(t); at.call(this, t); }; window.DeckSlides[def.id] = def; };")
+parts.append((NOW / "lib" / "lanes.js").read_text(encoding="utf-8"))
 for sid in SLIDES:
-    src = block(f"id: '{sid}', act:") if sid == "answered2" else block(f"\n  id: '{sid}',\n")
+    src = (NOW / "slides" / f"{sid}.js").read_text(encoding="utf-8") if sid in CURRENT else block(f"id: '{sid}', act:") if sid == "answered2" else block(f"\n  id: '{sid}',\n")
     if sid == "less":
         # the slide's customer figure
         src = sub1(r"this\.fg = M\.mount\(root, `<div class=\"fg\".*?</div></div>`\)\.root;",
@@ -159,7 +164,7 @@ def piece(pattern):
 # the road of the figure `automates`, the helpers it shares with the overview's other road, and the three figures
 road = piece(r"\n  function road\(root, W, FORCES, bracket\) \{\n.*?\n  \}\n(?=\n)")
 shared = piece(r"\n  const slid = .*?\n  const production = [^\n]*\n")
-figures = "".join(piece(rf"\n  FIG\.{name} = \{{\n.*?\n  \}};\n") for name in ("automates", "specify", "less"))
+figures = "".join(piece(rf"\n  FIG\.{name} = \{{\n.*?\n  \}};\n") for name in ("automates", "specify", "factories", "less"))
 player = rest[rest.index("  /* =========="):]
 assert player.rstrip().endswith("})();"), "the player does not close the script"
 own = (HERE / "src" / "specify-phone.js").read_text(encoding="utf-8")
@@ -171,7 +176,7 @@ for word in BANNED:
 print(f"specify-phone.js: {len(source):,} bytes of source, {size:,} bytes minified")
 
 sheet = (V3 / "assets" / "overview-phone.css").read_text(encoding="utf-8")
-FIG_RULES = (".ph-fa", ".ph-ls", ".ph-rd")
+FIG_RULES = (".ph-fa", ".ph-fc", ".ph-ls", ".ph-rd")
 keep = [(sel, body) for sel, body in rules(sheet)
         if "#limits" not in sel and (sel.startswith((".ph-fig", ".ph-in", "html.ph-on")) or any(k in sel for k in FIG_RULES))]
 assert len(keep) > 30, "the phone stylesheet has changed shape"

@@ -34,7 +34,7 @@
   page scrolls freely. assets/overview-box.css and assets/overview-box.js hold the box and the rule every section
   advances by. A list that belongs to a section sits under its box (.vt) at every width.
 
-  At 900px and wider each figure is a slide: assets/specify-deck.js holds slides 6, 8, 9 and 15 of the deck and the
+  At 900px and wider each figure is a slide: assets/specify-deck.js holds the slides it reuses from the deck and the
   page's own eight slides (build_deck.py writes it from the deck and src/specify-slides.js) and
   assets/overview-stage.js plays them. Each section's .track holds it under the header, and its slide plays by itself
   from there. Below 900px assets/specify-phone.js plays each figure in its .ph-fig element on a tall narrow stage.
@@ -192,16 +192,16 @@ Read the story
 <g id="vm-tick"><path d="M-8 0l5.5 5.5 10.5-12"/></g>
 </defs></svg>
 
-<!-- 1 · Slide 6 of the deck. The headline is the page's h1, under the product name. -->
+<!-- 1 · Slide 7 of the deck. The headline is the page's h1, under the product name. -->
 <section class="slide play cbd" id="specify">
   <div class="inner">
     <div class="track"><div class="pin">
     <div class="eyebrow nb rv" data-src="live" data-ref="product name">Akka Specify</div>
-    <h1 class="h2 deck rv" data-src="deck" data-ref="slide 6">Akka Specify builds <span class="accent">production systems</span> with AI.</h1>
+    <h1 class="h2 deck rv" data-src="deck" data-ref="slide 7">Akka Specify builds <span class="accent">production systems</span> with AI.</h1>
     <div class="stage-wrap"><div class="stage" data-slide="factory" data-crop="150 380 1620 625" data-to="8"></div></div>
     <div class="ph-fig" data-fig="specify"></div>
-    <div class="fig vx vx-fa nar ph-off" role="img" aria-label="An idea or an existing system goes through nine Akka Specify stations, from Discover to Ship, and comes out as a production system." data-src="deck" data-ref="slide 6 · every label">
-      <div class="vx-fa-in"><span class="vx-pill">An idea</span><span class="vx-pill">An existing system</span></div>
+    <div class="fig vx vx-fa nar ph-off" role="img" aria-label="A patch, a modernization, a new idea or a policy goes through nine Akka Specify stations, from Discover to Ship, and comes out as a production system." data-src="deck" data-ref="slide 6 · every label">
+      <div class="vx-fa-in"><span class="vx-pill">Patches</span><span class="vx-pill">Modernization</span><span class="vx-pill">New ideas</span><span class="vx-pill">Policies</span></div>
       <div class="vx-dn"></div>
       <div class="vx-box"><b>Akka Specify</b><ol><li>Discover</li><li>Specify</li><li>Clarify</li><li>Plan</li><li>Tasks</li><li>Implement</li><li>Review</li><li>Conform</li><li>Ship</li></ol></div>
       <div class="vx-dn y"></div>
@@ -209,9 +209,26 @@ Read the story
     </div>
     </div></div>
     <div class="cbd-box">
-      <h3 class="cbd-t" data-src="draft" data-ref="the overview draft's box">Turn an idea or an existing system into a production system.</h3>
+      <h3 class="cbd-t" data-src="draft" data-ref="the overview draft's box">Turn any change into a production system.</h3>
       <p class="cbd-p" data-src="draft" data-ref="the overview draft's box">Akka Specify takes each request through nine stations, from discovery to ship, and produces tested software that meets your rules. Engineers run it from the coding tools they already use.</p>
       <a class="cbd-b" href="https://akka.io/platform/tour#specs" data-src="draft" data-ref="tour · specs">Tour Akka Specify</a>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6 of the deck. The line beside each factory is a draft. -->
+<section class="slide play cbd" id="factories">
+  <div class="inner">
+    <div class="track"><div class="pin">
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 6">Akka Specify creates factories <span class="accent">for managing change.</span></h2>
+    <div class="stage-wrap"><div class="stage" data-slide="factories" data-crop="150 340 1620 590" data-to="5"></div></div>
+    <div class="ph-fig" data-fig="factories"></div>
+    <div class="fig vx nar ph-off" data-src="deck" data-ref="slide 6 · every label"><div class="vx-card vx-rows"><div><b>Patches</b><em class="vx-g">Applies each patch and tests the system again.</em></div><div><b>Modernization</b><em class="vx-g">Compares the new system with the original.</em></div><div><b>New ideas</b><em class="vx-g">Turns an idea into a specification, then a system.</em></div><div><b>Policies</b><em class="vx-g">Checks every system against the new policy.</em></div></div></div>
+    </div></div>
+    <div class="cbd-box">
+      <h3 class="cbd-t" data-src="draft">Every kind of change gets its own factory.</h3>
+      <p class="cbd-p" data-src="draft">Akka Specify runs each patch, modernization, new idea and policy change through a factory. The factory works from a specification, builds with AI and tests the result before it ships.</p>
+      <a class="cbd-b" href="https://akka.io/platform/tour#specs" data-src="draft">Tour Akka Specify</a>
     </div>
   </div>
 </section>
@@ -377,7 +394,7 @@ Read the story
 <section class="slide play cbd" id="parity">
   <div class="inner">
     <div class="track"><div class="pin">
-    <h2 class="h2 deck rv" data-src="draft" data-ref="from the article · Test">Every test case runs <span class="accent">through both systems.</span></h2>
+    <h2 class="h2 deck rv" data-src="deck" data-ref="slide 11">Every change passes conformance testing <span class="accent">before it reaches production.</span></h2>
     <div class="stage-wrap"><div class="stage" data-slide="parity" data-crop="150 414 1620 424" data-to="8.8"></div></div>
     <div class="ph-fig" data-fig="parity"></div>
     <div class="fig vx vx-pr nar ph-off" data-vx="parity" data-src="draft" data-ref="slide 10 · the systems and the four checks">

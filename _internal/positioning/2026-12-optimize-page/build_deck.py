@@ -5,7 +5,7 @@ plays on a phone.
     py -3 build_deck.py
 
 assets/optimize-deck.js and assets/optimize-deck.css
-    The sales deck's drawing libraries and its slides `spend`, `optimize` and `shared`, from
+    The sales deck's drawing libraries, its slide `cost`, from ../2026-12-what-akka-enables/deck, and its slides `optimize` and `shared`, from
     ../2026-12-corporate-positioning/slide-drafts/integrated/deck.html, followed by the nine slides drawn for this
     page in src/optimize-slides.js. A slide's beats lose the talk track, and the three deck slides lose the parts the
     page does not show: a caption, and two cards that name a customer. The stylesheet is the deck's tokens and shared
@@ -28,6 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 V3 = HERE.parent / "2026-12-corporate-positioning" / "v3"
 DECK = V3.parent / "slide-drafts" / "integrated" / "deck.html"
+# the deck as it stands: a slide in CURRENT is read from its own file there, with the lanes it shares
+NOW = HERE.parent / "2026-12-what-akka-enables" / "deck"
 ASSETS = HERE / "assets"
 
 # a library is found by the opening words of its comment
@@ -85,16 +87,16 @@ def block(mark):
 parts = [block(mark) for mark in LIBS]
 # The page's player collects the slides; the deck's own player is not here.
 parts.append("window.Mock.stageInfo = { width: 1920, height: 1080, capture: false, caption: null, speed: 1, scene: null };\n"
-             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { window.DeckSlides[def.id] = def; };")
+             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { const at = def.at; def.at = function (t) { this.clock = window.Mock.abs(t); at.call(this, t); }; window.DeckSlides[def.id] = def; };")
 # What a deck slide loses: [pattern, what stands in its place]. A part the slide's at(t) still writes to stays as a
 # hidden element.
 CUTS = {
-    "spend": [(r">Sample figures</div>", "></div>")],
     "optimize": [(r"this\.card = M\.mount\(root, `<div class=\"card tk-card\">.*?</div>`\);",
                   "this.card = M.mount(root, '<div class=\"card\" style=\"display:none\"><i data-k=\"n\"></i></div>');")],
     "shared": [(r"this\.pf = M\.mount\(root, `<div class=\"pf\">.*?</div></div>`\);",
                 "this.pf = M.mount(root, '<div class=\"pf\" style=\"display:none\"><i data-k=\"a\"></i><i data-k=\"b\"></i><i data-k=\"c\"></i></div>');")],
 }
+parts.append((NOW / "slides" / "cost.js").read_text(encoding="utf-8"))
 for sid, cuts in CUTS.items():
     src = block(f"\n  id: '{sid}',\n")
     for pattern, repl in cuts:

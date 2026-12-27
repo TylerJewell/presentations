@@ -28,7 +28,7 @@
       };
     },
   });
-  ['model', 'agent', 'team', 'workflow', 'flow', 'endpoints', 'controls', 'test'].forEach((name) => { FIG[name] = vx(name); });
+  ['model', 'agent', 'team', 'workflow', 'flow', 'endpoints', 'controls', 'test', 'updates'].forEach((name) => { FIG[name] = vx(name); });
 
   /* The entity's state in memory after each of its three events. */
   FIG.entity = vx('entity', (root) => {

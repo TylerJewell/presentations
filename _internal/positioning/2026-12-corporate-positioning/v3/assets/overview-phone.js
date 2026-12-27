@@ -68,6 +68,15 @@
   };
   const icon = (name, h) => `<svg viewBox="0 0 48 48" width="${h}" height="${h}" aria-hidden="true">${ICON[name]}</svg>`;
 
+  /* The four kinds of change, each with its mark about the middle of a 24 x 24 grid. */
+  const KINDS = [
+    ['Patches', '<path d="M-8 0h16M0 -8v16" fill="none" stroke="#ffce4a" stroke-width="3.6"/>'],
+    ['Modernization', '<rect x="-7" y="-7" width="14" height="14" fill="#ffce4a"/>'],
+    ['New ideas', '<circle r="7.5" fill="#ffce4a"/>'],
+    ['Policies', '<path d="M0 -9l7.5 3v6c0 4.5-3 7.5-7.5 9.6c-4.5-2.1-7.5-5.1-7.5-9.6v-6z" fill="#ffce4a"/>'],
+  ];
+  const kind = (i, h) => `<svg viewBox="-12 -12 24 24" width="${h}" height="${h}" aria-hidden="true">${KINDS[i][1]}</svg>`;
+
   /* A canvas over a figure, at up to three device pixels a CSS pixel. begin() readies it for one frame. */
   function canvas(root, w, h) {
     const dpr = Math.min(window.devicePixelRatio || 1, 3), cv = document.createElement('canvas');
@@ -87,6 +96,42 @@
   }
 
   const FIG = {};
+
+  /* ------------------------------------------------------------------------------------------------------------
+     The change AI makes cheap to produce. A year line runs down the left and beside each year stands one mark for each
+     change, in four columns, one for each kind of change. The years before 2026 hold a few grey marks and 2026 fills
+     with yellow ones. The number of marks is illustrative. */
+  FIG.change = {
+    to: 9,
+    build(root, W) {
+      root.classList.add('ph-ch');
+      const X0 = 42, CW = (W - X0) / 4, N = 6, DX = Math.min(12, (CW - 8) / N), H = 344, Y26 = 131;
+      const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map((yr, i) => [yr, 8 + i * 12.5 + i * i * 0.35]);
+      const rows = [...years.map(([yr, y], i) => [y, [1, 1, 1, 1, 1, 2, 2, 3][i], 0]), ...Array.from({ length: 14 }, (_, i) => [Y26 + 6 + i * 15, Math.min(N, 3 + Math.floor(i / 3)), 1])];
+      root.innerHTML = `<div class="ph-ch-n" style="padding-left:${X0}px">${KINDS.map(([n]) => `<b>${n}</b>`).join('')}</div>`;
+      const s = svg('svg', { width: W, height: H, 'aria-hidden': 'true' }); root.appendChild(s);
+      const old = svg('path', { d: `M32 ${years[0][1]}V${Y26}`, class: 'ph-ch-l' }, s), now = svg('path', { d: `M32 ${Y26}V${H - 6}`, class: 'ph-ch-l ph-y' }, s);
+      [...years, [2026, Y26]].forEach(([yr, y]) => {
+        const on = yr === 2026;
+        svg('circle', { cx: 32, cy: y, r: on ? 3.6 : 2.6, class: on ? 'ph-ch-d ph-y' : 'ph-ch-d' }, s);
+        svg('text', { x: 24, y: y + 3.4, 'text-anchor': 'end', class: on ? 'ph-ch-t ph-y' : 'ph-ch-t' }, s).textContent = yr;
+      });
+      const marks = rows.map(([y, n, hot], r) => {
+        const g = svg('g', { class: hot ? '' : 'ph-ch-o' }, s);
+        KINDS.forEach(([, m], k) => {
+          const at = Array.from({ length: N }, (_, i) => i).sort((a, b) => hash(r * 9 + a, k) - hash(r * 9 + b, k)).slice(0, n);
+          at.forEach((i) => { svg('g', { transform: `translate(${(X0 + k * CW + 5 + i * DX).toFixed(1)} ${y.toFixed(1)}) scale(.46)` }, g).innerHTML = m; });
+        });
+        return [y, g];
+      });
+      return (t) => {
+        const tip = t < 3.5 ? lerp(0, Y26, prog(t, 0.4, 3.1)) : lerp(Y26, H, prog(t, 3.5, 4));
+        old.setAttribute('d', `M32 ${years[0][1]}V${Math.max(years[0][1], Math.min(Y26, tip)).toFixed(1)}`);
+        now.setAttribute('d', `M32 ${Y26}V${Math.max(Y26, Math.min(H - 6, tip)).toFixed(1)}`);
+        marks.forEach(([y, g]) => { g.style.opacity = span(tip, y - 8, y).toFixed(3); });
+      };
+    },
+  };
 
   /* ------------------------------------------------------------------------------------------------------------
      Slide 2. Time to production, from years to hours. The year line runs down the left with one tick a year, and
@@ -464,7 +509,7 @@
   /* ------------------------------------------------------------------------------------------------------------
      Slide 4. The platform builds from the ground up: your environment, the Akka runtime with the systems running
      on it, the layer the four solutions share, and the four solutions on top. Then each solution lights in turn.
-     Akka Specify takes an idea and an existing system in from above, and each becomes a system on the runtime; the
+     Akka Specify takes the four kinds of change in from above, and each reaches a system on the runtime; the
      Akka SDK and the runtime fill the runtime with systems; Akka Verify marks every system as governed; and Akka
      Optimize sends requests out to the models beside it. Last, the band under the platform grows to name the
      environments it runs in. */
@@ -479,13 +524,13 @@
     build(root) {
       root.classList.add('ph-pl');
       const sol = ([n, s]) => `<div class="ph-pl-sol"><b>${n}</b><span>${s}</span></div>`;
-      root.innerHTML = `<div class="ph-pl-in"><span>${icon('idea', 17)}Ideas<i></i></span><span>${icon('system', 17)}Existing systems<i></i></span></div>
+      root.innerHTML = `<div class="ph-pl-in">${KINDS.map(([n], i) => `<span>${kind(i, 15)}${n}<i></i></span>`).join('')}</div>
         ${this.SOL.slice(0, 3).map(sol).join('')}
         <div class="ph-pl-r4">${sol(this.SOL[3])}<div class="ph-pl-cn"><i></i><i></i></div><div class="ph-pl-md"><b>Models</b><span>Frontier models and your own small models.</span></div></div>
         <div class="ph-pl-sh"><span>One definition of AI</span><span>One record of evidence</span><span>One governance model</span></div>
         <div class="ph-pl-rt"><b>Akka runtime</b><div class="ph-pl-tl">${'<i><u></u><s></s></i>'.repeat(10)}</div><span>Durable at 5M+ transactions a second.</span></div>
         <div class="ph-pl-eb"><div class="ph-pl-env"><div class="lab">Your environment</div><div class="ph-pl-envs">${this.ENVS.map((e) => `<span>${e}</span>`).join('')}</div></div></div>
-        <em class="ph-pl-wk"></em><em class="ph-pl-wk"></em>`;
+        ${KINDS.map((k, i) => `<em class="ph-pl-wk">${kind(i, 11)}</em>`).join('')}`;
       const q = (s) => [...root.querySelectorAll(s)];
       const ins = q('.ph-pl-in span'), sols = q('.ph-pl-sol'), cn = q('.ph-pl-cn')[0], req = [...cn.children], md = q('.ph-pl-md')[0];
       const sh = q('.ph-pl-sh span'), rt = q('.ph-pl-rt')[0], tiles = q('.ph-pl-tl i'), eb = q('.ph-pl-eb')[0], env = q('.ph-pl-env')[0];
@@ -498,11 +543,11 @@
       /* the way an input's work takes: down its connector into Akka Specify, then out of Akka Specify down the
          inside of the platform's left edge, along the gap over the runtime, and into its system */
       const way = (i) => {
-        const s = sols[0], x0 = ins[i].offsetLeft + 8.75, tl = tiles[i], tx = tl.offsetLeft + 6, gy = rt.offsetTop - 3.5;
+        const s = sols[0], x0 = ins[i].offsetLeft + ins[i].offsetWidth / 2, tl = tiles[i], tx = tl.offsetLeft + 6, gy = rt.offsetTop - 3.5;
         return [[[x0, ins[i].offsetTop + ins[i].offsetHeight + 2], [x0, s.offsetTop + 6]],
           [[7, s.offsetTop + s.offsetHeight], [7, gy], [tx, gy], [tx, tl.offsetTop + 2]]];
       };
-      const ways = [way(0), way(1)];
+      const ways = KINDS.map((k, i) => way(i));
       const along = (pts, p) => {
         const len = pts.slice(1).map((b, i) => Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]));
         let d = p * len.reduce((a, b) => a + b, 0);
@@ -526,24 +571,24 @@
         sols.forEach((el, i) => { el.style.borderColor = hot(heat[i], 0.55); el.firstElementChild.style.color = hot(heat[i], 1); });
         rt.style.borderColor = hot(heat[1], 0.55);
 
-        /* Akka Specify: an idea and an existing system come in, and each becomes a system on the runtime */
+        /* Akka Specify: the four kinds of change come in, and each reaches a system on the runtime */
         ins.forEach((el, i) => {
-          rise(el, t, S[1] + 0.2 + 0.15 * i, -6);
+          rise(el, t, S[1] + 0.2 + 0.1 * i, -6);
           el.lastElementChild.style.backgroundPositionY = `${(live * 14) % 6}px`;
         });
         work.forEach((el, i) => {
-          const t0 = S[1] + 0.9 + 0.4 * i, p2 = io3(prog(t, t0 + 0.9, 1.0));
+          const t0 = S[1] + 0.9 + 0.2 * i, p2 = io3(prog(t, t0 + 0.9, 1.0));
           const [x, y] = p2 > 0 ? along(ways[i][1], p2) : along(ways[i][0], io3(prog(t, t0, 0.8)));
           el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
           el.style.opacity = (prog(t, t0, 0.15) * (1 - prog(t, t0 + 1.85, 0.3))).toFixed(3);
         });
-        /* the runtime fills: the first two systems from Akka Specify, the rest as the SDK and the runtime are told;
+        /* the runtime fills: the first four systems from Akka Specify, the rest as the SDK and the runtime are told;
            Akka Verify then marks every system as governed */
         tiles.forEach((tl, i) => {
           show(tl, t, 1.4 + i * 0.05, 0.4);
-          const t0 = i === 0 ? S[1] + 2.6 : i === 1 ? S[1] + 3.0 : S[2] + 0.6 + (i - 2) * 0.12;
+          const t0 = i < 4 ? S[1] + 2.6 + i * 0.2 : S[2] + 1.3 + (i - 4) * 0.08;
           tl.firstElementChild.style.height = `${(12 * io3(prog(t, t0, 0.5))).toFixed(2)}px`;
-          show(tl.lastElementChild, t, S[2] + 1.4 + i * 0.05, 0.3);
+          show(tl.lastElementChild, t, S[2] + 1.8 + i * 0.05, 0.3);
         });
 
         /* Akka Optimize: requests go out to the models */
@@ -565,28 +610,51 @@
   };
 
   /* ------------------------------------------------------------------------------------------------------------
-     Slide 6. Akka Specify, opened up. An idea and an existing system join into the Akka Specify box, a rail runs
+     A factory for each kind of change. Four lanes; in each, the marks of one kind of change travel into its factory on
+     the live clock, and a line under them says what the factory does. */
+  FIG.factories = {
+    to: 5, live: true,
+    DOES: ['Applies each patch and tests the system again.', 'Compares the new system with the original.',
+      'Turns an idea into a specification, then a system.', 'Checks every system against the new policy.'],
+    build(root) {
+      root.classList.add('ph-fc');
+      const plant = '<svg viewBox="0 0 66 42" width="55" height="35" aria-hidden="true"><path d="M1.5 40.5V17L18 6.500V17L34.500 6.500V17L51 6.500V17H56V1.500H64.500V40.500Z"/><path d="M9 27h7.500v6H9zM25.500 27H33v6h-7.500zM42 27h7.500v6H42z"/></svg>';
+      root.innerHTML = KINDS.map(([n], i) => `<div class="ph-fc-r"><b>${n}</b><div class="ph-fc-l">${`<em>${kind(i, 14)}</em>`.repeat(3)}</div>${plant}<p>${this.DOES[i]}</p></div>`).join('');
+      const rows = [...root.children].map((el) => ({ el, run: el.children[1].clientWidth, dots: [...el.querySelectorAll('em')] }));
+      return (t, live) => rows.forEach(({ el, run, dots }, i) => {
+        rise(el, t, 0.3 + i * 0.35);
+        dots.forEach((d, j) => {
+          const f = (((live / 5 + j / 3 + i * 0.09) % 1) + 1) % 1;
+          d.style.transform = `translateX(${(f * (run - 14)).toFixed(1)}px)`;
+          d.style.opacity = Math.min(1, f / 0.08, (1 - f) / 0.08).toFixed(3);
+        });
+      });
+    },
+  };
+
+  /* ------------------------------------------------------------------------------------------------------------
+     Slide 6. Akka Specify, opened up. The four kinds of change join into the Akka Specify box, a rail runs
      down it through the nine stations from Discover to Ship, and a yellow line leads from the box to a yellow
-     block, a production system. It sets in whole. The motion is the ideas: yellow points travelling the rail,
+     block, a production system. It sets in whole. The motion is the marks of the four kinds of change travelling the rail,
      several at once, each at its own station, on the live clock. */
   FIG.specify = {
     to: 8, live: true,
     STATIONS: ['Discover', 'Specify', 'Clarify', 'Plan', 'Tasks', 'Implement', 'Review', 'Conform', 'Ship'],
     build(root, W) {
       root.classList.add('ph-fa');
-      root.innerHTML = `<div class="ph-fa-in"><span>${icon('idea', 22)}An idea</span><span>${icon('system', 22)}An existing system</span></div>
+      root.innerHTML = `<div class="ph-fa-in">${KINDS.map(([n], i) => `<span>${kind(i, 18)}${n}</span>`).join('')}</div>
         <svg class="ph-fa-j" width="${W}" height="30" aria-hidden="true"></svg>
-        <div class="ph-fa-bx"><b>Akka Specify</b><ol>${this.STATIONS.map((s) => `<li>${s}</li>`).join('')}</ol>${'<em class="ph-fa-id"></em>'.repeat(6)}</div>
+        <div class="ph-fa-bx"><b>Akka Specify</b><ol>${this.STATIONS.map((s) => `<li>${s}</li>`).join('')}</ol>${[0, 1, 2, 3, 4, 5].map((i) => `<em class="ph-fa-id">${kind(i % 4, 15)}</em>`).join('')}</div>
         <div class="ph-fa-out"><u></u><i></i><b>A production system</b></div>`;
       const ins = [...root.querySelectorAll('.ph-fa-in span')], j = root.querySelector('.ph-fa-j'), bx = root.querySelector('.ph-fa-bx');
-      /* each input's line leaves under the middle of its name and the two meet at the middle of the box's top */
+      /* each input's line leaves under the middle of its name and they meet at the middle of the box's top */
       ins.forEach((el) => { const x = el.offsetLeft + el.offsetWidth / 2; svg('path', { d: `M${x} 4C${x} 20,${W / 2} 12,${W / 2} 30` }, j); });
       const li = [...bx.querySelectorAll('li')], ids = [...bx.querySelectorAll('.ph-fa-id')], ol = bx.querySelector('ol');
       const x = ol.offsetLeft + 12, y0 = ol.offsetTop + li[0].offsetTop + 11.5, run = li[li.length - 1].offsetTop - li[0].offsetTop;
       const all = [...root.children];
       return (t, live) => {
         all.forEach((el) => show(el, t, 0.3, 0.6));
-        /* each idea enters at Discover, moves at the same slow pace and fades out at Ship, spaced so that several
+        /* each mark enters at Discover, moves at the same slow pace and fades out at Ship, spaced so that several
            are on the rail at once */
         const lap = 9;
         ids.forEach((el, i) => {
@@ -608,7 +676,8 @@
      Ship: eight exit conditions turn green and the status turns from not ready to ready to ship; then the
      migration plan lights row by row.
      The figure is taller than a phone screen, so it is not scrubbed: each panel builds once, as it comes on
-     screen, and its stations are yellow while it builds. Ideas travel the rail on the live clock. */
+     screen, and its stations are yellow while it builds. The marks of the four kinds of change travel the rail on
+     the live clock. */
   FIG.phases = {
     to: 1, live: true,
     /* the stations over each panel, and the panel's caption */
@@ -640,7 +709,7 @@
       ];
       /* the rail comes before the stations, so their points lie over it */
       root.innerHTML = `<b>Akka Specify</b><u class="ph-pz-rl"></u>${this.PANELS.map(([st, cap], k) =>
-        `<div class="ph-pz-p"><ol>${st.map((n) => `<li>${n}</li>`).join('')}</ol><div class="ph-pz-c">${body[k]}</div><p class="ph-pz-cp">${cap}</p></div>`).join('')}${'<em class="ph-pz-id"></em>'.repeat(6)}`;
+        `<div class="ph-pz-p"><ol>${st.map((n) => `<li>${n}</li>`).join('')}</ol><div class="ph-pz-c">${body[k]}</div><p class="ph-pz-cp">${cap}</p></div>`).join('')}${[0, 1, 2, 3, 4, 5].map((i) => `<em class="ph-pz-id">${kind(i % 4, 15)}</em>`).join('')}`;
       const q = (s) => [...root.querySelectorAll(s)];
       const panels = q('.ph-pz-p'), bodies = q('.ph-pz-c'), caps = q('.ph-pz-cp'), cw = bodies[0].clientWidth;
       const rect = (parent, cls, x, y, w, h, rx) => svg('rect', { class: cls, x, y, width: w, height: h, rx }, parent);
@@ -683,7 +752,7 @@
       const fill = bodies[2].querySelector('u');
 
       const pills = q('.ph-pz-two span'), conds = q('.ph-pz-ex i'), [not, ready] = q('.ph-pz-ex b'), pl = q('.ph-pz-pl')[0], names = q('.ph-pz-nm');
-      /* the rail runs through the middle of every station's point, and the ideas travel it */
+      /* the rail runs through the middle of every station's point, and the marks travel it */
       const li = q('li'), ids = q('.ph-pz-id'), group = li.map((el) => panels.indexOf(el.closest('.ph-pz-p')));
       const mid = (el) => el.offsetTop + el.offsetHeight / 2;
       const x = li[0].offsetLeft + 9.5, y0 = mid(li[0]), run = mid(li[li.length - 1]) - y0;
@@ -1086,36 +1155,21 @@
   };
 
   /* ------------------------------------------------------------------------------------------------------------
-     Slide 13. Akka Optimize shows what every idea and every system costs: a thin table of ideas in the factory and
-     systems in production, each with where it is, its tokens and its cost to date; under it, the first idea's cost
-     by station, as nine bars that grow once. */
+     The cost of change: what the tokens are spent on, in two groups with the cost to date of each, then Akka Optimize,
+     then the four sizes of model it routes the work to. */
   FIG.optimize = {
     to: 5,
-    /* [name, where it is, tokens, cost] */
-    ROWS: [['Notices modernization', 'Implement', '324M', '$311.91'], ['Claims intake', 'Specify', '46M', '$42.80'], ['Fraud review', 'Clarify', '12M', '$11.30'],
-      ['Loan decisions', 'In production', '2.1B', '$1,940'], ['Customer service agent', 'In production', '3.4B', '$2,710']],
-    /* the first idea's cost by station; the parts add up to its $311.91 */
-    STATIONS: [['Discover', 12.40], ['Specify', 18.75], ['Clarify', 6.10], ['Plan', 21.90], ['Tasks', 8.66], ['Implement', 181.30], ['Review', 30.20], ['Conform', 24.60], ['Ship', 8.00]],
+    GROUPS: [['Creating new code', [['Notices modernization', '$311.91'], ['Claims intake', '$42.80'], ['Fraud review', '$11.30']]],
+      ['Changing what you use AI for', [['Loan decisions', '$1,940'], ['Customer service agent', '$2,710']]]],
+    MODELS: [['Large model', 20], ['Mid-size model', 16], ['Small model', 12], ['Your model', 9]],
 
     build(root) {
       root.classList.add('ph-sp');
-      const max = Math.max(...this.STATIONS.map((s) => s[1]));
-      root.innerHTML = `<div class="ph-sp-h lab"><span>Ideas and systems</span><span>Tokens</span><span>Cost to date</span></div>
-        ${this.ROWS.map(([n, w, k, c]) => `<div class="ph-sp-r"><div><b>${n}</b><em${w === 'In production' ? ' class="ph-live"' : ''}>${w}</em></div><span class="ph-sp-k">${k}</span><span class="ph-sp-c">${c}</span></div>`).join('')}
-        <div class="ph-sp-cl lab">Cost by station</div>
-        ${this.STATIONS.map(([n, v]) => `<div class="ph-sp-b"><span>${n}</span><i><u style="width:${(v / max * 100).toFixed(2)}%"></u></i><em>$${v.toFixed(2)}</em></div>`).join('')}`;
-      const head = [...root.querySelectorAll('.ph-sp-h,.ph-sp-r')], cl = root.querySelector('.ph-sp-cl'), bars = [...root.querySelectorAll('.ph-sp-b')];
-      return (t, live, part) => {
-        head.forEach((el, i) => rise(el, t, 0.3 + i * 0.08, 6));
-        /* the station bars grow once, when the chart comes on screen */
-        const tc = part('chart', cl);
-        show(cl, tc, 0, 0.5);
-        bars.forEach((el, i) => {
-          show(el.firstElementChild, tc, 0.1 + i * 0.06, 0.4);
-          el.children[1].firstElementChild.style.transform = `scaleX(${out3(prog(tc, 0.4 + i * 0.08, 0.7)).toFixed(4)})`;
-          show(el.lastElementChild, tc, 0.8 + i * 0.08, 0.4);
-        });
-      };
+      root.innerHTML = `${this.GROUPS.map(([g, rows]) => `<div class="ph-sp-g"><b>${g}</b>${rows.map(([n, c]) => `<div><span>${n}</span><em>${c}</em></div>`).join('')}</div>`).join('')}
+        <u class="ph-sp-j"></u><div class="ph-sp-bx"><b>Akka Optimize</b><span class="lab">Routes and trains</span></div><u class="ph-sp-j"></u>
+        <div class="ph-sp-md">${this.MODELS.map(([n, w], i) => `<div${i === 3 ? ' class="ph-y"' : ''}><i><s style="width:${w}px;height:${w}px"></s></i><b>${n}</b>${i === 3 ? '<span>Trained on your data</span>' : ''}</div>`).join('')}</div>`;
+      const els = [...root.children];
+      return (t) => els.forEach((el, i) => rise(el, t, 0.3 + i * 0.3));
     },
   };
 

@@ -4,8 +4,9 @@
    the unit words, Years, Months, Weeks, Days and Hours, shrink; Years sits on 2018 to 2021, Months on 2024 to 2025,
    and Weeks, Days and Hours inside 2026. On the right each unit holds two systems: a fixed-width time, right-aligned
    and level with the logo, then the logo over its use case. The line runs on to an open ring at 2027, with one quiet
-   line beside it. The year line draws down the stage faster and faster, and each year, month tick, row and 2027
-   appear as the line reaches them: the wait from Years to Months is the longest, and each wait after it shortens by a
+   line beside it. The year line, its years to 2026 and its month ticks are on screen from the first frame, in the same place as
+   on the slide before (change.js), so they stay still through the dissolve. The rows and then the 2027 line arrive one
+   at a time down the line, faster and faster: the wait from Years to Months is the longest, and each wait after it shortens by a
    growing margin, so Hours follows Days almost at once. */
 registerSlide({
   id: 'collapse',
@@ -107,7 +108,7 @@ registerSlide({
     const M = Mock, T = this.TICK;
     Talk.linesAt(this.head, t, 0.7, 0.14, 1.1);
 
-    /* the tip of the year line sweeps from 2018 to 2027 through the first beat, speeding up as it goes: it passes
+    /* an unseen tip sweeps down the year line from 2018 to 2027 through the first beat, speeding up as it goes: it passes
        through KEY, one [time, y] point for each row from Months to Hours and one for 2027, and each wait is shorter than
        the one before by a growing margin (about a half, then a third), so Years to Months is the longest and Hours follows Days almost at once. tipAt gives the time the
        tip reaches a given y, so each row and 2027 arrive as the line reaches them */
@@ -121,13 +122,7 @@ registerSlide({
       }
       return KEY[KEY.length - 1][yi];
     };
-    const tip = t <= S0 ? y0 : lerp(t, 0, 1);
     const tipAt = (y) => (y <= y0 ? S0 : lerp(y, 1, 0));
-    const frac = (a, b) => M.clamp((tip - a) / (b - a));
-    this.line.style.transform = `scaleY(${frac(T[2018], T[2026]).toFixed(4)})`;
-    this.line26.style.transform = `scaleY(${frac(T[2026], T[2027]).toFixed(4)})`;
-    this.months.forEach((m) => { m.el.style.opacity = M.prog(tip, m.y - 6, 6); });
-    this.yrs.forEach(({ yr, el }) => M.fade(el, t, tipAt(T[yr]) - 0.1, 0.4));
     this.rows.forEach((r) => {
       const s = tipAt(r.ry - 40);
       M.rise(r.un, t, s, { dy: 10, dur: 0.5, fade: 0.4 });
@@ -138,6 +133,7 @@ registerSlide({
        speeding up (letter k appears at the square root of its share of the run, so the pace keeps rising), then the
        trailing rule draws out to the right */
     const W0 = S0 + D, WD = 1.8, n = this.nxLetters.length;
+    M.fade(this.yrs.find(({ yr }) => yr === 2027).el, t, W0 - 0.1, 0.4);
     M.fade(this.fd, t, W0, 0.6);
     M.fade(this.nxTick, t, W0, 0.3);
     this.nxLetters.forEach((el, k) => M.fade(el, t, W0 + 0.2 + WD * Math.sqrt(k / n), 0.12));

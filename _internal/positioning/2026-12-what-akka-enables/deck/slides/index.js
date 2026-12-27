@@ -20,7 +20,11 @@ window.TALK_STRIP = false;
 
 /* The Akka mark sits in the top right corner of every slide; the title slide carries its own. A slide that sets
    SHIFT has everything below its headline and subtitle moved down (or up, when negative) by that many pixels as one
-   group, so its picture can be spaced from the headline without redrawing it. */
+   group, so its picture can be spaced from the headline without redrawing it.
+
+   Every slide after the title starts its motion one second of slide time late, half a second at double speed, so its headline rises
+   once the slide before has faded. It plays against its own beat times, because a slide may schedule its parts from them. this.clock
+   is the live clock without that delay, for motion that has to carry on through a dissolve. */
 (function () {
   const register = window.registerSlide;
   window.registerSlide = function (def) {
@@ -35,16 +39,20 @@ window.TALK_STRIP = false;
       }
       if (def.id !== 'title') root.appendChild(Mock.html(`<div class="dk-mark">${Mock.markSVG(22)}</div>`));
     };
+    if (def.id !== 'title') {
+      const at = def.at, own = def.beats;
+      def.beats = own.map((b) => ({ ...b, t: b.t + 1 }));
+      def.at = function (t) { const late = this.beats; this.beats = own; this.clock = Mock.abs(t); at.call(this, Math.max(0, t - 1)); this.beats = late; };
+    }
     return register(def);
   };
 })();
 
 window.TALK_ORDER = [
-  /* the opening */ 'title', 'collapse',
+  /* the opening */ 'title', 'change', 'collapse',
   /* what an AI platform is, then what Akka is */ 'define', 'platform',
-  /* what modernization is: a system rebuilt from its specification, and what the new system gains */ 'modern',
-  /* Akka Specify: the factory, inside it phase by phase, integration before access, why AI writes less on a known runtime, and conformance testing */ 'factory', 'phases', 'integrate', 'less', 'correctness',
-  /* running the systems: the runtime, risk controls, what every idea and system costs, and lowering it */ 'runtime', 'verify', 'spend', 'optimize',
+  /* Akka Specify: a factory for each kind of change, one factory, inside it phase by phase, modernization as the example, why AI writes less on a known runtime, and conformance testing */ 'factories', 'factory', 'phases', 'modern', 'less', 'correctness',
+  /* running the systems: the runtime, risk controls, and the cost of change */ 'runtime', 'verify', 'cost',
   /* the close: the stages of IT solutions delivery held in series, then every stage automated by Akka Specify, so
      a re-platform takes hours and under $10,000 and rebuilding costs less than patching; what is left to limit
      you, every idea, then the offer */ 'answered2', 'exposure', 'shared', 'limits', 'ideation', 'close',

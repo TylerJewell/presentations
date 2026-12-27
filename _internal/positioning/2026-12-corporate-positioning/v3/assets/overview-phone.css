@@ -67,10 +67,10 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 .ph-rd-by{position:absolute;text-align:center;font:600 13px/1 var(--sans);letter-spacing:-.01em;color:var(--yellow)}
 
 /* ---- the platform, from the ground up ---- */
-.ph-pl-in{display:flex;gap:22px;padding:0 0 16px 4px}
-.ph-pl-in span{position:relative;display:flex;align-items:center;gap:6px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft-grey);white-space:nowrap}
+.ph-pl-in{display:flex;justify-content:space-between;gap:8px;padding:0 4px 16px}
+.ph-pl-in span{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11.5px/1 var(--sans);color:var(--soft-grey);white-space:nowrap}
 .ph-pl-in svg{flex:none;color:var(--white)}
-.ph-pl-in i{position:absolute;left:8px;top:100%;margin-top:2px;width:1.5px;height:13px;background:repeating-linear-gradient(rgba(241,241,241,.6) 0 3px,transparent 3px 6px)}
+.ph-pl-in i{position:absolute;left:50%;top:100%;margin-top:2px;width:1.5px;height:13px;background:repeating-linear-gradient(rgba(241,241,241,.6) 0 3px,transparent 3px 6px)}
 .ph-pl-sol,.ph-pl-md,.ph-pl-rt,.ph-pl-sh span{box-sizing:border-box;border:1px solid rgba(241,241,241,.55);border-radius:8px;background:#000}
 .ph-pl-sol{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:8px;align-items:baseline;padding:10px 12px 10px 14px;margin-bottom:6px}
 .ph-pl-sol b,.ph-pl-md b,.ph-pl-rt b{font:700 14.5px/1.2 var(--sans);letter-spacing:-.02em;color:var(--white);white-space:nowrap}
@@ -92,12 +92,13 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 .ph-pl-env{box-sizing:border-box;overflow:hidden;border:1px dashed rgba(241,241,241,.5);border-radius:8px;padding:9px 12px 0 14px}
 .ph-pl-envs{display:flex;flex-wrap:wrap;gap:5px 16px;padding:9px 0 11px}
 .ph-pl-envs span{font:600 12px/1.2 var(--sans);color:var(--white);white-space:nowrap}
-.ph-pl-wk{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--yellow);opacity:0;pointer-events:none}
+.ph-pl-wk{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;opacity:0;pointer-events:none}
+.ph-pl-wk svg{display:block}
 
 /* ---- Akka Specify: the stations down a rail ---- */
 .ph-fa{display:flex;flex-direction:column;align-items:center}
-.ph-fa-in{display:flex;justify-content:center;gap:28px}
-.ph-fa-in span{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 13.5px/1.1 var(--sans);letter-spacing:-.015em;color:var(--white);white-space:nowrap}
+.ph-fa-in{display:flex;justify-content:center;gap:14px}
+.ph-fa-in span{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 12.5px/1.1 var(--sans);letter-spacing:-.015em;color:var(--white);white-space:nowrap}
 .ph-fa-in svg{flex:none}
 .ph-fa-j{display:block;overflow:visible}
 .ph-fa-j path{fill:none;stroke:rgba(241,241,241,.55);stroke-width:1.25}
@@ -107,7 +108,8 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 .ph-fa-bx ol::before{content:'';position:absolute;left:11.25px;top:11px;bottom:11px;width:1.5px;background:rgba(241,241,241,.4)}
 .ph-fa-bx li{position:relative;height:23px;padding-left:30px;font:500 12.5px/23px var(--sans);color:var(--white);white-space:nowrap}
 .ph-fa-bx li::before{content:'';position:absolute;left:8.5px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--white)}
-.ph-fa-id{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--yellow);opacity:0}
+.ph-fa-id{position:absolute;left:0;top:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;opacity:0}
+.ph-fa-id svg{display:block}
 .ph-fa-out{display:flex;flex-direction:column;align-items:center}
 .ph-fa-out u{width:1.5px;height:20px;background:var(--yellow)}
 .ph-fa-out i{width:26px;height:26px;border-radius:4px;background:var(--yellow)}
@@ -121,7 +123,8 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 .ph-pz li::before{content:'';position:absolute;left:5.5px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--white)}
 .ph-pz li.ph-on::before{background:var(--yellow)}
 .ph-pz-rl{position:absolute;width:1.5px;background:rgba(241,241,241,.4)}
-.ph-pz-id{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--yellow)}
+.ph-pz-id{position:absolute;left:0;top:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.ph-pz-id svg{display:block}
 /* a hairline between panels starts at the panels' left edge, clear of the rail */
 .ph-pz-p+.ph-pz-p{margin-top:16px}
 .ph-pz-p+.ph-pz-p::before{content:'';display:block;margin:0 0 12px 26px;border-top:1px solid rgba(241,241,241,.2)}
@@ -223,22 +226,19 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 .ph-vf-ck{fill:none;stroke:#000;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- what every idea and every system costs ---- */
-.ph-sp-h,.ph-sp-r{display:grid;grid-template-columns:minmax(0,1fr) 52px 92px;column-gap:6px;align-items:center}
-.ph-sp-h{padding-bottom:8px;align-items:end}
-.ph-sp-h span:first-child{white-space:normal}
-.ph-sp-h span+span,.ph-sp-k,.ph-sp-c{text-align:right}
-.ph-sp-r{padding:8px 0;border-top:1px solid rgba(241,241,241,.2)}
-.ph-sp-r b{display:block;font:700 13.5px/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
-.ph-sp-r em{display:block;margin-top:2px;font:500 11.5px/1.2 var(--sans);font-style:normal;color:var(--soft-grey)}
-.ph-sp-r em.ph-live{color:var(--green)}
-.ph-sp-k{font:500 13px/1 var(--sans);color:var(--white);font-variant-numeric:tabular-nums}
-.ph-sp-c{font:700 13px/1 var(--sans);color:var(--yellow);font-variant-numeric:tabular-nums}
-.ph-sp-cl{margin-top:0;padding:16px 0 9px;border-top:1px solid rgba(241,241,241,.2)}
-.ph-sp-b{display:grid;grid-template-columns:66px minmax(0,1fr) 50px;column-gap:8px;align-items:center;height:20px}
-.ph-sp-b span{font:500 11.5px/1 var(--sans);color:var(--soft-grey);white-space:nowrap}
-.ph-sp-b i{height:9px}
-.ph-sp-b u{display:block;height:100%;min-width:2px;border-radius:0 2px 2px 0;background:var(--yellow);transform-origin:0 50%}
-.ph-sp-b em{text-align:right;font:600 11.5px/1 var(--sans);font-style:normal;color:var(--white);font-variant-numeric:tabular-nums}
+.ph-sp-g+.ph-sp-g{margin-top:16px}
+.ph-sp-g>b{display:block;padding-bottom:7px;border-bottom:1px solid rgba(241,241,241,.45);font:700 14.5px/1.2 var(--sans);letter-spacing:-.015em;color:var(--white)}
+.ph-sp-g>div{display:flex;justify-content:space-between;padding-top:8px;font:500 13px/1.2 var(--sans);color:var(--soft-grey)}
+.ph-sp-g em{font-style:normal;font-weight:700;color:var(--yellow);font-variant-numeric:tabular-nums}
+.ph-sp-j{display:block;width:1.5px;height:18px;margin:8px auto;background:var(--yellow)}
+.ph-sp-bx{width:180px;box-sizing:border-box;margin:0 auto;padding:12px 10px;border:1.5px solid var(--yellow);border-radius:8px;text-align:center}
+.ph-sp-bx b{display:block;margin-bottom:6px;font:700 15px/1 var(--sans);letter-spacing:-.02em;color:var(--white)}
+.ph-sp-md{display:grid;grid-template-columns:repeat(4,1fr);column-gap:6px;text-align:center}
+.ph-sp-md i{display:flex;align-items:center;justify-content:center;height:22px}
+.ph-sp-md s{box-sizing:border-box;border:1.5px solid var(--white);border-radius:2px}
+.ph-sp-md .ph-y s{border-color:var(--yellow)}
+.ph-sp-md b{display:block;margin-top:6px;font:700 12px/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
+.ph-sp-md span{display:block;margin-top:3px;font:500 11.5px/1.25 var(--sans);color:var(--soft-grey)}
 
 /* ---- the cost of each system, on its own and on Akka ---- */
 .ph-sh svg{display:block;overflow:visible}
@@ -256,3 +256,24 @@ html.ph-on #limits .ph-fig{margin-left:calc(-1*var(--gutter));margin-right:calc(
 
 /* the one-column .split already puts a gap between the headline and the figure */
 html.ph-on .split .ph-fig{margin-top:0}
+
+/* ---- the change AI makes cheap to produce: four columns of marks beside the year line ---- */
+.ph-ch-n{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:10px}
+.ph-ch-n b{font:700 min(11px,2.9vw)/1.2 var(--sans);letter-spacing:-.03em;color:var(--white);white-space:nowrap}
+.ph-ch svg{display:block}
+.ph-ch-l{fill:none;stroke:rgba(241,241,241,.35);stroke-width:1.5}
+.ph-ch-l.ph-y{stroke:var(--yellow)}
+.ph-ch-d{fill:var(--soft-grey)}
+.ph-ch-t{font:600 9.5px/1 var(--sans);fill:var(--soft-grey)}
+.ph-ch-d.ph-y,.ph-ch-t.ph-y{fill:var(--yellow)}
+.ph-ch-o{filter:grayscale(1) brightness(.72)}
+
+/* ---- a factory for each kind of change ---- */
+.ph-fc-r{display:grid;grid-template-columns:104px minmax(0,1fr) 55px;column-gap:8px;align-items:center;padding:12px 0}
+.ph-fc-r+.ph-fc-r{border-top:1px solid rgba(241,241,241,.2)}
+.ph-fc-r>b{font:700 15px/1.2 var(--sans);letter-spacing:-.02em;color:var(--white)}
+.ph-fc-l{position:relative;height:14px;background:linear-gradient(90deg,rgba(241,241,241,.5) 50%,transparent 0) 0 50%/6px 1px repeat-x}
+.ph-fc-l em{position:absolute;left:0;top:0;width:14px;height:14px}
+.ph-fc-l svg{display:block}
+.ph-fc-r>svg{fill:none;stroke:var(--yellow);stroke-width:1.75;stroke-linejoin:round}
+.ph-fc-r p{grid-column:1/-1;margin:7px 0 0;font:500 13.5px/1.35 var(--sans);color:var(--soft-grey)}

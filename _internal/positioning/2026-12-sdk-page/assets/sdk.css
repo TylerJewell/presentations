@@ -192,3 +192,10 @@ html.cbd-side .cbd.play .vt{margin-top:8px}
 .vx-go.vx-cl .vx-box.bad[data-on]:not(.on){border-color:var(--yellow);border-style:solid}
 .vx-go.vx-cl .vx-box.new[data-on]:not(.on){border-color:rgba(241,241,241,.4);border-style:dashed}
 .vx-go.vx-cl .vx-box p i{transition:opacity .5s ease}
+
+/* ---- patches and updates: eight systems a row, each point filled once its system is current ---- */
+.vx-up .vx-box{border-color:rgba(241,241,241,.35)}
+.vx-up .vx-box+.vx-box{margin-top:10px}
+.vx-up p{display:flex;gap:12px;margin:12px 0 11px}
+.vx-up .vx-dot{width:16px;height:16px;border-radius:3px;background:var(--yellow);border-color:var(--yellow)}
+.vx-up .vx-box>div{color:#cfcfcf}

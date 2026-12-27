@@ -15,7 +15,7 @@
 
    Beside the figure. With ROOM, and the deck's slides playing, html.cbd-side is set and each box is moved into its
    section's .pin. A section carries .cbd-on while it is done: the figure moves aside and the box shows. The page
-   scrolls freely, so a reader can pass a section before it is done.
+   does not scroll down past a section's pin until its box has been on for SHOWN. Scrolling up is always free.
 
    Under the figure. Without that room the box stays where the page has it and the page scrolls freely. The section
    takes .cbd-on the first time the box is on screen or above it, and keeps it.
@@ -29,6 +29,7 @@
 
   var WIDE = window.matchMedia('(min-width:900px)');
   var ROOM = window.matchMedia('(min-width:1180px) and (min-height:640px)');
+  var SHOWN = 1000;  /* milliseconds from .cbd-on until the last line of the box has risen into place */
   var START = 0.35; /* a section starts playing once its top has risen to this share of the screen below the header */
 
   var items = boxes.map(function (box) {
@@ -68,6 +69,33 @@
     var on = it.track.classList.contains('dk-done');
     if (on === was) return;
     cl.toggle('cbd-on', on);
+    clearTimeout(it.timer);
+    it.shown = on && root.classList.contains('cbd-still');
+    if (on && !it.shown) it.timer = setTimeout(function () { it.shown = true; }, SHOWN);
+  }
+
+  /* The furthest the page may scroll down from `from`: the end of the pin of the next section whose box has not shown. */
+  function limit(from) {
+    if (!side) return Infinity;
+    var y = window.scrollY, head = parseFloat(getComputedStyle(items[0].pin).top) || 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], end = Math.floor(it.track.getBoundingClientRect().bottom + y - it.pin.offsetHeight - head);
+      if (!it.shown && end >= from - 2) return end;
+    }
+    return Infinity;
+  }
+
+  /* Takes over a move down that would end past the limit. Wheel steps that follow each other closely add up, because
+     the browser is still scrolling toward the sum of them. */
+  var goal = 0, goalAt = 0;
+  function hold(e, by) {
+    var y = window.scrollY, now = performance.now(), m = limit(y);
+    goal = Math.max(y, now - goalAt < 250 ? goal : 0) + by;
+    goalAt = now;
+    if (goal <= m) return;
+    e.preventDefault();
+    goal = m;
+    if (y < m) window.scrollTo({ top: m, behavior: 'smooth' });
   }
 
   function still() {
@@ -113,7 +141,22 @@
       [it.pin, it.fig, it.ph, it.box, it.sec.querySelector('.h2')].forEach(function (el) { if (el) sized.observe(el); });
     });
   }
-  window.addEventListener('scroll', function () { follow(); }, { passive: true });
+  window.addEventListener('scroll', function () {
+    /* a dragged scroll bar and a touch arrive here without a wheel or a key; a move of more than a screen is a link
+       or a reload, and follow() shows the boxes it passes */
+    var by = window.scrollY - lastY, m = by > 0 && by <= window.innerHeight ? limit(lastY) : Infinity;
+    if (window.scrollY > m + 1) window.scrollTo({ top: m, behavior: 'instant' });
+    follow();
+  }, { passive: true });
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.deltaY <= 0) return;
+    hold(e, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1));
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    var by = { ArrowDown: 40, PageDown: window.innerHeight * 0.9, ' ': window.innerHeight * 0.9, End: Infinity }[e.key];
+    if (!by || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select,[contenteditable]') || (e.key === ' ' && e.target.closest('a,button,summary'))) return;
+    hold(e, by);
+  });
   window.addEventListener('dk-done', function () { items.forEach(show); });
   window.addEventListener('resize', place);
   window.addEventListener('pageshow', function () { follow(true); });

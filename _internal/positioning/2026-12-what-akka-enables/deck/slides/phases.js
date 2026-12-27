@@ -1,8 +1,8 @@
-/* Inside Akka Specify. The slide opens on the frame the factory slide ends on, without its table: the inputs on the
-   left, the Akka Specify box with its rail of nine stations and the ideas travelling it on the same live clock, and
+/* Inside every factory. The slide opens on the frame the factory slide ends on, without its table: the inputs on the
+   left, the Akka Specify box with its rail of nine stations and the marks of the four kinds of change travelling it on the same live clock, and
    the production system on the right. Once the dissolve is over, the inputs and the output fade and the box opens out
    to the gutters and down the stage. As it opens, its stations regroup over four panels, so each panel sits under the
-   stations it shows; the ideas keep travelling the rail. Each panel builds on its beat and holds, its stations lit
+   stations it shows; the marks keep travelling the rail. Each panel builds on its beat and holds, its stations lit
    yellow while it builds.
    Discover: two thin columns, what the research studies (competitors, alternatives, substitutes, inspiration and the
    status quo) and the types of built-in probe; each lights in turn, the one running in yellow.
@@ -18,7 +18,7 @@
 registerSlide({
   id: 'phases',
   act: 'specify',
-  title: 'Akka Specify discovers, plans, tests and ships every system',
+  title: 'Every factory discovers, plans, tests and ships each change',
   transition: 'cross',
   beats: [
     { t: 6.4, say: "Inside Akka Specify, every station does work a coding assistant does not. Discovery starts with research: the competitors, the alternatives and substitutes, the products that inspire the idea, and what happens if nothing is built. For an existing system, built-in probes run against a copy of it, and each probe asks one question. The clock probe finds behaviour that changes with time alone, such as expiry and scheduling. The adverse probe withdraws a dependency and records how the system fails. The answers probe asks the old and the new system the same question and compares what they return. Every finding records the evidence that settled it." },
@@ -75,7 +75,8 @@ registerSlide({
       .sl-ph .st { width: 0; height: 0; }
       .sl-ph .st i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
       .sl-ph .st span { position: absolute; left: 0; top: 22px; transform: translateX(-50%); font: 500 20px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
-      .sl-ph .id { left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--yellow); }
+      .sl-ph .id { left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+      .sl-ph .id svg { position: absolute; left: -5px; top: -5px; overflow: visible; }
       .sl-ph .out { left: ${OX}px; top: ${Y - 40}px; display: flex; flex-direction: column; gap: 14px; }
       .sl-ph .out i { width: 64px; height: 64px; border-radius: 6px; background: var(--yellow); }
       .sl-ph .out b { font: 700 30px/1.1 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
@@ -97,21 +98,18 @@ registerSlide({
       .sl-ph .pl .sg { gap: 14px; font: 500 15px/1 var(--sans); color: var(--soft-grey); }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Akka Specify discovers, plans, tests', '<span class="tk-y">and ships every system.</span>']);
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Every factory discovers, plans, tests', '<span class="tk-y">and ships each change.</span>']);
 
     const svg = M.html('<svg class="mk" viewBox="0 0 1920 1080" aria-hidden="true"></svg>');
     root.appendChild(svg);
     const S = (tag, a) => M.svg(tag, a, svg);
 
     /* the factory slide's frame: its inputs, their connectors, the box, the rail, and the output */
-    const ys = [Y - 60, Y + 60];
-    this.ins = [[Icons.idea(56), 'An idea', ys[0]], [Icons.system(56), 'An existing<br>system', ys[1]]].map(([ic, s, y]) =>
-      M.mount(root, `<div class="in" style="top:${y - 28}px;height:56px">${ic}<span>${s}</span></div>`).root);
-    this.lin = ys.map((y, i) => S('path', { d: `M${i ? 432 : 352} ${y} H470 C505 ${y},${BX - 25} ${Y},${BX} ${Y}` }));
+    Lanes.inputs(this, root, svg, this);
     this.bx = M.mount(root, `<div class="bx"><h3>Akka Specify</h3></div>`).root;
     this.rail = M.mount(root, `<div class="rail"></div>`).root;
     this.sts = this.STATIONS.map((n) => M.mount(root, `<div class="st"><i></i><span>${n}</span></div>`).root);
-    this.ids = [0, 1, 2, 3, 4, 5].map(() => M.mount(root, `<div class="id"></div>`).root);
+    this.ids = [0, 1, 2, 3, 4, 5].map((i) => M.mount(root, `<div class="id"><svg width="24" height="24" viewBox="-12 -12 24 24"><g transform="scale(1.1)">${Lanes.MARK[i % 4](0, 0)}</g></svg></div>`).root);
     this.lout = S('path', { class: 'y', d: `M${BX + BW} ${Y} H${OX - 20}` });
     this.out = M.mount(root, `<div class="out"><i></i><b>A production<br>system</b></div>`).root;
 
@@ -225,8 +223,8 @@ registerSlide({
     this.dvs.forEach((el) => M.fade(el, t, 2.9, 0.5));
     this.caps.forEach((el, i) => M.rise(el, t, P[i][0] + 0.2, { dy: 10 }));
 
-    /* the ideas keep travelling the rail on the live clock, as on the factory slide */
-    const lap = 9, live = M.abs(t);
+    /* the marks keep travelling the rail on the live clock, as on the factory slide */
+    const lap = 9, live = this.clock;
     this.ids.forEach((el, i) => {
       const f = (((live + i * (lap / this.ids.length)) % lap) + lap) % lap / lap;
       Object.assign(el.style, { left: `${sx[0] + f * (sx[8] - sx[0])}px`, top: `${ry + 1}px`, opacity: Math.min(1, f / 0.04, (1 - f) / 0.06).toFixed(3) });

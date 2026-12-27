@@ -1,4 +1,4 @@
-/* Every system passes conformance testing before it reaches production. One picture that sets in whole with the
+/* Every change passes conformance testing before it reaches production. One picture that sets in whole with the
    headline: test cases on the left feed both the original system and the replacement; each pair of answers leaves the
    two systems and meets at a comparison point, where it turns green, in a stream that never stops. Beside it the four
    kinds of conformance test mark green one after another: parity with the original, integration tests, evaluation
@@ -8,7 +8,7 @@
 registerSlide({
   id: 'correctness',
   act: 'specify',
-  title: 'Every system passes conformance testing before it reaches production',
+  title: 'Every change passes conformance testing before it reaches production',
   transition: 'cross',
   /* the picture is set 12 px higher, for even space under the headline and inside the frame */
   SHIFT: -12,
@@ -56,8 +56,8 @@ registerSlide({
       .sl-correctness .rw .v.g { color: var(--green); }
     `);
     M.dotGrid(root);
-    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Every system passes conformance testing', '<span class="tk-y">before it reaches production.</span>']);
-    this.st = M.mount(root, `<p class="st">We use the original system to ensure conformity and to guarantee correctness.</p>`).root;
+    this.head = Talk.lines(root.appendChild(M.html('<div class="tk-top"></div>')), ['Every change passes conformance testing', '<span class="tk-y">before it reaches production.</span>']);
+    this.st = M.mount(root, `<p class="st">When a system is replaced, we use the original to ensure conformity and to guarantee correctness.</p>`).root;
 
     /* the two routes, drawn under the systems' boxes, which hide the work while it runs */
     const ov = root.appendChild(M.html('<svg class="ov" viewBox="0 0 1920 1080" aria-hidden="true"></svg>'));

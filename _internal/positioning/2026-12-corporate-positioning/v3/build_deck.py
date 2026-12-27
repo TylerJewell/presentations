@@ -10,7 +10,9 @@ show, and changes what the page may not carry:
 
   - a slide's beats keep their times and lose the talk track;
   - slide 2 shows the page's customers, which are named only where the page may name them;
-  - the customer figures on slides 9 and 17 and the note on slide 13 are left out.
+  - the customer figures on slides `less` and `shared` are left out.
+
+The slides in CURRENT come from the deck's own folder, ../../2026-12-what-akka-enables/deck.
 
 The script is minified with bun, which also drops every comment. The stylesheet is the deck's tokens and shared
 classes with every selector placed under .dk, the class of a slide's root on the page, so no rule of the deck reaches
@@ -24,6 +26,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DECK = HERE.parent / "slide-drafts" / "integrated" / "deck.html"
+# the deck as it stands: a slide in CURRENT is read from its own file there, with the lanes it shares
+NOW = HERE.parent.parent / "2026-12-what-akka-enables" / "deck"
+CURRENT = ("change", "platform", "factories", "factory", "phases", "runtime", "cost")
 OUT = HERE / "assets" / "overview-deck.js"
 CSS_OUT = HERE / "assets" / "overview-deck.css"
 
@@ -31,8 +36,8 @@ CSS_OUT = HERE / "assets" / "overview-deck.css"
 LIBS = ["Shared helpers for scenes", "The camera and live time", "Deck helpers on top of window.Mock",
         "Customer and partner logos", "Hairline icons the slides share", "The plain: the house dot grid",
         "Shared by the impact drafts"]
-SLIDES = ["collapse", "p2", "platform", "factory", "phases", "less", "runtime", "verify", "spend", "answered2", "shared",
-          "limits"]
+SLIDES = ["change", "collapse", "p2", "platform", "factories", "factory", "phases", "less", "runtime", "verify", "cost",
+          "answered2", "shared", "limits"]
 LOGOS = {"Coupang": ("coupang", 0.85), "Dojo": ("dojo", 0.68), "AWS": ("aws", 1.15), "Microsoft Azure": ("azure", 0.8),
          "Google Cloud": ("googlecloud", 0.92), "Alibaba Cloud": ("alibabacloud", 0.68)}
 # the deck's rules the slides rely on, by the start of the selector; the deck's player and its fonts are left out
@@ -89,10 +94,22 @@ for mark in LIBS:
 
 # The page's player collects the slides; the deck's own player and its Akka mark are not here.
 parts.append("window.Mock.stageInfo = { width: 1920, height: 1080, capture: false, caption: null, speed: 1, scene: null };\n"
-             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { window.DeckSlides[def.id] = def; };")
+             "window.DeckSlides = {};\nwindow.registerSlide = function (def) { const at = def.at; def.at = function (t) { this.clock = window.Mock.abs(t); at.call(this, t); }; window.DeckSlides[def.id] = def; };")
+
+parts.append((NOW / "lib" / "lanes.js").read_text(encoding="utf-8"))
+# slide `change` draws its year line in the classes of slide `collapse`, which is built after it
+line = re.findall(r"\.sl-col \.(?:yl|mo|yr)[^\n]*", block("\n  id: 'collapse',\n"))
+assert len(line) > 8, "the year line's rules are not in slide `collapse`"
+parts.append("window.Mock.style('sl-col-line', " + json.dumps(" ".join(line)) + ");")
 
 for sid in SLIDES:
-    src = block(f"id: '{sid}', act:") if sid in ("p2", "answered2") else block(f"\n  id: '{sid}',\n")
+    if sid in CURRENT:
+        src = (NOW / "slides" / f"{sid}.js").read_text(encoding="utf-8")
+    elif sid == "p2":
+        # the deck no longer shows this slide; the page does
+        src = (DECK.parent.parent / "impact" / "p2.js").read_text(encoding="utf-8")
+    else:
+        src = block(f"id: '{sid}', act:") if sid == "answered2" else block(f"\n  id: '{sid}',\n")
     if sid == "collapse":
         src = sub1(r"ROWS: \[\n.*?\n  \],", ROWS, src, re.S)
         src = sub1(r"\n  K: \{[^}]*\},", "\n  K: { coupang: .86, dojo: .64 },", src)
@@ -101,8 +118,6 @@ for sid in SLIDES:
     if sid == "less":
         src = sub1(r"this\.fg = M\.mount\(root, `<div class=\"fg\".*?</div></div>`\)\.root;",
                    "this.fg = M.mount(root, '<div class=\"fg\" style=\"display:none\"></div>').root;", src, re.S)
-    if sid == "spend":
-        src = sub1(r">Sample figures</div>", "></div>", src)
     if sid == "shared":
         src = sub1(r"this\.pf = M\.mount\(root, `<div class=\"pf\">.*?</div></div>`\);",
                    "this.pf = M.mount(root, '<div class=\"pf\" style=\"display:none\"><i data-k=\"a\"></i><i data-k=\"b\"></i><i data-k=\"c\"></i></div>');", src, re.S)
